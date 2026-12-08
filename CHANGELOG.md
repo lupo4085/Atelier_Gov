@@ -4,6 +4,26 @@
 
 ---
 
+## v0.12.0 — 2026-12-08 | 七部门面样板：国防部
+
+### 修改内容
+
+- `defence.html`：**新建**国防部门面与九项服务说明（`?s=` 切换），内容在 `gov/dept/def.js`
+- `gov/gov.js`、`gov/gov.css`：新增部门骨架，七部共用，各部自带颜色
+- `Centeral_Gov_service/ministry-of-defence.html`、`urban-assault-group.html`：改为跳转
+- `gov/tools/gazette.mjs`：每年 12 月 10 日刊出国防部的节日勤务通告
+
+### 架构
+
+- 救援部队状态与实弹训练跟随气象厅预警自动变化
+- 新增一个部：写 `gov/dept/xxx.js`，在 `gov.js` 的 `DEPT` 登记，再复制一个 html
+
+### 未完成
+
+- 其余六部
+
+---
+
 ## v0.11.0 — 2026-12-08 | GOV.AT 重构第一步
 
 ### 修改内容
