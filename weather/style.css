@@ -226,3 +226,7 @@ nav .wrap{gap:0 22px}
 .stn .cy:before{opacity:0}
 .qr th{white-space:nowrap}
 @media(max-width:760px){#mq{aspect-ratio:1.2}#mq .zl{right:auto;width:191.45%}}
+
+.sw{display:inline-block;width:26px;height:14px;margin-right:8px;vertical-align:middle}
+@media(min-width:761px){nav .wrap{gap:0 26px}}
+.ban+.ban{border-top:1px solid rgba(255,255,255,.55)}

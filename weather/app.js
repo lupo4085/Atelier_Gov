@@ -1,6 +1,7 @@
-import * as E from './engine.js?v=tpqkig';
-import * as K from './quake.js?v=tpqkig';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqkig';
+import * as E from './engine.js?v=tpqlho';
+import * as SK from './sky.js?v=tpqlho';
+import * as K from './quake.js?v=tpqlho';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqlho';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -13,9 +14,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD] = await Promise.all([J('data/base.json?v=tpqkig'), J('data/map.json?v=tpqkig'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqkig')]);
+const [B, MP, script, fc0, WD] = await Promise.all([J('data/base.json?v=tpqlho'), J('data/map.json?v=tpqlho'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqlho')]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpqkig', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqlho', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -76,11 +77,11 @@ const cities = (col) => B.c.map((c) => `<div class="cy ${E.KEYC.includes(c[0]) ?
 
 /* ---------- 外框 ---------- */
 function shell(body) {
-  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['quakes', 'earthquakes.html', 'quakeN'], ['long', 'long-range.html', 'long'], ['history', 'history.html', 'history']], tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
+  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['quakes', 'earthquakes.html', 'quakeN'], ['aurora', 'aurora.html', 'auN'], ['tides', 'tides.html', 'tiN'], ['long', 'long-range.html', 'long'], ['history', 'history.html', 'history']], tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
 <header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span><span class="cn">阿特利尔国家气象厅</span></span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
 <nav aria-label="主导航"><div class="wrap">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></nav></header>
-<main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${quakeBan()}${body}</main>
+<main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${quakeBan()}${stormBan()}${body}</main>
 <footer><div class="wrap"><div class="x"><img src="logo.svg" alt=""><div><b style="color:#fff;font-size:18px">${t('org')}</b><div style="font-size:14px;font-style:italic">Whir nol kron. Whir hald na kron.</div></div></div><div class="sm"><div>${t('law')}</div><div>${t('fic')}</div></div></div></footer>`;
 }
 function clock() {
@@ -103,9 +104,7 @@ function regionText(r, d) {
 function bulletins() {
   const p = now.m + now.d / 26, y = E.jetYear(now.m < 4 ? now.y - 1 : now.y), s = y > 1.05 ? ['偏强', 'forte'] : y < .95 ? ['偏弱', 'lev'] : ['正常', 'egal'];
   const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kesta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kesta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kesta venra. Al karima de nivra kesta venra.'];
-  const n = B.c.map((c, i) => i).filter((i) => B.c[i][6] > 58 && 'sp'.includes(FC.f[i][0][2])), dark = now.m < 4 || now.m > 9;
-  const aur = dark && n.length ? [`今夜${n.slice(0, 3).map((i) => B.c[i][0]).join('、')}一带少云，没有城市灯光的地方有机会看到极光。`, `Ta nokra, porva ena miri lumva en ${n.slice(0, 3).map((i) => B.c[i][1]).join(', ')}.`] : dark ? ['今夜北方云多，不容易看到极光。', 'Ta nokra, nulga kovra al norka.'] : ['北方夜晚太亮，看不到极光。', 'Al nokra de norka esta klara.'];
-  return [['saw', saw], ['aur', aur], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
+  return [['saw', saw], ['aur', auroraText()], ['tide', tideText()], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
 }
 function waveStrip() {
   const w = E.waveStage(script, q0[st.c], now.t);
@@ -125,7 +124,7 @@ function home() {
 <div class="scroll" tabindex="0"><table class="hrs"><tbody>${tr('time', (x) => `<b>${pad(x.h)}:00</b>`)}${tr('weather', (x) => icon(x.z.ic, 36, isNight(c[6], st.d, x.h)))}${tr('temp', (x) => `<span class="tc" style="background:${x.b[1]};color:${x.b[2]}">${m(Math.round(x.z.T))}°</span>`)}${tr('pop', (x) => x.p + '%')}${tr('wind', (x) => `<span class="wd"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${x.z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg>${x.z.lv}</span>`)}</tbody></table></div></div></section>
 ${waveStrip()}<section><div class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></div></section>
 <section class="grey"><div class="wrap sec"><h2>${bi([`${c[0]}的${D.climate[0]}`, `${D.climate[1]} de ${c[1]}`])}</h2><div class="mu inl">${t('clsub')}</div><div class="scroll"><div class="mon">${c[8].map((v, i) => `<div><b>${m(Math.round(v))}°</b><div class="br">${Math.round(c[9][i])}<i style="height:${Math.round(c[9][i] / pm * 120)}px;background:${i + 1 === now.m ? '#F28C38' : '#2B659B'}"></i></div><span class="sm">${bi([i + 1 + ' 月', MON[i]])}</span></div>`).join('')}</div></div></div></section>
-<section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${k === 'quake' ? `<a href="earthquakes.html">${t(k)}</a>` : t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
+<section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${{ quake: 1, aur: 1, tide: 1 }[k] ? `<a href="${{ quake: 'earthquakes', aur: 'aurora', tide: 'tides' }[k]}.html">${t(k)}</a>` : t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
 }
 
 /* ---------- 地图缩放 ---------- */
@@ -404,19 +403,129 @@ function playWave() {
   qraf = requestAnimationFrame(step);
 }
 
+/* ---------- 极光 ---------- */
+const SKY = SK.star(E, script.filter((e) => e.kind === 'storm')), ML = LLC.map((p) => SK.magLat(p[0], p[1])), moms = new Map();
+const momAt = (tm) => { const k = tm.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, tm, opt)); return moms.get(k); };
+function sunAlt(la, tm) { const r = Math.PI / 180, dec = -25 * Math.cos(2 * Math.PI * (E.phase(Math.floor(tm) + .5) + .027)) * r; return Math.asin(Math.sin(la * r) * Math.sin(dec) + Math.cos(la * r) * Math.cos(dec) * Math.cos(2 * Math.PI * (tm - .5))) / r; }
+const KL = [[3, ['平静', 'Kalmik'], '#7DB2D6'], [5, ['活跃', 'Aktiva'], '#5FAEAB'], [6.4, ['小磁暴', 'Magtorva lev'], '#F5CB45'], [7.4, ['中等磁暴', 'Magtorva'], '#F5CB45'], [8.6, ['强磁暴', 'Magtorva forte'], '#F28C38'], [99, ['特强磁暴', 'Magtorva grava'], '#D2333A']], klv = (v) => KL.find((z) => v < z[0]);
+const hour = (x) => { const d = Math.floor(x + 1e-6) - now.day, h = pad(Math.floor((x + 1e-6 - Math.floor(x + 1e-6)) * 28)); return d === 0 ? [`今天 ${h} 时`, `Takana ${h}:00`] : d === 1 ? [`明天 ${h} 时`, `Postkana ${h}:00`] : [`${dshort(d)[0]} ${h} 时`, `${dshort(d)[1]} ${h}:00`]; };
+// 一座城市某一夜看见极光的可能。夜晚从当天 14 时算到次日 14 时
+function night(i, n) {
+  let best = { p: 0, t: 0 }, dark = 0, s0 = 0;
+  for (let h = 15; h < 42; h++) {
+    const tt = now.day + n + h / 28; if (tt < now.t - .04 || sunAlt(LLC[i][1], tt) > -9) continue;
+    dark = 1;
+    const kp = SKY.kp(tt, now.t), s = SK.view(kp, ML[i]); s0 = Math.max(s0, s);
+    if (s < .04) continue;
+    const o = E.now(momAt(tt), q0[i]), p = 100 * Math.pow(s, .8) * Math.min(1, .55 + .07 * kp) * Math.pow(1 - o.cloud, .7) * (SK.moonUp(tt) ? 1 - .3 * SK.moonLit(tt) : 1);
+    if (p > best.p) best = { p, t: tt };
+  }
+  return { p: Math.round(best.p / 5) * 5, t: best.t, why: best.p >= 10 ? 0 : !dark ? 1 : s0 < .1 ? (ML[i] > 66 ? 4 : 2) : 3 };
+}
+const WHY = [null, ['夜里不够黑', 'Al nokra esta klara'], ['极光到不了这里', 'Al lumva ni venra'], ['云太多', 'Nulgos'], ['极光在更南边', 'Al lumva en suda']], kw = (v) => (v < 5 ? '磁场' : '') + klv(v)[1][0];
+const pw = (p) => p >= 60 ? ['很可能看到极光', 'Forte porva'] : p >= 30 ? ['有机会看到极光', 'Porva'] : ['看到极光的机会不大', 'Porva meno'];
+const stormL = (s) => ({ 2: 2, 3: 3, 4: 4 })[s.l] || 0, WS = SKY.storm(now.t);
+const SFX = { 2: ['高纬度的短波通信会受干扰，极光会比平时更靠南。', 'Al radio de norka porva ni audi.'], 3: ['短波通信可能中断，导航会偏移，北方电网要防备电流异常。', 'Al radio ko al elektra porva merka.'], 4: ['短波通信中断，卫星导航失准，电网可能局部停电。请准备照明和收音机。高原到西海岸都有机会看到极光。', 'Al radio merka. Al elektra porva merka. Al lumva venra vi suda.'] };
+function stormBan() {
+  const l = stormL(WS);
+  if (!l) return '';
+  const on = WS.a <= now.t + 1 / 28;
+  return `<a class="ban inl" href="aurora.html" style="background:${WC[l][0]};color:${WC[l][3]}"><span class="wrap">${bi([`${COL[l][0]}磁暴预警，${on ? '正在发生' : hour(WS.a)[0] + '前后开始'}`, `Magtorva ${COL[l][1]}, ${on ? 'takara' : hour(WS.a)[1]}`])}</span></a>`;
+}
+function auroraText() {
+  const l = B.c.map((c, i) => [i, ML[i] > 38 ? night(i, 0) : { p: 0 }]).filter((z) => z[1].p >= 20).sort((a, b) => b[1].p - a[1].p).slice(0, 3), k = kw(SKY.kp(now.t));
+  return l.length ? [`${k}。今夜${l.map((z) => B.c[z[0]][0]).join('、')}${pw(l[0][1].p)[0]}，${hour(l[0][1].t)[0]}前后最好。`, `${l.map((z) => B.c[z[0]][1]).join(', ')}: ${pw(l[0][1].p)[1].toLowerCase()}, ${hour(l[0][1].t)[1]}.`] : [`${k}。今夜不容易看到极光。`, 'Ta nokra, ni lumva.'];
+}
+const AU = { k: 0, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, f: new Map(), q: null, iv: 0, N: 72 };
+function auroraFrame(k) {
+  if (AU.f.has(k)) return AU.f.get(k);
+  const W = 236, H = 138, CW2 = 59, CH2 = 35, tm = Math.floor(now.t * 28) / 28 + k / 28, kp = SKY.kp(tm, now.t), o = SK.oval(kp), M = momAt(tm);
+  AU.q ||= Array.from({ length: CW2 * CH2 }, (_, i) => E.site(B, 170 + i % CW2 * 40, -30 + Math.floor(i / CW2) * 40));
+  AU.ml ||= Float32Array.from({ length: W * H }, (_, i) => SK.magLat((155 + i % W * 10) * .06783361 - 164.18852782, 82.126 - (-45 + Math.floor(i / W) * 10) * .0678479));
+  const cl = AU.q.map((q) => E.now(M, q).cloud), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), im = x.createImageData(W, H), sm = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); };
+  for (let j = 0; j < H; j++) {
+    const la = 82.126 - (-45 + j * 10) * .0678479, dk = 1 - sm(-12, -3, sunAlt(la, tm)), gy = Math.min(CH2 - 1.001, Math.max(0, (j - 2) / 4)), b = gy | 0, v = gy - b;
+    for (let i = 0; i < W; i++) {
+      const gx = Math.min(CW2 - 1.001, Math.max(0, (i - 1.5) / 4)), a = gx | 0, u = gx - a, p = b * CW2 + a, cc = (cl[p] * (1 - u) + cl[p + 1] * u) * (1 - v) + (cl[p + CW2] * (1 - u) + cl[p + CW2 + 1] * u) * v;
+      const ml = AU.ml[j * W + i], ray = .72 + .28 * Math.sin(i * .21 + k * .5 + 3 * Math.sin(i * .05 - k * .17)), g = sm(o.lo - 1.6, o.lo + 1.2, ml) * (1 - sm(o.hi - 3, o.hi + 4, ml)) * ray * dk * (.45 + .06 * kp), red = kp > 5 ? sm(o.lo - 4, o.lo - .5, ml) * (1 - sm(o.lo - .5, o.lo + 1.5, ml)) * dk * .12 * (kp - 4) : 0;
+      const day = (1 - dk) * .4, cw = cc * .62, z = (j * W + i) * 4;
+      let A = 1 - (1 - g) * (1 - red), r = A ? (90 * g + 225 * red) / (g + red || 1) : 0, G = A ? (232 * g + 70 * red) / (g + red || 1) : 0, bb = A ? (150 * g + 110 * red) / (g + red || 1) : 0;
+      const over = (R2, G2, B2, al) => { const n = al + A * (1 - al); if (!n) return; r = (R2 * al + r * A * (1 - al)) / n; G = (G2 * al + G * A * (1 - al)) / n; bb = (B2 * al + bb * A * (1 - al)) / n; A = n; };
+      over(88, 108, 128, cw); if (day) over(190, 214, 232, day);
+      im.data[z] = r; im.data[z + 1] = G; im.data[z + 2] = bb; im.data[z + 3] = A * 255;
+    }
+  }
+  x.putImageData(im, 0, 0);
+  // 能望见极光的南界
+  const line = []; for (let i = 0; i < W; i += 3) { for (let j = 1; j < H; j++) if (AU.ml[j * W + i] < o.see) { line.push([i * 10 + 155, j * 10 - 45]); break; } }
+  const f = { c, kp, line }; AU.f.set(k, f); return f;
+}
+function paintA() {
+  const cv = $('#av'); if (!cv) return;
+  const f = auroraFrame(AU.k), x = cv.getContext('2d'), tm = Math.floor(now.t * 28) / 28 + AU.k / 28;
+  x.clearRect(0, 0, 944, 549); x.imageSmoothingQuality = 'high'; x.drawImage(f.c, 0, 0, 944, 549);
+  $('#al2').setAttribute('d', f.line.length > 1 ? 'M' + f.line.map((p) => p.join(',')).join(' ') : '');
+  $('#ac').textContent = plain(hour(tm)); $('#ak').textContent = `${plain(D.kp)} ${Math.round(f.kp)}${sep()}${plain(klv(f.kp)[1])}`;
+  $('#as').value = AU.k; $('#ap').innerHTML = t(AU.play ? 'stop' : 'play');
+  document.querySelectorAll('#ab i').forEach((e, i) => { e.style.opacity = i === AU.k ? 1 : .6; });
+}
+function aurora() {
+  const c = st.c, ns = [0, 1, 2].map((n) => night(c, n)), l = stormL(WS), y = SKY.cycle(now.t), dy = SKY.cycle(now.t + 60) - y, keys = [...new Set([c, ...['伊斯克莫', '叙拉古', '埃尔登', '温尔斯特', '切尔', '米斯特'].map((n) => CN.indexOf(n)).filter((i) => i >= 0), ...B.c.map((_, i) => i).sort((a, b) => Math.abs(ML[a] - 61) - Math.abs(ML[b] - 61)).slice(0, 4)])];
+  const t0 = Math.floor(now.t * 28) / 28, cell = (r) => r.p >= 10 ? `<b>${r.p}%</b> <span class="mu">${plain(hour(r.t))}</span>` : `<span class="mu">${plain(WHY[r.why || 3])}</span>`;
+  return shell(`<section class="dark"><div class="wrap sec col" style="gap:20px"><div class="row"><div><h2>${t('auN')}</h2><div class="inl" style="color:#C9DCEC">${bi([`${B.c[c][0]}：今夜${ns[0].p >= 10 ? `${pw(ns[0].p)[0]}，${hour(ns[0].t)[0]}前后最好` : `看不到极光，${WHY[ns[0].why][0]}`}`, `${B.c[c][1]}: ${ns[0].p >= 10 ? pw(ns[0].p)[1] + ', ' + hour(ns[0].t)[1] : 'ni lumva'}`])}</div></div><div><div class="rc" id="ac"></div><div class="rk" id="ak"></div></div></div>
+${mapbox('ma', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#12283D"/><path d="${MP.land}" fill="#1B3752"/><path d="${MP.border}" fill="none" stroke="#2C4D6B" stroke-width="1.5"/></svg><canvas id="av" width="944" height="549" role="img" aria-label="${plain(D.auN)}"></canvas><svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.land}" fill="none" stroke="#86A6C2" stroke-width="2"/><path id="al2" fill="none" stroke="#F0CD46" style="stroke-width:calc(4px / var(--z, 1));stroke-dasharray:calc(14px / var(--z, 1)) calc(10px / var(--z, 1))"/></svg>${cities('#fff')}`, 'full', 'background:#0A1C2E')}
+<div class="bars" id="ab" aria-hidden="true">${Array.from({ length: AU.N + 1 }, (_, k) => { const v = SKY.kp(t0 + k / 28, now.t); return `<i style="height:${Math.round(6 + v * 7)}px;background:${klv(v)[2]}"></i>`; }).join('')}</div><div class="ctl"><button class="btn inl" id="ap" data-a="aplay"></button><input id="as" type="range" min="0" max="${AU.N}" value="0" aria-label="${plain(D.time)}"></div>
+<div class="row inl" style="justify-content:flex-start;gap:8px 28px;font-size:15px"><span><i class="sw" style="background:#5AE896"></i>${t('auN')}</span><span><i class="sw" style="background:#586C80"></i>${t('cloudN')}</span><span><i class="sw" style="background:#BED6E8"></i>${t('dayN')}</span><span><i class="sw" style="height:0;border-top:3px dashed #F0CD46"></i>${t('auline')}</span></div></div></section>
+${l ? `<section class="wrap sec col"><h2>${bi([`${COL[l][0]}磁暴预警`, `Magtorva ${COL[l][1]}`])}</h2><div class="qx" style="border-color:${WC[l][0]}"><b>${Math.round(WS.peak)}</b><div><h3>${bi(WS.a <= now.t + 1 / 28 ? [`正在发生，${hour(WS.z)[0]}前后结束`, `Takara, vi ${hour(WS.z)[1]}`] : [`${hour(WS.a)[0]}前后开始，${hour(WS.z)[0]}前后结束`, `${hour(WS.a)[1]} vi ${hour(WS.z)[1]}`])}</h3><span>${bi(SFX[l])}</span></div></div></section>` : ''}
+<section class="grey"><div class="wrap sec col"><h2>${t('au3')}</h2><div class="scroll"><table class="tb sm"><thead><tr><th>${t('hcity')}</th>${[0, 1, 2].map((n) => `<th>${bi(n ? [dn(n)[0] + '夜里', dn(n)[1]] : D.tonight)}</th>`).join('')}</tr></thead><tbody>${keys.map((i) => `<tr${i === c ? ' style="font-weight:700"' : ''}><th scope="row">${bi(cname(i))}</th>${(i === c ? ns : [0, 1, 2].map((n) => night(i, n))).map((r) => `<td>${cell(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu">${t('autip')}</p></div></section>
+<section class="wrap sec"><div class="bul"><div><h3>${t('starN')}</h3><p>${bi([`恒星活动以 11.2 年为一周期。现在${dy > 0 ? '正在增强' : '正在减弱'}，达到极大时的 ${Math.round(y * 100)}%。`, `Ankira: ${Math.round(y * 100)}%.`])}</p></div><div><h3>${t('moonN')}</h3><p style="display:flex;gap:16px;align-items:center">${moonIcon(now.t, 56)}<span>${bi(moonName(now.t))}</span></p></div><div><h3>${t('kp')}</h3><p>${bi([`现在是 ${Math.round(SKY.kp(now.t))}，${kw(SKY.kp(now.t))}。指数从 0 到 9，到 5 就算磁暴。`, `${Math.round(SKY.kp(now.t))}, ${klv(SKY.kp(now.t))[1][1].toLowerCase()}.`])}</p></div></div></section>`);
+}
+function startAurora() {
+  paintA(); bindZoom();
+  AU.iv ||= setInterval(() => { if (!AU.play || document.hidden) return; AU.k = AU.k >= AU.N ? 0 : AU.k + 1; paintA(); }, 260);
+}
+
+/* ---------- 月亮与潮汐 ---------- */
+const MN = [['新月', 'Jorena nova'], ['蛾眉月', 'Jorena'], ['上弦月', 'Jorena'], ['盈凸月', 'Jorena'], ['满月', 'Jorena plena'], ['亏凸月', 'Jorena'], ['下弦月', 'Jorena'], ['残月', 'Jorena']];
+const moonName = (tm) => MN[Math.round(SK.moonAge(tm) / 26 * 8) % 8];
+function moonIcon(tm, s) {
+  const a = SK.moonAge(tm), wax = a <= 13, rx = Math.abs(Math.cos(a / 26 * 2 * Math.PI)) * 20, gib = a > 6.5 && a < 19.5;
+  return `<svg width="${s}" height="${s}" viewBox="-22 -22 44 44" role="img" aria-label="${plain(moonName(tm))}" style="flex:none"><circle r="21" fill="#0D2C45"/><path d="M0-20A20 20 0 0 1 0 20A${rx.toFixed(2)} 20 0 0 ${gib ? 1 : 0} 0-20Z" fill="#F4E9C4"${wax ? '' : ' transform="scale(-1 1)"'}/></svg>`;
+}
+const PT = SK.PORTS.map((p) => { const i = CN.indexOf(p[0]); return { i, p, o: SK.port(p, B.c[i][5]) }; });
+const nearPort = () => PT.reduce((a, x) => { const d = K.km(...LLC[st.c], ...LLC[x.i]); return d < a[0] ? [d, x] : a; }, [1e9, null]);
+const hmT = (x) => hm((x - Math.floor(x)) * 28), surgeAt = (pt, tm) => { const o = E.now(momAt(tm), q0[pt.i]); return SK.surge(pt.o, o.sp, o.dir); };
+function tideText() {
+  const x = nearPort()[1], l = x.o.turns(now.day, now.day + 1), f = (k, n) => l.filter((z) => z.hi === k).map((z) => `${hmT(z.t)}${n ? `，${z.h.toFixed(1)} 米` : ` (${z.h.toFixed(1)} m)`}`);
+  return [`${B.c[x.i][0]}今天高潮在 ${f(1, 1).join('；')}。低潮在 ${f(0, 1).join('；')}。`, `${B.c[x.i][1]}: supra ${f(1).join(', ')}; infra ${f(0).join(', ')}.`];
+}
+let TP = -1;
+function tides() {
+  const pt = PT[TP < 0 ? PT.indexOf(nearPort()[1]) : TP], nx = (x) => x.o.turns(now.t, now.t + 1.2).find((z) => z.hi);
+  const W = 1100, HH = 300, l = 52, b = 40, days = 3, top = Math.ceil(pt.o.spring + .3), x = (tm) => l + (tm - now.day) / days * (W - l - 12), y = (v) => 14 + (top - v) / top * (HH - b - 14), pts = Array.from({ length: days * 84 + 1 }, (_, k) => now.day + k / 84), path = pts.map((tm) => `${x(tm).toFixed(1)},${y(pt.o.at(tm)).toFixed(1)}`).join(' ');
+  const row = (d) => { const a = pt.o.turns(now.day + d, now.day + d + 1), cell = (k) => a.filter((z) => z.hi === k).map((z) => { const s = k ? surgeAt(pt, z.t) : 0; return `<div style="white-space:nowrap"><b>${hmT(z.t)}</b> ${z.h.toFixed(1)} m${s >= .2 ? ` <span style="color:#B4560B">+${s.toFixed(1)}${z.h + s > pt.o.spring + .6 ? '，' + plain(['可能漫堤', 'al maro porva venra']) : ''}</span>` : ''}</div>`; }).join(''); return `<tr><th scope="row">${bi(dn(d))}</th><td>${cell(1)}</td><td>${cell(0)}</td><td>${moonIcon(now.day + d + .5, 30)}</td></tr>`; };
+  const ph = [0, 6.5, 13, 19.5].map((a) => { const n = now.day + ((a - SK.moonAge(now.day)) + 26) % 26; return [n, a]; }).sort((p, q) => p[0] - q[0]);
+  return shell(`<section class="wrap sec col"><div class="row"><h2>${t('tiN')}</h2><label class="sm" style="display:flex;gap:12px;align-items:center;font-weight:600">${t('tiport')}<select id="tp" class="btn" style="height:48px">${PT.map((z, i) => `<option value="${i}"${z === pt ? ' selected' : ''}>${plain(cname(z.i))}</option>`).join('')}</select></label></div>
+<h3>${bi(cname(pt.i))}</h3><div class="scroll" tabindex="0"><svg class="pl" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${plain(D.tiN)}">${Array.from({ length: top + 1 }, (_, v) => `<path d="M${l} ${y(v)}H${W - 12}" stroke="#DCE5EC"/><text x="${l - 10}" y="${y(v) + 5}" text-anchor="end">${v} m</text>`).join('')}${[1, 2].map((d) => `<path d="M${x(now.day + d)} 14V${HH - b}" stroke="#8FA6B8" stroke-dasharray="4 4"/>`).join('')}<path d="M${path} ${x(now.day + days)},${y(0)} ${l},${y(0)}Z" fill="#CFE1F0"/><path d="M${path}" fill="none" stroke="#2B659B" stroke-width="3"/>${pt.o.turns(now.day, now.day + days).map((z) => `<text x="${x(z.t)}" y="${z.hi ? y(z.h) - 8 : y(z.h) + 20}" text-anchor="middle" style="font-weight:600;fill:#0D2C45">${hmT(z.t)}</text>`).join('')}<path d="M${x(now.t)} 14V${HH - b}" stroke="#B93A2E" stroke-width="2"/><circle cx="${x(now.t)}" cy="${y(pt.o.at(now.t))}" r="6" fill="#B93A2E" stroke="#fff" stroke-width="2"/>${[0, 1, 2].map((d) => `<text x="${x(now.day + d + .5)}" y="${HH - 12}" text-anchor="middle">${plain(dn(d))}</text>`).join('')}</svg></div>
+<div class="scroll"><table class="tb"><thead><tr><th></th><th>${t('tihi')}</th><th>${t('tilo')}</th><th>${t('moonN')}</th></tr></thead><tbody>${[0, 1, 2, 3, 4, 5, 6].map(row).join('')}</tbody></table></div><p class="mu">${t('tinote')}</p></section>
+<section class="grey"><div class="wrap sec col"><h2>${t('tinext')}</h2>${mapbox('mt', `${baseMap('')}${PT.map((z, i) => { const n = nx(z), w = z !== pt && !['叙拉古', '科尔斯泰', '西尔哈尔德', '奥斯特瓦恩', '凯什达尔', '纳尔凯斯', '沃尔克达尔', '德拉斯洛克'].includes(z.p[0]); return `<button class="pk ${z === pt ? 'on' : w ? 'l2' : i % 2 ? 'po' : ''}" data-a="tp" data-v="${i}" style="left:${X(B.c[z.i][4])};top:${Yp(B.c[z.i][5])}"><b>${hmT(n.t)}</b><span>${plain(cname(z.i))} ${n.h.toFixed(1)} m</span></button>`; }).join('')}`, 'full')}</div></section>
+<section class="wrap sec col"><h2>${t('moonN')}</h2><div class="bul">${ph.map(([n, a]) => `<div><h3 style="display:flex;gap:16px;align-items:center">${moonIcon(a, 56)}<span>${bi(MN[Math.round(a / 26 * 8) % 8])}</span></h3><p>${bi(dn(Math.floor(n) - now.day))}</p><p class="mu">${bi(a % 13 ? D.neap : D.spring)}</p></div>`).join('')}</div></section>`);
+}
+
 /* ---------- 运行 ---------- */
 function render() {
   const y = scrollY;
   setMode();
-  app.innerHTML = { home, warnings, radar, history, long, quakes }[page]();
+  app.innerHTML = { home, warnings, radar, history, long, quakes, aurora, tides }[page]();
   clock();
-  if (page === 'radar') startRadar(); else bindZoom();
+  if (page === 'radar') startRadar(); else if (page === 'aurora') startAurora(); else bindZoom();
   if (page === 'quakes') fitQ();
   scrollTo({ top: y, behavior: 'instant' });
 }
 function pick(i) {
   if (i < 0) return;
-  st.c = i;
+  st.c = i; TP = -1;
   store.set('met-city', CN[i]);
   if (page === 'warnings' || page === 'quakes') { location.href = 'index.html?c=' + encodeURIComponent(CN[i]); return; }
   if (page === 'long') { loadLong(); return; }
@@ -442,13 +551,16 @@ app.addEventListener('click', (e) => {
   if (a === 'qt') { QS[v] = !QS[v]; render(); }
   if (a === 'q') { stopWave(); QS.id = v; render(); if (b.closest('table') || b.closest('.ql')) $('#mq').scrollIntoView({ block: 'center' }); }
   if (a === 'qw') playWave();
+  if (a === 'aplay') { AU.play = !AU.play; paintA(); }
+  if (a === 'tp') { TP = +v; render(); scrollTo({ top: 0 }); }
 });
 app.addEventListener('input', (e) => {
   const x = e.target;
+  if (x.id === 'as') { AU.k = +x.value; AU.play = false; paintA(); }
   if (x.id === 'rs') { R.k = +x.value; R.play = false; paint(); }
   if (x.id === 'find') { const i = nameIx(x.value); if (i >= 0) pick(i); }
 });
-app.addEventListener('change', (e) => { if (e.target.id === 'md') { st.md = +e.target.value; wmap(); bindZoom($('#wm')); $('#md').focus(); } });
+app.addEventListener('change', (e) => { if (e.target.id === 'tp') { TP = +e.target.value; render(); } if (e.target.id === 'md') { st.md = +e.target.value; wmap(); bindZoom($('#wm')); $('#md').focus(); } });
 app.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'hf') loadDay(+$('#hy').value, +$('#hm').value, +$('#hd').value); });
 const hw = /^#w(\d+)$/.exec(location.hash);
 if (hw && FC.w[+hw[1]]) { st.w = +hw[1]; st.wd = FC.w[st.w].d; }
