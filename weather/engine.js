@@ -92,6 +92,27 @@ function make(cls, k) {
 }
 const CLS = [['ex', 3, 24], ['co', 5, 9], ['he', 6, 8], ['tc', 5, 10]];
 
+/* ---------- 写定的寒潮：回暖、冷锋、暴风雪、晴冷、回升 ---------- */
+// [距冷锋过境的天数, 降温比例, 锋前回暖(度), 风(米/秒), 雨雪, 放晴, 压过随机天气的程度]
+const KF = [[-2.6, 0, 0, 0, -9, 0, 0], [-1.2, 0, 4, 1, -9, 0, .3], [-.25, 0, 5, 4, .1, 0, .8], [0, .1, 2, 8, .42, 0, 1], [.4, .4, 0, 10, .55, 0, 1], [1.2, .72, 0, 9, .5, 0, 1], [2, .86, 0, 6, .36, 0, 1], [2.5, .92, 0, 2, .05, .1, 1], [2.9, .95, 0, 0, -9, 1, 1], [3.6, 1, 0, 0, -9, 1, 1], [4.6, 1, 0, 0, -9, 1, 1], [5.8, .9, 0, 0, -9, .8, .9], [8, 0, 0, 0, -9, 0, 0]];
+export const waveStart = (e) => dateToDay(e.front[0], e.front[1], e.front[2]) + (e.front[3] || 0) / 28;
+const waveS = (e, q, t) => (t - waveStart(e) - (q.x * .45 + q.y * .89 - 687) / 900) / (e.len || 1);
+export function wave(e, q, t) {
+  const s = waveS(e, q, t), tail = e.tail || 0; if (s <= -2.6 || s >= 8 + tail + (tail ? 20 : 0)) return null;
+  const A = e.amp * clamp((q.lat - 12) / 24, .15, 1) * (1 + ((e.west ?? 1) - 1) * clamp(1 - (q.lon + 136) / 9, 0, 1));
+  const left = !tail || s < 5.8 ? 0 : s < 8 + tail ? .4 : .4 * (8 + tail + 20 - s) / 20;
+  if (s >= 8) return { s, dT: -A * left, wind: 0, wet: -9, clr: 0, lock: 0 };
+  let i = 1; while (KF[i][0] < s) i++; const a = KF[i - 1], b = KF[i], f = (s - a[0]) / (b[0] - a[0]), v = a.map((z, k) => z + (b[k] - z) * f);
+  const gl = clamp((q.lat - 22) / 14, 0, 1), snow = (e.snow ?? 1) * (1 + ((e.coast ?? 1) - 1) * clamp(1 - (q.lon + 136) / 9, 0, 1));
+  return { s, dT: -A * Math.max(v[1], left) + v[2], wind: v[3] * (e.wind ?? 1) * (1.25 - .5 * q.L) * gl, wet: a[4] < -1 || b[4] < -1 || !gl ? -9 : v[4] * snow - (1 - gl) * .5, clr: v[5] * gl, lock: v[6] * (e.lock ?? 1) };
+}
+// 一个地点此刻处在哪场寒潮的哪一步。0 回暖 1 冷锋 2 暴风雪 3 晴冷 4 回升
+export function waveStage(script, q, t) {
+  let r = null;
+  for (const e of script) if (e.kind === 'wave') { const s = waveS(e, q, t); if (s > -5 / (e.len || 1) && s < 8 && (!r || Math.abs(s - 1) < Math.abs(r.s - 1))) r = { e, s, stage: s < -2.6 ? -1 : s < -.25 ? 0 : s < .4 ? 1 : s < 2.7 ? 2 : s < 5.8 ? 3 : 4, at: [-2.6, -.25, .4, 2.7, 5.8].map((k) => t + (k - s) * (e.len || 1)) }; }
+  return r;
+}
+
 /* ---------- 某一时刻的全国形势 ---------- */
 export function moment(B, t, opt = {}) {
   const ph = phase(t), s = season(ph), n = Math.floor(t), h = (t - n) * 28, lead = opt.issue == null ? 0 : Math.max(0, t - opt.issue), S = B.S, list = [];
@@ -108,9 +129,9 @@ export function moment(B, t, opt = {}) {
     list.push({ k: q.k, A: I, lon, lat, rad: q.rad, rx: q.rx, ry: q.ry, rot: q.rot + age * 28 * .013, cl: Math.cos(lat * Math.PI / 180), px: lo / S[0][0], py: la / S[1][1] });
   }
   const f = ph * 12 - .5, m0 = (Math.floor(f) + 12) % 12, sc = [];
-  for (const e of opt.script || []) { const a = dateToDay(...e.from), z = dateToDay(...e.to) + 1; if (t > a - 1 && t < z + 1) sc.push({ ...e, I: clamp(Math.min(t - a + 1, z + 1 - t), 0, 1) }); }
+  for (const e of opt.script || []) if (e.kind !== 'wave') { const a = dateToDay(...e.from), z = dateToDay(...e.to) + 1; if (t > a - 1 && t < z + 1) sc.push({ ...e, I: clamp(Math.min(t - a + 1, z + 1 - t), 0, 1) }); }
   const cyc = Math.floor((t * 28 + 60) / 24), pf = ((t * 28 + 60) / 24) % 1;
-  return { B, t, ph, ...s, h, lead, list, m0, m1: (m0 + 1) % 12, mf: f - Math.floor(f), sc, th: t * 28, cyc, pf, err: lead ? errW(Math.floor(opt.issue)) : null };
+  return { B, t, ph, ...s, h, lead, list, m0, m1: (m0 + 1) % 12, mf: f - Math.floor(f), sc, th: t * 28, cyc, pf, wv: (opt.script || []).filter((e) => e.kind === 'wave' && t > waveStart(e) - 4 && t < waveStart(e) + 34 + (e.tail || 0)), err: lead ? errW(Math.floor(opt.issue)) : null };
 }
 const errM = new Map();
 function errW(i) { if (!errM.has(i)) { errM.clear(); errM.set(i, waves(i * 13 + 7, 8, 500, 1900, 3, 9)); } return errM.get(i); }
@@ -141,15 +162,17 @@ export function wet(M, q, T) {
   f -= 1.1 * clamp(1 - Pm / 16, 0, 1);
   for (const s of M.list) if (s.k === 'he') { const a = (q.lon - s.lon) / s.rx, d = (q.lat - s.lat) / s.ry; f -= .09 * s.A * Math.exp(-a * a - d * d); }
   let add = 0; for (const e of M.sc) if (e.wet) add += e.wet * e.I * Math.exp(-((x - e.x) ** 2 + (y - e.y) ** 2) / (2 * e.r * e.r)); f += add;
+  q._clr = 0; for (const e of M.wv) { const w = wave(e, q, M.t); if (!w) continue; if (w.wet > -1) f = Math.max(f, w.wet + .16 * n1); f -= 2.2 * w.clr; q._clr = Math.max(q._clr, w.clr); }
   q._f = f; q._np = np; q._W = W; q._Pm = Pm; q._th = sum > .3 && f > .3 ? f * sum * diu * 1.6 : 0;
   return f > 0 ? .22 * Math.exp(3.5 * Math.min(f, 1.15)) : 0;
 }
 
 /* ---------- 气温与风 ---------- */
 export function base(M, q) { // 不含昼夜变化
-  let T = q.T[M.m0] * (1 - M.mf) + q.T[M.m1] * M.mf + (1 + 1.1 * M.w) * nT(q.x, q.y, M.t) * (.6 + .5 * q.L);
+  const T0 = q.T[M.m0] * (1 - M.mf) + q.T[M.m1] * M.mf; let T = T0 + (1 + 1.1 * M.w) * nT(q.x, q.y, M.t) * (.6 + .5 * q.L);
   for (const s of M.list) if (s.k === 'co' || s.k === 'he') { const a = (q.lon - s.lon) / s.rx, d = (q.lat - s.lat) / s.ry; let e = s.A * Math.exp(-a * a - d * d); if (q.lat < 24) e *= .4; T += s.k === 'he' ? e : -e * (q.lon < -128 ? .55 : 1); }
   if (M.err) T += .18 * M.lead * M.err(q.x, q.y, M.t);
+  let dT = 0, lk = 0; for (const e of M.wv) { const w = wave(e, q, M.t); if (w) { dT = w.dT < 0 && dT < 0 ? Math.min(dT, w.dT) : dT + w.dT; lk = Math.max(lk, w.lock); } } T = T0 + (T - T0) * (1 - lk) + dT;
   for (const e of M.sc) if (e.temp) T += e.temp * e.I * Math.exp(-((q.x - e.x) ** 2 + (q.y - e.y) ** 2) / (2 * e.r * e.r));
   return T;
 }
@@ -161,13 +184,14 @@ export function wind(M, q) {
   }
   let sp = Math.hypot(u, v); const k = sp / (1 + sp / 75) / (sp || 1) * (.8 - .27 * q.L) * q.ex, c = Math.cos(.35), n = Math.sin(.35);
   let a = (u * c - v * n) * k, b = (u * n + v * c) * k; sp = Math.hypot(a, b);
+  for (const e of M.wv) { const w = wave(e, q, M.t); if (w) sp = sp * (1 - .75 * w.lock * w.clr) + w.wind; }
   for (const e of M.sc) if (e.wind) sp += e.wind * e.I * Math.exp(-((q.x - e.x) ** 2 + (q.y - e.y) ** 2) / (2 * e.r * e.r));
   return { sp, dir: Math.round(((Math.atan2(-a, -b) * 180 / Math.PI + 360) % 360) / 45) % 8 };
 }
 const BF = [.3, 1.6, 3.4, 5.5, 8, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
 export const level = (s) => { let i = 0; while (i < 12 && s >= BF[i]) i++; return i; };
 export function now(M, q) {
-  const B0 = base(M, q), mm = wet(M, q, B0), wd = wind(M, q), cloud = clamp(.18 + .5 * Math.min(q._W, 1) + .34 * nC(q.x, q.y, M.t) + (mm > 0 ? .5 : 0) + clamp(q._f + .3, 0, .4), 0, 1);
+  const B0 = base(M, q), mm = wet(M, q, B0), wd = wind(M, q), cloud = clamp(.18 + .5 * Math.min(q._W, 1) + .34 * nC(q.x, q.y, M.t) + (mm > 0 ? .5 : 0) + clamp(q._f + .3, 0, .4), 0, 1) * (1 - .92 * q._clr);
   const amp = (2 + 4.6 * clamp(1 - q._Pm / 70, 0, 1) + 1.4 * M.su) * (1 - .5 * cloud) * (.55 + .45 * q.L), T = B0 + amp * Math.cos(PI2 * (M.h - 17) / 28) - (mm > 0 ? 1.2 * M.su : 0) + cloud * .8 * (M.w - .5);
   const fog = (q._Pm > 25 ? 1 : 0) * clamp(1.35 - wd.sp / 2.6, 0, 1.2) * clamp(.7 + .5 * nC(q.y, q.x, M.t), 0, 1.4) * (mm > .1 ? .2 : 1) * (.45 + .55 * Math.exp(-Math.pow((M.ph - .71) / .1, 2)) + .25 * M.w) * (M.h < 11 || M.h > 23 ? 1 : .5) * (T > -12 ? 1 : 0);
   const dust = q.Pa < 330 && mm === 0 && T > 0 && q._Pm < 25 ? Math.max(0, wd.sp - 5.6) / 2.6 : 0;

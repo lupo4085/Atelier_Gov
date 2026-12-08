@@ -156,3 +156,12 @@ nav .wrap{gap:0 22px}
 .rc{font-size:36px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.wv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.wv li{border-top:8px solid var(--ln);padding:12px 12px 0 0}
+.wv li.past{border-color:#7DB2D6}
+.wv li.on{border-color:var(--n)}
+.wv b{display:block;font-size:18px}
+.wv small{display:block;font-size:14px;color:var(--mu)}
+.wv p{margin-top:8px}
+@media(max-width:760px){.wv{grid-template-columns:1fr}.wv li{border-top:0;border-left:8px solid var(--ln);padding:4px 0 12px 14px}}

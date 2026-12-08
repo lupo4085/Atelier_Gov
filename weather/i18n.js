@@ -9,6 +9,7 @@ export const D = {
   hr: ['雨雪雷达', 'Radarmek de lavra ko nivra'], play: ['播放', 'Roka'], stop: ['暂停', 'Merka'], rain: ['雨', 'Lavra'], snow: ['雪', 'Nivra'], light: ['弱', 'Lev'], heavy: ['强', 'Forte'],
   regions: ['分区天气', 'Seiral de kantras'], west: ['西部', 'Vespa'], high: ['高原', 'Altara'], east: ['东部', 'Orta'], climate: ['常年气候', 'Karimal'], clsub: ['每月平均气温与降水量（毫米）', 'Termanta ko lavra de kama'], bull: ['今日专报', 'Parlal de takana'],
   saw: ['圣安卡洛斯风', 'Verna Ankalos'], aur: ['极光', 'Lumva de norka'], quake: ['地震与海啸', 'Tremtara ko marotorva'], wild: ['荒野出行', 'Travla en pelga'], hdate: ['选一天，看看那天的天气', 'Miri al seiral de lo kana'], show: ['查看', 'Miri'], hcity: ['城市', 'Urba'], hl: ['最高 / 最低', 'Supra / Infra'], kept: ['当天的观测记录', 'Al rembe de lo kana'], calc: ['按气候资料推算', 'Al pense de lo kana'],
+  wave: ['寒潮进程', 'Al fromatorva'],
   law: ['依照《阿特利尔气象服务法》提供气象与行星物理预报', 'Publika Keltik de Ataliar'], fic: ['阿特利尔与沃尔均为虚构，这里的天气不是现实天气', ''], load: ['正在更新预报', 'Al premiral kesta kamba'], more: ['查看全部预警', 'Miri al preklamals'],
 };
 export const DIR = [['北', 'norka'], ['东北', 'norkorta'], ['东', 'orta'], ['东南', 'sudorta'], ['南', 'suda'], ['西南', 'sudvespa'], ['西', 'vespa'], ['西北', 'norkvespa']];
@@ -29,4 +30,5 @@ export const FX = {
   dust: ['', '空气浑浊，眼鼻会不舒服。', '看不清远处，开车要慢。', '城际道路封闭，留在室内并关好门窗。', '几步之外就看不见，待在荒野有生命危险。'],
   fog: ['', '早晚有雾，开车要慢。', '看不清远处，渡轮和航班会延误。', '几十米外看不清，城际道路可能封闭。', ''],
 };
+export const ST = [[['回暖', 'Verna de suda'], ['南风带来短暂的温暖，气压下降。', 'Al verna de suda kesta venra.']], [['冷锋到达', 'Al froma venra'], ['风突然转北，气温开始骤降，雨转为雪。', 'Al verna kamba vi norka. Lavra devra nivra.']], [['暴风雪', 'Nivratorva'], ['风雪最大的时候，留在室内。', 'Perma en mela.']], [['晴冷', 'Seira klara ko froma'], ['雪停风静，天空放晴，热量散得最快，气温降到最低。', 'Al seira esta klara, ko al froma esta supra.']], [['回升', 'Al froma trava'], ['冷空气减弱，气温慢慢回升。', 'Al termanta kesta kamba.']]];
 export const MON = ['Unkama', 'Dovkama', 'Trelkama', 'Keskama', 'Pimkama', 'Sekkama', 'Norkama', 'Oldkama', 'Nivkama', 'Dekkama', 'Deunkama', 'Dedovkama'];

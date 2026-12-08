@@ -1,5 +1,5 @@
 import * as E from './engine.js';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON } from './i18n.js';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -105,6 +105,13 @@ function bulletins() {
   const aur = dark && n.length ? [`今夜${n.slice(0, 3).map((i) => B.c[i][0]).join('、')}一带少云，没有城市灯光的地方有机会看到极光。`, `Ta nokra, porva ena miri lumva en ${n.slice(0, 3).map((i) => B.c[i][1]).join(', ')}.`] : dark ? ['今夜北方云多，不容易看到极光。', 'Ta nokra, nulga kovra al norka.'] : ['北方夜晚太亮，看不到极光。', 'Al nokra de norka esta klara.'];
   return [['saw', saw], ['aur', aur], ['quake', ['过去一天没有造成影响的地震，没有海啸信息。', 'Al tara ko al maro esta kalmik.']], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
 }
+function waveStrip() {
+  const w = E.waveStage(script, q0[st.c], now.t);
+  if (!w || q0[st.c].lat < 30) return '';
+  const mild = !w.e.tail && q0[st.c].lon < -133, steps = mild ? ST.map((x, i) => i === 1 ? [x[0], ['风转向西北，气温下降。', 'Al verna kamba vi norka.']] : i === 2 ? [['风雨', 'Lavratorva'], ['沿海以雨为主，山里和内陆是暴雪。', 'Lavra en maro, nivra en gorka.']] : i === 3 ? [['放晴', 'Seira klara'], ['雨停风小，夜里会结冰。', 'Al seira esta klara.']] : x) : ST;
+  const big = w.e.tail, n = (x) => { const d = Math.floor(x), a = E.dayToDate(d), h = pad(Math.floor((x - d) * 28)); return bi([`${a.m} 月 ${a.d} 日 ${h} 时`, `${a.d} de ${MON[a.m - 1]}`]); };
+  return `<section class="wrap sec col"><h2>${t('wave')}</h2><div class="mu inl">${bi([`${B.c[st.c][0]}，${w.e.name}`, B.c[st.c][1]])}</div><ol class="wv">${steps.map(([a, b], i) => `<li class="${i === w.stage ? 'on' : i < w.stage ? 'past' : ''}"${i === w.stage ? ' aria-current="step"' : ''}><b>${bi(a)}</b><small>${n(w.at[i])}</small>${i === w.stage ? `<p>${bi(i === 4 && big ? ['冷空气仍然盘踞，气温回升得很慢，还看不到往年的暖意。', 'Al froma perma.'] : b)}</p>` : ''}</li>`).join('')}</ol></section>`;
+}
 function home() {
   const c = B.c[st.c], F = FC.f[st.c], o = at(st.c, now.t), s = sun(c[6], 0), ws = cityW(st.c, 0), pm = Math.max(...c[9], 10);
   document.title = `${c[0]}天气 - 阿特利尔国家气象厅`;
@@ -114,7 +121,7 @@ function home() {
   return shell(`<section class="hero"><div class="wrap"><h1>${bi(cname(st.c))}</h1><div class="s inl">${bi(pname(c[2]))}，${bi(dshort(0))}</div><div class="t"><b>${m(Math.round(o.T))}°</b>${icon(o.ic, 88, isNight(c[6], 0, now.hour), true)}</div><div class="w inl">${bi(WX[o.ic])}，${bi(wnd(o.dir, o.lv))}</div><div class="s inl">${s === 0 ? bi(['极夜，全天没有日出', 'Nokra perana']) : s === 1 ? bi(['极昼，全天没有日落', 'Ankana perana']) : `${t('rise')} ${hm(s[0])}，${t('set')} ${hm(s[1])}`}</div>${ws.map((w) => `<a class="tag inl" href="warnings.html#w${w.id}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${bi([wn(w)[0] + '预警', wn(w)[1]])}</a>`).join('')}</div></section>
 <section class="grey"><div class="wrap" style="padding-top:32px;padding-bottom:56px"><div class="scroll"><div class="days">${F.map((e, i) => `<button class="day" data-a="d" data-v="${i}" aria-pressed="${st.d === i}"><b class="sm">${bi(dn(i))}</b>${icon(e[2], 52)}<span class="hl">${m(e[0])}° <span>${m(e[1])}°</span></span><small class="sm">${bi(wnd(e[4], e[5]))}</small></button>`).join('')}</div></div>
 <div class="scroll" tabindex="0"><table class="hrs"><tbody>${tr('time', (x) => `<b>${pad(x.h)}:00</b>`)}${tr('weather', (x) => icon(x.z.ic, 36, isNight(c[6], st.d, x.h)))}${tr('temp', (x) => `<span class="tc" style="background:${x.b[1]};color:${x.b[2]}">${m(Math.round(x.z.T))}°</span>`)}${tr('pop', (x) => x.p + '%')}${tr('wind', (x) => `<span class="wd"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${x.z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg>${x.z.lv}</span>`)}</tbody></table></div></div></section>
-<section class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></section>
+${waveStrip()}<section><div class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></div></section>
 <section class="grey"><div class="wrap sec"><h2>${bi([`${c[0]}的${D.climate[0]}`, `${D.climate[1]} de ${c[1]}`])}</h2><div class="mu inl">${t('clsub')}</div><div class="scroll"><div class="mon">${c[8].map((v, i) => `<div><b>${m(Math.round(v))}°</b><div class="br">${Math.round(c[9][i])}<i style="height:${Math.round(c[9][i] / pm * 120)}px;background:${i + 1 === now.m ? '#F28C38' : '#2B659B'}"></i></div><span class="sm">${bi([i + 1 + ' 月', MON[i]])}</span></div>`).join('')}</div></div></div></section>
 <section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
 }
