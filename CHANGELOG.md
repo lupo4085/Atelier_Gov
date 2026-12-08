@@ -4,6 +4,28 @@
 
 ---
 
+## v0.4.0 — 2026-12-08 | 国家气象厅新网站
+
+### 修改内容
+
+- `weather/`：**新建**，国家气象厅网站（预报、预警、雷达、历史天气），中文与通用阿特利尔语对照
+- `weather/engine.js`：沃尔天气引擎，浏览器与 GitHub Actions 共用，时间起点与 `time-service.html` 相同
+- `weather/tools/generate.mjs`、`.github/workflows/weather.yml`：**新建**，每 3 小时检查一次，沃尔进入新的一天时发布预报并存档前一天的天气
+- `Centeral_Gov_service/metoffice.html`：改为跳转到新网站
+- `index.html`、`departments.html`：气象台入口改为「国家气象厅」
+
+### 架构说明
+
+- 天气由日期决定，同一天永远得到同一个天气；`weather/data/script.json` 可以指定某几天的天气
+- Actions 没有运行时，页面会在浏览器里用同一个引擎算出当天预报
+
+### 未完成
+
+- 新网站沿用气象厅自己的设计，没有使用旧的公共 CSS 与登录状态栏；政府网站其余部分待翻新
+- 部分阿特利尔语气象词汇待确认
+
+---
+
 ## v0.3.5 — 2026-03-15 | 添加 README + 双重许可证
 
 ### 修改内容

@@ -1,0 +1,272 @@
+import * as E from './engine.js';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON } from './i18n.js';
+
+const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
+const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
+let mode = ['zh', 'at', 'both'].includes(store.get('met-lang')) ? store.get('met-lang') : 'both';
+const bi = (p) => !p[1] || p[0] === p[1] ? `<span>${p[0]}</span>` : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`;
+const t = (k) => bi(D[k]), plain = (p) => mode === 'at' ? String(p[1] || p[0]) : String(p[0]);
+const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; };
+setMode();
+app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
+
+const [B, MP, script, fc0] = await Promise.all([J('data/base.json'), J('data/map.json'), J('data/script.json', []), J('data/forecast.json', {})]);
+E.prepare(B);
+const worker = new Worker('worker.js', { type: 'module' }), wait = new Map();
+let wid = 0, onFrame = null;
+worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
+worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
+const ask = (o) => new Promise((ok) => { const id = ++wid; wait.set(id, ok); worker.postMessage({ ...o, id, script }); });
+
+let now = E.volNow(Date.now());
+// 服务器还没来得及发布时，用同一个引擎在本机算出今天的预报
+const FC = fc0.day === now.day ? fc0 : await ask({ kind: 'issue', day: now.day });
+const CN = B.c.map((c) => c[0]), par = new URLSearchParams(location.search);
+const nameIx = (v) => { v = (v || '').trim().toLowerCase(); return B.c.findIndex((c) => c[0] === v || c[1].toLowerCase() === v); };
+const st = { c: [nameIx(par.get('c')), nameIx(store.get('met-city')), CN.indexOf('叙拉古')].find((i) => i >= 0), d: 0, wd: 0, w: -1, lay: 0, md: 0 };
+const q0 = B.c.map((c) => E.site(B, c[4], c[5], c[8], c[9])), opt = { issue: FC.day, script };
+
+/* ---------- 小工具 ---------- */
+const m = (n) => String(n).replace('-', '−'), pad = (n) => String(n).padStart(2, '0');
+const dshort = (n) => { const a = E.dayToDate(now.day + n); return [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`]; };
+const dn = (n) => n === 0 ? D.today : n === 1 ? D.tomorrow : dshort(n);
+const dfull = (a) => [`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}, ${a.y}`];
+const cname = (i) => [B.c[i][0], B.c[i][1]], LATP = {};
+MP.p.forEach((p) => { LATP[p[0]] = p[1]; });
+const pname = (n) => [n, LATP[n] || LATP[n + '省'] || n];
+const wnd = (dir, lv) => [`${DIR[dir][0]}风 ${lv} 级`, `Verna ${DIR[dir][1]}, ${lv} gral`];
+const WC = [['#F0F3F6', '#fff', '#C9D6E1', '#4A6073'], ['#79B8F0', '#4C9BE8', '#1F5FA3', '#10202E'], ['#F5CB45', '#FFD91A', '#A88400', '#14202B'], ['#F28C38', '#FF8A1F', '#B4560B', '#14202B'], ['#D2333A', '#E0252E', '#8E1219', '#FFFFFF']];
+const HI = {
+  wind: 'M2 9h12a3 3 0 1 0-3-3M2 14h17a3 3 0 1 1-3 3M2 19h8', snow: 'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3', cold: 'M10 14V5a2 2 0 1 1 4 0v9a5 5 0 1 1-4 0ZM18 4v6M18 10l-2-2M18 10l2-2', heat: 'M10 14V5a2 2 0 1 1 4 0v9a5 5 0 1 1-4 0ZM18 10V4M18 4l-2 2M18 4l2 2',
+  rain: 'M6 13a4 4 0 0 1 1-8 6 6 0 0 1 11 0 4 4 0 0 1 1 8M9 16l-2 5M14 16l-2 5M19 16l-2 5', thunder: 'M13 2 5 13h6l-2 9 9-12h-6l1-8Z', dust: 'M2 8c4-4 8 4 12 0s6 0 8 0M2 14c4-4 8 4 12 0s6 0 8 0M5 20h.01M11 20h.01M17 20h.01', fog: 'M3 6h18M5 11h14M3 16h18M8 21h8',
+};
+const hi = (h, c) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HI[h]}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const wn = (w) => [COL[w.l][0] + HZ[w.h][0], `${HZ[w.h][1]} ${COL[w.l][1]}`];
+FC.w.forEach((w, id) => { w.id = id; });
+const act = (d) => FC.w.filter((w) => w.d === d), top = (d) => act(d).reduce((a, w) => w.l > (a?.l || 0) ? w : a, null);
+const cityW = (i, d) => { const o = {}; for (const w of act(d)) if (E.inside(w.p, B.c[i][4], B.c[i][5]) && (!o[w.h] || o[w.h].l < w.l)) o[w.h] = w; return Object.values(o).sort((a, b) => b.l - a.l); };
+const CL = 'M14 34a9 9 0 0 1 0-18 12 12 0 0 1 23-1 9.5 9.5 0 0 1-1 19Z', CS = 'M16 40a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1-1 17Z', CU = 'M14 28a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1 0 17Z';
+function icon(w, size, night, dark) {
+  const g = dark ? '#E6EEF5' : '#7F97AC', b = dark ? '#A3C2DE' : '#2F76A8', mo = dark ? '#E6EEF5' : '#5C72A0', Y = '#F2B632';
+  const f = (d, c) => `<path d="${d}" fill="${c}"/>`, s = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`, fl = (x) => s(`M${x} 34v8M${x - 4} 38h8`, b);
+  const k = {
+    s: () => night ? f('M31 8a17 17 0 1 0 9 25A15 15 0 0 1 31 8Z', mo) : f('M24 14a10 10 0 1 0 .01 0Z', Y) + s('M24 4v4M24 40v4M4 24h4M40 24h4M10 10l3 3M35 35l3 3M38 10l-3 3M13 35l-3 3', Y),
+    p: () => f('M17 8a9 9 0 1 0 .01 0Z', night ? mo : Y) + f(CS, g), c: () => f(CL, g), d: () => f(CU, g) + s('M20 34l-2 5M30 34l-2 5', b), r: () => f(CU, g) + s('M16 33l-3 9M25 33l-3 9M34 33l-3 9', b), h: () => f(CU, g) + s('M26 31l-6 7h7l-4 7', Y),
+    t: () => f(CU, g) + s('M17 33l-3 9', b) + fl(31), l: () => f(CU, g) + fl(24), n: () => f(CU, g) + fl(13) + fl(25) + fl(37), f: () => s('M8 14h32M12 22h24M8 30h32M16 38h16', g), u: () => s('M6 16c8-8 14 8 22 0s10 0 14 0M6 28c8-8 14 8 22 0s10 0 14 0M12 39h.01M24 39h.01M36 39h.01', '#B98A45'),
+  };
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" role="img" aria-label="${plain(WX[w])}">${k[w]()}</svg>`;
+}
+const TB = [[-30, '#3A3F8C', '#fff'], [-20, '#3F5FA8', '#fff'], [-10, '#6C9CCB', '#0D2C45'], [0, '#B4D5E8', '#0D2C45'], [10, '#EEE7B8', '#0D2C45'], [20, '#F4C46A', '#0D2C45'], [30, '#E58A45', '#0D2C45'], [99, '#B93A2E', '#fff']], tc = (v) => TB.find((b) => v < b[0]);
+const RB = [[10, '#fff', '<10%'], [30, '#C6DEEE', '10–30%'], [60, '#7DB2D6', '30–60%'], [101, '#2B659B', '>60%']], VB = [[3, '#fff', '0–2'], [5, '#B9DAD8', '3–4'], [7, '#5FAEAB', '5–6'], [99, '#E5B93E', '7+']];
+function sun(la, n) { // 轴倾角 25°，一天 28 小时。0 是极夜，1 是极昼
+  const r = Math.PI / 180, dec = -25 * Math.cos(2 * Math.PI * (E.phase(now.day + n + .5) + .027)) * r, c = (Math.sin(-.0145) - Math.sin(la * r) * Math.sin(dec)) / (Math.cos(la * r) * Math.cos(dec));
+  if (c >= 1) return 0;
+  if (c <= -1) return 1;
+  const h = Math.acos(c) / Math.PI * 14;
+  return [14 - h, 14 + h];
+}
+const hm = (h) => { const x = Math.round(h * 60); return pad(Math.floor(x / 60)) + ':' + pad(x % 60); };
+const isNight = (la, n, h) => { const s = sun(la, n); return s === 0 || (s !== 1 && (h < s[0] || h > s[1])); };
+const at = (i, tm) => E.now(E.moment(B, tm, opt), q0[i]);
+const X = (x) => ((x - 150) / 23.6).toFixed(2) + '%', Yp = (y) => ((y + 50) / 13.72).toFixed(2) + '%';
+const cities = (col) => B.c.filter((c) => E.KEYC.includes(c[0])).map((c) => `<div class="cy" style="left:${X(c[4])};top:${Yp(c[5])}${col ? ';color:' + col : ''}">${plain([c[0], c[1]])}</div>`).join('');
+
+/* ---------- 外框 ---------- */
+function shell(body) {
+  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['history', 'history.html', 'history']], tw = top(0), n = act(0).length;
+  return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span><span class="cn">阿特利尔国家气象厅</span></span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
+<nav aria-label="主导航"><div class="wrap">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></nav></header>
+<main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${body}</main>
+<footer><div class="wrap"><div class="x"><img src="logo.svg" alt=""><div><b style="color:#fff;font-size:18px">${t('org')}</b><div style="font-size:14px;font-style:italic">Whir nol kron. Whir hald na kron.</div></div></div><div class="sm"><div>${t('law')}</div><div>${t('fic')}</div></div></div></footer>`;
+}
+function clock() {
+  const n = E.volNow(Date.now()), el = $('#clk');
+  if (n.day !== now.day) { location.reload(); return; }
+  now = n;
+  if (el) el.innerHTML = bi([`${dfull(n)[0]} ${pad(Math.floor(n.hour))}:${pad(Math.floor(n.hour * 60 % 60))}`, dfull(n)[1]]);
+}
+
+/* ---------- 首页 ---------- */
+function regionText(r, d) {
+  const ix = B.c.map((c, i) => i).filter((i) => B.c[i][3] === r), F = ix.map((i) => FC.f[i][d]), tally = {};
+  F.forEach((e) => { tally[e[2]] = (tally[e[2]] || 0) + 1; });
+  const k = Object.entries(tally).sort((a, b) => b[1] - a[1]), a = k[0][0], wetK = k.find((z) => 'drhtln'.includes(z[0]) && z[0] !== a && z[1] > ix.length * .12)?.[0];
+  const his = F.map((e) => e[0]).sort((x, y) => x - y), p = (z) => m(his[Math.floor((his.length - 1) * z)]);
+  const w = ix.reduce((x, y) => FC.f[y][d][5] > FC.f[x][d][5] ? y : x), cold = ix.reduce((x, y) => FC.f[y][d][1] < FC.f[x][d][1] ? y : x), we = FC.f[w][d], lo = m(FC.f[cold][d][1]);
+  return [`大部${WX[a][0]}${wetK ? `，部分地方有${WX[wetK][0].replace('中雨', '雨')}` : ''}。白天最高 ${p(.1)} 至 ${p(.9)}°C，夜间最低 ${lo}°C，在${B.c[cold][0]}。${we[5] >= 5 ? `${B.c[w][0]}一带吹${DIR[we[4]][0]}风，${we[5]} 级。` : '风不大。'}`,
+    `${WX[a][1]}${wetK ? ', ko ' + WX[wetK][1].toLowerCase() : ''}. Termanta de ankana ${p(.1)} vi ${p(.9)}°C, de nokra ${lo}°C en ${B.c[cold][1]}. Verna ${DIR[we[4]][1]} ${we[5]} gral en ${B.c[w][1]}.`];
+}
+function bulletins() {
+  const p = now.m + now.d / 26, y = E.jetYear(now.m < 4 ? now.y - 1 : now.y), s = y > 1.05 ? ['偏强', 'forte'] : y < .95 ? ['偏弱', 'lev'] : ['正常', 'egal'];
+  const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kesta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kesta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kesta venra. Al karima de nivra kesta venra.'];
+  const n = B.c.map((c, i) => i).filter((i) => B.c[i][6] > 58 && 'sp'.includes(FC.f[i][0][2])), dark = now.m < 4 || now.m > 9;
+  const aur = dark && n.length ? [`今夜${n.slice(0, 3).map((i) => B.c[i][0]).join('、')}一带少云，没有城市灯光的地方有机会看到极光。`, `Ta nokra, porva ena miri lumva en ${n.slice(0, 3).map((i) => B.c[i][1]).join(', ')}.`] : dark ? ['今夜北方云多，不容易看到极光。', 'Ta nokra, nulga kovra al norka.'] : ['北方夜晚太亮，看不到极光。', 'Al nokra de norka esta klara.'];
+  return [['saw', saw], ['aur', aur], ['quake', ['过去一天没有造成影响的地震，没有海啸信息。', 'Al tara ko al maro esta kalmik.']], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
+}
+function home() {
+  const c = B.c[st.c], F = FC.f[st.c], o = at(st.c, now.t), s = sun(c[6], 0), ws = cityW(st.c, 0), pm = Math.max(...c[9], 10);
+  document.title = `${c[0]}天气 - 阿特利尔国家气象厅`;
+  const hrs = [];
+  for (let h = 0; h < 28; h += 2) { const z = at(st.c, now.day + st.d + h / 28); hrs.push({ h, z, b: tc(z.T), p: E.popOf(z, st.d + h / 28) }); }
+  const tr = (k, f) => `<tr><th scope="row">${t(k)}</th>${hrs.map((x) => `<td>${f(x)}</td>`).join('')}</tr>`;
+  return shell(`<section class="hero"><div class="wrap"><h1>${bi(cname(st.c))}</h1><div class="s inl">${bi(pname(c[2]))}，${bi(dshort(0))}</div><div class="t"><b>${m(Math.round(o.T))}°</b>${icon(o.ic, 88, isNight(c[6], 0, now.hour), true)}</div><div class="w inl">${bi(WX[o.ic])}，${bi(wnd(o.dir, o.lv))}</div><div class="s inl">${s === 0 ? bi(['极夜，全天没有日出', 'Nokra perana']) : s === 1 ? bi(['极昼，全天没有日落', 'Ankana perana']) : `${t('rise')} ${hm(s[0])}，${t('set')} ${hm(s[1])}`}</div>${ws.map((w) => `<a class="tag inl" href="warnings.html#w${w.id}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${bi([wn(w)[0] + '预警', wn(w)[1]])}</a>`).join('')}</div></section>
+<section class="grey"><div class="wrap" style="padding-top:32px;padding-bottom:56px"><div class="scroll"><div class="days">${F.map((e, i) => `<button class="day" data-a="d" data-v="${i}" aria-pressed="${st.d === i}"><b class="sm">${bi(dn(i))}</b>${icon(e[2], 52)}<span class="hl">${m(e[0])}° <span>${m(e[1])}°</span></span><small class="sm">${bi(wnd(e[4], e[5]))}</small></button>`).join('')}</div></div>
+<div class="scroll" tabindex="0"><table class="hrs"><tbody>${tr('time', (x) => `<b>${pad(x.h)}:00</b>`)}${tr('weather', (x) => icon(x.z.ic, 36, isNight(c[6], st.d, x.h)))}${tr('temp', (x) => `<span class="tc" style="background:${x.b[1]};color:${x.b[2]}">${m(Math.round(x.z.T))}°</span>`)}${tr('pop', (x) => x.p + '%')}${tr('wind', (x) => `<span class="wd"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${x.z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg>${x.z.lv}</span>`)}</tbody></table></div></div></section>
+<section class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></section>
+<section class="grey"><div class="wrap sec"><h2>${bi([`${c[0]}的${D.climate[0]}`, `${D.climate[1]} de ${c[1]}`])}</h2><div class="mu inl">${t('clsub')}</div><div class="scroll"><div class="mon">${c[8].map((v, i) => `<div><b>${m(Math.round(v))}°</b><div class="br">${Math.round(c[9][i])}<i style="height:${Math.round(c[9][i] / pm * 120)}px;background:${i + 1 === now.m ? '#F28C38' : '#2B659B'}"></i></div><span class="sm">${bi([i + 1 + ' 月', MON[i]])}</span></div>`).join('')}</div></div></div></section>
+<section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
+}
+
+/* ---------- 预警 ---------- */
+const baseMap = (inner) => `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.hw)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#C6C8C0" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.trunk}" fill="none" stroke="#C9B98F" stroke-width="4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${inner}</svg>`;
+const pd = (r) => 'M' + r.map((z) => z.join(',')).join(' ') + 'Z';
+function wBody(w) {
+  const a = dshort(w.sp[0]), z = dshort(w.sp[1]), span = w.sp[0] === w.sp[1] ? [a[0] + '全天', a[1]] : [`${a[0]}至 ${z[0]}`, `${a[1]} vi ${z[1]}`], ci = w.ci.map((i) => B.c[i][0]).join('、');
+  const num = { cold: [`最低气温 ${m(w.lo)}°C。`, `Termanta ${m(w.lo)}°C.`], heat: [`最高气温 ${m(w.hi)}°C。`, `Termanta ${m(w.hi)}°C.`], wind: [`最大风力 ${w.lv} 级。`, `Verna ${w.lv} gral.`], rain: [`一天约 ${w.mm} 毫米。`, `Lavra ${w.mm} mm.`], snow: [`积雪约 ${w.cm} 厘米。`, `Nivra ${w.cm} cm.`] }[w.h] || ['', ''];
+  return `<div><b>${bi(span)}</b><span>${bi([`${w.pr.join('、')}。城市有${ci}${w.nc > w.ci.length ? `等 ${w.nc} 座。` : '。'}`, w.ci.map((i) => B.c[i][1]).join(', ')])}</span><span>${bi([num[0] + FX[w.h][w.im], num[1]])}</span><span class="mu">${bi([`影响${IMP[w.im][0]}，可能性${LIK[w.lk][0]}`, `${D.imp[1]} ${IMP[w.im][1]}, porvanta ${LIK[w.lk][1]}`])}</span><div><b>${t('todo')}</b></div><span>${bi(DO[w.l])}</span></div>`;
+}
+function warnings() {
+  const wa = act(st.wd), ls = [...wa].sort((a, b) => b.l - a.l || b.nc - a.nc), sel = wa.find((w) => w.id === st.w) || ls[0], L4 = [1, 2, 3, 4];
+  const std = [[HZ.wind, '6 级', '7 级', '8 级', '10 级'], [['暴雪，每天', HZ.snow[1]], '4 厘米', '8 厘米', '15 厘米', '30 厘米'], [['暴雨，每天', HZ.rain[1]], '40 毫米', '70 毫米', '110 毫米', '160 毫米'], [HZ.heat, '27°', '30°', '34°', '38°'],
+    ...[['5', '−4°', '−8°', '−14°', '−22°'], ['−5', '−14°', '−18°', '−23°', '−30°'], ['−15', '−24°', '−28°', '−32°', '−38°'], ['−25', '−33°', '−36°', '−40°', '−45°']].map(([a, ...v]) => [[`低温，1 月均温 ${a}°`, `${HZ.cold[1]}, Unkama ${a}°`], ...v])];
+  return shell(`<section class="wrap sec col"><h2>${t('hw')}</h2>
+<div class="scroll"><div class="wd7">${FC.f[0].map((_, i) => { const x = top(i), s = st.wd === i ? '#0D2C45' : '#DCE5EC'; return `<button data-a="wd" data-v="${i}" aria-pressed="${st.wd === i}" style="border-color:${x ? WC[x.l][0] : '#DCE5EC'} ${s} ${s}"><b class="sm">${bi(dn(i))}</b><small class="sm">${x ? bi([D.max[0] + COL[x.l][0], `${D.max[1]} ${COL[x.l][1]}`]) : t('noneT')}</small></button>`; }).join('')}</div></div>
+<div class="cols"><div class="mapbox stick">${baseMap([...wa].sort((a, b) => a.l - b.l).map((w) => `<path data-a="w" data-v="${w.id}" d="${pd(w.p)}${w.cut.map(pd).join('')}" fill-rule="evenodd" fill="${WC[w.l][1]}" fill-opacity="${w === sel ? .72 : .5}" stroke="${WC[w.l][2]}" stroke-width="${w === sel ? 7 : 3}" stroke-linejoin="round" style="cursor:pointer"/>`).join(''))}${cities()}${wa.map((w) => `<button class="pin" data-a="w" data-v="${w.id}" aria-label="${plain(wn(w))}" style="left:${X(w.pin[0])};top:${Yp(w.pin[1])};background:${WC[w.l][0]};border-color:${w === sel ? '#0D2C45' : '#fff'}">${hi(w.h, WC[w.l][3])}</button>`).join('')}</div>
+<div class="wl">${ls.map((w) => `<div class="wi" style="border-color:${w === sel ? '#0D2C45' : WC[w.l][0]}"><button class="inl" data-a="w" data-v="${w.id}" aria-expanded="${w === sel}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${hi(w.h, WC[w.l][3])}<span>${bi(wn(w))} <small>${w.pr.length === 1 ? plain(pname(w.pr[0])) : plain(D[['west', 'high', 'east'][w.r]])}</small></span></button>${w === sel ? wBody(w) : ''}</div>`).join('') || `<div class="grey" style="padding:16px;font-size:18px">${t('none')}</div>`}</div></div></section>
+<section class="grey"><div class="wrap sec col"><h2>${t('grade')}</h2><div class="cols" style="gap:32px 48px"><div style="flex:1 1 420px;min-width:0"><table class="mtx"><thead><tr><th style="width:74px;text-align:left" class="sm mu">${t('lik')}</th>${L4.map((i) => `<th scope="col" class="sm">${bi(IMP[i])}</th>`).join('')}</tr></thead><tbody>${[3, 2, 1, 0].map((l) => `<tr><th scope="row" class="sm">${bi(LIK[l])}</th>${L4.map((i) => { const v = E.MATRIX[i][l]; return `<td class="c sm" style="background:${v ? WC[v][0] : '#fff'};color:${WC[v][3]};${sel && sel.im === i && sel.lk === l ? 'border-color:#0D2C45' : ''}">${v ? bi(COL[v]) : t('no')}</td>`; }).join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="4" class="mu sm">${t('imp')}</td></tr></tfoot></table>${sel ? `<div class="mu inl">${t('sel')}</div>` : ''}</div>
+<div style="flex:1 1 480px;min-width:0"><table class="tb sm"><thead><tr><th></th><th>${t('act')}</th><th>${t('send')}</th></tr></thead><tbody>${L4.map((l) => `<tr><td style="width:84px"><span class="chip" style="background:${WC[l][0]};color:${WC[l][3]}">${bi(COL[l])}</span></td><td>${bi(DOS[l])}</td><td>${bi(SND[l])}</td></tr>`).join('')}</tbody></table></div></div>
+<h3>${t('std')}</h3><div class="scroll"><table class="tb sm"><thead><tr><th></th>${L4.map((i) => `<th>${bi(IMP[i])}</th>`).join('')}</tr></thead><tbody>${std.map(([n, ...v]) => `<tr><th scope="row">${bi(n)}</th>${v.map((x) => `<td style="white-space:nowrap">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu">${t('coldnote')}</p></div></section>`);
+}
+
+/* ---------- 雷达与天气图 ---------- */
+const FR = Array.from({ length: 37 }, (_, i) => i - 6), R = { k: 0, play: !matchMedia('(prefers-reduced-motion: reduce)').matches, f: new Map(), t0: 0, hold: 0, gen: 0, iv: 0 };
+const RC = [[120, 170, 215], [79, 139, 208], [46, 108, 190], [52, 160, 110], [240, 205, 70], [240, 140, 50], [215, 60, 60]], SC = [[150, 160, 185], [180, 188, 208], [206, 212, 226], [228, 231, 240], [246, 246, 252], [255, 255, 255], [255, 255, 255]];
+const TH = [.3, .6, 1.2, 2.5, 4.2, 6.5, 9].map((v) => Math.log(v / .22) / 3.5), band = (f) => { let i = 0; while (i < 7 && f >= TH[i]) i++; return i; };
+const rgb = (c) => `rgb(${c})`, ramp = (cols) => `linear-gradient(90deg,${cols.map((c, i) => `${rgb(c)} ${i / 7 * 100}% ${(i + 1) / 7 * 100}%`).join(',')})`;
+function radar() {
+  return shell(`<section class="dark"><div class="wrap sec col" style="gap:20px"><div class="row"><div><h2>${t('hr')}</h2><div id="rl" class="inl" style="color:#C9DCEC"></div></div><div><div class="rc" id="rc"></div><div class="rk inl" id="rk"></div></div></div>
+<div class="mapbox full"><svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#1B3B57"/><path d="${MP.land}" fill="#274B6B"/><path d="${MP.border}" fill="none" stroke="#3C6384" stroke-width="1.5"/><path d="${MP.land}" fill="none" stroke="#86A6C2" stroke-width="2"/></svg><canvas id="rv" width="944" height="549" role="img" aria-label="${plain(D.hr)}"></canvas>${cities('#fff')}</div>
+<div class="bars" id="rb" aria-hidden="true"></div><div class="ctl"><button class="btn inl" id="rp" data-a="play"></button><input id="rs" type="range" min="-6" max="30" value="0" aria-label="${plain(D.time)}"></div>
+<div class="row inl" style="justify-content:flex-start;gap:12px;font-size:15px">${t('rain')}<span style="width:180px;height:14px;background:${ramp(RC)}"></span><span style="width:12px"></span>${t('snow')}<span style="width:120px;height:14px;background:${ramp(SC)}"></span></div></div></section>
+<section class="grey"><div class="wrap sec col" id="wm"></div></section>`);
+}
+function wmap() {
+  const el = $('#wm');
+  if (!el) return;
+  const L = st.lay, val = (e) => L === 0 ? e[0] : L === 1 ? e[3] : e[5], S = [TB, RB, VB][L], col = (v) => S.find((b) => v < b[0])[1];
+  const avg = MP.p.map((p) => { const ix = B.c.map((c, i) => i).filter((i) => B.c[i][2] === p[0]); return ix.reduce((s, i) => s + val(FC.f[i][st.md]), 0) / (ix.length || 1); });
+  const keys = ['叙拉古', '温尔斯特', '米斯特', '图尔梅克', '伊斯克莫'];
+  el.innerHTML = `<div class="row"><h2>${t('map')}</h2><div class="btns sm">${['temp', 'rainT', 'windT'].map((k, i) => `<button class="btn" data-a="lay" data-v="${i}" aria-pressed="${L === i}">${t(k)}</button>`).join('')}</div></div>
+<div class="mapbox full" style="background:#D6E4EE"><svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#E3E9EE"/>${MP.p.map((p, i) => `<path d="${p[3]}" fill="${col(avg[i])}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="${MP.land}" fill="none" stroke="#0D2C45" stroke-width="2.5"/></svg>${B.c.map((c, i) => [c, i]).filter(([c, i]) => c[7] || keys.includes(c[0]) || i === st.c).map(([c, i]) => { const v = val(FC.f[i][st.md]); return `<button class="pk ${i === st.c ? 'on' : keys.includes(c[0]) ? '' : 'po'}" data-a="city" data-v="${i}" style="left:${X(c[4])};top:${Yp(c[5])}"><b>${L === 0 ? m(v) + '°' : L === 1 ? v + '%' : v}</b><span>${plain([c[0], c[1]])}</span></button>`; }).join('')}</div>
+<div class="row"><label style="flex:1 1 320px;display:flex;gap:16px;align-items:center;font-weight:700;white-space:nowrap"><span class="inl" id="mdl">${bi(dn(st.md))}</span><input type="range" id="md" min="0" max="6" value="${st.md}" style="flex:1;min-width:0;height:44px;accent-color:#0D2C45"></label><div class="leg">${S.map((b, i) => `<div><i style="background:${b[1]}"></i>${L ? b[2] : i === 0 ? `&lt;${m(b[0])}°` : i === S.length - 1 ? `&gt;${m(S[i - 1][0])}°` : `${m(S[i - 1][0])} – ${m(b[0])}°`}</div>`).join('')}</div></div>`;
+}
+const CW = 472, CH = 274;
+function frameCanvas(k) {
+  const g = R.f.get(k);
+  if (!g || g.cv) return g?.cv;
+  const c = document.createElement('canvas'), W = 236, H = 138;
+  c.width = CW; c.height = CH;
+  const x = c.getContext('2d'), im = x.createImageData(CW, CH);
+  for (let j = 0; j < CH; j++) for (let i = 0; i < CW; i++) {
+    const gx = Math.min(W - 1.001, Math.max(0, (i + .5) / 2 - .5)), gy = Math.min(H - 1.001, Math.max(0, (j + .5) / CH * 137.2 - .5)), a = gx | 0, b = gy | 0, u = gx - a, v = gy - b, p = b * W + a;
+    const f = (A) => (A[p] * (1 - u) + A[p + 1] * u) * (1 - v) + (A[p + W] * (1 - u) + A[p + W + 1] * u) * v, n = band(f(g.mm));
+    if (!n) continue;
+    const col = (f(g.sn) < .8 ? SC : RC)[n - 1], o = (j * CW + i) * 4;
+    im.data[o] = col[0]; im.data[o + 1] = col[1]; im.data[o + 2] = col[2]; im.data[o + 3] = 225;
+  }
+  x.putImageData(im, 0, 0);
+  g.cv = c;
+  return c;
+}
+const rtime = (k) => { const tt = R.t0 + k / 28 + 1e-6, d = Math.floor(tt) - now.day, h = Math.floor((tt - Math.floor(tt)) * 28), s = pad(h) + ':00'; return [(d === 0 ? '' : d === 1 ? '明天 ' : d === -1 ? '昨天 ' : dshort(d)[0] + ' ') + s, (d === 0 ? '' : d === 1 ? 'Postkana ' : d === -1 ? 'Antekana ' : dshort(d)[1] + ' ') + s]; };
+let bars = [];
+function paint() {
+  const cv = $('#rv');
+  if (!cv) return;
+  const x = cv.getContext('2d'), f = frameCanvas(R.k);
+  x.clearRect(0, 0, cv.width, cv.height);
+  if (f) x.drawImage(f, 0, 0, cv.width, cv.height);
+  $('#rc').textContent = plain(rtime(R.k));
+  $('#rk').innerHTML = f ? t(R.k < 0 ? 'past' : R.k === 0 ? 'now' : 'pred') : t('load');
+  $('#rs').value = R.k;
+  $('#rp').innerHTML = t(R.play ? 'stop' : 'play');
+  $('#rb').innerHTML = bars.map((b, i) => `<i style="height:${4 + b.n * 9}px;background:${b.n ? rgb((b.sn ? SC : RC)[b.n - 1]) : '#35536B'};opacity:${FR[i] === R.k ? 1 : .6}"></i>`).join('');
+}
+function nowcast() {
+  bars = FR.map((k) => { const o = E.now(E.moment(B, R.t0 + k / 28, { issue: R.t0, script }), q0[st.c]); return { n: band(o.f), sn: o.T < .8 }; });
+  const a = bars[6].n > 0, e = bars.findIndex((b, j) => j > 6 && (b.n > 0) !== a), when = e < 0 ? null : rtime(FR[e]), cn = cname(st.c), w = bars[a || e < 0 ? 6 : e].sn ? ['雪', 'nivra'] : ['雨', 'lavra'];
+  $('#rl').innerHTML = bi(a ? [`${cn[0]}：现在有${w[0]}，${when ? when[0] + ' 前后停' : '会一直下'}`, `${cn[1]}: ${w[1]} takara${when ? ', vi ' + when[1] : ''}`] : [`${cn[0]}：${when ? `${when[0]} 前后开始下${w[0]}` : '未来一天没有雨雪'}`, `${cn[1]}: ${when ? `${w[1]} en ${when[1]}` : 'ni lavra, ni nivra'}`]);
+}
+function startRadar() {
+  if (!R.gen) {
+    R.gen = 1; R.t0 = Math.floor(now.t * 28) / 28;
+    onFrame = (g) => { R.f.set(g.frame, g); if (g.frame === R.k) paint(); };
+    worker.postMessage({ kind: 'radar', t: R.t0, script, gen: R.gen, frames: [0, ...FR.filter((k) => k > 0), ...FR.filter((k) => k < 0)] });
+    R.iv = setInterval(() => { if (!R.play) return; if (R.k >= 30) { if (R.hold++ > 5 && R.f.has(-6)) { R.k = -6; R.hold = 0; } else return; } else if (R.f.has(R.k + 1)) R.k++; else return; paint(); }, 230);
+  }
+  nowcast(); paint(); wmap();
+}
+
+/* ---------- 历史天气 ---------- */
+const H = { y: 0, mo: 0, d: 0, rows: null, kept: false };
+function history() {
+  const sel = (id, n, v, f) => `<select id="${id}" class="btn" style="height:48px">${Array.from({ length: n }, (_, i) => `<option value="${i + 1}"${i + 1 === v ? ' selected' : ''}>${f(i + 1)}</option>`).join('')}</select>`;
+  const ord = B.c.map((c, i) => i).sort((a, b) => (b === st.c) - (a === st.c) || B.c[b][7] - B.c[a][7] || B.c[a][3] - B.c[b][3]);
+  return shell(`<section class="wrap sec col"><h2>${t('history')}</h2><p class="inl">${t('hdate')}</p><form id="hf" class="btns"><label>AG <input id="hy" class="btn" type="number" value="${H.y}" min="1700" max="${now.y}" style="width:120px;height:48px"></label>${sel('hm', 12, H.mo, (x) => plain([x + ' 月', MON[x - 1]]))}${sel('hd', E.monthLen(H.y, H.mo), H.d, (x) => plain([x + ' 日', x]))}<button class="btn on inl" style="height:48px">${t('show')}</button></form>
+${H.rows ? `<h3>${bi(dfull({ y: H.y, m: H.mo, d: H.d }))}</h3><p class="mu inl">${t(H.kept ? 'kept' : 'calc')}</p><div class="scroll"><table class="tb sm"><thead><tr><th>${t('hcity')}</th><th>${t('weather')}</th><th>${t('hl')}</th><th>${t('rainT')}</th><th>${t('wind')}</th></tr></thead><tbody>${ord.map((i) => { const e = H.rows[i]; return `<tr${i === st.c ? ' class="grey" style="font-weight:700"' : ''}><td>${bi(cname(i))}</td><td><span class="wd">${icon(e[2], 32)} ${bi(WX[e[2]])}</span></td><td style="white-space:nowrap">${m(e[0])}° / ${m(e[1])}°</td><td style="white-space:nowrap">${e[4] ? `${plain(D.snow)} ${e[4]} cm` : e[3] ? e[3] + ' mm' : '—'}</td><td>${bi(wnd(e[5], e[6]))}</td></tr>`; }).join('')}</tbody></table></div>` : `<p>${t('load')}</p>`}</section>`);
+}
+async function loadDay(y, mo, d) {
+  const last = E.dayToDate(now.day - 1);
+  y = Math.max(1700, y || last.y); d = Math.min(d, E.monthLen(y, mo));
+  if (E.dateToDay(y, mo, d) >= now.day) { y = last.y; mo = last.m; d = last.d; }
+  Object.assign(H, { y, mo, d, rows: null });
+  render();
+  const a = y >= 2093 ? await J(`data/archive/${y}/${pad(mo)}-${pad(d)}.json`, null) : null;
+  H.kept = !!a;
+  H.rows = a ? a.c : await ask({ kind: 'arch', day: E.dateToDay(y, mo, d) });
+  window.history.replaceState(null, '', `?d=${y}-${mo}-${d}`);
+  render();
+}
+
+/* ---------- 运行 ---------- */
+function render() {
+  const y = scrollY;
+  setMode();
+  app.innerHTML = { home, warnings, radar, history }[page]();
+  clock();
+  if (page === 'radar') startRadar();
+  scrollTo({ top: y, behavior: 'instant' });
+}
+function pick(i) {
+  if (i < 0) return;
+  st.c = i;
+  store.set('met-city', CN[i]);
+  if (page === 'warnings') { location.href = 'index.html?c=' + encodeURIComponent(CN[i]); return; }
+  if (page === 'home') window.history.replaceState(null, '', '?c=' + encodeURIComponent(CN[i]));
+  render();
+}
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  const { a, v } = b.dataset;
+  if (a === 'lang') { mode = v; store.set('met-lang', v); render(); }
+  if (a === 'd') { st.d = +v; render(); }
+  if (a === 'wd') { st.wd = +v; st.w = -1; render(); }
+  if (a === 'w') { st.w = +v; render(); }
+  if (a === 'play') { R.play = !R.play; if (R.play && R.k >= 30) R.k = -6; R.hold = 0; paint(); }
+  if (a === 'lay') { st.lay = +v; wmap(); }
+  if (a === 'city') pick(+v);
+});
+app.addEventListener('input', (e) => {
+  const x = e.target;
+  if (x.id === 'rs') { R.k = +x.value; R.play = false; paint(); }
+  if (x.id === 'find') { const i = nameIx(x.value); if (i >= 0) pick(i); }
+});
+app.addEventListener('change', (e) => { if (e.target.id === 'md') { st.md = +e.target.value; wmap(); } });
+app.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'hf') loadDay(+$('#hy').value, +$('#hm').value, +$('#hd').value); });
+const hw = /^#w(\d+)$/.exec(location.hash);
+if (hw && FC.w[+hw[1]]) { st.w = +hw[1]; st.wd = FC.w[st.w].d; }
+if (page === 'history') { const p = (par.get('d') || '').split('-').map(Number), l = E.dayToDate(now.day - 1); await loadDay(...(p.length === 3 && p.every(Boolean) ? p : [l.y, l.m, l.d])); } else render();
+setInterval(clock, 5000);
