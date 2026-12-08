@@ -282,3 +282,12 @@ tr.on{background:var(--g)}
 .rpn svg{width:17px;height:17px}
 .rp0{position:absolute;transform-origin:0 0;transform:scale(calc(1/var(--z,1))) translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--n);color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;line-height:1;z-index:2;pointer-events:none}
 @media(max-width:760px){.rpn{width:18px;height:18px}.rpn svg{width:12px;height:12px}.rp0{width:22px;height:22px;font-size:11px;border-width:2px}}
+
+.ng{position:absolute;transform-origin:0 0;transform:scale(calc(1/var(--z,1))) translate(-50%,-50%);width:26px;height:26px;z-index:1}
+.ng svg,.ngi svg{width:100%;height:100%;display:block}
+.she{display:none}
+.z2 .she{display:block}
+.z2 .shm{display:none}
+.ngi{width:38px;height:38px;flex:none}
+.ngi.s{width:22px;height:22px}
+@media(max-width:760px){.ng{width:16px;height:16px}}

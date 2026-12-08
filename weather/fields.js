@@ -31,8 +31,8 @@ export function fronts(s) {
 }
 /* ---------- 道路 ---------- */
 export function roadLevel(d) { // 一天的小结 → 等级与原因
-  const r = [[d.cm >= 25 ? 3 : d.cm >= 12 ? 2 : d.cm >= 4 ? 1 : 0, '积雪'], [d.lv >= 11 ? 3 : d.lv >= 9 ? 2 : d.lv >= 7 ? 1 : 0, '横风'], [d.dust > 2.6 ? 3 : d.dust > 1.8 ? 2 : d.dust > 1 ? 1 : 0, '沙尘'], [d.fog > .8 ? 2 : d.fog > .55 ? 1 : 0, '大雾'], [d.lo < -44 ? 2 : d.lo < -36 ? 1 : 0, '严寒'], [d.mm - d.cm >= 100 ? 2 : d.mm - d.cm >= 50 ? 1 : 0, '暴雨'], [d.lo < 0 && d.mm > 1 ? 1 : 0, '结冰']];
-  if (d.cm >= 6 && d.lv >= 8) r.push([Math.min(3, r[0][0] + 1), '吹雪']);
+  const r = [[d.cm >= 36 ? 3 : d.cm >= 18 ? 2 : d.cm >= 5 ? 1 : 0, '积雪'], [d.lv >= 11 ? 3 : d.lv >= 9 ? 2 : d.lv >= 7 ? 1 : 0, '横风'], [d.dust > 2.6 ? 3 : d.dust > 1.8 ? 2 : d.dust > 1 ? 1 : 0, '沙尘'], [d.fog > .8 ? 2 : d.fog > .55 ? 1 : 0, '大雾'], [d.lo < -44 ? 2 : d.lo < -36 ? 1 : 0, '严寒'], [d.mm - d.cm >= 100 ? 2 : d.mm - d.cm >= 50 ? 1 : 0, '暴雨'], [d.lo < 0 && d.mm > 1 ? 1 : 0, '结冰']];
+  if (d.cm >= 10 && d.lv >= 8) r.push([Math.min(3, r[0][0] + 1), '吹雪']);
   r.sort((a, b) => b[0] - a[0]);
   return { l: r[0][0], why: r[0][0] ? r[0][1] : '' };
 }
