@@ -44,6 +44,5 @@ export function ploughs(E, N, B, t, lv) {
   });
 }
 export const BRIDGES = [['叙拉古河口大桥', 'Ponta Syrakuse', '叙拉古', -10, -14], ['特雷尔湾大桥', 'Ponta Trelhan', '特雷尔汗', -22, -18], ['维尔米斯海峡大桥', 'Ponta Velmirs', '维尔米斯', -14, 16], ['佐尔瓦恩海湾大桥', 'Ponta Zorvarn', '佐尔瓦恩', 20, -14], ['凯什达尔河口大桥', 'Ponta Keshdar', '凯什达尔', 12, -14], ['纳尔凯斯大桥', 'Ponta Narkeis', '纳尔凯斯', 14, 14]];
-export const RAIL = [[['叙拉古–米斯特干线', 'Fernikvera Syrakuse – Mist'], ['叙拉古', '埃尔登', '温尔斯特', '切尔', '米斯特']], [['西海岸干线', 'Fernikvera de Vespa'], ['维尔米斯', '安瑟尔姆', '叙拉古', '特雷尔汗', '诺尔克雷斯特']], [['中部平原线', 'Fernikvera de Pelga'], ['温尔斯特', '安可米', '图尔梅克']], [['东部沿海线', 'Fernikvera de Orta'], ['西尔哈尔德', '奥斯特瓦恩', '凯什达尔', '米尔凯恩斯', '纳尔凯斯']], [['南方快速', 'Fernikvera Roka de Suda'], ['埃尔登', '格洛博', '卡尔德伦', '布伦霍尔特']]];
 export const FERRY = [[['叙拉古–特雷尔汗', 'Syrakuse – Trelhan'], 3], [['凯什达尔–奥斯特肯', 'Keshdar – Ostken'], 8], [['克雷夫肯–德拉斯洛克', 'Krevken – Draslok'], 9], [['纳尔凯斯–图尔哈尔德', 'Narkeis – Tulhald'], 10]];
 export const AIR = ['叙拉古', '埃尔登', '温尔斯特', '米斯特', '米尔凯恩斯', '图尔梅克'];

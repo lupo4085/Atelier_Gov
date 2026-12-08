@@ -1,10 +1,11 @@
-import * as E from '../weather/engine.js?v=tpqvor';
-import * as FL from '../weather/fields.js?v=tpqvor';
-import * as SK from '../weather/sky.js?v=tpqvor';
-import { roadnet, rkind } from '../weather/roadnet.js?v=tpqvor';
-import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tpqvor';
-import * as LV from './live.js?v=tpqvor';
-import { Z, mapbox, bindZoom } from './zoom.js?v=tpqvor';
+import * as E from '../weather/engine.js?v=tpqxe3';
+import * as FL from '../weather/fields.js?v=tpqxe3';
+import * as SK from '../weather/sky.js?v=tpqxe3';
+import { roadnet, rkind } from '../weather/roadnet.js?v=tpqxe3';
+import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tpqxe3';
+import { LINES } from '../rail/net.js?v=tpqxe3';
+import * as LV from './live.js?v=tpqxe3';
+import { Z, mapbox, bindZoom } from './zoom.js?v=tpqxe3';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -12,7 +13,7 @@ const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }
 let mode = ['zh', 'at', 'both'].includes(store.get('met-lang')) ? store.get('met-lang') : 'both';
 const bi = (p) => !p[1] || p[0] === p[1] ? `<span>${p[0]}</span>` : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? String(p[1] || p[0]) : String(p[0]), sep = () => mode === 'at' ? ', ' : '，';
 app.innerHTML = '<p class="wrap sec">正在更新路况</p>';
-const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tpqvor'), J('../weather/data/map.json?v=tpqvor'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tpqvor')]);
+const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tpqxe3'), J('../weather/data/map.json?v=tpqxe3'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tpqxe3')]);
 E.prepare(B);
 let now = E.volNow(Date.now());
 const moms = new Map(), opt = { issue: now.day, script }, mom = (t) => { const k = t.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, t, opt)); return moms.get(k); };
@@ -71,9 +72,9 @@ const led = (z) => `<div class="led">${z.msg.map((r) => `<div class="${r[4] ? 'n
 function shell(body) {
   const nav = [['home', 'index.html', ['实时路况', 'Al veras takara']], ['winter', 'winter.html', ['冬季道路', 'Al veras en nivra']], ['public', 'public-transport.html', ['铁路、渡轮与航空', 'Fernikvera, nava ko aerava']], ['help', 'emergency.html', ['遇到危险', 'En teme']]], n = S.shut.reduce((s, z) => s + z.ks.length, 0), big = [...new Set(S.shut.filter((z) => N.n(z.k)[0] === 'M').map((z) => N.n(z.k)))];
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span id="clk"></span><div class="lang" role="group" aria-label="${plain(['语言', 'Parlal'])}">${[['zh', '中文'], ['both', plain(['对照', 'Dov'])], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
-<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg?v=tpqvor" alt=""><span>${mode === 'at' ? '<b>Travofa de Ataliar</b>' : `<b>阿特利尔联邦交通局</b>${mode === 'both' ? '<i>Travofa de Ataliar</i>' : ''}`}</span></a><nav aria-label="${plain(['主导航', 'Al veras'])}">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
+<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg?v=tpqxe3" alt=""><span>${mode === 'at' ? '<b>Travofa de Ataliar</b>' : `<b>阿特利尔联邦交通局</b>${mode === 'both' ? '<i>Travofa de Ataliar</i>' : ''}`}</span></a><nav aria-label="${plain(['主导航', 'Al veras'])}">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
 <main>${n ? `<a class="ban inl" href="index.html#news" style="background:#C8202A;color:#fff"><span class="wrap">${bi([`全国有 ${n} 段路封闭${big.length ? `，包括 ${big.slice(0, 5).join('、')}` : ''}。没有急事，请不要出城。`, `${n} veras esta klosa${big.length ? `: ${big.slice(0, 5).join(', ')}` : ''}. Nova trava de al urba.`])}</span></a>` : ''}${body}</main>
-<footer><div class="wrap"><div class="x"><img src="logo.svg?v=tpqvor" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofa de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', 'Ofra de Energal, Fabridal ko Fondral'])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Al seiral de'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofa de Ataliar'])}</a></div><div>${bi(['阿特利尔与沃尔均为虚构，这里的路况不是现实路况', 'Ataliar ko Vol esta un narva. Ta veras ni esta verdik.'])}</div></div></div></footer>`;
+<footer><div class="wrap"><div class="x"><img src="logo.svg?v=tpqxe3" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofa de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', 'Ofra de Energal, Fabridal ko Fondral'])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Al seiral de'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofa de Ataliar'])}</a></div><div>${bi(['阿特利尔与沃尔均为虚构，这里的路况不是现实路况', 'Ataliar ko Vol esta un narva. Ta veras ni esta verdik.'])}</div></div></div></footer>`;
 }
 function clock() {
   const n = E.volNow(Date.now());
@@ -141,14 +142,14 @@ const ptm = new Map();
 function transit(d) {
   if (ptm.has(d)) return ptm.get(d);
   const O = { M: (dd, h) => mom(dd + h / 28) }, sum = (i) => E.daySummary(B, q0[i], now.day + d, O, 2), a = E.dayToDate(now.day + d), hol = a.m === 12 && a.d === 18;
-  const rail = LV.RAIL.map(([n, c]) => { if (hol) return { n, c, l: 3, t: ['圣安卡洛斯日，全线停运', 'Al kana Ankalos. Al fernikvera merka.'] }; const w = c.map((x) => { const o = sum(ix(x)); return { x, ...(o.cm >= 34 || o.lv >= 11 ? { l: 3, t: [`${x}一带风雪太大，停运`, `Nivratorva en ${B.c[ix(x)][1]}. Al fernikvera merka.`] } : o.cm >= 15 || o.lv >= 9 ? { l: 2, t: [`${x}一带有${o.cm >= 15 ? '大雪' : '大风'}，减速运行`, `${o.cm >= 15 ? 'Nivra' : 'Verna'} forte en ${B.c[ix(x)][1]}. Al fernikvera trava lev.`] } : o.lo <= -40 ? { l: 1, t: [`${x}一带严寒，可能晚点`, `Froma en ${B.c[ix(x)][1]}. Porva tardal.`] } : { l: 0, t: ['正常运行', 'Al fernikvera trava klara.'] }) }; }).reduce((p, q) => q.l > p.l ? q : p); return { n, c, l: w.l, t: w.t }; });
+  const rail = LINES.map((l) => [l.n, l.st]).map(([n, c]) => { if (hol) return { n, c, l: 3, t: ['圣安卡洛斯日，全线停运', 'Al kana Ankalos. Al fernikvera merka.'] }; const w = c.map((x) => { const o = sum(ix(x)); return { x, ...(o.cm >= 34 || o.lv >= 11 ? { l: 3, t: [`${x}一带风雪太大，停运`, `Nivratorva en ${B.c[ix(x)][1]}. Al fernikvera merka.`] } : o.cm >= 15 || o.lv >= 9 ? { l: 2, t: [`${x}一带有${o.cm >= 15 ? '大雪' : '大风'}，减速运行`, `${o.cm >= 15 ? 'Nivra' : 'Verna'} forte en ${B.c[ix(x)][1]}. Al fernikvera trava lev.`] } : o.lo <= -40 ? { l: 1, t: [`${x}一带严寒，可能晚点`, `Froma en ${B.c[ix(x)][1]}. Porva tardal.`] } : { l: 0, t: ['正常运行', 'Al fernikvera trava klara.'] }) }; }).reduce((p, q) => q.l > p.l ? q : p); return { n, c, l: w.l, t: w.t }; });
   const ferry = LV.FERRY.map(([n, k]) => { const s = FL.SEAS[k], q = E.site(B, s[2][0], s[2][1]), sp = Math.max(...[2, 8, 14, 20, 26].map((h) => E.now(mom(now.day + d + h / 28), q).sp)), hs = FL.seaHeight(sp, s[4]), l = hs >= 4 ? 3 : hs >= 2.6 ? 2 : hs >= 1.8 ? 1 : 0; return { n, l, t: [['正常开航', 'Al nava trava klara.'], ['风浪稍大，按时开航', 'Maro forte, mi al nava trava klara.'], ['可能延误或取消', 'Porva tardal.'], ['停航', 'Al nava merka.']][l], x: [`${s[0]}，浪高约 ${hs.toFixed(1)} 米`, `${s[1]}, ${hs.toFixed(1)} m`] }; });
   const air = LV.AIR.map((x) => { const i = ix(x), o = sum(i), l = o.lv >= 11 || o.cm >= 30 ? 3 : o.lv >= 9 || o.cm >= 10 || o.fog > .8 ? 2 : o.cm >= 3 || o.fog > .55 || o.lo < -38 ? 1 : 0; return { n: [x === '叙拉古' ? '叙拉古国际机场' : x + '机场', `Aerodral${x === '叙拉古' ? ' voltik' : ''} ${B.c[i][1]}`], l, t: [['正常', 'Klara'], ['可能延误', 'Porva tardal'], ['大面积延误', 'Tardal grava'], ['关闭', 'Klosa']][l], x: l ? [o.cm >= 3 ? `雪，约 ${Math.round(o.cm)} 厘米` : o.fog > .55 ? '有雾' : o.lv >= 9 ? `风 ${o.lv} 级` : '飞机除冰', o.cm >= 3 ? `Nivra, ${Math.round(o.cm)} cm` : o.fog > .55 ? 'Nebra' : o.lv >= 9 ? `Verna ${o.lv} gral` : 'Grima su al aeravas'] : ['', ''] }; });
   const r = { rail, ferry, air }; ptm.set(d, r); return r;
 }
 function publicT() {
   const p = transit(st.pd), list = (a, f) => a.map((z) => `<div class="sv" style="border-color:${SV[z.l][2]}"><div><b>${bi(z.n)}</b>${f ? `<small class="mu">${f(z)}</small>` : ''}</div><span>${chip(z.l, z.l === 0 ? ['正常', 'Klara'] : z.l === 3 ? ['停运', 'Merka'] : null)}</span><p>${bi(z.t)}${z.x?.[0] ? ` <span class="mu">${plain(z.x)}</span>` : ''}</p></div>`).join('');
-  return shell(`<section class="wrap sec col"><div class="row"><h2>${bi(['铁路、渡轮与航空', 'Fernikvera, nava ko aerava'])}</h2><div class="btns sm">${[0, 1, 2, 3].map((d) => `<button class="btn" data-a="pd" data-v="${d}" aria-pressed="${st.pd === d}">${plain(dn(d))}</button>`).join('')}</div></div><h3>${bi(['国家铁路', 'Fernikvera de Ataliar'])}</h3><div class="svs">${list(p.rail, (z) => z.c.map((x) => plain(cn(ix(x)))).join(' – '))}</div><p class="mu">${bi(['因天气停运或取消，车票全额退款；继续旅行的，可以免费改走其他合理的路线。12 月 18 日圣安卡洛斯日没有火车。', 'Si al fernikvera merka de seiral, al travlor kiru prena al soma de sev pagal, o povu trava tra un vera nova sina pagal. Al fernikvera merka en 18 de Dedovkama, al kana Ankalos.'])} <a href="../Outside_Gov_service/ANR.html">${bi(['国家铁路', 'Fernikvera de Ataliar'])}</a></p></section>
+  return shell(`<section class="wrap sec col"><div class="row"><h2>${bi(['铁路、渡轮与航空', 'Fernikvera, nava ko aerava'])}</h2><div class="btns sm">${[0, 1, 2, 3].map((d) => `<button class="btn" data-a="pd" data-v="${d}" aria-pressed="${st.pd === d}">${plain(dn(d))}</button>`).join('')}</div></div><h3>${bi(['国家铁路', 'Fernikvera de Ataliar'])}</h3><div class="svs">${list(p.rail, (z) => (z.c.length > 6 ? [z.c[0], z.c[Math.floor(z.c.length / 2)], z.c.at(-1)] : z.c).map((x) => plain(cn(ix(x)))).join(' – '))}</div><p class="mu">${bi(['因天气停运或取消，车票全额退款；继续旅行的，可以免费改走其他合理的路线。12 月 18 日圣安卡洛斯日没有火车。', 'Si al fernikvera merka de seiral, al travlor kiru prena al soma de sev pagal, o povu trava tra un vera nova sina pagal. Al fernikvera merka en 18 de Dedovkama, al kana Ankalos.'])} <a href="../rail/index.html">${bi(['国家铁路官网', 'Fernikvera de Ataliar'])}</a></p></section>
 <section class="grey"><div class="wrap sec col"><h3>${bi(['渡轮', 'Nava'])}</h3><div class="svs">${list(p.ferry)}</div><h3>${bi(['机场', 'Aerodral'])}</h3><div class="svs">${list(p.air)}</div></div></section>
 <section class="wrap sec col"><h3>${bi(['城市里的交通', 'Transra en urba'])}</h3><p style="max-width:820px">${bi(['地铁、电车和公共汽车由各地自己的公司运营，车票互不通用。叙拉古的交通卡可以在都会区内乘坐国家铁路的通勤列车，出了收费区要另外买票。在叙拉古核心城，准时的只有铁路、自行车和走路。', 'Un urba avra sev transra ko sev karta. Al karta de Syrakuse serva en al fernikvera de ronda; posta al ronda, al travlor devu prena un karta nova. En al korda de Syrakuse, al fernikvera, al roda ko al grifas sola ni avra tardal.'])}</p></section>`);
 }
