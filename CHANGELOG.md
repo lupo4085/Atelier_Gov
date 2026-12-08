@@ -4,6 +4,26 @@
 
 ---
 
+## v0.13.0 — 2026-12-08 | 七部门面完成
+
+### 修改内容
+
+- `home-affairs.html`、`foreign-affairs.html`、`economy.html`、`infrastructure.html`、`education.html`、`health.html`：**新建**其余六部，内容在 `gov/dept/`
+- `Centeral_Gov_service/`：十一个旧部门页改为跳转
+- `gov/tools/gazette.mjs`：天灾改由联邦主席发布临时命令，次日由行政院追认
+- 首页与机构目录的链接改到新页面
+
+### 架构
+
+- 供热负荷跟随气温，停课与低温健康警报跟随气象厅预警，税期、邮件停送与办公时间跟随历法
+
+### 未完成
+
+- 公文文风需要更严肃、更具体，见 issue #1
+- 最高法院、议会等独立机构仍是旧页面
+
+---
+
 ## v0.12.0 — 2026-12-08 | 七部门面样板：国防部
 
 ### 修改内容
