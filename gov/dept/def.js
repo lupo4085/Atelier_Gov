@@ -56,7 +56,7 @@ export default {
     find: { n: ['寻找失踪的军人', 'Viski un soldik'], x: ['2083 年至 2092 年间失去联系的人', 'De 2083 vi 2092'], b: [
       ['p', ['兰德政府没有如实记录伤亡。我们正在重新核对每一个名字。', 'Al nalgov ni kavo skrida al namros verdik. Vira kesta lerda al soma.']],
       ['h', ['请写信告诉我们', 'Skrida vi vira']],
-      ['l', [['他的名字、家族和出生地。', 'Sev namro, sev klanova, ko kvepa olu kavo naksa.'], ['毛色，以及身上的旧伤。', 'Sev kolra ko sev vundas.'], ['最后一次联系是什么时候。', 'Kveka ena kavo audi sev parlo.'], ['如果家里还有他没洗过的衣物，请封好寄来。气味会比照片认得准。', 'Si sev teksla perma en mela, dovo vi vira. Al flereda sable mora pra al mireda.']]],
+      ['l', [['他的名字、家族和出生地。', 'Sev namro, sev klanova, ko kvepa olu kavo naksa.'], ['毛色，以及身上的旧伤。', 'Sev kolra ko sev vundas.'], ['最后一次联系是什么时候。', 'Kveka ena kavo audi sev parlo.'], ['直系亲属可以提供基因样本，与无名遗骸比对。比对完成后，样本即行销毁。', 'Al mana, al para, al filma o al frelna povu dovo sangra por un verdamo. Posta, vira trumba al sangra.']]],
       ['p', ['叙拉古，枫叶路 03 号，国防部档案处。无论结果如何，我们都会回信。', 'Defralofra, Foliastrada 03, Syrakuse. Vira kiru respo.']]] },
     four: { n: ['四军', 'Al kes armadas'], x: ['陆军、海军、空军、宪兵', 'Tara, maro, seira, stormkorp'], b: [
       ['l', [['陆军。边境、重建和荒野救援。', 'Armada de tara: al murga, re-forgal, kordal en pelga.'], ['海军。近海与远洋。', 'Flotva: al maro.'], ['空军。领空，以及把救援队送到车开不到的地方。', 'Armada de seira: al seira.'], ['宪兵。前身是城市突击队，守卫城市、机场、车站和枫叶路。', 'Stormkorp: al urbas, al aerodrals, al stasras ko Foliastrada.']]],

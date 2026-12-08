@@ -1,24 +1,24 @@
 // GOV.AT：全站共用的页眉、页脚、语言和预警，以及首页、机构目录、联邦公报
-import * as E from '../weather/engine.js?v=tpqzky';
-import * as FL from '../weather/fields.js?v=tpqzky';
-import { roadnet } from '../weather/roadnet.js?v=tpqzky';
-import { WX, HZ, COL, MON } from '../weather/i18n.js?v=tpqzky';
-import { LINES, wx, noTrain } from '../rail/net.js?v=tpqzky';
-import DEF from './dept/def.js?v=tpqzky';
-import SIV from './dept/siv.js?v=tpqzky';
-import EKS from './dept/eks.js?v=tpqzky';
-import FIS from './dept/fis.js?v=tpqzky';
-import FOR from './dept/for.js?v=tpqzky';
-import ENS from './dept/ens.js?v=tpqzky';
-import SAL from './dept/sal.js?v=tpqzky';
-import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpqzky';
+import * as E from '../weather/engine.js?v=tpr08a';
+import * as FL from '../weather/fields.js?v=tpr08a';
+import { roadnet } from '../weather/roadnet.js?v=tpr08a';
+import { WX, HZ, COL, MON } from '../weather/i18n.js?v=tpr08a';
+import { LINES, wx, noTrain } from '../rail/net.js?v=tpr08a';
+import DEF from './dept/def.js?v=tpr08a';
+import SIV from './dept/siv.js?v=tpr08a';
+import EKS from './dept/eks.js?v=tpr08a';
+import FIS from './dept/fis.js?v=tpr08a';
+import FOR from './dept/for.js?v=tpr08a';
+import ENS from './dept/ens.js?v=tpr08a';
+import SAL from './dept/sal.js?v=tpr08a';
+import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpr08a';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
 let mode = ['zh', 'both', 'at'].includes(store.get('met-lang')) ? store.get('met-lang') : 'at'; // 首次打开显示阿特利尔语
 const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
 const bi = (p) => p[0] === p[1] ? p[0] : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? p[1] : p[0], pad = (n) => String(n).padStart(2, '0'), hm = (h) => `${pad(Math.floor(h))}:${pad(Math.floor(h * 60 + 1e-6) % 60)}`;
-const [FC, G, B, RDJ, script] = await Promise.all([J('weather/data/forecast.json', {}), J('gov/data/gazette.json', []), page === 'home' || page === 'dept' ? J('weather/data/base.json?v=tpqzky') : null, page === 'home' ? J('weather/data/roads.json?v=tpqzky') : null, J('weather/data/script.json', [])]);
+const [FC, G, B, RDJ, script] = await Promise.all([J('weather/data/forecast.json', {}), J('gov/data/gazette.json', []), page === 'home' || page === 'dept' ? J('weather/data/base.json?v=tpr08a') : null, page === 'home' ? J('weather/data/roads.json?v=tpr08a') : null, J('weather/data/script.json', [])]);
 let now = E.volNow(Date.now());
 const date = (a) => [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`], full = (a) => [`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}, ${a.y}`], G0 = G.filter((g) => g.day <= now.day);
 const DEPT = { siv: SIV, eks: EKS, def: DEF, fis: FIS, for: FOR, ens: ENS, sal: SAL }, ORG = new Map([COUNCIL, ...SEVEN, { id: 'pres', n: ['联邦主席', 'Presidon'] }].map((o) => [o.id, o]));
