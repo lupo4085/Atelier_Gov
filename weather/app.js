@@ -1,9 +1,9 @@
-import * as E from './engine.js?v=tpqt68';
-import * as SK from './sky.js?v=tpqt68';
-import * as FL from './fields.js?v=tpqt68';
-import { GUIDE } from './guide.js?v=tpqt68';
-import * as K from './quake.js?v=tpqt68';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqt68';
+import * as E from './engine.js?v=tpqtlf';
+import * as SK from './sky.js?v=tpqtlf';
+import * as FL from './fields.js?v=tpqtlf';
+import { GUIDE } from './guide.js?v=tpqtlf';
+import * as K from './quake.js?v=tpqtlf';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqtlf';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,9 +16,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD, ROADS, WL] = await Promise.all([J('data/base.json?v=tpqt68'), J('data/map.json?v=tpqt68'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqt68'), page === 'roads' ? J('data/roads.json?v=tpqt68') : [], page === 'warnings' ? J('data/warnings-log.json', []) : []]);
+const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpqtlf'), J('data/map.json?v=tpqtlf'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqtlf'), page === 'roads' ? J('data/roads.json?v=tpqtlf') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpqt68', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqtlf', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -649,7 +649,7 @@ ${mapbox('mo', `${baseMap('')}${rows.map((r) => { const c = B.c[r.i], q = L ? nu
 }
 
 /* ---------- 城际道路 ---------- */
-const RD = { a: -1, b: -1, d: 0, lv: new Map() }, RL = [[D.rd0, '#7F97AC', '#fff'], [D.rd1, '#F5CB45', '#14202B'], [D.rd2, '#F28C38', '#14202B'], [D.rd3, '#D2333A', '#fff']];
+const ROADS = RDJ.e, RN = RDJ.r, shield = (n) => `<span class="sh ${n[0] === 'M' ? 'm' : n.length === 3 ? 'p' : ''}">${n}</span>`, RD = { a: -1, b: -1, d: 0, n: '', lv: new Map() }, RL = [[D.rd0, '#7F97AC', '#fff'], [D.rd1, '#F5CB45', '#14202B'], [D.rd2, '#F28C38', '#14202B'], [D.rd3, '#D2333A', '#fff']];
 const WHYR = { 积雪: 'Nivra', 横风: 'Vernatorva', 沙尘: 'Dunatorva', 大雾: 'Nebra', 严寒: 'Froma', 暴雨: 'Lavra', 结冰: 'Geljara', 吹雪: 'Nivratorva' };
 function roadDay(d) { // 某一天全国每段路的情况
   if (RD.lv.has(d)) return RD.lv.get(d);
@@ -674,14 +674,20 @@ function plan(legs, d0) { // 早上 8 时出发，每天最多开 12 小时，�
 }
 function roads() {
   if (RD.a < 0) { RD.a = st.c; RD.b = CN.indexOf(CN[st.c] === '埃尔登' ? '叙拉古' : '埃尔登'); }
-  const lv = roadDay(RD.d), r = route(RD.a, RD.b), legs = r && plan(r, RD.d), set = new Set((legs || []).map((g) => g.k)), worst = legs?.length ? legs.reduce((x, y) => (y.r?.l || 0) > (x.r?.l || 0) ? y : x) : null, waits = (legs || []).filter((g) => g.wait), stuck = waits.some((g) => g.d > 6), vl = stuck || waits[0] === legs?.[0] && waits.length ? 3 : waits.length ? 2 : worst?.r?.l || 0, tot = legs ? legs.reduce((s, g) => s + g.km, 0) : 0, last = legs?.[legs.length - 1], cnt = [0, 1, 2, 3].map((l) => lv.filter((z) => z.l === l).length);
+  const lv = roadDay(RD.d), r = route(RD.a, RD.b), legs = r && plan(r, RD.d), set = new Set((legs || []).map((g) => g.k)), worst = legs?.length ? legs.reduce((x, y) => (y.r?.l || 0) > (x.r?.l || 0) ? y : x) : null, via = legs ? legs.map((g) => RN[ROADS[g.k][5]].n).filter((n, i, l) => n !== l[i - 1]) : [], waits = (legs || []).filter((g) => g.wait), stuck = waits.some((g) => g.d > 6), vl = stuck || waits[0] === legs?.[0] && waits.length ? 3 : waits.length ? 2 : worst?.r?.l || 0, tot = legs ? legs.reduce((s, g) => s + g.km, 0) : 0, last = legs?.[legs.length - 1], cnt = [0, 1, 2, 3].map((l) => lv.filter((z) => z.l === l).length);
   const opts = (v) => ['west', 'high', 'east'].map((k, g) => `<optgroup label="${plain(D[k])}">${B.c.map((c, i) => c[3] === g ? `<option value="${i}"${i === v ? ' selected' : ''}>${plain(cname(i))}</option>` : '').join('')}</optgroup>`).join(''), path = (e) => `M${B.c[e[0]][4]},${B.c[e[0]][5]}Q${e[2]},${e[3]} ${B.c[e[1]][4]},${B.c[e[1]][5]}`;
   const say = !legs ? D.rdnone : !legs.length ? D.rdsame : [D.rdg0, D.rdg1, D.rdg2, D.rdg3][vl];
   return shell(`<section class="wrap sec col"><h2>${t('roadN')}</h2><div class="btns"><label class="fld">${t('rdfrom')}<select id="ra" class="btn">${opts(RD.a)}</select></label><label class="fld">${t('rdto')}<select id="rbb" class="btn">${opts(RD.b)}</select></label><label class="fld">${t('rdday')}<select id="rdd" class="btn">${[0, 1, 2, 3, 4, 5, 6].map((d) => `<option value="${d}"${d === RD.d ? ' selected' : ''}>${plain(dn(d))}</option>`).join('')}</select></label></div>
-<div class="qx" style="border-color:${RL[vl][1]}"><b class="vd">${legs?.length ? plain(RL[vl][0]) : '—'}</b><div><h3>${bi(say)}</h3>${legs?.length ? `<span>${bi([`全程约 ${tot} 公里，${last.d === RD.d ? `${hm(last.t2)} 前后到达` : `${dn(last.d)[0]} ${hm(last.t2 % 28)} 前后到达，路上住 ${last.d - RD.d} 夜`}${waits.length ? `。${waits.map((g) => `${CN[g.a]}到${CN[g.b]}封路，要等 ${g.wait} 天`).join('；')}` : worst.r?.l ? `。最难走的是${CN[worst.a]}到${CN[worst.b]}，${worst.r.why}` : ''}。`, `${tot} km, ${dn(last.d)[1]} ${hm(last.t2 % 28)}.`])}</span>` : ''}<span class="mu">${t('rdsafe')}</span></div></div>
-${mapbox('mrd', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.roadN)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#DCDDD6" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${legs ? `<g fill="none" stroke="#0D2C45" stroke-linecap="round" style="stroke-width:calc(14px / var(--z, 1))">${ROADS.filter((_, k) => set.has(k)).map((e) => `<path d="${path(e)}"/>`).join('')}</g>` : ''}<g fill="none" stroke-linecap="round">${[0, 1, 2, 3].map((l) => ROADS.map((e, k) => lv[k].l === l ? `<path d="${path(e)}" stroke="${RL[l][1]}" style="stroke-width:calc(${l ? 7 : 4}px / var(--z, 1))"><title>${CN[e[0]]}–${CN[e[1]]} ${e[4]} km ${lv[k].why}</title></path>` : '').join('')).join('')}</g></svg>${cities()}`, 'full')}
+<div class="qx" style="border-color:${RL[vl][1]}"><b class="vd">${legs?.length ? plain(RL[vl][0]) : '—'}</b><div><h3>${bi(say)}</h3>${legs?.length ? `<span>${bi([`全程约 ${tot} 公里，${last.d === RD.d ? `${hm(last.t2)} 前后到达` : `${dn(last.d)[0]} ${hm(last.t2 % 28)} 前后到达，路上住 ${last.d - RD.d} 夜`}${waits.length ? `。${waits.map((g) => `${CN[g.a]}到${CN[g.b]}封路，要等 ${g.wait} 天`).join('；')}` : worst.r?.l ? `。最难走的是${CN[worst.a]}到${CN[worst.b]}，${worst.r.why}` : ''}。`, `${tot} km, ${dn(last.d)[1]} ${hm(last.t2 % 28)}.`])}</span>` : ''}${via.length ? `<span class="btns" style="gap:6px">${via.map(shield).join('')}</span>` : ''}<span class="mu">${t('rdsafe')}</span></div></div>
+${mapbox('mrd', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.roadN)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#DCDDD6" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${legs ? `<g fill="none" stroke="#0D2C45" stroke-linecap="round" style="stroke-width:calc(14px / var(--z, 1))">${ROADS.filter((_, k) => set.has(k)).map((e) => `<path d="${path(e)}"/>`).join('')}</g>` : ''}${RD.n ? `<g fill="none" stroke="#2B659B" stroke-opacity=".45" stroke-linecap="round" style="stroke-width:calc(20px / var(--z, 1))">${ROADS.filter((e) => RN[e[5]].n === RD.n).map((e) => `<path d="${path(e)}"/>`).join('')}</g>` : ''}<g fill="none" stroke-linecap="round">${[0, 1, 2, 3].map((l) => ROADS.map((e, k) => lv[k].l === l ? `<path d="${path(e)}" stroke="${RL[l][1]}" style="stroke-width:calc(${(RN[e[5]].n[0] === 'M' ? 6 : 3) + (l ? 2 : 0)}px / var(--z, 1))"><title>${RN[e[5]].n} ${CN[e[0]]}–${CN[e[1]]} ${e[4]} km ${lv[k].why}</title></path>` : '').join('')).join('')}</g></svg>${cities()}${RN.map((r) => { const M0 = r.n[0] === 'M', k = M0 && r.n.length === 2, e = ROADS[r.k[Math.floor(r.k.length * .36)]], p = B.c[e[0]], q = B.c[e[1]]; return `<button class="shp ${k ? '' : M0 ? 'l2' : r.n.length === 3 ? 'l3' : 'l4'}" data-a="rn" data-v="${r.n}" style="left:${X((p[4] + 2 * e[2] + q[4]) / 4)};top:${Yp((p[5] + 2 * e[3] + q[5]) / 4)}">${shield(r.n)}</button>`; }).join('')}`, 'full')}
 <div class="lk inl sm">${RL.map((z, l) => `<span><i style="height:6px;background:${z[1]}"></i>${bi(z[0])} ${cnt[l]}</span>`).join('')}</div></section>
-${legs?.length ? `<section class="grey"><div class="wrap sec col"><h2>${t('rdlegs')}</h2><div class="scroll"><table class="tb sm"><thead><tr><th>${t('rdleg')}</th><th>${t('rdkm')}</th><th>${t('rdwhen')}</th><th>${t('rdst')}</th><th>${t('rdend')}</th></tr></thead><tbody>${legs.map((g) => { const z = g.d <= 6 ? at(g.b, now.day + g.d + Math.min(27.9, g.t2) / 28) : null, l = g.r?.l || 0; return `<tr><td><b>${bi([`${CN[g.a]} → ${CN[g.b]}`, `${B.c[g.a][1]} → ${B.c[g.b][1]}`])}</b></td><td style="white-space:nowrap">${g.km} km</td><td style="white-space:nowrap">${plain(dn(g.d))} ${hm(g.h)}–${hm(Math.min(27.98, g.t2))}${isNight(B.c[g.b][6], g.d, g.t2) ? ` <span class="mu">${plain(D.rddark)}</span>` : ''}</td><td>${g.r ? `<span class="chip" style="background:${RL[l][1]};color:${RL[l][2]}">${plain(RL[l][0])}</span> ${g.r.why ? plain([g.r.why, WHYR[g.r.why]]) : ''}` : plain(D.rdfar)}</td><td>${z ? `<span class="wd">${icon(z.ic, 30, isNight(B.c[g.b][6], g.d, g.t2))} ${m(Math.round(z.T))}°</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div><p class="mu">${t('rdnote')}</p></div></section>` : ''}`);
+${legs?.length ? `<section class="grey"><div class="wrap sec col"><h2>${t('rdlegs')}</h2><div class="scroll"><table class="tb sm"><thead><tr><th>${t('rdno')}</th><th>${t('rdleg')}</th><th>${t('rdkm')}</th><th>${t('rdwhen')}</th><th>${t('rdst')}</th><th>${t('rdend')}</th></tr></thead><tbody>${legs.map((g) => { const z = g.d <= 6 ? at(g.b, now.day + g.d + Math.min(27.9, g.t2) / 28) : null, l = g.r?.l || 0; return `<tr><td>${shield(RN[ROADS[g.k][5]].n)}</td><td><b>${bi([`${CN[g.a]} → ${CN[g.b]}`, `${B.c[g.a][1]} → ${B.c[g.b][1]}`])}</b></td><td style="white-space:nowrap">${g.km} km</td><td style="white-space:nowrap">${plain(dn(g.d))} ${hm(g.h)}–${hm(Math.min(27.98, g.t2))}${isNight(B.c[g.b][6], g.d, g.t2) ? ` <span class="mu">${plain(D.rddark)}</span>` : ''}</td><td>${g.r ? `<span class="chip" style="background:${RL[l][1]};color:${RL[l][2]}">${plain(RL[l][0])}</span> ${g.r.why ? plain([g.r.why, WHYR[g.r.why]]) : ''}` : plain(D.rdfar)}</td><td>${z ? `<span class="wd">${icon(z.ic, 30, isNight(B.c[g.b][6], g.d, g.t2))} ${m(Math.round(z.T))}°</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div><p class="mu">${t('rdnote')}</p></div></section>` : ''}${roadTable(lv)}`);
+}
+
+function roadTable(lv) {
+  const row = (r) => { const w = r.k.reduce((a, k) => lv[k].l > lv[a].l ? k : a, r.k[0]), z = lv[w], a = r.o[0], b = r.o[r.o.length - 1], mid = r.o.slice(1, -1).filter((i) => E.KEYC.includes(CN[i]) || B.c[i][7]), e = ROADS[w]; return `<tr class="${RD.n === r.n ? 'on' : ''}"><td><button class="shb" data-a="rn" data-v="${r.n}">${shield(r.n)}</button></td><td>${bi([[a, ...mid, b].map((i) => CN[i]).join(' – '), [a, ...mid, b].map((i) => B.c[i][1]).join(' – ')])}</td><td style="white-space:nowrap">${r.km} km</td><td><span class="chip" style="background:${RL[z.l][1]};color:${RL[z.l][2]}">${plain(RL[z.l][0])}</span> ${z.l ? plain([`${CN[e[0]]}到${CN[e[1]]}，${z.why}`, `${B.c[e[0]][1]} – ${B.c[e[1]][1]}, ${WHYR[z.why]}`]) : ''}</td></tr>`; };
+  const head = `<thead><tr><th>${t('rdno')}</th><th>${t('rdends')}</th><th>${t('rdkm')}</th><th>${bi([dn(RD.d)[0] + '路况', dn(RD.d)[1]])}</th></tr></thead>`, g = (f) => RN.filter(f).sort((a, b) => Number(a.n.slice(1)) - Number(b.n.slice(1))), box = (h, l) => `<details><summary class="btn inl" style="display:inline-flex;align-items:center">${t(h)}</summary><div class="scroll"><table class="tb sm">${head}<tbody>${l.map(row).join('')}</tbody></table></div></details>`;
+  return `<section class="wrap sec col"><h2>${t('rdall')}</h2><p style="max-width:860px">${t('rdrule')}</p><div class="scroll"><table class="tb sm qr2">${head}<tbody>${g((r) => r.n[0] === 'M' && r.n.length === 2).map(row).join('')}</tbody></table></div>${box('rdm2', g((r) => r.n[0] === 'M' && r.n.length > 2))}${box('rda', g((r) => r.n[0] === 'A'))}</section>`;
 }
 
 /* ---------- 海区 ---------- */
@@ -786,6 +792,7 @@ app.addEventListener('click', (e) => {
   if (a === 'hd') { HLD = +v; render(); }
   if (a === 'hl') { HL = +v; render(); }
   if (a === 'gh') { GH = v; render(); }
+  if (a === 'rn') { const open = b.closest('details'); RD.n = RD.n === v && !open ? '' : v; render(); $('#mrd').scrollIntoView({ block: 'center' }); }
   if (a === 'aplay') { AU.play = !AU.play; paintA(); }
   if (a === 'tp') { TP = +v; render(); scrollTo({ top: 0 }); }
 });
