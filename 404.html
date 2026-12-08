@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="art-x-ataliar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 - GOV.AT</title>
+</head>
+<body style="margin:0;background:#0b1020">
+<noscript><a href="/Atelier_Gov/" style="color:#fff">404 GOV.AT</a></noscript>
+<script>
+// 任何一层网址都可能走到这里，所以用绝对路径
+(function () {
+  var b = (location.pathname.match(/^\/Atelier_Gov\//i) || ['/'])[0];
+  document.write(['<script src="' + b + 'gov/go.js" data-404><\/script>', '<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js" defer><\/script>', '<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js" defer><\/script>', '<script src="' + b + 'firebase-config.js" defer><\/script>', '<script src="' + b + 'auth.js" defer><\/script>'].join(''));
+})();
+</script>
+</body>
+</html>

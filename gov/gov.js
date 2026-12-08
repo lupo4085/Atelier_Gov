@@ -1,26 +1,26 @@
 // GOV.AT：全站共用的页眉、页脚、语言和预警，以及首页、机构目录、联邦公报
-import * as E from '../weather/engine.js?v=tpr0ym';
-import * as FL from '../weather/fields.js?v=tpr0ym';
-import { roadnet } from '../weather/roadnet.js?v=tpr0ym';
-import { WX, HZ, COL, MON } from '../weather/i18n.js?v=tpr0ym';
-import { LINES, wx, noTrain } from '../rail/net.js?v=tpr0ym';
-import DEF from './dept/def.js?v=tpr0ym';
-import BACK from './dept/siv-back.js?v=tpr0ym';
-import SIV from './dept/siv.js?v=tpr0ym';
-import EKS from './dept/eks.js?v=tpr0ym';
-import FIS from './dept/fis.js?v=tpr0ym';
-import FOR from './dept/for.js?v=tpr0ym';
-import ENS from './dept/ens.js?v=tpr0ym';
-import SAL from './dept/sal.js?v=tpr0ym';
-import { LAWS } from './laws.js?v=tpr0ym';
-import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpr0ym';
+import * as E from '../weather/engine.js?v=tpr1ol';
+import * as FL from '../weather/fields.js?v=tpr1ol';
+import { roadnet } from '../weather/roadnet.js?v=tpr1ol';
+import { WX, HZ, COL, MON } from '../weather/i18n.js?v=tpr1ol';
+import { LINES, wx, noTrain } from '../rail/net.js?v=tpr1ol';
+import DEF from './dept/def.js?v=tpr1ol';
+import BACK from './dept/siv-back.js?v=tpr1ol';
+import SIV from './dept/siv.js?v=tpr1ol';
+import EKS from './dept/eks.js?v=tpr1ol';
+import FIS from './dept/fis.js?v=tpr1ol';
+import FOR from './dept/for.js?v=tpr1ol';
+import ENS from './dept/ens.js?v=tpr1ol';
+import SAL from './dept/sal.js?v=tpr1ol';
+import { LAWS } from './laws.js?v=tpr1ol';
+import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpr1ol';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
 let mode = ['zh', 'both', 'at'].includes(store.get('met-lang')) ? store.get('met-lang') : 'at'; // 首次打开显示阿特利尔语
 const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
 const bi = (p) => p[0] === p[1] ? p[0] : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? p[1] : p[0], pad = (n) => String(n).padStart(2, '0'), hm = (h) => `${pad(Math.floor(h))}:${pad(Math.floor(h * 60 + 1e-6) % 60)}`;
-const [FC, G, B, RDJ, script] = await Promise.all([J('weather/data/forecast.json', {}), J('gov/data/gazette.json', []), page === 'home' || page === 'dept' ? J('weather/data/base.json?v=tpr0ym') : null, page === 'home' ? J('weather/data/roads.json?v=tpr0ym') : null, J('weather/data/script.json', [])]);
+const [FC, G, B, RDJ, script] = await Promise.all([J('weather/data/forecast.json', {}), J('gov/data/gazette.json', []), page === 'home' || page === 'dept' ? J('weather/data/base.json?v=tpr1ol') : null, page === 'home' ? J('weather/data/roads.json?v=tpr1ol') : null, J('weather/data/script.json', [])]);
 let now = E.volNow(Date.now());
 const date = (a) => [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`], full = (a) => [`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}, ${a.y}`], G0 = G.filter((g) => g.day <= now.day);
 SIV.services.back = BACK;
@@ -148,3 +148,4 @@ render();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 setInterval(clock, 5000);
 if (page === 'gazette' && issue()) { document.fonts?.ready.then(lay); let nar = innerWidth < 860; addEventListener('resize', () => { if (nar !== innerWidth < 860) { nar = !nar; lay(); } }); }
+if (page === 'home' && Q.get('q')) { $('#q').value = Q.get('q'); find(); }
