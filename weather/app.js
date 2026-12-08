@@ -1,5 +1,5 @@
-import * as E from './engine.js';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js';
+import * as E from './engine.js?v=tpqjec';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqjec';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -7,13 +7,14 @@ const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }
 let mode = ['zh', 'at', 'both'].includes(store.get('met-lang')) ? store.get('met-lang') : 'both';
 const bi = (p) => !p[1] || p[0] === p[1] ? `<span>${p[0]}</span>` : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`;
 const t = (k) => bi(D[k]), plain = (p) => mode === 'at' ? String(p[1] || p[0]) : String(p[0]);
+const sep = () => mode === 'at' ? ', ' : '，';
 const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; };
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0] = await Promise.all([J('data/base.json'), J('data/map.json'), J('data/script.json', []), J('data/forecast.json', {})]);
+const [B, MP, script, fc0] = await Promise.all([J('data/base.json?v=tpqjec'), J('data/map.json?v=tpqjec'), J('data/script.json', []), J('data/forecast.json', {})]);
 E.prepare(B);
-const worker = new Worker('worker.js', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqjec', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -85,7 +86,7 @@ function clock() {
   const n = E.volNow(Date.now()), el = $('#clk');
   if (n.day !== now.day) { location.reload(); return; }
   now = n;
-  if (el) el.innerHTML = bi([`${dfull(n)[0]} ${pad(Math.floor(n.hour))}:${pad(Math.floor(n.hour * 60 % 60))}`, dfull(n)[1]]);
+  if (el) { const h = `${pad(Math.floor(n.hour))}:${pad(Math.floor(n.hour * 60 % 60))}`; el.innerHTML = bi([`${dfull(n)[0]} ${h}`, dfull(n)[1] + (mode === 'at' ? ' ' + h : '')]); }
 }
 
 /* ---------- 首页 ---------- */
@@ -118,7 +119,7 @@ function home() {
   const hrs = [];
   for (let h = 0; h < 28; h += 2) { const z = at(st.c, now.day + st.d + h / 28); hrs.push({ h, z, b: tc(z.T), p: E.popOf(z, st.d + h / 28) }); }
   const tr = (k, f) => `<tr><th scope="row">${t(k)}</th>${hrs.map((x) => `<td>${f(x)}</td>`).join('')}</tr>`;
-  return shell(`<section class="hero"><div class="wrap"><h1>${bi(cname(st.c))}</h1><div class="s inl">${bi(pname(c[2]))}，${bi(dshort(0))}</div><div class="t"><b>${m(Math.round(o.T))}°</b>${icon(o.ic, 88, isNight(c[6], 0, now.hour), true)}</div><div class="w inl">${bi(WX[o.ic])}，${bi(wnd(o.dir, o.lv))}</div><div class="s inl">${s === 0 ? bi(['极夜，全天没有日出', 'Nokra perana']) : s === 1 ? bi(['极昼，全天没有日落', 'Ankana perana']) : `${t('rise')} ${hm(s[0])}，${t('set')} ${hm(s[1])}`}</div>${ws.map((w) => `<a class="tag inl" href="warnings.html#w${w.id}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${bi([wn(w)[0] + '预警', wn(w)[1]])}</a>`).join('')}</div></section>
+  return shell(`<section class="hero"><div class="wrap"><h1>${bi(cname(st.c))}</h1><div class="s inl">${bi(pname(c[2]))}${sep()}${bi(dshort(0))}</div><div class="t"><b>${m(Math.round(o.T))}°</b>${icon(o.ic, 88, isNight(c[6], 0, now.hour), true)}</div><div class="w inl"><div>${bi(WX[o.ic])}</div><div>${bi(wnd(o.dir, o.lv))}</div></div><div class="s inl">${s === 0 ? bi(['极夜，全天没有日出', 'Nokra perana']) : s === 1 ? bi(['极昼，全天没有日落', 'Ankana perana']) : `${t('rise')} ${hm(s[0])}${sep()}${t('set')} ${hm(s[1])}`}</div>${ws.map((w) => `<a class="tag inl" href="warnings.html#w${w.id}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${bi([wn(w)[0] + '预警', wn(w)[1]])}</a>`).join('')}</div></section>
 <section class="grey"><div class="wrap" style="padding-top:32px;padding-bottom:56px"><div class="scroll"><div class="days">${F.map((e, i) => `<button class="day" data-a="d" data-v="${i}" aria-pressed="${st.d === i}"><b class="sm">${bi(dn(i))}</b>${icon(e[2], 52)}<span class="hl">${m(e[0])}° <span>${m(e[1])}°</span></span><small class="sm">${bi(wnd(e[4], e[5]))}</small></button>`).join('')}</div></div>
 <div class="scroll" tabindex="0"><table class="hrs"><tbody>${tr('time', (x) => `<b>${pad(x.h)}:00</b>`)}${tr('weather', (x) => icon(x.z.ic, 36, isNight(c[6], st.d, x.h)))}${tr('temp', (x) => `<span class="tc" style="background:${x.b[1]};color:${x.b[2]}">${m(Math.round(x.z.T))}°</span>`)}${tr('pop', (x) => x.p + '%')}${tr('wind', (x) => `<span class="wd"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${x.z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg>${x.z.lv}</span>`)}</tbody></table></div></div></section>
 ${waveStrip()}<section><div class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></div></section>

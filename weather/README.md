@@ -27,6 +27,10 @@
 - `len`：过程长短，1 约为六天；`wind`、`snow`：风和雪的强度
 - `lock`：压过随机天气的程度，0 到 1；`tail`：寒潮过后持续偏冷的天数
 
+## 改网页之后
+
+运行一次 `node weather/tools/bump.mjs`，访客就不会看到旧版。
+
 ## 手动发布
 
 在 GitHub 的 Actions 页面运行「发布天气预报」，或在本机执行 `node weather/tools/generate.mjs --force`。
