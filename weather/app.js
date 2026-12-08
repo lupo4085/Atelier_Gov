@@ -1,9 +1,9 @@
-import * as E from './engine.js?v=tpqtlf';
-import * as SK from './sky.js?v=tpqtlf';
-import * as FL from './fields.js?v=tpqtlf';
-import { GUIDE } from './guide.js?v=tpqtlf';
-import * as K from './quake.js?v=tpqtlf';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqtlf';
+import * as E from './engine.js?v=tpqtyk';
+import * as SK from './sky.js?v=tpqtyk';
+import * as FL from './fields.js?v=tpqtyk';
+import { GUIDE } from './guide.js?v=tpqtyk';
+import * as K from './quake.js?v=tpqtyk';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqtyk';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,9 +16,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpqtlf'), J('data/map.json?v=tpqtlf'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqtlf'), page === 'roads' ? J('data/roads.json?v=tpqtlf') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
+const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpqtyk'), J('data/map.json?v=tpqtyk'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqtyk'), page === 'roads' ? J('data/roads.json?v=tpqtyk') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpqtlf', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqtyk', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -44,7 +44,7 @@ const wnd = (dir, lv) => [`${DIR[dir][0]}风 ${lv} 级`, `Verna ${DIR[dir][1]}, 
 const WC = [['#F0F3F6', '#fff', '#C9D6E1', '#4A6073'], ['#79B8F0', '#4C9BE8', '#1F5FA3', '#10202E'], ['#F5CB45', '#FFD91A', '#A88400', '#14202B'], ['#F28C38', '#FF8A1F', '#B4560B', '#14202B'], ['#D2333A', '#E0252E', '#8E1219', '#FFFFFF']];
 const HI = {
   wind: 'M2 9h12a3 3 0 1 0-3-3M2 14h17a3 3 0 1 1-3 3M2 19h8', snow: 'M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.5l3-3 3 3', cold: 'M10 14V5a2 2 0 1 1 4 0v9a5 5 0 1 1-4 0ZM18 4v6M18 10l-2-2M18 10l2-2', heat: 'M10 14V5a2 2 0 1 1 4 0v9a5 5 0 1 1-4 0ZM18 10V4M18 4l-2 2M18 4l2 2',
-  rain: 'M6 13a4 4 0 0 1 1-8 6 6 0 0 1 11 0 4 4 0 0 1 1 8M9 16l-2 5M14 16l-2 5M19 16l-2 5', thunder: 'M13 2 5 13h6l-2 9 9-12h-6l1-8Z', dust: 'M2 8c4-4 8 4 12 0s6 0 8 0M2 14c4-4 8 4 12 0s6 0 8 0M5 20h.01M11 20h.01M17 20h.01', fog: 'M3 6h18M5 11h14M3 16h18M8 21h8',
+  rain: 'M6 13a4 4 0 0 1 1-8 6 6 0 0 1 11 0 4 4 0 0 1 1 8M9 16l-2 5M14 16l-2 5M19 16l-2 5', thunder: 'M13 2 5 13h6l-2 9 9-12h-6l1-8Z', dust: 'M2 8c4-4 8 4 12 0s6 0 8 0M2 14c4-4 8 4 12 0s6 0 8 0M5 20h.01M11 20h.01M17 20h.01', fog: 'M3 6h18M5 11h14M3 16h18M8 21h8', ice: 'M7 4c0 3 4 3 4 6s-4 3-4 6 4 3 4 5M14 4c0 3 4 3 4 6s-4 3-4 6 4 3 4 5',
 };
 const hi = (h, c) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HI[h]}" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const wn = (w) => [COL[w.l][0] + HZ[w.h][0], `${HZ[w.h][1]} ${COL[w.l][1]}`];
@@ -649,7 +649,7 @@ ${mapbox('mo', `${baseMap('')}${rows.map((r) => { const c = B.c[r.i], q = L ? nu
 }
 
 /* ---------- 城际道路 ---------- */
-const ROADS = RDJ.e, RN = RDJ.r, shield = (n) => `<span class="sh ${n[0] === 'M' ? 'm' : n.length === 3 ? 'p' : ''}">${n}</span>`, RD = { a: -1, b: -1, d: 0, n: '', lv: new Map() }, RL = [[D.rd0, '#7F97AC', '#fff'], [D.rd1, '#F5CB45', '#14202B'], [D.rd2, '#F28C38', '#14202B'], [D.rd3, '#D2333A', '#fff']];
+const ROADS = RDJ.e, RN = RDJ.r, shield = (n) => `<span class="sh ${n[0] === 'M' ? 'm' : n.length === 3 ? 'p' : ''}">${n}</span>`, RD = { a: -1, b: -1, d: 0, n: '', st: true, lv: new Map() }, RL = [[D.rd0, '#7F97AC', '#fff'], [D.rd1, '#F5CB45', '#14202B'], [D.rd2, '#F28C38', '#14202B'], [D.rd3, '#D2333A', '#fff']];
 const WHYR = { 积雪: 'Nivra', 横风: 'Vernatorva', 沙尘: 'Dunatorva', 大雾: 'Nebra', 严寒: 'Froma', 暴雨: 'Lavra', 结冰: 'Geljara', 吹雪: 'Nivratorva' };
 function roadDay(d) { // 某一天全国每段路的情况
   if (RD.lv.has(d)) return RD.lv.get(d);
@@ -679,11 +679,24 @@ function roads() {
   const say = !legs ? D.rdnone : !legs.length ? D.rdsame : [D.rdg0, D.rdg1, D.rdg2, D.rdg3][vl];
   return shell(`<section class="wrap sec col"><h2>${t('roadN')}</h2><div class="btns"><label class="fld">${t('rdfrom')}<select id="ra" class="btn">${opts(RD.a)}</select></label><label class="fld">${t('rdto')}<select id="rbb" class="btn">${opts(RD.b)}</select></label><label class="fld">${t('rdday')}<select id="rdd" class="btn">${[0, 1, 2, 3, 4, 5, 6].map((d) => `<option value="${d}"${d === RD.d ? ' selected' : ''}>${plain(dn(d))}</option>`).join('')}</select></label></div>
 <div class="qx" style="border-color:${RL[vl][1]}"><b class="vd">${legs?.length ? plain(RL[vl][0]) : '—'}</b><div><h3>${bi(say)}</h3>${legs?.length ? `<span>${bi([`全程约 ${tot} 公里，${last.d === RD.d ? `${hm(last.t2)} 前后到达` : `${dn(last.d)[0]} ${hm(last.t2 % 28)} 前后到达，路上住 ${last.d - RD.d} 夜`}${waits.length ? `。${waits.map((g) => `${CN[g.a]}到${CN[g.b]}封路，要等 ${g.wait} 天`).join('；')}` : worst.r?.l ? `。最难走的是${CN[worst.a]}到${CN[worst.b]}，${worst.r.why}` : ''}。`, `${tot} km, ${dn(last.d)[1]} ${hm(last.t2 % 28)}.`])}</span>` : ''}${via.length ? `<span class="btns" style="gap:6px">${via.map(shield).join('')}</span>` : ''}<span class="mu">${t('rdsafe')}</span></div></div>
-${mapbox('mrd', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.roadN)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#DCDDD6" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${legs ? `<g fill="none" stroke="#0D2C45" stroke-linecap="round" style="stroke-width:calc(14px / var(--z, 1))">${ROADS.filter((_, k) => set.has(k)).map((e) => `<path d="${path(e)}"/>`).join('')}</g>` : ''}${RD.n ? `<g fill="none" stroke="#2B659B" stroke-opacity=".45" stroke-linecap="round" style="stroke-width:calc(20px / var(--z, 1))">${ROADS.filter((e) => RN[e[5]].n === RD.n).map((e) => `<path d="${path(e)}"/>`).join('')}</g>` : ''}<g fill="none" stroke-linecap="round">${[0, 1, 2, 3].map((l) => ROADS.map((e, k) => lv[k].l === l ? `<path d="${path(e)}" stroke="${RL[l][1]}" style="stroke-width:calc(${(RN[e[5]].n[0] === 'M' ? 6 : 3) + (l ? 2 : 0)}px / var(--z, 1))"><title>${RN[e[5]].n} ${CN[e[0]]}–${CN[e[1]]} ${e[4]} km ${lv[k].why}</title></path>` : '').join('')).join('')}</g></svg>${cities()}${RN.map((r) => { const M0 = r.n[0] === 'M', k = M0 && r.n.length === 2, e = ROADS[r.k[Math.floor(r.k.length * .36)]], p = B.c[e[0]], q = B.c[e[1]]; return `<button class="shp ${k ? '' : M0 ? 'l2' : r.n.length === 3 ? 'l3' : 'l4'}" data-a="rn" data-v="${r.n}" style="left:${X((p[4] + 2 * e[2] + q[4]) / 4)};top:${Yp((p[5] + 2 * e[3] + q[5]) / 4)}">${shield(r.n)}</button>`; }).join('')}`, 'full')}
-<div class="lk inl sm">${RL.map((z, l) => `<span><i style="height:6px;background:${z[1]}"></i>${bi(z[0])} ${cnt[l]}</span>`).join('')}</div></section>
+${mapbox('mrd', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.roadN)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#DCDDD6" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${roadLines(lv, set, path)}</svg>${cities()}${RD.st ? roadPins(lv) : ''}${legs?.length ? `<div class="rp0" style="left:${X(B.c[RD.a][4])};top:${Yp(B.c[RD.a][5])}">${plain(D.rdA)}</div><div class="rp0" style="left:${X(B.c[RD.b][4])};top:${Yp(B.c[RD.b][5])}">${plain(D.rdB)}</div>` : ''}${RN.map((r) => { const M0 = r.n[0] === 'M', k = M0 && r.n.length === 2, e = ROADS[r.k[Math.floor(r.k.length * .36)]], p = B.c[e[0]], q = B.c[e[1]]; return `<button class="shp ${k ? '' : M0 ? 'l2' : r.n.length === 3 ? 'l3' : 'l4'}" data-a="rn" data-v="${r.n}" style="left:${X((p[4] + 2 * e[2] + q[4]) / 4)};top:${Yp((p[5] + 2 * e[3] + q[5]) / 4)}">${shield(r.n)}</button>`; }).join('')}`, 'full')}
+<div class="row"><div class="lk inl sm"><b>${t('rdcls')}</b>${[['m1', 'rdk1'], ['m2', 'rdk2'], ['p', 'rdk3'], ['o', 'rdk4']].map(([c, k]) => `<span><svg width="44" height="16" viewBox="0 0 44 16" aria-hidden="true">${RK[c].map((z) => `<path d="M2 8H42" stroke="${z[0]}" stroke-width="${z[1] * .85}" ${z[2] || ''}/>`).join('')}</svg> ${t(k)}</span>`).join('')}</div><button class="btn inl" data-a="rst" aria-pressed="${RD.st}">${t('rdshow')}</button></div>
+${RD.st ? `<div class="lk inl sm"><b>${t('rdst')}</b>${[1, 2, 3].map((l) => `<span><i style="height:14px;background:${RL[l][1]}"></i>${bi(RL[l][0])} ${cnt[l]}</span>`).join('')}<span class="mu">${t('rdrest')}</span></div>` : ''}</div></section>
 ${legs?.length ? `<section class="grey"><div class="wrap sec col"><h2>${t('rdlegs')}</h2><div class="scroll"><table class="tb sm"><thead><tr><th>${t('rdno')}</th><th>${t('rdleg')}</th><th>${t('rdkm')}</th><th>${t('rdwhen')}</th><th>${t('rdst')}</th><th>${t('rdend')}</th></tr></thead><tbody>${legs.map((g) => { const z = g.d <= 6 ? at(g.b, now.day + g.d + Math.min(27.9, g.t2) / 28) : null, l = g.r?.l || 0; return `<tr><td>${shield(RN[ROADS[g.k][5]].n)}</td><td><b>${bi([`${CN[g.a]} → ${CN[g.b]}`, `${B.c[g.a][1]} → ${B.c[g.b][1]}`])}</b></td><td style="white-space:nowrap">${g.km} km</td><td style="white-space:nowrap">${plain(dn(g.d))} ${hm(g.h)}–${hm(Math.min(27.98, g.t2))}${isNight(B.c[g.b][6], g.d, g.t2) ? ` <span class="mu">${plain(D.rddark)}</span>` : ''}</td><td>${g.r ? `<span class="chip" style="background:${RL[l][1]};color:${RL[l][2]}">${plain(RL[l][0])}</span> ${g.r.why ? plain([g.r.why, WHYR[g.r.why]]) : ''}` : plain(D.rdfar)}</td><td>${z ? `<span class="wd">${icon(z.ic, 30, isNight(B.c[g.b][6], g.d, g.t2))} ${m(Math.round(z.T))}°</span>` : ''}</td></tr>`; }).join('')}</tbody></table></div><p class="mu">${t('rdnote')}</p></div></section>` : ''}${roadTable(lv)}`);
 }
 
+// 等级看线的画法，路况看线外的色带和图标
+const RK = { m1: [['#1F5FA3', 9], ['#fff', 2]], m2: [['#1F5FA3', 5]], p: [['#14805C', 4, 'stroke-dasharray="none"']], o: [['#8795A1', 2, 'stroke-dasharray="6 4"']] }, rkind = (n) => n[0] === 'M' ? (n.length === 2 ? 'm1' : 'm2') : n.length === 3 ? 'p' : 'o';
+function roadLines(lv, set, path) {
+  const w = (v) => `calc(${v * 2}px / var(--z, 1))`, ly = (es, col, v, x = '') => es.length ? `<path d="${es.map(path).join('')}" fill="none" stroke="${col}" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:${w(v)}${x}"/>` : '', of = (k) => ROADS.filter((e) => rkind(RN[e[5]].n) === k), rt = ROADS.filter((_, k) => set.has(k)), pick = ROADS.filter((e) => RN[e[5]].n === RD.n);
+  return ly(pick, '#7DB2D6', 13, ';stroke-opacity:.7') + ly(rt, '#0D2C45', 14) + ly(rt, '#fff', 11.5) + (RD.st ? [1, 2, 3].map((l) => ly(ROADS.filter((_, k) => lv[k].l === l), RL[l][1], 10)).join('') : '') + ['o', 'p', 'm2', 'm1'].map((k) => RK[k].map((z) => ly(of(k), z[0], z[1] * .62, k === 'o' ? `;stroke-dasharray:${w(4)} ${w(3)};stroke-linecap:butt` : '')).join('')).join('') + `<g fill="none" stroke="transparent" style="stroke-width:${w(8)}">${ROADS.map((e, k) => `<path d="${path(e)}"><title>${RN[e[5]].n} ${CN[e[0]]}–${CN[e[1]]} ${e[4]} km ${lv[k].why || plain(RL[0][0])}</title></path>`).join('')}</g>`;
+}
+function roadPins(lv) { // 每条路每种原因只放一个图标
+  const ic = { 积雪: 'snow', 吹雪: 'snow', 结冰: 'ice', 横风: 'wind', 沙尘: 'dust', 大雾: 'fog', 严寒: 'cold', 暴雨: 'rain' }, o = [];
+  RN.forEach((r) => { const by = {}; r.k.forEach((k) => { if (lv[k].l) (by[lv[k].why] ||= []).push(k); }); for (const [w, ks] of Object.entries(by)) { const k = ks.reduce((a, b) => lv[b].l > lv[a].l ? b : a, ks[ks.length >> 1]); o.push({ k, w, l: lv[k].l }); } });
+  const at0 = (k) => { const e = ROADS[k], u = .72, f = (a, m2, b) => (1 - u) ** 2 * a + 2 * u * (1 - u) * m2 + u * u * b; return [f(B.c[e[0]][4], e[2], B.c[e[1]][4]), f(B.c[e[0]][5], e[3], B.c[e[1]][5])]; }, done = [];
+  return o.sort((a, b) => b.l - a.l).map((z) => { const p = at0(z.k), hid = done.some((d) => Math.hypot(d[0] - p[0], d[1] - p[1]) < 75); if (!hid) done.push(p); return `<div class="pin rpn ${hid ? 'l2' : ''}" title="${z.w}" style="left:${X(p[0])};top:${Yp(p[1])};background:${RL[z.l][1]}">${hi(ic[z.w], RL[z.l][2])}</div>`; }).join('');
+}
 function roadTable(lv) {
   const row = (r) => { const w = r.k.reduce((a, k) => lv[k].l > lv[a].l ? k : a, r.k[0]), z = lv[w], a = r.o[0], b = r.o[r.o.length - 1], mid = r.o.slice(1, -1).filter((i) => E.KEYC.includes(CN[i]) || B.c[i][7]), e = ROADS[w]; return `<tr class="${RD.n === r.n ? 'on' : ''}"><td><button class="shb" data-a="rn" data-v="${r.n}">${shield(r.n)}</button></td><td>${bi([[a, ...mid, b].map((i) => CN[i]).join(' – '), [a, ...mid, b].map((i) => B.c[i][1]).join(' – ')])}</td><td style="white-space:nowrap">${r.km} km</td><td><span class="chip" style="background:${RL[z.l][1]};color:${RL[z.l][2]}">${plain(RL[z.l][0])}</span> ${z.l ? plain([`${CN[e[0]]}到${CN[e[1]]}，${z.why}`, `${B.c[e[0]][1]} – ${B.c[e[1]][1]}, ${WHYR[z.why]}`]) : ''}</td></tr>`; };
   const head = `<thead><tr><th>${t('rdno')}</th><th>${t('rdends')}</th><th>${t('rdkm')}</th><th>${bi([dn(RD.d)[0] + '路况', dn(RD.d)[1]])}</th></tr></thead>`, g = (f) => RN.filter(f).sort((a, b) => Number(a.n.slice(1)) - Number(b.n.slice(1))), box = (h, l) => `<details><summary class="btn inl" style="display:inline-flex;align-items:center">${t(h)}</summary><div class="scroll"><table class="tb sm">${head}<tbody>${l.map(row).join('')}</tbody></table></div></details>`;
@@ -792,6 +805,7 @@ app.addEventListener('click', (e) => {
   if (a === 'hd') { HLD = +v; render(); }
   if (a === 'hl') { HL = +v; render(); }
   if (a === 'gh') { GH = v; render(); }
+  if (a === 'rst') { RD.st = !RD.st; render(); }
   if (a === 'rn') { const open = b.closest('details'); RD.n = RD.n === v && !open ? '' : v; render(); $('#mrd').scrollIntoView({ block: 'center' }); }
   if (a === 'aplay') { AU.play = !AU.play; paintA(); }
   if (a === 'tp') { TP = +v; render(); scrollTo({ top: 0 }); }
