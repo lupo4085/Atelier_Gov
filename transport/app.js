@@ -1,10 +1,10 @@
-import * as E from '../weather/engine.js?v=tpquzd';
-import * as FL from '../weather/fields.js?v=tpquzd';
-import * as SK from '../weather/sky.js?v=tpquzd';
-import { roadnet, rkind } from '../weather/roadnet.js?v=tpquzd';
-import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tpquzd';
-import * as LV from './live.js?v=tpquzd';
-import { Z, mapbox, bindZoom } from './zoom.js?v=tpquzd';
+import * as E from '../weather/engine.js?v=tpqv8f';
+import * as FL from '../weather/fields.js?v=tpqv8f';
+import * as SK from '../weather/sky.js?v=tpqv8f';
+import { roadnet, rkind } from '../weather/roadnet.js?v=tpqv8f';
+import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tpqv8f';
+import * as LV from './live.js?v=tpqv8f';
+import { Z, mapbox, bindZoom } from './zoom.js?v=tpqv8f';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -12,7 +12,7 @@ const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }
 let mode = ['zh', 'at', 'both'].includes(store.get('met-lang')) ? store.get('met-lang') : 'both';
 const bi = (p) => !p[1] || p[0] === p[1] ? `<span>${p[0]}</span>` : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? String(p[1] || p[0]) : String(p[0]), sep = () => mode === 'at' ? ', ' : '，';
 app.innerHTML = '<p class="wrap sec">正在更新路况</p>';
-const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tpquzd'), J('../weather/data/map.json?v=tpquzd'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tpquzd')]);
+const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tpqv8f'), J('../weather/data/map.json?v=tpqv8f'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tpqv8f')]);
 E.prepare(B);
 let now = E.volNow(Date.now());
 const moms = new Map(), opt = { issue: now.day, script }, mom = (t) => { const k = t.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, t, opt)); return moms.get(k); };
@@ -42,7 +42,14 @@ function snapshot() {
   o.shut = []; N.RN.forEach((r) => { let cur = null; r.k.forEach((k, i) => { if (lv[k].l < 3) { cur = null; return; } const op = N.reopen(k, 0); if (cur && cur.op === op) { cur.b = r.o[i + 1]; cur.ks.push(k); } else { const p = N.at(k, .5); o.shut.push(cur = { id: 's' + k, type: 'shut', k, ks: [k], a: r.o[i], b: r.o[i + 1], op, l: 3, x: p[0], y: p[1], why: lv[k].why }); } }); });
   o.bridge = LV.BRIDGES.map((b, i) => { const c = B.c[ix(b[2])], q = { ...E.site(B, c[4] + b[3], c[5] + b[4]), L: .15 }, a = E.now(mom(t), q), mx = Math.max(...[4, 8, 12].map((h) => E.now(mom(t + h / 28), q).lv)), f = (v) => v >= 10 ? 3 : v >= 8 ? 2 : v >= 7 ? 1 : 0; return { id: 'b' + i, type: 'bridge', x: c[4] + b[3], y: c[5] + b[4], n: [b[0], b[1]], lv: a.lv, dir: a.dir, l: f(a.lv), nl: f(mx), mx }; });
   const key = B.c.map((c, i) => i).filter((i) => E.KEYC.includes(CN[i]) || B.c[i][7]);
-  o.sign = key.map((i) => { const ks = N.adjOf(i), w = ks.reduce((a, k) => a < 0 || lv[k].l > lv[a].l ? k : a, -1), z = w < 0 ? null : lv[w], to = w < 0 ? 0 : N.ED[w][0] === i ? N.ED[w][1] : N.ED[w][0]; return { id: 'v' + i, type: 'sign', i, x: B.c[i][4] + 8, y: B.c[i][5] - 14, l: z?.l || 0, msg: !z || !z.l ? ['愿安卡洛斯神', '祝福你的行程'] : z.l === 3 ? [`${N.n(w)} 往${CN[to]} 封闭`, '请勿出城'] : [`${N.n(w)} 往${CN[to]}`, `${z.why}　减速慢行`] }; });
+  // 公路屏：两个方向的里程与行车时间，有事先报事，末行是气温、风和天黑的时间
+  o.sign = key.map((i) => {
+    const on = new Map(); for (const z of [...o.inc, ...o.relay]) if (!on.has(z.k)) on.set(z.k, z);
+    const rank = (k) => lv[k].l * 10 + (on.has(k) ? 5 : 0) + (N.n(k)[0] === 'M' ? 4 : 0) - N.n(k).length, ks = N.adjOf(i).sort((a, b) => rank(b) - rank(a)).slice(0, 2);
+    const msg = ks.map((k) => { const e = N.ED[k], to = plain(cn(e[0] === i ? e[1] : e[0])), z = on.get(k), min = Math.round(e[4] / [1, .85, .6, .4][lv[k].l] * .6 / 5) * 5, tm = mode === 'at' ? `${Math.floor(min / 60)}:${pad(min % 60)}` : `${Math.floor(min / 60)}时${pad(min % 60)}分`; return lv[k].l === 3 ? [N.n(k), to, plain(['封闭', 'KLOSA']), plain([lv[k].why, WHY[lv[k].why] || '']), 1] : [N.n(k), to, e[4] + ' km', z ? plain(z.type === 'relay' ? ['圣火队伍', 'fera sakra'] : ['有事故', 'karro']) : lv[k].l ? plain([lv[k].why + ' ' + tm, tm]) : tm]; });
+    const c = B.c[i], a = E.now(mom(t), q0[i]); let dk = -1; for (let h = Math.floor((t % 1) * 28 * 6) / 6; h < 28; h += 1 / 6) { const x = now.day + h / 28; if (sunAlt(c[6], x) > -6 && sunAlt(c[6], x + 1 / 168) <= -6) { dk = h + 1 / 6; break; } }
+    return { id: 'v' + i, type: 'sign', i, x: c[4] + 8, y: c[5] - 14, l: Math.max(0, ...ks.map((k) => lv[k].l)), msg, foot: `${m(Math.round(a.T))}°　${mode === 'at' ? a.lv + ' gral' : `${DIR[a.dir][0]}风 ${a.lv} 级`}${dk > 0 && dk < 28 ? `　${plain(['天黑', 'nokta'])} ${hm(dk)}` : ''}` };
+  });
   o.by = {}; for (const k of ['shut', 'inc', 'work', 'relay', 'bridge', 'sign', 'plough']) for (const z of o[k]) o.by[z.id] = z;
   return o;
 }
@@ -58,15 +65,15 @@ function describe(z) { // [标题, 正文, 时间, 等级]
   if (z.type === 'plough') return [[z.n, z.n], z.idle ? [`在${CN[z.base]}待命`, `En ${B.c[z.base][1]}`] : [`在 ${N.n(z.k)} 上，从${CN[z.from]}开往${CN[z.to]}`, `${N.n(z.k)}, vi ${B.c[z.to][1]}`], z.idle ? ['', ''] : [`今天清了 ${z.km} 公里`, `${z.km} km`], 0];
   return [[`${CN[z.i]}出城屏`, B.c[z.i][1]], ['', ''], ['', ''], z.l];
 }
-const led = (g) => `<div class="led">${g.map((x) => `<span>${x}</span>`).join('')}</div>`;
+const led = (z) => `<div class="led">${z.msg.map((r) => `<div class="${r[4] ? 'no' : ''}">${r.slice(0, 4).map((x) => `<span>${x}</span>`).join('')}</div>`).join('')}<p>${z.foot}</p></div>`;
 
 /* ---------- 外框 ---------- */
 function shell(body) {
   const nav = [['home', 'index.html', ['实时路况', 'Takara']], ['winter', 'winter.html', ['冬季道路', 'Nivra']], ['public', 'public-transport.html', ['铁路、渡轮与航空', 'Travla']], ['help', 'emergency.html', ['遇到危险', 'Korda']]], n = S.shut.reduce((s, z) => s + z.ks.length, 0), big = [...new Set(S.shut.filter((z) => N.n(z.k)[0] === 'M').map((z) => N.n(z.k)))];
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
-<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg" alt=""><span><b>阿特利尔联邦交通局</b><i>Travofa de Ataliar</i></span></a><nav aria-label="主导航">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
+<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg?v=tpqv8f" alt=""><span><b>阿特利尔联邦交通局</b><i>Travofa de Ataliar</i></span></a><nav aria-label="主导航">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
 <main>${n ? `<a class="ban inl" href="index.html#news" style="background:#C8202A;color:#fff"><span class="wrap">${bi([`全国有 ${n} 段路封闭${big.length ? `，包括 ${big.slice(0, 5).join('、')}` : ''}。没有急事，请不要出城。`, `${n} veras klosa.`])}</span></a>` : ''}${body}</main>
-<footer><div class="wrap"><div class="x"><img src="logo.svg" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofa de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', ''])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Seiral:'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofa'])}</a></div><div>阿特利尔与沃尔均为虚构，这里的路况不是现实路况</div></div></div></footer>`;
+<footer><div class="wrap"><div class="x"><img src="logo.svg?v=tpqv8f" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofa de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', ''])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Seiral:'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofa'])}</a></div><div>阿特利尔与沃尔均为虚构，这里的路况不是现实路况</div></div></div></footer>`;
 }
 function clock() {
   const n = E.volNow(Date.now());
@@ -95,7 +102,7 @@ function pins() {
 function card() {
   const z = S.by[st.sel]; if (!z) return '';
   const d = describe(z);
-  return `<div class="pop" style="border-color:${z.type === 'shut' ? SV[3][2] : SV[d[3]]?.[2] || '#12343B'}"><button class="px" data-a="pin" data-v="" aria-label="关闭">×</button><div class="mu">${bi(TN[z.type])}</div><h3>${z.k != null && z.type !== 'plough' ? shield(N.n(z.k)) + ' ' : ''}${bi(d[0])}</h3>${z.type === 'sign' ? led(z.msg) : `<p>${bi(d[1])}</p>`}${d[2][0] ? `<p class="mu">${bi(d[2])}</p>` : ''}</div>`;
+  return `<div class="pop" style="border-color:${z.type === 'shut' ? SV[3][2] : SV[d[3]]?.[2] || '#12343B'}"><button class="px" data-a="pin" data-v="" aria-label="关闭">×</button><div class="mu">${bi(TN[z.type])}</div><h3>${z.k != null && z.type !== 'plough' ? shield(N.n(z.k)) + ' ' : ''}${bi(d[0])}</h3>${z.type === 'sign' ? led(z) : `<p>${bi(d[1])}</p>`}${d[2][0] ? `<p class="mu">${bi(d[2])}</p>` : ''}</div>`;
 }
 function journey() {
   const r0 = st.a === st.b ? [] : N.route(st.a, st.b, st.d); if (!r0) return null;
@@ -158,7 +165,7 @@ function winter() {
 /* ---------- 遇到危险 ---------- */
 const HELP = [[['困在雪里', 'En nivra'], ['留在车里。车比你好找。', '每小时开一会儿暖风，省着用电，窗户留一道缝。', '把一块亮色的布系在车顶，夜里开一盏小灯。', '几个人靠在一起，轮流睡，把脚垫收进毛里。']], [['车坏在荒野', 'Karro merka'], ['把车推到路肩，打开双闪。', '没有路灯，后车看不见你，人要站到护栏外面。', '用公路编号和最近的城市报告位置，比如"M5，格里姆霍尔德往北两百公里"。', '没有信号，就去找求救桩。']], [['看到求救桩', 'Klamek'], ['按下大按钮，等灯变绿。', '留在原地，救援队会按桩的编号找到你。', '封路时救援会慢，但不会不来。', '从国外来的人也可以按，按下按钮不会影响您的庇护申请权利。']], [['雪大到闻不到路', 'Nebra'], ['风雪会盖住气味，不要相信鼻子，也不要离开同伴。', '用绳子把人连在一起。', '听不见彼此，就用灯：长亮是"在这里"，连闪是"需要帮助"。', '走散了，留在最后分开的地方。']], [['撞到动物', 'Kervo'], ['停车，开双闪，先看人有没有受伤。', '不要靠近受伤的动物，通知自然保护署。', '黄昏和黎明最容易遇到鹿群，看见一只，后面还有一群。']], [['前面封路', 'Klosa'], ['不要绕过栏杆，救援车也进不去。', '回到上一座城市，市议会会开放过夜的地方。', '封路的原因和恢复时间，收音机每小时播报一次。']]];
 function help() {
-  return shell(`<section class="hp"><div class="wrap"><h1>${bi(['有生命危险，拨 999', '999'])}</h1><p>${bi(['打不通就按求救桩，或者打开收音机等广播。留在原地，保持体温。', 'Perma en lo mela.'])}</p></div></section><section class="wrap sec"><div class="hps">${HELP.map(([n, l]) => `<div><h3>${bi(n)}</h3><ol>${l.map((x) => `<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section><section class="grey"><div class="wrap sec col"><h2>${bi(['出城以前', 'Ante trava'])}</h2><p style="max-width:820px;font-size:18px">${bi(['过了城市边界的牌子，就没有路灯，没有信号灯，也没有市议会的服务。告诉家人你走哪条路、几时到，到了报一声平安。风景很好，请看路。', 'Miri al vera.'])}</p>${led(['愿安卡洛斯神', '祝福你的行程'])}</div></section>`);
+  return shell(`<section class="hp"><div class="wrap"><h1>${bi(['有生命危险，拨 999', '999'])}</h1><p>${bi(['打不通就按求救桩，或者打开收音机等广播。留在原地，保持体温。', 'Perma en lo mela.'])}</p></div></section><section class="wrap sec"><div class="hps">${HELP.map(([n, l]) => `<div><h3>${bi(n)}</h3><ol>${l.map((x) => `<li>${x}</li>`).join('')}</ol></div>`).join('')}</div></section><section class="grey"><div class="wrap sec col"><h2>${bi(['出城以前', 'Ante trava'])}</h2><p style="max-width:820px;font-size:18px">${bi(['过了城市边界的牌子，就没有路灯，没有信号灯，也没有市议会的服务。告诉家人你走哪条路、几时到，到了报一声平安。风景很好，请看路。', 'Miri al vera.'])}</p><div class="plate">愿安卡洛斯神祝福你的行程</div></div></section>`);
 }
 
 /* ---------- 运行 ---------- */
