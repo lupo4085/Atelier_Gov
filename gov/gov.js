@@ -1,0 +1,84 @@
+// GOV.AT：全站共用的页眉、页脚、语言和预警，以及首页、机构目录、联邦公报
+import * as E from '../weather/engine.js?v=tpqyj4';
+import * as FL from '../weather/fields.js?v=tpqyj4';
+import { roadnet } from '../weather/roadnet.js?v=tpqyj4';
+import { WX, HZ, COL, MON } from '../weather/i18n.js?v=tpqyj4';
+import { LINES, wx, noTrain } from '../rail/net.js?v=tpqyj4';
+import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpqyj4';
+
+const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
+let mode = ['zh', 'both', 'at'].includes(store.get('met-lang')) ? store.get('met-lang') : 'at'; // 首次打开显示阿特利尔语
+const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
+const bi = (p) => p[0] === p[1] ? p[0] : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? p[1] : p[0], pad = (n) => String(n).padStart(2, '0'), hm = (h) => `${pad(Math.floor(h))}:${pad(Math.floor(h * 60 + 1e-6) % 60)}`;
+const [FC, G, B, RDJ, script] = await Promise.all([J('weather/data/forecast.json', {}), J('gov/data/gazette.json', []), page === 'home' ? J('weather/data/base.json?v=tpqyj4') : null, page === 'home' ? J('weather/data/roads.json?v=tpqyj4') : null, J('weather/data/script.json', [])]);
+let now = E.volNow(Date.now());
+const date = (a) => [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`], full = (a) => [`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}, ${a.y}`], G0 = G.filter((g) => g.day <= now.day);
+const ORG = new Map([COUNCIL, ...SEVEN].map((o) => [o.id, o]));
+
+/* ---------- 外框 ---------- */
+const top = FC.day === now.day && FC.w ? FC.w.filter((w) => w.d === 0).sort((a, b) => b.l - a.l)[0] : null;
+function shell(body, crumb) {
+  const fm = G0.flatMap((g) => g.items.map((i) => ({ g, i }))).find((x) => x.i.fm && top?.l === 4 && x.g.day > now.day - 8), nav = [['home', 'index.html', ['首页', 'Mela']], ['orgs', 'departments.html', ['政府机构', 'Al ofras']], ['gazette', 'gazette.html', ['联邦公报', 'Folia Leksik']], ['about', 'atelier-gov-introduction/index.html', ['国家介绍', 'Ataliar']]];
+  const al = top && top.l >= 3 ? `<a class="alert ${top.l === 4 ? 'r' : 'o'}" href="${fm ? `gazette.html?n=${fm.g.y}-${fm.g.no}` : 'weather/warnings.html'}"><span class="w" style="display:block">${fm ? bi([`行政院已认定天灾：${fm.i.fm.pr.slice(0, 4).join('、')}。请留在安全的地方。`, `Al Goverkonsil dekra un torva grava. Perma en mela.`]) : bi([`${COL[top.l][0]}${HZ[top.h][0]}预警：${top.pr.slice(0, 4).join('、')}`, `Preklamal ${COL[top.l][1]}, ${HZ[top.h][1]}`])}</span></a>` : '';
+  return `<a class="skip" href="#main">${plain(['跳到正文', 'Vi al torma'])}</a><header><div class="w"><a class="logo" href="index.html"><img src="gov/emblem.png" alt=""><span>${mode === 'zh' ? '阿特利尔联邦政府' : mode === 'at' ? 'Gover de Ataliar' : '阿特利尔联邦政府<small>Gover de Ataliar</small>'}</span></a><nav aria-label="${plain(['主导航', 'Al veras'])}">${nav.map(([k, h, n]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${bi(n)}</a>`).join('')}</nav></div></header>
+<div class="phase"><div class="w"><span class="tag">BETA</span><span id="clk"></span><span>${bi(['政府正在整理旧共和国的档案，如有缺漏，请联系国家档案馆。', 'Vira kesta jurma al tormas de al publika kavo.'])}</span><div class="lang" role="group" aria-label="${plain(['语言', 'Parlal'])}">${[['zh', '中文'], ['both', plain(['对照', 'Dov'])], ['at', 'Ataliar']].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}</div></div></div>${al}
+${crumb ? `<div class="w crumb"><a href="index.html">${plain(['首页', 'Mela'])}</a> › ${crumb}</div>` : ''}<main id="main">${body}</main>
+<footer><div class="w"><i>Whir nol kron. Whir hald na kron.</i>${bi(['阿特利尔联邦共和国', 'Publika Keltik de Ataliar'])}<div>${bi(['阿特利尔与沃尔均为虚构，这里不是现实中的政府', 'Ataliar ko Vol esta un narva. Ta gover ni esta verdik.'])}</div></div></footer>`;
+}
+const clock = () => { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; $('#clk').textContent = plain([`${full(n)[0]} ${hm(n.hour)}`, `${full(n)[1]}, ${hm(n.hour)}`]); };
+
+/* ---------- 首页 ---------- */
+const SERV = [
+  [['公民身份与生活', 'Kina ko dorva'], [[['出生、死亡、婚姻与民事', 'Naksal, morkal ko mevra'], 'service-citizen.html'], [['护照与通行证', 'Pasatorma'], 'service-citizen.html'], [['签证', 'Entratorma'], 'visa-application.html'], [['医疗', 'Medikal'], 'Centeral_Gov_service/NHS.html']]],
+  [['天气与出行', 'Seiral ko travla'], [[['天气预报与预警', 'Seiral ko preklamals'], 'weather/index.html', ['国家气象厅', 'Meteorofra']], [['实时路况', 'Al veras takara'], 'transport/index.html', ['联邦交通局', 'Travofra']], [['火车', 'Fernikvera'], 'rail/index.html', ['阿特利尔国家铁路，独立公司', 'Un kompania librik']], [['出国旅行建议', 'Travla en lo taras'], 'gov_Notice/travel.html']]],
+  [['工作与税务', 'Obra ko fiskal'], [[['缴税', 'Fiskalkolval'], 'service-business.html'], [['公司注册与知识产权', 'Kompania'], 'service-business.html'], [['政府招聘', 'Obra en gover'], 'jobs.html']]],
+  [['时间与研究', 'Kara ko reskal'], [[['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['研究与统计', 'Reskal ko numras'], 'data-research.html']]],
+];
+const index = () => [...SERV.flatMap(([, l]) => l.map(([n, h]) => [n, h])), ...[COUNCIL, ...SEVEN].flatMap((o) => [[o.n, 'departments.html#' + o.id], ...o.l]), ...[...AGENCY, ...FREE, ...FIRM].filter((o) => o.h).map((o) => [o.n, o.h]), ...G0.flatMap((g) => g.items.map((i) => [i.t, `gazette.html?n=${g.y}-${g.no}`]))];
+let live = null;
+function takara() {
+  if (live) return live;
+  E.prepare(B);
+  const moms = new Map(), mom = (t) => { const k = t.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, t, { issue: now.day, script })); return moms.get(k); }, O = { M: (d, h) => mom(d + h / 28) };
+  const c = B.c.find((x) => x[0] === '叙拉古'), o = E.now(mom(now.t), E.site(B, c[4], c[5], c[8], c[9])), N = roadnet(E, FL, B, RDJ, now.day, mom), sh = N.levels(0).filter((z) => z.l === 3).length, hol = noTrain(E.dayToDate(now.day));
+  const bad = LINES.filter((l) => l.st.some((s) => { const x = B.c.find((y) => y[0] === s); return wx(E.daySummary(B, E.site(B, x[4], x[5], x[8], x[9]), now.day, O, 4))[0] >= 2; })).length, a = E.dayToDate(now.day);
+  const fest = a.m === 12 && a.d < 18 ? [['圣安卡洛斯日，12 月 18 日至 21 日', 'Ankaloskana, 18 vi 21 de Dedovkama'], 18 - a.d] : a.m === 12 && a.d <= 21 ? [['圣安卡洛斯日', 'Ankaloskana'], 0] : a.m === 12 ? [['新年，1 月 1 日至 5 日', 'Primkana, 1 vi 5 de Unkama'], 27 - a.d] : a.m === 1 && a.d <= 5 ? [['新年', 'Primkana'], 0] : null;
+  return live = [[['叙拉古的天气', 'Seiral en Syrakuse'], [`${WX[o.ic]?.[0] || ''} ${String(Math.round(o.T)).replace('-', '−')}°`, `${WX[o.ic]?.[1] || ''}, ${String(Math.round(o.T)).replace('-', '−')}°`], 'weather/index.html'], [['预警', 'Preklamals'], top ? [`最高${COL[top.l][0]}，${HZ[top.h][0]}`, `Supra ${COL[top.l][1]}, ${HZ[top.h][1]}`] : ['没有预警', 'Ni un preklamal'], 'weather/warnings.html'], [['公路', 'Al veras'], sh ? [`${sh} 段封闭`, `${sh} klosa`] : ['全部开放', 'Klara'], 'transport/index.html'], [['火车', 'Fernikvera'], hol ? ['今天没有火车', 'Takana ni un fernikvera'] : bad ? [`${bad} 条线路受天气影响`, `${bad} avra tardal`] : ['正常', 'Klara'], 'rail/status.html'], ...(fest ? [[['假期', 'Festa'], fest[1] ? [`${fest[0][0]}，还有 ${fest[1]} 天`, `${fest[0][1]}, posta ${fest[1]} kanas`] : fest[0], 'gazette.html']] : [])];
+}
+const gz = (g, i) => `<li><a href="gazette.html?n=${g.y}-${g.no}">${bi(i.t)}</a><small>${plain(date(g))}，${plain(ORG.get(i.org)?.n || COUNCIL.n)}</small></li>`;
+function home() {
+  const N = G0.flatMap((g) => g.items.map((i) => gz(g, i))).slice(0, 4);
+  return shell(`<div class="hero"><div class="w"><h1>${bi(['欢迎来到阿特利尔联邦政府', 'Bona venra en Ataliar'])}</h1><form class="search" role="search"><input id="q" type="search" autocomplete="off" placeholder="${plain(['搜索服务、机构和公报', 'Viski un servo, un ofra, un folia'])}" aria-label="${plain(['搜索', 'Viski'])}"><button aria-label="${plain(['搜索', 'Viski'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 .01 0ZM14.5 14.5 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><div class="res" id="res" hidden></div></form><div class="hot"><span>${plain(['常用', 'Takara'])}</span>${[[['天气', 'Seiral'], 'weather/index.html'], [['路况', 'Al veras'], 'transport/index.html'], [['火车', 'Fernikvera'], 'rail/index.html']].map(([n, h]) => `<a href="${h}">${plain(n)}</a>`).join('')}</div></div></div>
+<div class="w mn"><div class="grid"><div><h2>${bi(['政府服务', 'Servos de gover'])}</h2>${SERV.map(([n, l]) => `<h3>${bi(n)}</h3><ul class="ls">${l.map(([a, h, s]) => `<li><a href="${h}">${bi(a)}</a>${s ? `<small>${plain(s)}</small>` : ''}</li>`).join('')}</ul>`).join('')}</div>
+<div><h2>${bi(['现在', 'Takara'])}</h2><dl class="now">${takara().map(([n, x, h]) => `<dt><a href="${h}">${bi(n)}</a></dt><dd>${plain(x)}</dd>`).join('')}</dl><h2 style="margin-top:40px">${bi(['联邦公报', 'Folia Leksik'])}</h2><ul class="ls">${N.join('') || `<li>${plain(['没有公报', 'Ni un folia'])}</li>`}</ul></div></div></div>
+<div class="grey"><div class="w g3"><div><h4>${bi(['行政院与七部', 'Goverkonsil ko al nor ofras'])}</h4><ul>${[COUNCIL, ...SEVEN].map((o) => `<li><a href="departments.html#${o.id}">${bi(o.n)}</a></li>`).join('')}</ul></div><div><h4>${bi(['不归行政院管的机构', 'Ofras librik'])}</h4><ul>${FREE.map((o) => `<li>${o.h ? `<a href="${o.h}">${bi(o.n)}</a>` : bi(o.n)}</li>`).join('')}</ul></div><div><h4>${bi(['信息公开', 'Transpal'])}</h4><ul><li><a href="transparency.html">${bi(['申请公开文件', 'Kvera un torma'])}</a></li><li><a href="transparency.html#disclosure-records">${bi(['过往披露', 'Al tormas kavo'])}</a></li><li><a href="contact-form.html">${bi(['联系政府', 'Skrida vi al gover'])}</a></li></ul></div></div></div>`);
+}
+
+/* ---------- 政府机构 ---------- */
+const card = (o, c = '') => `<div class="card ${c}"${o.id ? ` id="${o.id}"` : ''}><h3>${o.h ? `<a href="${o.h}">${bi(o.n)}</a>` : bi(o.n)}</h3><p>${bi(o.x)}</p>${o.l ? `<div>${o.l.map(([n, h]) => `<a href="${h}">${plain(n)}</a>`).join('')}</div>` : ''}</div>`;
+const orgs = () => shell(`<div class="w mn"><h1>${bi(['政府机构', 'Al ofras de gover'])}</h1><p class="lead">${bi(['最高行政权不授予任何一个人，而授予由七名委员组成的行政院。七名委员各掌一部。', 'Al forsa de gover ni esta de un kina. Nor goverons dekra en un, ko un goveron avra un ofra.'])}</p>
+<section class="cat"><h2>${bi(['行政院与七部', 'Goverkonsil ko al nor ofras'])}</h2><div class="cards">${card(COUNCIL, 'k')}${SEVEN.map((o) => card(o)).join('')}</div></section>
+<section class="cat"><h2>${bi(['专业机构', 'Ofras de komprete'])}</h2><div class="cards">${AGENCY.map((o) => card(o)).join('')}</div></section>
+<section class="cat"><h2>${bi(['不归行政院管的机构', 'Ofras librik'])}</h2><p>${bi(['它们不听行政院的命令，有的专门监督行政院。', 'Al Goverkonsil ni povu norva ta ofras. Uns esta miridors de al Goverkonsil.'])}</p><div class="cards">${FREE.map((o) => card(o, 'f')).join('')}</div></section>
+<section class="cat"><h2>${bi(['公司与地方政府', 'Kompanias ko konsils'])}</h2><div class="cards">${FIRM.map((o) => card(o, 'f')).join('')}</div></section></div>`, plain(['政府机构', 'Al ofras']));
+
+/* ---------- 联邦公报 ---------- */
+const KIND = { decree: ['行政院令', 'Leksal de Goverkonsil'], notice: ['通告', 'Klamal'] }, no = (g) => [`第 ${g.no} 号`, `Folia ${g.no}`];
+const mast = (g) => `<div class="mast"><div><span class="flag"><img src="gov/emblem.png" alt=""></span><span><h1>${plain(['联邦公报', 'Folia Leksik'])}</h1><small>GOVERKONSIL${mode === 'at' ? '' : ' · FOLIA LEKSIK'}</small></span></div>${g ? `<b>${plain([`AG ${g.y} 年 ${no(g)[0]}`, `${no(g)[1]}, ${g.y}`])}</b>` : ''}</div><div class="sub"><span>${g ? plain([`叙拉古，${full(g)[0]} ${hm(g.h)} 发布`, `Syrakuse, ${full(g)[1]}, ${hm(g.h)}`]) : plain(['法令与通告，以刊登在公报上的为准', 'Un leksal ke ni esta en al folia ni esta leksal'])}</span><span>${plain(['内阁办公厅编印', 'Kabinetofra'])}</span></div>`;
+function gazette() {
+  const k = Q.get('n'), g = G0.find((x) => `${x.y}-${x.no}` === k), c = plain(['联邦公报', 'Folia Leksik']);
+  if (!g) return shell(`<div class="w mn" style="padding-top:10px">${mast()}${G0.map((x) => `<div class="iss"><div><b>${plain(no(x))}</b>${plain(full(x))}</div><ul>${x.items.map((i) => `<li><a href="?n=${x.y}-${x.no}">${bi(i.t)}</a><small>${plain(KIND[i.kind])}，${plain(ORG.get(i.org)?.n || COUNCIL.n)}，${i.doc}</small></li>`).join('')}</ul></div>`).join('')}<p style="margin-top:24px">${bi(['AG 2093 年 11 月 20 日以前的公报仍在整理。', 'Al folias ante 20 de Deunkama, 2093, ni esta en ta mela.'])}</p></div>`, c);
+  return shell(`<div class="w mn" style="padding-top:10px">${mast(g)}${g.items.map((i) => `<article class="doc"><div class="hd"><small>${plain(KIND[i.kind])}</small><h2>${bi(i.t)}</h2><small>${i.doc}</small></div><div class="art">${i.b.map((p, n) => `<b>${i.b.length > 1 ? plain([i.kind === 'decree' ? `第 ${n + 1} 条` : `${n + 1}`, `${n + 1}`]) : ''}</b><span>${bi(p)}</span>`).join('')}</div><div class="sig"><span>${plain(ORG.get(i.org)?.n || COUNCIL.n)}<small>${plain(full(g))}</small></span></div></article>`).join('')}<p style="margin-top:40px"><a href="gazette.html">${plain(['全部公报', 'Al folias'])}</a></p></div>`, `<a href="gazette.html">${c}</a> › ${plain(no(g))}`);
+}
+
+/* ---------- 运行 ---------- */
+const TT = { home: ['阿特利尔联邦政府 - GOV.AT', 'Gover de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'] };
+function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette }[page](); clock(); scrollTo({ top: y, behavior: 'instant' }); }
+function find() { const v = $('#q').value.trim().toLowerCase(), box = $('#res'); if (!v) { box.hidden = true; return; } const seen = new Set(), l = index().filter(([n, h]) => (n[0].toLowerCase().includes(v) || n[1].toLowerCase().includes(v)) && !seen.has(n[0]) && seen.add(n[0])).slice(0, 8); box.hidden = false; box.innerHTML = l.map(([n, h]) => `<a href="${h}">${bi(n)}</a>`).join('') || `<p>${plain(['没有找到', 'Ni kavo viski'])}</p>`; }
+app.addEventListener('click', (e) => { const b = e.target.closest('[data-lang]'); if (b) { mode = b.dataset.lang; store.set('met-lang', mode); render(); } else if ($('#res') && !e.target.closest('.search')) $('#res').hidden = true; });
+app.addEventListener('input', (e) => { if (e.target.id === 'q') find(); });
+app.addEventListener('submit', (e) => { e.preventDefault(); find(); const a = $('#res a'); if (a) a.focus(); });
+render();
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+setInterval(clock, 5000);

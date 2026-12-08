@@ -11,6 +11,8 @@
 ## 目录结构
 
 ```
+├── gov/                       # GOV.AT 公共模块（gov.js、gov.css、机构名录、联邦公报）
+├── weather/ transport/ rail/  # 国家气象厅、联邦交通局、国家铁路（独立子站）
 ├── atelier-gov-introduction/  # 国家介绍页（全屏滚动）
 ├── Bank_of_Atelier/          # 中央银行 (bank-of-atelier.html)
 ├── Centeral_Gov_service/     # 联邦部委（21 个页面，文件名用连字符）

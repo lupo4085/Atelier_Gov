@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['weather/data/script.json', 'weather/engine.js']
+    paths: ['weather/data/script.json', 'weather/engine.js', 'gov/data/manual.json', 'gov/tools/gazette.mjs']
 permissions:
   contents: write
 concurrency: weather
@@ -18,10 +18,11 @@ jobs:
         with:
           node-version: 22
       - run: node weather/tools/generate.mjs ${{ github.event_name != 'schedule' && '--force' || '' }}
+      - run: node gov/tools/gazette.mjs
       - run: |
-          git config user.name "Meteorofa"
+          git config user.name "Meteorofra"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add weather/data
+          git add weather/data gov/data
           git diff --cached --quiet && exit 0
           git commit -m "发布天气预报"
           git pull --rebase

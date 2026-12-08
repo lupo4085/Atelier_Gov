@@ -1,0 +1,111 @@
+[
+ {
+  "y": 2093,
+  "m": 12,
+  "d": 8,
+  "day": 605,
+  "h": 26,
+  "no": 50,
+  "items": [
+   {
+    "key": "fire2093",
+    "kind": "notice",
+    "org": "for",
+    "t": [
+     "圣火经过的公路",
+     "Al veras de fogra ankora"
+    ],
+    "b": [
+     [
+      "圣火正从温尔斯特送往各城，经过 M2 和 M5 至 M9，最迟 12 月 17 日送达。",
+      "Al fogra ankora kesta trava de Wennerster vi al urbas, su M2 ko de M5 vi M9. Olu kiru venra ante 18 de Dedovkama."
+     ],
+     [
+      "在路上遇到圣火队伍，请慢行，保持距离。",
+      "Si ena miri al fogra, trava lev."
+     ]
+    ],
+    "dn": 113,
+    "doc": "FOR 2093/113"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
+  "d": 2,
+  "day": 599,
+  "h": 10,
+  "no": 49,
+  "items": [
+   {
+    "key": "end2093",
+    "kind": "notice",
+    "org": "gover",
+    "t": [
+     "关于年末公文与假期值班",
+     "Al skrimos de kavora ko al kordons de festa"
+    ],
+    "b": [
+     [
+      "各部本年度的公文，请在 12 月 18 日以前办结。",
+      "Al nor ofras devu finala al skrimos de ta kavora ante 18 de Dedovkama."
+     ],
+     [
+      "假期里各部昼夜有人值班。行政院紧急电话 01 2092 0000 不中断。",
+      "En al kara de festa, al nor ofras kiru avra kordons en ankana ko nokra. Al distaparlo urgent de Goverkonsil, 01 2092 0000, kiru perma."
+     ],
+     [
+      "不值班的公务员，请回家过节。工作可以停，家不能停。",
+      "Al servons ke ni esta kordons sevu retrava vi sev dorvas. Al obra povu merka; al mela ni povu merka."
+     ]
+    ],
+    "dn": 110,
+    "doc": "GOV 2093/110"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 11,
+  "d": 20,
+  "day": 591,
+  "h": 10,
+  "no": 48,
+  "items": [
+   {
+    "key": "hol2093",
+    "kind": "decree",
+    "org": "gover",
+    "t": [
+     "关于 AG 2093 年圣安卡洛斯日及新年公共假期的规定",
+     "Festa de Ankaloskana ko de Primkana, 2093"
+    ],
+    "b": [
+     [
+      "圣安卡洛斯日公共假期为 12 月 18 日至 12 月 21 日。",
+      "Ankaloskana esta festa de 18 vi 21 de Dedovkama."
+     ],
+     [
+      "新年公共假期为 1 月 1 日至 1 月 5 日。12 月 22 日至 12 月 26 日为工作日，各单位可自行安排轮休。",
+      "Primkana esta festa de 1 vi 5 de Unkama. De 22 vi 26 de Dedovkama, al ofras kiru obra."
+     ],
+     [
+      "12 月 19 日至 12 月 21 日教堂闭堂期间，联邦各机关保留值班；消防、医疗、铁路等紧急与基本服务不受本令影响。",
+      "De 19 vi 21 de Dedovkama, al talonas silve. Al ofras kiru avra kordons. Al medikors ko al fernikvera kiru servo."
+     ],
+     [
+      "鬼灵节仍为相关联邦省的地区性公共假期，不在本令规定范围之内。",
+      "Al festa de sulmas perma festa de kantras sola."
+     ],
+     [
+      "本令自公布之日起施行。",
+      "Ta leksal servo de ta kana."
+     ]
+    ],
+    "dn": 107,
+    "doc": "GOV 2093/107"
+   }
+  ]
+ }
+]
