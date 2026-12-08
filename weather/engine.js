@@ -92,6 +92,17 @@ function make(cls, k) {
 }
 const CLS = [['ex', 3, 24], ['co', 5, 9], ['he', 6, 8], ['tc', 5, 10]];
 
+// 一段时间里登陆的强风暴，用来命名
+export function storms(a, z) {
+  const o = [];
+  for (const [c, step] of [['ex', 3], ['tc', 5]]) for (let k = Math.floor(a / step) - 4; k <= Math.ceil(z / step); k++) for (const q of make(c, k)) {
+    if (q.lee || (c === 'tc' && q.w)) continue;
+    const age = c === 'ex' ? 40 / q.vx : Math.max(1, (q.lon + 25) / -q.vx), I = age < q.life ? Math.pow(Math.sin(Math.PI * age / q.life), c === 'tc' ? .5 : .7) * q.A : 0, t = q.t0 + age;
+    if (t >= a && t < z && I >= (c === 'ex' ? 36 : 36)) o.push({ k: c, id: q.id, t, end: q.t0 + q.life, I, lat: q.lat + q.vy * age });
+  }
+  return o.sort((p, q) => p.t - q.t);
+}
+
 /* ---------- 写定的寒潮：回暖、冷锋、暴风雪、晴冷、回升 ---------- */
 // [距冷锋过境的天数, 降温比例, 锋前回暖(度), 风(米/秒), 雨雪, 放晴, 压过随机天气的程度]
 const KF = [[-2.6, 0, 0, 0, -9, 0, 0], [-1.2, 0, 4, 1, -9, 0, .3], [-.25, 0, 5, 4, .1, 0, .8], [0, .1, 2, 8, .42, 0, 1], [.4, .4, 0, 10, .55, 0, 1], [1.2, .72, 0, 9, .5, 0, 1], [2, .86, 0, 6, .36, 0, 1], [2.5, .92, 0, 2, .05, .1, 1], [2.9, .95, 0, 0, -9, 1, 1], [3.6, 1, 0, 0, -9, 1, 1], [4.6, 1, 0, 0, -9, 1, 1], [5.8, .9, 0, 0, -9, .8, .9], [8, 0, 0, 0, -9, 0, 0]];
@@ -126,7 +137,7 @@ export function moment(B, t, opt = {}) {
     if (q.k === 'tc') I *= q.w ? Math.exp(-Math.max(0, lon + 147) / 8) : Math.exp(-Math.max(0, -33 - lon) / 20);
     if (I < .6) continue;
     const lo = lon - S[2][0], la = lat - 18 - S[2][1];
-    list.push({ k: q.k, A: I, lon, lat, rad: q.rad, rx: q.rx, ry: q.ry, rot: q.rot + age * 28 * .013, cl: Math.cos(lat * Math.PI / 180), px: lo / S[0][0], py: la / S[1][1] });
+    list.push({ k: q.k, id: q.id, lee: q.lee, A: I, lon, lat, rad: q.rad, rx: q.rx, ry: q.ry, rot: q.rot + age * .07, cl: Math.cos(lat * Math.PI / 180), px: lo / S[0][0], py: la / S[1][1] });
   }
   const f = ph * 12 - .5, m0 = (Math.floor(f) + 12) % 12, sc = [];
   for (const e of opt.script || []) if (e.from) { const a = dateToDay(...e.from), z = dateToDay(...e.to) + 1; if (t > a - 1 && t < z + 1) sc.push({ ...e, I: clamp(Math.min(t - a + 1, z + 1 - t), 0, 1) }); }

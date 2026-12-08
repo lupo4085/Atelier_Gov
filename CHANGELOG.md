@@ -4,6 +4,28 @@
 
 ---
 
+## v0.8.0 — 2026-12-08 | 天气图、实况与出行
+
+### 修改内容
+
+- 新页面：`weather/pressure.html` 气压图、`satellite.html` 卫星云图、`observations.html` 观测、`roads.html` 城际道路、`marine.html` 海区、`mountain.html` 山地与雪崩
+- 新模块：`fields.js` 气压、锋面、海区、山地、风暴命名；`guide.js` 避险指引；`data/roads.json` 路网；`data/warnings-log.json` 往期预警
+- 预警页：并入地震与磁暴，新增避险指引和往期预警
+- 导航改为分组，多一行二级导航
+- `engine.js`：登陆风暴列表；气旋雨带不再随时间大幅旋转，与锋面一致
+- `tools/generate.mjs`：每天记录往期预警
+
+### 架构
+
+- 导航在 `app.js` 的 `shell()` 中按组定义，新页面加入对应的组即可
+
+### 未完成
+
+- 路网、海区和风暴名单为草拟
+- 观测值由同一个引擎推算，没有独立的观测误差
+
+---
+
 ## v0.7.0 — 2026-12-08 | 极光与潮汐
 
 ### 修改内容
