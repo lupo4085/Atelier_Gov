@@ -1,4 +1,4 @@
-import * as E from './engine.js?v=tpquct';
+import * as E from './engine.js?v=tpquzd';
 let B;
 onmessage = ({ data: m }) => {
   if (m.base) { B = E.prepare(m.base); return; }
