@@ -24,7 +24,7 @@ let now = E.volNow(Date.now());
 const FC = fc0.day === now.day ? fc0 : await ask({ kind: 'issue', day: now.day });
 const CN = B.c.map((c) => c[0]), par = new URLSearchParams(location.search);
 const nameIx = (v) => { v = (v || '').trim().toLowerCase(); return B.c.findIndex((c) => c[0] === v || c[1].toLowerCase() === v); };
-const st = { c: [nameIx(par.get('c')), nameIx(store.get('met-city')), CN.indexOf('叙拉古')].find((i) => i >= 0), d: 0, wd: 0, w: -1, lay: 0, md: 0 };
+const st = { c: [nameIx(par.get('c')), nameIx(store.get('met-city')), CN.indexOf('叙拉古')].find((i) => i >= 0), d: 0, wd: 0, w: -1, lay: 0, md: 0, hz: '', rg: 0 };
 const q0 = B.c.map((c) => E.site(B, c[4], c[5], c[8], c[9])), opt = { issue: FC.day, script };
 
 /* ---------- 小工具 ---------- */
@@ -70,11 +70,11 @@ const hm = (h) => { const x = Math.round(h * 60); return pad(Math.floor(x / 60))
 const isNight = (la, n, h) => { const s = sun(la, n); return s === 0 || (s !== 1 && (h < s[0] || h > s[1])); };
 const at = (i, tm) => E.now(E.moment(B, tm, opt), q0[i]);
 const X = (x) => ((x - 150) / 23.6).toFixed(2) + '%', Yp = (y) => ((y + 50) / 13.72).toFixed(2) + '%';
-const cities = (col) => B.c.filter((c) => E.KEYC.includes(c[0])).map((c) => `<div class="cy" style="left:${X(c[4])};top:${Yp(c[5])}${col ? ';color:' + col : ''}">${plain([c[0], c[1]])}</div>`).join('');
+const cities = (col) => B.c.map((c) => `<div class="cy ${E.KEYC.includes(c[0]) ? '' : c[7] || c[2] === c[0] + '省' ? 'l2' : 'l3'}" style="left:${X(c[4])};top:${Yp(c[5])}${col ? ';color:' + col : ''}">${plain([c[0], c[1]])}</div>`).join('');
 
 /* ---------- 外框 ---------- */
 function shell(body) {
-  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['history', 'history.html', 'history']], tw = top(0), n = act(0).length;
+  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['long', 'long-range.html', 'long'], ['history', 'history.html', 'history']], tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
 <header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span><span class="cn">阿特利尔国家气象厅</span></span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
 <nav aria-label="主导航"><div class="wrap">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></nav></header>
@@ -126,6 +126,45 @@ ${waveStrip()}<section><div class="wrap sec col"><h2>${t('regions')}</h2><div cl
 <section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
 }
 
+/* ---------- 地图缩放 ---------- */
+const Z = {}, zbtn = () => `<div class="zb">${[['in', 'zin', 'M12 5v14M5 12h14'], ['out', 'zout', 'M5 12h14'], ['re', 'zre', 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5']].map(([k, n, p]) => `<button data-z="${k}" aria-label="${plain(D[n])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>`;
+const mapbox = (id, inner, cls = '', style = '') => `<div class="mapbox ${cls}" id="${id}" style="${style}"><div class="zl">${inner}</div>${zbtn()}</div>`;
+let dragged = false;
+function zoomable(box) {
+  const s = Z[box.id] ||= { z: 1, x: 0, y: 0 }, layer = $('.zl', box), pts = new Map();
+  let start = null, armed = false;
+  const apply = () => {
+    s.z = Math.min(10, Math.max(1, s.z)); s.x = Math.min(0, Math.max(1 - s.z, s.x)); s.y = Math.min(0, Math.max(1 - s.z, s.y));
+    layer.style.transform = `translate(${s.x * 100}%, ${s.y * 100}%) scale(${s.z})`;
+    box.style.setProperty('--z', s.z); box.style.touchAction = s.z > 1 ? 'none' : 'pan-y'; box.classList.toggle('z2', s.z >= 1.7); box.classList.toggle('z3', s.z >= 3.2); box.classList.toggle('zoomed', s.z > 1);
+  };
+  const at = (e) => { const b = box.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
+  const zoom = (f, p = [.5, .5]) => { const z = Math.min(10, Math.max(1, s.z * f)), k = z / s.z; s.x = p[0] - (p[0] - s.x) * k; s.y = p[1] - (p[1] - s.y) * k; s.z = z; apply(); };
+  box.addEventListener('click', (e) => { const k = e.target.closest('[data-z]')?.dataset.z; if (!k) return; if (k === 're') { s.z = 1; s.x = s.y = 0; apply(); } else zoom(k === 'in' ? 1.7 : 1 / 1.7); });
+  box.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) zoom(2, at(e)); });
+  box.addEventListener('wheel', (e) => { if (!armed && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), at(e)); }, { passive: false });
+  box.addEventListener('pointerleave', () => { if (!pts.size) armed = false; });
+  box.addEventListener('pointerdown', (e) => { if (e.target.closest('.zb')) return; armed = true; dragged = false; pts.set(e.pointerId, at(e)); start = null; });
+  box.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p = at(e), o = pts.get(e.pointerId);
+    if (pts.size === 1) {
+      start ||= o;
+      if (!dragged && s.z > 1 && Math.hypot(p[0] - start[0], p[1] - start[1]) * box.clientWidth > 6) { dragged = true; box.setPointerCapture(e.pointerId); }
+      if (dragged) { s.x += p[0] - o[0]; s.y += p[1] - o[1]; apply(); }
+      if (dragged || s.z === 1) pts.set(e.pointerId, p);
+    } else if (pts.size === 2) {
+      const q = [...pts].find(([id]) => id !== e.pointerId)[1], d0 = Math.hypot(o[0] - q[0], o[1] - q[1]), d1 = Math.hypot(p[0] - q[0], p[1] - q[1]);
+      dragged = true; pts.set(e.pointerId, p);
+      if (d0 > .01) zoom(d1 / d0, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
+    }
+  });
+  for (const n of ['pointerup', 'pointercancel']) box.addEventListener(n, (e) => { pts.delete(e.pointerId); start = null; });
+  box.addEventListener('click', (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+  apply();
+}
+const bindZoom = (root = document) => root.querySelectorAll('.mapbox').forEach(zoomable);
+
 /* ---------- 预警 ---------- */
 const baseMap = (inner) => `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.hw)}"><path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#C6C8C0" stroke-width="1.5"/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.trunk}" fill="none" stroke="#C9B98F" stroke-width="4"/><path d="${MP.land}" fill="none" stroke="#8C9BA6" stroke-width="2"/>${inner}</svg>`;
 const pd = (r) => 'M' + r.map((z) => z.join(',')).join(' ') + 'Z';
@@ -134,14 +173,19 @@ function wBody(w) {
   const num = { cold: [`最低气温 ${m(w.lo)}°C。`, `Termanta ${m(w.lo)}°C.`], heat: [`最高气温 ${m(w.hi)}°C。`, `Termanta ${m(w.hi)}°C.`], wind: [`最大风力 ${w.lv} 级。`, `Verna ${w.lv} gral.`], rain: [`一天约 ${w.mm} 毫米。`, `Lavra ${w.mm} mm.`], snow: [`积雪约 ${w.cm} 厘米。`, `Nivra ${w.cm} cm.`] }[w.h] || ['', ''];
   return `<div><b>${bi(span)}</b><span>${bi([`${w.pr.join('、')}。城市有${ci}${w.nc > w.ci.length ? `等 ${w.nc} 座。` : '。'}`, w.ci.map((i) => B.c[i][1]).join(', ')])}</span><span>${bi([num[0] + FX[w.h][w.im], num[1]])}</span><span class="mu">${bi([`影响${IMP[w.im][0]}，可能性${LIK[w.lk][0]}`, `${D.imp[1]} ${IMP[w.im][1]}, porvanta ${LIK[w.lk][1]}`])}</span><div><b>${t('todo')}</b></div><span>${bi(DO[w.l])}</span></div>`;
 }
+const place = (w) => w.pr.length === 1 ? plain(pname(w.pr[0])) : w.pr.length === 2 ? w.pr.map((p) => plain(pname(p))).join(plain(['、', ', '])) : plain(D[['west', 'high', 'east'][w.r]]);
 function warnings() {
-  const wa = act(st.wd), ls = [...wa].sort((a, b) => b.l - a.l || b.nc - a.nc), sel = wa.find((w) => w.id === st.w) || ls[0], L4 = [1, 2, 3, 4];
+  const day = act(st.wd), hs = E.HAZ.map((h) => ({ h, w: day.filter((w) => w.h === h).sort((a, b) => b.l - a.l || b.nc - a.nc) })).filter((g) => g.w.length).sort((a, b) => b.w[0].l - a.w[0].l || b.w[0].nc - a.w[0].nc);
+  if (st.hz && !hs.some((g) => g.h === st.hz)) st.hz = '';
+  const wa = st.hz ? day.filter((w) => w.h === st.hz) : day, sel = wa.find((w) => w.id === st.w) || hs.find((g) => !st.hz || g.h === st.hz)?.w[0], L4 = [1, 2, 3, 4];
+  const main = new Set(hs.flatMap((g) => g.w.filter((w) => w.l === g.w[0].l).slice(0, st.hz ? 9 : 1)));
   const std = [[HZ.wind, '6 级', '7 级', '8 级', '10 级'], [['暴雪，每天', HZ.snow[1]], '4 厘米', '8 厘米', '15 厘米', '30 厘米'], [['暴雨，每天', HZ.rain[1]], '40 毫米', '70 毫米', '110 毫米', '160 毫米'], [HZ.heat, '27°', '30°', '34°', '38°'],
     ...[['5', '−4°', '−8°', '−14°', '−22°'], ['−5', '−14°', '−18°', '−23°', '−30°'], ['−15', '−24°', '−28°', '−32°', '−38°'], ['−25', '−33°', '−36°', '−40°', '−45°']].map(([a, ...v]) => [[`低温，1 月均温 ${a}°`, `${HZ.cold[1]}, Unkama ${a}°`], ...v])];
   return shell(`<section class="wrap sec col"><h2>${t('hw')}</h2>
 <div class="scroll"><div class="wd7">${FC.f[0].map((_, i) => { const x = top(i), s = st.wd === i ? '#0D2C45' : '#DCE5EC'; return `<button data-a="wd" data-v="${i}" aria-pressed="${st.wd === i}" style="border-color:${x ? WC[x.l][0] : '#DCE5EC'} ${s} ${s}"><b class="sm">${bi(dn(i))}</b><small class="sm">${x ? bi([D.max[0] + COL[x.l][0], `${D.max[1]} ${COL[x.l][1]}`]) : t('noneT')}</small></button>`; }).join('')}</div></div>
-<div class="cols"><div class="mapbox stick">${baseMap([...wa].sort((a, b) => a.l - b.l).map((w) => `<path data-a="w" data-v="${w.id}" d="${pd(w.p)}${w.cut.map(pd).join('')}" fill-rule="evenodd" fill="${WC[w.l][1]}" fill-opacity="${w === sel ? .72 : .5}" stroke="${WC[w.l][2]}" stroke-width="${w === sel ? 7 : 3}" stroke-linejoin="round" style="cursor:pointer"/>`).join(''))}${cities()}${wa.map((w) => `<button class="pin" data-a="w" data-v="${w.id}" aria-label="${plain(wn(w))}" style="left:${X(w.pin[0])};top:${Yp(w.pin[1])};background:${WC[w.l][0]};border-color:${w === sel ? '#0D2C45' : '#fff'}">${hi(w.h, WC[w.l][3])}</button>`).join('')}</div>
-<div class="wl">${ls.map((w) => `<div class="wi" style="border-color:${w === sel ? '#0D2C45' : WC[w.l][0]}"><button class="inl" data-a="w" data-v="${w.id}" aria-expanded="${w === sel}" style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${hi(w.h, WC[w.l][3])}<span>${bi(wn(w))} <small>${w.pr.length === 1 ? plain(pname(w.pr[0])) : plain(D[['west', 'high', 'east'][w.r]])}</small></span></button>${w === sel ? wBody(w) : ''}</div>`).join('') || `<div class="grey" style="padding:16px;font-size:18px">${t('none')}</div>`}</div></div></section>
+<div class="btns inl">${hs.length ? [['', D.all, 0], ...hs.map((g) => [g.h, HZ[g.h], g.w[0].l])].map(([h, n, l]) => `<button class="btn chipb" data-a="hz" data-v="${h}" aria-pressed="${(st.hz || '') === h}">${h ? `<i style="background:${WC[l][0]}">${hi(h, WC[l][3])}</i>` : ''}${plain(n)}</button>`).join('') : ''}</div>
+<div class="cols">${mapbox('mw', `${baseMap(`<g opacity=".66">${[...wa].sort((a, b) => a.l - b.l).map((w) => `<path data-a="w" data-v="${w.id}" d="${pd(w.p)}" fill="${WC[w.l][1]}" stroke="${WC[w.l][2]}" style="stroke-width:calc(3px / var(--z, 1));cursor:pointer" stroke-linejoin="round"/>`).join('')}</g>${sel ? `<path d="${pd(sel.p)}" fill="none" stroke="#0D2C45" style="stroke-width:calc(7px / var(--z, 1));pointer-events:none" stroke-linejoin="round"/>` : ''}`)}${cities()}${wa.map((w) => `<button class="pin ${main.has(w) || w === sel ? '' : 'l2'}" data-a="w" data-v="${w.id}" aria-label="${plain(wn(w))}" style="left:${X(w.pin[0])};top:${Yp(w.pin[1])};background:${WC[w.l][0]};border-color:${w === sel ? '#0D2C45' : '#fff'}">${hi(w.h, WC[w.l][3])}</button>`).join('')}`, 'stick')}
+<div class="wl">${hs.filter((g) => !st.hz || g.h === st.hz).map((g) => { const x = g.w[0], on = sel?.h === g.h; return `<div class="wi" style="border-color:${on ? '#0D2C45' : WC[x.l][0]}"><button class="inl" data-a="w" data-v="${x.id}" aria-expanded="${on}" style="background:${WC[x.l][0]};color:${WC[x.l][3]}">${hi(g.h, WC[x.l][3])}<span>${bi(HZ[g.h])} <small>${plain([`最高${COL[x.l][0]}`, `${D.max[1]} ${COL[x.l][1]}`])}</small></span></button>${on ? `${g.w.length > 1 ? `<div class="wr">${g.w.map((w) => `<button data-a="w" data-v="${w.id}" aria-pressed="${w === sel}"><i style="background:${WC[w.l][0]};color:${WC[w.l][3]}">${plain(COL[w.l])}</i>${place(w)}</button>`).join('')}</div>` : ''}${wBody(sel)}` : ''}</div>`; }).join('') || `<div class="grey" style="padding:16px;font-size:18px">${t('none')}</div>`}</div></div></section>
 <section class="grey"><div class="wrap sec col"><h2>${t('grade')}</h2><div class="cols" style="gap:32px 48px"><div style="flex:1 1 420px;min-width:0"><table class="mtx"><thead><tr><th style="width:74px;text-align:left" class="sm mu">${t('lik')}</th>${L4.map((i) => `<th scope="col" class="sm">${bi(IMP[i])}</th>`).join('')}</tr></thead><tbody>${[3, 2, 1, 0].map((l) => `<tr><th scope="row" class="sm">${bi(LIK[l])}</th>${L4.map((i) => { const v = E.MATRIX[i][l]; return `<td class="c sm" style="background:${v ? WC[v][0] : '#fff'};color:${WC[v][3]};${sel && sel.im === i && sel.lk === l ? 'border-color:#0D2C45' : ''}">${v ? bi(COL[v]) : t('no')}</td>`; }).join('')}</tr>`).join('')}</tbody><tfoot><tr><td></td><td colspan="4" class="mu sm">${t('imp')}</td></tr></tfoot></table>${sel ? `<div class="mu inl">${t('sel')}</div>` : ''}</div>
 <div style="flex:1 1 480px;min-width:0"><table class="tb sm"><thead><tr><th></th><th>${t('act')}</th><th>${t('send')}</th></tr></thead><tbody>${L4.map((l) => `<tr><td style="width:84px"><span class="chip" style="background:${WC[l][0]};color:${WC[l][3]}">${bi(COL[l])}</span></td><td>${bi(DOS[l])}</td><td>${bi(SND[l])}</td></tr>`).join('')}</tbody></table></div></div>
 <h3>${t('std')}</h3><div class="scroll"><table class="tb sm"><thead><tr><th></th>${L4.map((i) => `<th>${bi(IMP[i])}</th>`).join('')}</tr></thead><tbody>${std.map(([n, ...v]) => `<tr><th scope="row">${bi(n)}</th>${v.map((x) => `<td style="white-space:nowrap">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="mu">${t('coldnote')}</p></div></section>`);
@@ -154,7 +198,7 @@ const TH = [.3, .6, 1.2, 2.5, 4.2, 6.5, 9].map((v) => Math.log(v / .22) / 3.5), 
 const rgb = (c) => `rgb(${c})`, ramp = (cols) => `linear-gradient(90deg,${cols.map((c, i) => `${rgb(c)} ${i / 7 * 100}% ${(i + 1) / 7 * 100}%`).join(',')})`;
 function radar() {
   return shell(`<section class="dark"><div class="wrap sec col" style="gap:20px"><div class="row"><div><h2>${t('hr')}</h2><div id="rl" class="inl" style="color:#C9DCEC"></div></div><div><div class="rc" id="rc"></div><div class="rk inl" id="rk"></div></div></div>
-<div class="mapbox full"><svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#1B3B57"/><path d="${MP.land}" fill="#274B6B"/><path d="${MP.border}" fill="none" stroke="#3C6384" stroke-width="1.5"/><path d="${MP.land}" fill="none" stroke="#86A6C2" stroke-width="2"/></svg><canvas id="rv" width="944" height="549" role="img" aria-label="${plain(D.hr)}"></canvas>${cities('#fff')}</div>
+${mapbox('mr', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#1B3B57"/><path d="${MP.land}" fill="#274B6B"/><path d="${MP.border}" fill="none" stroke="#3C6384" stroke-width="1.5"/><path d="${MP.land}" fill="none" stroke="#86A6C2" stroke-width="2"/></svg><canvas id="rv" width="944" height="549" role="img" aria-label="${plain(D.hr)}"></canvas>${cities('#fff')}`, 'full')}
 <div class="bars" id="rb" aria-hidden="true"></div><div class="ctl"><button class="btn inl" id="rp" data-a="play"></button><input id="rs" type="range" min="-6" max="30" value="0" aria-label="${plain(D.time)}"></div>
 <div class="row inl" style="justify-content:flex-start;gap:12px;font-size:15px">${t('rain')}<span style="width:180px;height:14px;background:${ramp(RC)}"></span><span style="width:12px"></span>${t('snow')}<span style="width:120px;height:14px;background:${ramp(SC)}"></span></div></div></section>
 <section class="grey"><div class="wrap sec col" id="wm"></div></section>`);
@@ -166,7 +210,7 @@ function wmap() {
   const avg = MP.p.map((p) => { const ix = B.c.map((c, i) => i).filter((i) => B.c[i][2] === p[0]); return ix.reduce((s, i) => s + val(FC.f[i][st.md]), 0) / (ix.length || 1); });
   const keys = ['叙拉古', '温尔斯特', '米斯特', '图尔梅克', '伊斯克莫'];
   el.innerHTML = `<div class="row"><h2>${t('map')}</h2><div class="btns sm">${['temp', 'rainT', 'windT'].map((k, i) => `<button class="btn" data-a="lay" data-v="${i}" aria-pressed="${L === i}">${t(k)}</button>`).join('')}</div></div>
-<div class="mapbox full" style="background:#D6E4EE"><svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#E3E9EE"/>${MP.p.map((p, i) => `<path d="${p[3]}" fill="${col(avg[i])}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="${MP.land}" fill="none" stroke="#0D2C45" stroke-width="2.5"/></svg>${B.c.map((c, i) => [c, i]).filter(([c, i]) => c[7] || keys.includes(c[0]) || i === st.c).map(([c, i]) => { const v = val(FC.f[i][st.md]); return `<button class="pk ${i === st.c ? 'on' : keys.includes(c[0]) ? '' : 'po'}" data-a="city" data-v="${i}" style="left:${X(c[4])};top:${Yp(c[5])}"><b>${L === 0 ? m(v) + '°' : L === 1 ? v + '%' : v}</b><span>${plain([c[0], c[1]])}</span></button>`; }).join('')}</div>
+${mapbox('mm', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" aria-hidden="true"><path d="${MP.nb}" fill="#E3E9EE"/>${MP.p.map((p, i) => `<path d="${p[3]}" fill="${col(avg[i])}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="${MP.land}" fill="none" stroke="#0D2C45" stroke-width="2.5"/></svg>${B.c.map((c, i) => [c, i]).map(([c, i]) => { const v = val(FC.f[i][st.md]); return `<button class="pk ${i === st.c ? 'on' : keys.includes(c[0]) ? '' : c[7] ? 'po' : c[2] === c[0] + '省' ? 'l2' : 'l3'}" data-a="city" data-v="${i}" style="left:${X(c[4])};top:${Yp(c[5])}"><b>${L === 0 ? m(v) + '°' : L === 1 ? v + '%' : v}</b><span>${plain([c[0], c[1]])}</span></button>`; }).join('')}`, 'full', 'background:#D6E4EE')}
 <div class="row"><label style="flex:1 1 320px;display:flex;gap:16px;align-items:center;font-weight:700;white-space:nowrap"><span class="inl" id="mdl">${bi(dn(st.md))}</span><input type="range" id="md" min="0" max="6" value="${st.md}" style="flex:1;min-width:0;height:44px;accent-color:#0D2C45"></label><div class="leg">${S.map((b, i) => `<div><i style="background:${b[1]}"></i>${L ? b[2] : i === 0 ? `&lt;${m(b[0])}°` : i === S.length - 1 ? `&gt;${m(S[i - 1][0])}°` : `${m(S[i - 1][0])} – ${m(b[0])}°`}</div>`).join('')}</div></div>`;
 }
 const CW = 472, CH = 274;
@@ -213,8 +257,36 @@ function startRadar() {
     worker.postMessage({ kind: 'radar', t: R.t0, script, gen: R.gen, frames: [0, ...FR.filter((k) => k > 0), ...FR.filter((k) => k < 0)] });
     R.iv = setInterval(() => { if (!R.play) return; if (R.k >= 30) { if (R.hold++ > 5 && R.f.has(-6)) { R.k = -6; R.hold = 0; } else return; } else if (R.f.has(R.k + 1)) R.k++; else return; paint(); }, 230);
   }
-  nowcast(); paint(); wmap();
+  nowcast(); paint(); wmap(); bindZoom();
 }
+
+/* ---------- 长期预报 ---------- */
+let LR = null;
+const CF = [['低', 'meno', '#C9D6E1', '#12283B'], ['中', 'egal', '#7DB2D6', '#0D2C45'], ['高', 'mora', '#0D2C45', '#fff']], confOf = (o) => { const a = (Math.max(...o.t) * 1.4 + Math.max(...o.p)) / 2.4; return a >= .72 ? 2 : a >= .54 ? 1 : 0; };
+const cbadge = (k) => `<span class="cf inl" style="background:${CF[k][2]};color:${CF[k][3]}">${bi([`信心${CF[k][0]}`, `${D.conf[1]} ${CF[k][1]}`])}</span>`;
+function longText(o, r, k) {
+  const ti = o.t.indexOf(Math.max(...o.t)), pi = o.p.indexOf(Math.max(...o.p)), word = k === 2 ? '很可能' : k === 1 ? '可能' : '略倾向于', cold = o.snow > o.mm * .5, wz = cold ? '雪' : '雨', wa = cold ? 'Nivra' : 'Lavra', an = Math.abs(Math.round(o.an));
+  const t1 = [`气温${word}${['低于往年', '接近往年', '高于往年'][ti]}${ti !== 1 && an >= 2 ? `约 ${an} 度` : ''}，最冷的地方约 ${m(o.lo)}°C。`, `Termanta ${['meno pra', 'komo', 'mora pra'][ti]} al karimal, ${m(o.lo)}°C.`], p1 = Math.max(...o.p) < .45 ? [`${wz}的多少还说不准。`, `${wa}: vira ni sable.`] : [`${wz}${['比往年少', '与往年差不多', '比往年多'][pi]}${o.snow > 6 ? `，累计约 ${Math.round(o.snow / 5) * 5} 厘米` : ''}。`, `${wa} ${['meno', 'egal', 'mora'][pi]}.`];
+  const g = o.gale > .65 ? ['有 8 级以上大风。', 'Vernatorva.'] : o.gale > .3 ? ['可能有 8 级以上大风。', 'Porva vernatorva.'] : ['', ''];
+  const alt = o.t.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0])[1], al = k < 2 && alt[0] >= .25 ? [`也有 ${Math.round(alt[0] * 100)}% 的可能${['偏冷', '接近往年', '偏暖'][alt[1]]}。`, `Porva ${Math.round(alt[0] * 100)}%: ${['froma', 'egal', 'krasal'][alt[1]]}.`] : ['', ''];
+  return [t1, p1, g, al].reduce((x, y) => [x[0] + y[0], `${x[1]} ${y[1]}`.trim()]);
+}
+function plume() {
+  const F = FC.f[st.c], P = F.map((e, d) => { const s = .5 + .3 * d; return { d, q: [-1.28, -.67, 0, .67, 1.28].map((z) => e[0] + z * s), n: LR.norm[d] }; }).concat(LR.plume), W = 1100, H = 360, l = 52, b = 44;
+  const all = P.flatMap((p) => [...p.q, p.n]), y0 = Math.floor((Math.min(...all) - 1) / 5) * 5, y1 = Math.ceil((Math.max(...all) + 1) / 5) * 5, x = (d) => l + d / 25 * (W - l - 12), y = (v) => 12 + (y1 - v) / (y1 - y0) * (H - b - 12), st5 = y1 - y0 > 40 ? 10 : 5;
+  const area = (a, z) => 'M' + P.map((p) => `${x(p.d).toFixed(1)},${y(p.q[a]).toFixed(1)}`).join(' ') + ' ' + [...P].reverse().map((p) => `${x(p.d).toFixed(1)},${y(p.q[z]).toFixed(1)}`).join(' ') + 'Z', line = (f) => 'M' + P.map((p) => `${x(p.d).toFixed(1)},${y(f(p)).toFixed(1)}`).join(' ');
+  const gr = []; for (let v = y0; v <= y1; v += st5) gr.push(v);
+  return `<div class="scroll" tabindex="0"><svg class="pl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${plain(D.plume)}">${gr.map((v) => `<path d="M${l} ${y(v)}H${W - 12}" stroke="${v === 0 ? '#8FA6B8' : '#DCE5EC'}" stroke-width="1"/><text x="${l - 10}" y="${y(v) + 5}" text-anchor="end">${m(v)}°</text>`).join('')}<path d="M${x(6.5)} 12V${H - b}" stroke="#8FA6B8" stroke-dasharray="4 4"/><path d="${area(0, 4)}" fill="#CFE1F0"/><path d="${area(1, 3)}" fill="#8DBBDD"/><path d="${line((p) => p.n)}" fill="none" stroke="#B4560B" stroke-width="2" stroke-dasharray="7 5"/><path d="${line((p) => p.q[2])}" fill="none" stroke="#0D2C45" stroke-width="3" stroke-linejoin="round"/>${P.filter((p) => p.d % 4 === 0).map((p) => { const a = E.dayToDate(now.day + p.d); return `<text x="${x(p.d)}" y="${H - 14}" text-anchor="${p.d ? 'middle' : 'start'}">${a.m}/${a.d}</text>`; }).join('')}${P.map((p) => { const a = dshort(p.d)[0]; return `<rect x="${x(p.d) - 20}" y="0" width="40" height="${H - b}" fill="transparent"><title>${a}：最可能 ${m(Math.round(p.q[2]))}°，${m(Math.round(p.q[0]))}° 至 ${m(Math.round(p.q[4]))}°，往年 ${m(Math.round(p.n))}°</title></rect>`; }).join('')}</svg></div>
+<div class="lk inl"><span><i style="height:3px;background:#0D2C45"></i>${t('mid')}</span><span><i style="background:#8DBBDD"></i>${t('r50')}</span><span><i style="background:#CFE1F0"></i>${t('r80')}</span><span><i style="height:0;border-top:2px dashed #B4560B"></i>${t('avgT')}</span></div>`;
+}
+function long() {
+  if (!LR) return shell(`<section class="wrap sec col"><h2>${t('long')}</h2><p>${t('load')}</p></section>`);
+  const bar = (v, n, cols) => `<div class="tri">${v.map((z, i) => z > 0 ? `<i style="flex:${z};background:${cols[i]}" title="${plain(n[i])} ${Math.round(z * 100)}%"></i>` : '').join('')}</div><div class="trl inl">${v.map((z, i) => `<span><i style="background:${cols[i]}"></i>${plain(n[i])} ${Math.round(z * 100)}%</span>`).join('')}</div>`;
+  return shell(`<section class="wrap sec col"><div class="row"><h2>${t('long')}</h2><div class="btns inl">${['west', 'high', 'east'].map((k, i) => `<button class="btn" data-a="rg" data-v="${i}" aria-pressed="${st.rg === i}">${plain(D[k])}</button>`).join('')}</div></div>
+${E.LONG.map(([a, z], i) => { const o = LR.reg[st.rg][i], k = confOf(o); return `<article class="lr"><div><h3>${bi([`${dshort(a)[0]}至 ${dshort(z)[0]}`, `${dshort(a)[1]} vi ${dshort(z)[1]}`])}</h3>${cbadge(k)}<p>${bi(longText(o, st.rg, k))}</p></div><div><b class="inl">${t('temp')}</b>${bar(o.t, [D.cold3, D.near3, D.warm3], ['#3F7FC0', '#D5DDE4', '#E58A45'])}<b class="inl">${t('rs')}</b>${bar(o.p, [D.dry3, D.near3, D.wet3], ['#D9B36A', '#D5DDE4', '#2E8C8A'])}</div></article>`; }).join('')}<p class="mu">${t('lnote')}</p></section>
+<section class="grey"><div class="wrap sec col"><h2>${bi([B.c[st.c][0] + D.plume[0], `${D.plume[1]}, ${B.c[st.c][1]}`])}</h2>${plume()}</div></section>`);
+}
+async function loadLong() { LR = null; render(); const c = st.c, r = await ask({ kind: 'long', day: FC.day, city: c }); if (c === st.c) { LR = r; render(); } }
 
 /* ---------- 历史天气 ---------- */
 const H = { y: 0, mo: 0, d: 0, rows: null, kept: false };
@@ -241,9 +313,9 @@ async function loadDay(y, mo, d) {
 function render() {
   const y = scrollY;
   setMode();
-  app.innerHTML = { home, warnings, radar, history }[page]();
+  app.innerHTML = { home, warnings, radar, history, long }[page]();
   clock();
-  if (page === 'radar') startRadar();
+  if (page === 'radar') startRadar(); else bindZoom();
   scrollTo({ top: y, behavior: 'instant' });
 }
 function pick(i) {
@@ -251,6 +323,7 @@ function pick(i) {
   st.c = i;
   store.set('met-city', CN[i]);
   if (page === 'warnings') { location.href = 'index.html?c=' + encodeURIComponent(CN[i]); return; }
+  if (page === 'long') { loadLong(); return; }
   if (page === 'home') window.history.replaceState(null, '', '?c=' + encodeURIComponent(CN[i]));
   render();
 }
@@ -261,9 +334,11 @@ app.addEventListener('click', (e) => {
   if (a === 'lang') { mode = v; store.set('met-lang', v); render(); }
   if (a === 'd') { st.d = +v; render(); }
   if (a === 'wd') { st.wd = +v; st.w = -1; render(); }
-  if (a === 'w') { st.w = +v; render(); }
+  if (a === 'w') { st.w = +v; if (st.hz && FC.w[st.w].h !== st.hz) st.hz = ''; render(); }
+  if (a === 'hz') { st.hz = v; st.w = -1; render(); }
+  if (a === 'rg') { st.rg = +v; render(); }
   if (a === 'play') { R.play = !R.play; if (R.play && R.k >= 30) R.k = -6; R.hold = 0; paint(); }
-  if (a === 'lay') { st.lay = +v; wmap(); }
+  if (a === 'lay') { st.lay = +v; wmap(); bindZoom($('#wm')); }
   if (a === 'city') pick(+v);
 });
 app.addEventListener('input', (e) => {
@@ -271,9 +346,9 @@ app.addEventListener('input', (e) => {
   if (x.id === 'rs') { R.k = +x.value; R.play = false; paint(); }
   if (x.id === 'find') { const i = nameIx(x.value); if (i >= 0) pick(i); }
 });
-app.addEventListener('change', (e) => { if (e.target.id === 'md') { st.md = +e.target.value; wmap(); } });
+app.addEventListener('change', (e) => { if (e.target.id === 'md') { st.md = +e.target.value; wmap(); bindZoom($('#wm')); $('#md').focus(); } });
 app.addEventListener('submit', (e) => { e.preventDefault(); if (e.target.id === 'hf') loadDay(+$('#hy').value, +$('#hm').value, +$('#hd').value); });
 const hw = /^#w(\d+)$/.exec(location.hash);
 if (hw && FC.w[+hw[1]]) { st.w = +hw[1]; st.wd = FC.w[st.w].d; }
-if (page === 'history') { const p = (par.get('d') || '').split('-').map(Number), l = E.dayToDate(now.day - 1); await loadDay(...(p.length === 3 && p.every(Boolean) ? p : [l.y, l.m, l.d])); } else render();
+if (page === 'history') { const p = (par.get('d') || '').split('-').map(Number), l = E.dayToDate(now.day - 1); await loadDay(...(p.length === 3 && p.every(Boolean) ? p : [l.y, l.m, l.d])); } else if (page === 'long') { st.rg = B.c[st.c][3]; loadLong(); } else render();
 setInterval(clock, 5000);

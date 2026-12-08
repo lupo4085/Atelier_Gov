@@ -313,4 +313,27 @@ export function issue(B, day, script = [], days = 7) {
   warns.forEach((w) => delete w.ar);
   return { v: 1, day, date: dayToDate(day), f, w: warns };
 }
+/* ---------- 长期预报：20 次模拟，越远越接近往年的各种可能 ---------- */
+export const LONG = [[7, 12], [13, 25], [26, 38]];
+const skill = (d) => d < 7 ? .95 : .06 + .8 * Math.exp(-(d - 7) / 8);
+export function longRange(B, day, script, city) {
+  prepare(B);
+  const N = 20, memo = new Map(), M = (d, h, k) => { const key = `${d},${h},${k}`; if (!memo.has(key)) memo.set(key, moment(B, d + h / 28 + k * 312, k ? {} : { script })); return memo.get(key); };
+  const pick = [0, 1, 2].map((r) => { const l = B.c.map((c, i) => i).filter((i) => B.c[i][3] === r), k = l.filter((i) => B.c[i][7]), rest = l.filter((i) => !B.c[i][7]), n = Math.max(1, Math.floor(rest.length / 5)); return k.slice(0, 3).concat(rest.filter((_, j) => j % n === 0).slice(0, 5)); });
+  const mk = (i) => site(B, B.c[i][4], B.c[i][5], B.c[i][8], B.c[i][9]), one = (q, d, k) => daySummary(B, q, day + d, { M: (dd, h) => M(dd, h, k) }, 7);
+  const ens = (q, d) => { // 返回 20 个成员
+    const tr = one(q, d, 0), cl = []; for (let k = 1; k <= N; k++) cl.push(one(q, d, k));
+    const nh = cl.reduce((s, o) => s + o.hi, 0) / N, nl = cl.reduce((s, o) => s + o.lo, 0) / N, a = skill(d), b = Math.sqrt(1 - a * a), blk = Math.floor(d / 4);
+    return { nh, nl, cl, m: cl.map((o, k) => { const r = rng(day * 131 + k * 7919 + blk * 37), hit = r() < a, j = r.g() * 1.2 * (1 - a), w = hit ? tr : o; return { hi: nh + a * (tr.hi - nh) + b * (o.hi - nh) + j, lo: nl + a * (tr.lo - nl) + b * (o.lo - nl) + j, mm: w.mm, cm: w.cm, lv: w.lv }; }) };
+  };
+  const sum = (a) => a.reduce((s, v) => s + v, 0), reg = pick.map((ix) => { const qs = ix.map(mk); return LONG.map(([d0, d1], pi) => { const cal = [.82, .52, .25][pi], mix = (v) => { const o = v.map((z) => Math.round((z * cal + (1 - cal) / 3) * 20) / 20), i = o.indexOf(Math.max(...o)); o[i] = Math.round((o[i] + 1 - o.reduce((a, b) => a + b)) * 100) / 100; return o; };
+    const T = Array(N).fill(0), P = Array(N).fill(0), C = Array(N).fill(0), CP = Array(N).fill(0), days = d1 - d0 + 1, lo = Array(N).fill(99), lv = Array(N).fill(0), cm = Array(N).fill(0);
+    for (const q of qs) for (let d = d0; d <= d1; d++) { const e = ens(q, d); for (let k = 0; k < N; k++) { const o = e.m[k], c = e.cl[k]; T[k] += (o.hi + o.lo - e.nh - e.nl) / 2; C[k] += (c.hi + c.lo - e.nh - e.nl) / 2; P[k] += o.mm; CP[k] += c.mm; lo[k] = Math.min(lo[k], o.lo); lv[k] = Math.max(lv[k], o.lv); cm[k] += o.cm; } }
+    const n = qs.length * days, sd = Math.max(.6, Math.sqrt(sum(C.map((v) => v * v)) / N) / n), tv = T.map((v) => v / n), pn = sum(CP) / N || 1, pv = P.map((v) => v / pn), fr = (f) => tv.filter(f).length / N, fp = (f) => pv.filter(f).length / N, md = (x) => [...x].sort((a, b) => a - b)[N >> 1];
+    return { t: mix([fr((v) => v < -.43 * sd), fr((v) => Math.abs(v) <= .43 * sd), fr((v) => v > .43 * sd)]), an: md(tv), p: mix([fp((v) => v < .8), fp((v) => v >= .8 && v <= 1.2), fp((v) => v > 1.2)]), lo: Math.round(md(lo)), gale: lv.filter((v) => v >= 8).length / N, snow: md(cm) / qs.length, mm: sum(P) / N / qs.length };
+  }); });
+  const q = mk(city), plume = []; for (let d = 7; d < 26; d++) { const e = ens(q, d), s = e.m.map((o) => o.hi).sort((a, b) => a - b), l = e.m.map((o) => o.lo).sort((a, b) => a - b); plume.push({ d, q: [s[1], s[5], (s[9] + s[10]) / 2, s[14], s[18]], lo: (l[9] + l[10]) / 2, n: e.nh }); }
+  const norm = []; for (let d = 0; d < 7; d++) { let h = 0; for (let k = 1; k <= N; k++) h += one(q, d, k).hi; norm.push(h / N); }
+  return { reg, plume, norm };
+}
 export function archive(B, day, script) { prepare(B); const cache = new Map(), O = { M: (d, h) => { if (!cache.has(h)) cache.set(h, moment(B, d + h / 28, { script })); return cache.get(h); } }; return B.c.map((c) => { const o = daySummary(B, site(B, c[4], c[5], c[8], c[9]), day, O); return [o.hi, o.lo, o.ic, Math.round(o.mm), Math.round(o.cm), o.dir, o.lv]; }); }
