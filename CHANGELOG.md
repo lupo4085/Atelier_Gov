@@ -4,6 +4,19 @@
 
 ---
 
+## v0.9.2 — 2026-12-08 | 补全阿特利尔语
+
+### 修改内容
+
+- `transport/app.js`、`transport/live.js`、`transport/zoom.js`：补全阿特利尔语，机构名、时钟、页面标题、除雪车名字与遇险指引都随语言切换；交通词汇改用参考手册里的词
+- `weather/app.js`、`weather/i18n.js`、`weather/guide.js`：补全气象厅残余的中文，包括机构名、页面标题、单位与预警指引
+
+### 未完成
+
+- 参考手册没有的词为暂拟：klosmo 栏杆、reforgal 施工、trumbal 事故、tardal 延误、miramek 公路屏
+
+---
+
 ## v0.9.1 — 2026-12-08 | 交通局标志与公路屏
 
 ### 修改内容

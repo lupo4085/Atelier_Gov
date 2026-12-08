@@ -1,6 +1,6 @@
 // 地图缩放，与气象厅相同
 const $ = (q, r = document) => r.querySelector(q), D = { zin: '放大', zout: '缩小', zre: '复原' };
-export const Z = {}, zbtn = () => `<div class="zb">${[['in', 'zin', 'M12 5v14M5 12h14'], ['out', 'zout', 'M5 12h14'], ['re', 'zre', 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5']].map(([k, n, p]) => `<button data-z="${k}" aria-label="${D[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>`;
+export const Z = {}, zbtn = () => `<div class="zb">${[['in', 'zin', 'M12 5v14M5 12h14'], ['out', 'zout', 'M5 12h14'], ['re', 'zre', 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5']].map(([k, n, p]) => `<button data-z="${k}" aria-label="${document.body.classList.contains('only-at') ? { zin: 'Mora', zout: 'Meno', zre: 'Re-' }[n] : D[n]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`).join('')}</div>`;
 export const mapbox = (id, inner, cls = '', style = '') => `<div class="mapbox ${cls}" id="${id}" style="${style}"><div class="zl">${inner}</div>${zbtn()}</div>`;
 let dragged = false;
 export function zoomable(box) {

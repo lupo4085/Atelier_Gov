@@ -1,13 +1,13 @@
 // 预警来了怎么做：[之前, 期间, 之后]
 export const GUIDE = {
-  cold: [['检查供暖和水管，备好三天的食物、水、电池和收音机，问问独居的邻居缺什么。', '耳尖、鼻头和脚垫最先冻伤。发白发硬就回到室内，用体温慢慢暖，不要搓。毛湿了马上擦干。停电时全家睡在一间屋里，靠在一起。', '先开一点水，确认水管没有冻裂。屋顶的冰锥会突然掉下来，绕开走。'], 'Perma en mela ko korda al ronda.'],
-  heat: [['把外出改到清晨，备足饮水，给老人和毛厚的人找一间凉快的屋子。', '张口喘气停不下来、站不稳，就是中暑。移到阴凉处，打湿脚垫、腹部和耳朵。柏油路会烫伤脚垫。', '继续多喝水。荒野里还很干，不要用明火。'], 'Glosa akva. Nova trava en ankana.'],
-  wind: [['收好阳台和院子里的东西，船只回港，把车停在远离大树的地方。', '离开海边、桥梁和树下。风声会盖住广播，一家人约好用灯光联络。', '不要碰垂下的电线。让人检查过屋顶再进屋。'], 'Perma en mela, longe de al maro.'],
-  rain: [['把贵重的东西搬到楼上，记住去高处的路。', '不要涉水，没过脚踝的急流就能把人带走。雨水会冲掉气味，走散了很难找回来。', '积水里可能有断电线和污水。把毛洗净擦干，避免感染。'], 'Trava vi altara.'],
-  snow: [['备好食物和燃料，车里放毯子、铲子和灯。能不出城就不出城。', '雪大的时候鼻子和眼睛都靠不住，不要离开房子。困在车里就留在车里，省着用电，轮流睡。', '铲雪要慢。走在路中间，屋檐下会有整片的雪滑下来。'], 'Perma en mela. Nova trava en pelga.'],
-  thunder: [['听到雷声就收拾东西往回走。', '进屋，关窗，离开水边、山脊和孤树。毛竖起来说明雷就要落下，立刻蹲低。', '最后一声雷过去半小时再出门。'], 'Perma en mela.'],
-  dust: [['关好门窗，准备护目镜和面罩，润湿鼻巾。', '留在室内。在路上就靠边停车，关灯，踩住刹车，以免后车跟上来。', '用清水冲洗眼睛和鼻子，把毛里的沙抖净再进屋。'], 'Perma en mela, klosa al porta.'],
-  fog: [['出发前多留时间，检查雾灯。', '开近光，慢行，环岛前先停再看。海上每两分钟鸣笛一次。', '雾散得不均匀，山口和河谷最慢。'], 'Trava lev.'],
-  quake: [['认好屋里最结实的角落，床下放一双鞋和一盏灯。', '蹲下，躲到桌子下，抓牢。不要跑向门口，不要坐电梯。在西部，从警报到摇晃往往只有几秒。', '会有余震。在海边感到长时间的摇晃，不用等警报，立刻往高处走。'], 'Perma infra al mesa. En maro, trava vi altara.'],
-  mag: [['充好电，备好灯和收音机。出城的人带上纸地图。', '导航和短波可能失灵。停电时留在原地，听中波广播。', '核对时钟和导航，确认电器没有损坏。'], 'Audi al radio.'],
+  cold: [['检查供暖和水管，备好三天的食物、水、电池和收音机，问问独居的邻居缺什么。', '耳尖、鼻头和脚垫最先冻伤。发白发硬就回到室内，用体温慢慢暖，不要搓。毛湿了马上擦干。停电时全家睡在一间屋里，靠在一起。', '先开一点水，确认水管没有冻裂。屋顶的冰锥会突然掉下来，绕开走。'], ['Miri al krasal ko al akva. Prena zuko, akva ko radio por trel kanas, ko kvera tev ronda.', 'Audena, flereda ko grifa froma primik. Si olu devra blava, trava en mela ko fara krasal lev. Si al elektral merka, norma en un kamra.', 'Fara akva trava lev ko miri al mela. Grima povu falda de al tekra.']],
+  heat: [['把外出改到清晨，备足饮水，给老人和毛厚的人找一间凉快的屋子。', '张口喘气停不下来、站不稳，就是中暑。移到阴凉处，打湿脚垫、腹部和耳朵。柏油路会烫伤脚垫。', '继续多喝水。荒野里还很干，不要用明火。'], ['Trava en darva. Prena akva, ko viska un kamra froma por al velders.', 'Si ena ni povu spira klara, merka. Akva su grifa ko audena.', 'Sova akva. Nova fara fogra en pelga.']],
+  wind: [['收好阳台和院子里的东西，船只回港，把车停在远离大树的地方。', '离开海边、桥梁和树下。风声会盖住广播，一家人约好用灯光联络。', '不要碰垂下的电线。让人检查过屋顶再进屋。'], ['Prena al soma en mela. Fara al navas venra vi portra.', 'Nova stara en maro, su ponta o infra silka. Klama en lumva.', 'Nova palmi al elektro. Miri al tekra ante ena trava en mela.']],
+  rain: [['把贵重的东西搬到楼上，记住去高处的路。', '不要涉水，没过脚踝的急流就能把人带走。雨水会冲掉气味，走散了很难找回来。', '积水里可能有断电线和污水。把毛洗净擦干，避免感染。'], ['Prena tev tormas vi altara. Sable al vera vi gorka.', 'Nova trava en akva. Lavra kovra al fleral, ko ena povu perda tev komras.', 'Nova palmi al akva. Lustra tev pelva.']],
+  snow: [['备好食物和燃料，车里放毯子、铲子和灯。能不出城就不出城。', '雪大的时候鼻子和眼睛都靠不住，不要离开房子。困在车里就留在车里，省着用电，轮流睡。', '铲雪要慢。走在路中间，屋檐下会有整片的雪滑下来。'], ['Prena zuko ko sulfa. En motral, prena teksla ko lumva. Nova trava de al urba.', 'Nova trava de al mela. Si ena esta en motral, perma en al motral ko norma un posta un.', 'Trava lev en al korda de vera. Nivra povu falda de al tekra.']],
+  thunder: [['听到雷声就收拾东西往回走。', '进屋，关窗，离开水边、山脊和孤树。毛竖起来说明雷就要落下，立刻蹲低。', '最后一声雷过去半小时再出门。'], ['Ven ena audi torva, trava vi mela.', 'Perma en mela, klosa al fenra. Nova stara su gorka o infra un silka sola. Si tev pelva stara, sida.', 'Perma un kara lev posta al torva.']],
+  dust: [['关好门窗，准备护目镜和面罩，润湿鼻巾。', '留在室内。在路上就靠边停车，关灯，踩住刹车，以免后车跟上来。', '用清水冲洗眼睛和鼻子，把毛里的沙抖净再进屋。'], ['Klosa al porta ko al fenra. Prena teksla por flereda.', 'Perma en mela. Si ena esta su vera, merka de al vera.', 'Lustra mireda, flereda ko pelva ante ena trava en mela.']],
+  fog: [['出发前多留时间，检查雾灯。', '开近光，慢行，环岛前先停再看。海上每两分钟鸣笛一次。', '雾散得不均匀，山口和河谷最慢。'], ['Trava ante. Miri al lumvas de motral.', 'Trava lev, ko merka ante serklavera. En maro, klama en kornal.', 'Nebra perma longra en pasra ko en valora.']],
+  quake: [['认好屋里最结实的角落，床下放一双鞋和一盏灯。', '蹲下，躲到桌子下，抓牢。不要跑向门口，不要坐电梯。在西部，从警报到摇晃往往只有几秒。', '会有余震。在海边感到长时间的摇晃，不用等警报，立刻往高处走。'], ['Viska al mela supra forte en tev mela. Prena un lumva en dormra.', 'Sida infra al tavla. Nova roka vi al porta.', 'Mora kiru venra. En maro, trava vi altara.']],
+  mag: [['充好电，备好灯和收音机。出城的人带上纸地图。', '导航和短波可能失灵。停电时留在原地，听中波广播。', '核对时钟和导航，确认电器没有损坏。'], ['Prena elektro, lumva ko radio. Prena un karta.', 'Al karta de motral povu merka. Perma en ta mela ko audi al radio.', 'Miri al kara, al karta ko tev meks.']],
 };

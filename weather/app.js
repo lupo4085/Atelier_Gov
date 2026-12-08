@@ -1,9 +1,9 @@
-import * as E from './engine.js?v=tpqv8f';
-import * as SK from './sky.js?v=tpqv8f';
-import * as FL from './fields.js?v=tpqv8f';
-import { GUIDE } from './guide.js?v=tpqv8f';
-import * as K from './quake.js?v=tpqv8f';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqv8f';
+import * as E from './engine.js?v=tpqvor';
+import * as SK from './sky.js?v=tpqvor';
+import * as FL from './fields.js?v=tpqvor';
+import { GUIDE } from './guide.js?v=tpqvor';
+import * as K from './quake.js?v=tpqvor';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqvor';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,9 +16,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpqv8f'), J('data/map.json?v=tpqv8f'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqv8f'), page === 'roads' ? J('data/roads.json?v=tpqv8f') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
+const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpqvor'), J('data/map.json?v=tpqvor'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqvor'), page === 'roads' ? J('data/roads.json?v=tpqvor') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpqv8f', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqvor', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -77,12 +77,15 @@ const at = (i, tm) => E.now(E.moment(B, tm, opt), q0[i]);
 const X = (x) => ((x - 150) / 23.6).toFixed(2) + '%', Yp = (y) => ((y + 50) / 13.72).toFixed(2) + '%';
 const cities = (col) => B.c.map((c) => `<div class="cy ${E.KEYC.includes(c[0]) ? '' : c[7] || c[2] === c[0] + '省' ? 'l2' : 'l3'}" style="left:${X(c[4])};top:${Yp(c[5])}${col ? ';color:' + col : ''}">${plain([c[0], c[1]])}</div>`).join('');
 
+const TITLE0 = document.title;
+const wy = (x) => ({ 积雪: 'nivra', 横风: 'vernatorva', 沙尘: 'dunatorva', 大雾: 'nebra', 严寒: 'froma', 暴雨: 'lavra', 结冰: 'grima', 吹雪: 'nivratorva', 清雪: 'nivra' })[x] || '';
 /* ---------- 外框 ---------- */
 function shell(body) {
   const nav = [['forecast', [['home', 'index.html', 'forecast']]], ['warnings', [['warnings', 'warnings.html', 'warnings']]], ['gmap', [['radar', 'radar.html', 'radar'], ['satellite', 'satellite.html', 'satN'], ['chart', 'pressure.html', 'chartN']]], ['gobs', [['observations', 'observations.html', 'obsN'], ['history', 'history.html', 'history']]], ['gtrip', [['roads', 'roads.html', 'roadN'], ['marine', 'marine.html', 'seaN'], ['mountain', 'mountain.html', 'hillN']]], ['gearth', [['quakes', 'earthquakes.html', 'quakeN'], ['aurora', 'aurora.html', 'auN'], ['tides', 'tides.html', 'tiN']]], ['long', [['long', 'long-range.html', 'long']]]], grp = nav.find((g) => g[1].some((z) => z[0] === page)), tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
-  return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
-<header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span><span class="cn">阿特利尔国家气象厅</span></span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
-<nav aria-label="主导航"><div class="wrap">${nav.map((g) => `<a href="${g[1][0][1]}"${g === grp ? ' aria-current="true"' : ''}>${t(g[0])}</a>`).join('')}</div></nav>${grp && grp[1].length > 1 ? `<div class="sub"><div class="wrap">${grp[1].map(([k, h, x]) => `<a class="inl" href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></div>` : ''}</header>
+  if (page !== 'home') document.title = mode === 'at' ? `${D[grp[1].find((z) => z[0] === page)[2]][1]} - Meteorofa de Ataliar` : TITLE0;
+  return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="${plain(['语言', 'Parlal'])}">${[['zh', '中文'], ['both', plain(['对照', 'Dov'])], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
+<header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span>${mode === 'at' ? '' : '<span class="cn">阿特利尔国家气象厅</span>'}</span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
+<nav aria-label="${plain(['主导航', 'Al veras'])}"><div class="wrap">${nav.map((g) => `<a href="${g[1][0][1]}"${g === grp ? ' aria-current="true"' : ''}>${t(g[0])}</a>`).join('')}</div></nav>${grp && grp[1].length > 1 ? `<div class="sub"><div class="wrap">${grp[1].map(([k, h, x]) => `<a class="inl" href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></div>` : ''}</header>
 <main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${quakeBan()}${stormBan()}${body}</main>
 <footer><div class="wrap"><div class="x"><img src="logo.svg" alt=""><div><b style="color:#fff;font-size:18px">${t('org')}</b><div style="font-size:14px;font-style:italic">Whir nol kron. Whir hald na kron.</div></div></div><div class="sm"><div>${t('law')}</div><div>${t('fic')}</div></div></div></footer>`;
 }
@@ -117,7 +120,7 @@ function waveStrip() {
 }
 function home() {
   const c = B.c[st.c], F = FC.f[st.c], o = at(st.c, now.t), s = sun(c[6], 0), ws = cityW(st.c, 0), pm = Math.max(...c[9], 10);
-  document.title = `${c[0]}天气 - 阿特利尔国家气象厅`;
+  document.title = plain([`${c[0]}天气 - 阿特利尔国家气象厅`, `Seiral de ${c[1]} - Meteorofa de Ataliar`]);
   const hrs = [];
   for (let h = 0; h < 28; h += 2) { const z = at(st.c, now.day + st.d + h / 28); hrs.push({ h, z, b: tc(z.T), p: E.popOf(z, st.d + h / 28) }); }
   const tr = (k, f) => `<tr><th scope="row">${t(k)}</th>${hrs.map((x) => `<td>${f(x)}</td>`).join('')}</tr>`;
@@ -182,7 +185,7 @@ function warnings() {
   if (st.hz && !hs.some((g) => g.h === st.hz)) st.hz = '';
   const wa = st.hz ? day.filter((w) => w.h === st.hz) : day, sel = wa.find((w) => w.id === st.w) || hs.find((g) => !st.hz || g.h === st.hz)?.w[0], L4 = [1, 2, 3, 4];
   const main = new Set(hs.flatMap((g) => g.w.filter((w) => w.l === g.w[0].l).slice(0, st.hz ? 9 : 1)));
-  const std = [[HZ.wind, '6 级', '7 级', '8 级', '10 级'], [['暴雪，每天', HZ.snow[1]], '4 厘米', '8 厘米', '15 厘米', '30 厘米'], [['暴雨，每天', HZ.rain[1]], '40 毫米', '70 毫米', '110 毫米', '160 毫米'], [HZ.heat, '27°', '30°', '34°', '38°'],
+  const std = [[HZ.wind, plain(['6 级', '6 gral']), plain(['7 级', '7 gral']), plain(['8 级', '8 gral']), plain(['10 级', '10 gral'])], [['暴雪，每天', HZ.snow[1]], plain(['4 厘米', '4 cm']), plain(['8 厘米', '8 cm']), plain(['15 厘米', '15 cm']), plain(['30 厘米', '30 cm'])], [['暴雨，每天', HZ.rain[1]], plain(['40 毫米', '40 mm']), plain(['70 毫米', '70 mm']), plain(['110 毫米', '110 mm']), plain(['160 毫米', '160 mm'])], [HZ.heat, '27°', '30°', '34°', '38°'],
     ...[['5', '−4°', '−8°', '−14°', '−22°'], ['−5', '−14°', '−18°', '−23°', '−30°'], ['−15', '−24°', '−28°', '−32°', '−38°'], ['−25', '−33°', '−36°', '−40°', '−45°']].map(([a, ...v]) => [[`低温，1 月均温 ${a}°`, `${HZ.cold[1]}, Unkama ${a}°`], ...v])];
   return shell(`<section class="wrap sec col"><h2>${t('hw')}</h2>
 <div class="scroll"><div class="wd7">${FC.f[0].map((_, i) => { const x = top(i), s = st.wd === i ? '#0D2C45' : '#DCE5EC'; return `<button data-a="wd" data-v="${i}" aria-pressed="${st.wd === i}" style="border-color:${x ? WC[x.l][0] : '#DCE5EC'} ${s} ${s}"><b class="sm">${bi(dn(i))}</b><small class="sm">${x ? bi([D.max[0] + COL[x.l][0], `${D.max[1]} ${COL[x.l][1]}`]) : t('noneT')}</small></button>`; }).join('')}</div></div>
@@ -701,7 +704,7 @@ const NOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12
 const onRoad = (k, u) => { const e = ROADS[k], f = (a, m2, b) => (1 - u) ** 2 * a + 2 * u * (1 - u) * m2 + u * u * b; return [f(B.c[e[0]][4], e[2], B.c[e[1]][4]), f(B.c[e[0]][5], e[3], B.c[e[1]][5])]; };
 function shutPins(lv) { // 封路：中间一块牌，放大后两头各一块
   const seen = [];
-  return ROADS.map((e, k) => { if (lv[k].l < 3) return ''; const c = onRoad(k, .5), near = seen.some((d) => Math.hypot(d[0] - c[0], d[1] - c[1]) < 85); if (!near) seen.push(c); return [...(near ? [] : [[.5, 'shm']]), [.1, 'she'], [.9, 'she']].map(([u, c]) => { const p = onRoad(k, u); return `<div class="ng ${c}" title="${RN[e[5]].n} ${CN[e[0]]}–${CN[e[1]]} ${lv[k].why}" style="left:${X(p[0])};top:${Yp(p[1])}">${NOGO}</div>`; }).join(''); }).join('');
+  return ROADS.map((e, k) => { if (lv[k].l < 3) return ''; const c = onRoad(k, .5), near = seen.some((d) => Math.hypot(d[0] - c[0], d[1] - c[1]) < 85); if (!near) seen.push(c); return [...(near ? [] : [[.5, 'shm']]), [.1, 'she'], [.9, 'she']].map(([u, c]) => { const p = onRoad(k, u); return `<div class="ng ${c}" title="${RN[e[5]].n} ${plain([`${CN[e[0]]}–${CN[e[1]]} ${lv[k].why}`, `${B.c[e[0]][1]} – ${B.c[e[1]][1]}, ${wy(lv[k].why)}`])}" style="left:${X(p[0])};top:${Yp(p[1])}">${NOGO}</div>`; }).join(''); }).join('');
 }
 function shutList(lv) {
   const l = []; let n = 0; // 同一条路上相连、同时恢复的路段并成一行
@@ -714,7 +717,7 @@ function roadPins(lv) { // 每条路每种原因只放一个图标
   const ic = { 积雪: 'snow', 吹雪: 'snow', 结冰: 'ice', 横风: 'wind', 沙尘: 'dust', 大雾: 'fog', 严寒: 'cold', 暴雨: 'rain' }, o = [];
   RN.forEach((r) => { const by = {}; r.k.forEach((k) => { if (lv[k].l && lv[k].l < 3) (by[lv[k].why] ||= []).push(k); }); for (const [w, ks] of Object.entries(by)) { const k = ks.reduce((a, b) => lv[b].l > lv[a].l ? b : a, ks[ks.length >> 1]); o.push({ k, w, l: lv[k].l }); } });
   const at0 = (k) => { const e = ROADS[k], u = .72, f = (a, m2, b) => (1 - u) ** 2 * a + 2 * u * (1 - u) * m2 + u * u * b; return [f(B.c[e[0]][4], e[2], B.c[e[1]][4]), f(B.c[e[0]][5], e[3], B.c[e[1]][5])]; }, done = [];
-  return o.sort((a, b) => b.l - a.l).map((z) => { const p = at0(z.k), hid = done.some((d) => Math.hypot(d[0] - p[0], d[1] - p[1]) < 75); if (!hid) done.push(p); return `<div class="pin rpn ${hid ? 'l2' : ''}" title="${z.w}" style="left:${X(p[0])};top:${Yp(p[1])};background:${RL[z.l][1]}">${hi(ic[z.w], RL[z.l][2])}</div>`; }).join('');
+  return o.sort((a, b) => b.l - a.l).map((z) => { const p = at0(z.k), hid = done.some((d) => Math.hypot(d[0] - p[0], d[1] - p[1]) < 75); if (!hid) done.push(p); return `<div class="pin rpn ${hid ? 'l2' : ''}" title="${plain([z.w, wy(z.w)])}" style="left:${X(p[0])};top:${Yp(p[1])};background:${RL[z.l][1]}">${hi(ic[z.w], RL[z.l][2])}</div>`; }).join('');
 }
 function roadTable(lv) {
   const row = (r) => { const w = r.k.reduce((a, k) => lv[k].l > lv[a].l ? k : a, r.k[0]), z = lv[w], a = r.o[0], b = r.o[r.o.length - 1], mid = r.o.slice(1, -1).filter((i) => E.KEYC.includes(CN[i]) || B.c[i][7]), e = ROADS[w]; return `<tr class="${RD.n === r.n ? 'on' : ''}"><td><button class="shb" data-a="rn" data-v="${r.n}">${shield(r.n)}</button></td><td>${bi([[a, ...mid, b].map((i) => CN[i]).join(' – '), [a, ...mid, b].map((i) => B.c[i][1]).join(' – ')])}</td><td style="white-space:nowrap">${r.km} km</td><td><span class="chip" style="background:${RL[z.l][1]};color:${RL[z.l][2]}">${plain(RL[z.l][0])}</span> ${z.l ? plain([`${CN[e[0]]}到${CN[e[1]]}，${z.why}`, `${B.c[e[0]][1]} – ${B.c[e[1]][1]}, ${WHYR[z.why]}`]) : ''}</td></tr>`; };
@@ -736,8 +739,8 @@ function marine() {
   const l = FL.SEAS.map((_, k) => seaNow(k, SEAD)), g = l.filter((z) => z.l).sort((a, b) => b.l - a.l), nm = { 2: D.gale, 3: D.storm, 4: D.hurr };
   return shell(`<section class="wrap sec col"><div class="row"><h2>${t('seaN')}</h2><div class="btns sm">${[0, 1, 2].map((d) => `<button class="btn" data-a="sea" data-v="${d}" aria-pressed="${SEAD === d}">${plain(dn(d))}</button>`).join('')}</div></div>
 ${g.length ? `<div class="btns">${[4, 3, 2].map((k) => { const x = g.filter((z) => z.l === k); return x.length ? `<div class="tag inl" style="background:${WC[k][0]};color:${WC[k][3]};margin:0">${bi(nm[k])}${mode === 'at' ? ': ' : '：'}${x.map((z) => plain(z.s)).join(plain(['、', ', ']))}</div>` : ''; }).join('')}</div>` : `<p>${t('nogale')}</p>`}
-${mapbox('msea', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.seaN)}">${l.map((z) => `<path d="${pd(z.s[3])}" fill="${z.l ? WC[z.l][0] : '#CFE1F0'}" fill-opacity="${z.l ? .6 : 1}" stroke="#fff" stroke-width="4"/>`).join('')}<path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0" stroke="#8C9BA6" stroke-width="2"/></svg>${cities().replaceAll('class="cy "', 'class="cy l2"')}${l.map((z) => `<div class="pk sea" style="left:${X(Math.max(225, z.s[2][0]))};top:${Yp(z.s[2][1])}"><b>${plain(z.s)}</b><span><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg> ${z.hi}${plain([' 级', ''])}</span></div>`).join('')}`, 'full')}</section>
-<section class="grey"><div class="wrap sec col"><h2>${t('seacast')}</h2><div class="cast"><p>${bi([`阿特利尔国家气象厅，${dfull(E.dayToDate(now.day + SEAD))[0]}海区播报。${g.length ? `${[4, 3, 2].map((k) => { const x = g.filter((z) => z.l === k); return x.length ? `${nm[k][0]}，${x.map((z) => z.s[0]).join('，')}。` : ''; }).join('')}` : '没有大风警报。'}`, `Meteorofa de Ataliar, ${dfull(E.dayToDate(now.day + SEAD))[1]}.`])}</p>${l.map((z) => `<p><b>${bi([z.s[0], z.s[1]])}</b>${bi(z.text)}</p>`).join('')}<p>${bi(['播报完毕。愿安卡洛斯神祝福你的航程。', 'Ankalos benra al travla.'])}</p></div></div></section>`);
+${mapbox('msea', `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${plain(D.seaN)}">${l.map((z) => `<path d="${pd(z.s[3])}" fill="${z.l ? WC[z.l][0] : '#CFE1F0'}" fill-opacity="${z.l ? .6 : 1}" stroke="#fff" stroke-width="4"/>`).join('')}<path d="${MP.nb}" fill="#E2E6E6"/><path d="${MP.land}" fill="#F7F6F0" stroke="#8C9BA6" stroke-width="2"/></svg>${cities().replaceAll('class="cy "', 'class="cy l2"')}${l.map((z) => `<div class="pk sea" style="left:${X(Math.max(225, z.s[2][0]))};top:${Yp(z.s[2][1])}"><b>${plain(z.s)}</b><span><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg> ${z.hi}${plain([' 级', ' gral'])}</span></div>`).join('')}`, 'full')}</section>
+<section class="grey"><div class="wrap sec col"><h2>${t('seacast')}</h2><div class="cast"><p>${bi([`阿特利尔国家气象厅，${dfull(E.dayToDate(now.day + SEAD))[0]}海区播报。${g.length ? `${[4, 3, 2].map((k) => { const x = g.filter((z) => z.l === k); return x.length ? `${nm[k][0]}，${x.map((z) => z.s[0]).join('，')}。` : ''; }).join('')}` : '没有大风警报。'}`, `Meteorofa de Ataliar, ${dfull(E.dayToDate(now.day + SEAD))[1]}.`])}</p>${l.map((z) => `<p><b>${bi([z.s[0], z.s[1]])}</b>${bi(z.text)}</p>`).join('')}<p>${bi(['播报完毕。愿安卡洛斯神祝福你的航程。', 'Fara Ankalos dovo ena vorisa.'])}</p></div></div></section>`);
 }
 
 /* ---------- 山地与雪崩 ---------- */
@@ -767,10 +770,10 @@ ${mapbox('mh', `${baseMap('')}${cities().replaceAll('class="cy "', 'class="cy l2
 let GH = '';
 function guideSec(h0) {
   const ks = [...E.HAZ, 'quake', 'mag'], h = GH || h0 || 'cold', g = GUIDE[h], n = (k) => k === 'quake' ? D.quake : k === 'mag' ? D.magN : HZ[k];
-  return `<section class="wrap sec col" id="guide"><h2>${t('guideN')}</h2><div class="btns sm">${ks.map((k) => `<button class="btn" data-a="gh" data-v="${k}" aria-pressed="${k === h}">${plain(n(k))}</button>`).join('')}</div><div class="bul">${['gb', 'gd', 'ga'].map((k, i) => `<div><h3>${t(k)}</h3><p style="font-size:18px">${g[0][i]}</p></div>`).join('')}</div>${mode === 'zh' ? '' : `<p class="at">${g[1]}</p>`}</section>`;
+  return `<section class="wrap sec col" id="guide"><h2>${t('guideN')}</h2><div class="btns sm">${ks.map((k) => `<button class="btn" data-a="gh" data-v="${k}" aria-pressed="${k === h}">${plain(n(k))}</button>`).join('')}</div><div class="bul">${['gb', 'gd', 'ga'].map((k, i) => `<div><h3>${t(k)}</h3><p style="font-size:18px">${bi([g[0][i], g[1][i]])}</p></div>`).join('')}</div></section>`;
 }
 function logSec() {
-  return WL.length ? `<section class="wrap sec col"><h2>${t('logN')}</h2><div class="scroll"><table class="tb sm"><tbody>${[...WL].filter((x) => x.d < now.day).reverse().slice(0, 13).map((x) => { const a = E.dayToDate(x.d); return `<tr><th scope="row" style="white-space:nowrap">${bi([`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`])}</th><td><div class="btns">${x.w.map(([h, l, pr, nc]) => `<span class="chip" style="background:${WC[l][0]};color:${WC[l][3]}" title="${pr.join('、')}">${plain([COL[l][0] + HZ[h][0], `${HZ[h][1]} ${COL[l][1]}`])}</span>`).join('') || `<span class="mu">${plain(D.noneT)}</span>`}</div></td></tr>`; }).join('')}</tbody></table></div></section>` : '';
+  return WL.length ? `<section class="wrap sec col"><h2>${t('logN')}</h2><div class="scroll"><table class="tb sm"><tbody>${[...WL].filter((x) => x.d < now.day).reverse().slice(0, 13).map((x) => { const a = E.dayToDate(x.d); return `<tr><th scope="row" style="white-space:nowrap">${bi([`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`])}</th><td><div class="btns">${x.w.map(([h, l, pr, nc]) => `<span class="chip" style="background:${WC[l][0]};color:${WC[l][3]}" title="${mode === 'at' ? pr.map((x) => B.c.find((c) => x.startsWith(c[0]))?.[1]).filter(Boolean).join(', ') : pr.join('、')}">${plain([COL[l][0] + HZ[h][0], `${HZ[h][1]} ${COL[l][1]}`])}</span>`).join('') || `<span class="mu">${plain(D.noneT)}</span>`}</div></td></tr>`; }).join('')}</tbody></table></div></section>` : '';
 }
 function otherWarn() { // 地震与磁暴
   const o = [], q = quakeList(1).find((z) => z.m >= 4.5 && info(z).al), l = stormL(WS);
