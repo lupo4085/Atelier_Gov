@@ -1,5 +1,6 @@
-import * as E from './engine.js?v=tpqjec';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqjec';
+import * as E from './engine.js?v=tpqkig';
+import * as K from './quake.js?v=tpqkig';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpqkig';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -12,9 +13,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0] = await Promise.all([J('data/base.json?v=tpqjec'), J('data/map.json?v=tpqjec'), J('data/script.json', []), J('data/forecast.json', {})]);
+const [B, MP, script, fc0, WD] = await Promise.all([J('data/base.json?v=tpqkig'), J('data/map.json?v=tpqkig'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpqkig')]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpqjec', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpqkig', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -75,11 +76,11 @@ const cities = (col) => B.c.map((c) => `<div class="cy ${E.KEYC.includes(c[0]) ?
 
 /* ---------- 外框 ---------- */
 function shell(body) {
-  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['long', 'long-range.html', 'long'], ['history', 'history.html', 'history']], tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
+  const nav = [['home', 'index.html', 'forecast'], ['warnings', 'warnings.html', 'warnings'], ['radar', 'radar.html', 'radar'], ['quakes', 'earthquakes.html', 'quakeN'], ['long', 'long-range.html', 'long'], ['history', 'history.html', 'history']], tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span class="inl" id="clk"></span><div class="lang" role="group" aria-label="语言">${[['zh', '中文'], ['both', '对照'], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
 <header><div class="wrap head"><a class="brand" href="index.html"><img src="logo.svg" alt=""><span><span class="en">ATALIAR <b>METEOROFA</b></span><span class="cn">阿特利尔国家气象厅</span></span></a><label class="find sm">${t('find')}<input id="find" list="cty" placeholder="${plain(D.city)}"></label><datalist id="cty">${B.c.map((c) => `<option value="${plain([c[0], c[1]])}">`).join('')}</datalist></div>
 <nav aria-label="主导航"><div class="wrap">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${t(x)}</a>`).join('')}</div></nav></header>
-<main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${body}</main>
+<main>${tw && page !== 'warnings' ? `<a class="ban inl" href="warnings.html" style="background:${WC[tw.l][0]};color:${WC[tw.l][3]}"><span class="wrap"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 22 21H2ZM12 10v5M12 17.8v.2"/></svg>${bi([`${n} ${D.cnt[0]}${wn(tw)[0]}`, `${n} ${D.cnt[1]} ${wn(tw)[1]}`])}</span></a>` : ''}${quakeBan()}${body}</main>
 <footer><div class="wrap"><div class="x"><img src="logo.svg" alt=""><div><b style="color:#fff;font-size:18px">${t('org')}</b><div style="font-size:14px;font-style:italic">Whir nol kron. Whir hald na kron.</div></div></div><div class="sm"><div>${t('law')}</div><div>${t('fic')}</div></div></div></footer>`;
 }
 function clock() {
@@ -104,7 +105,7 @@ function bulletins() {
   const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kesta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kesta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kesta venra. Al karima de nivra kesta venra.'];
   const n = B.c.map((c, i) => i).filter((i) => B.c[i][6] > 58 && 'sp'.includes(FC.f[i][0][2])), dark = now.m < 4 || now.m > 9;
   const aur = dark && n.length ? [`今夜${n.slice(0, 3).map((i) => B.c[i][0]).join('、')}一带少云，没有城市灯光的地方有机会看到极光。`, `Ta nokra, porva ena miri lumva en ${n.slice(0, 3).map((i) => B.c[i][1]).join(', ')}.`] : dark ? ['今夜北方云多，不容易看到极光。', 'Ta nokra, nulga kovra al norka.'] : ['北方夜晚太亮，看不到极光。', 'Al nokra de norka esta klara.'];
-  return [['saw', saw], ['aur', aur], ['quake', ['过去一天没有造成影响的地震，没有海啸信息。', 'Al tara ko al maro esta kalmik.']], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
+  return [['saw', saw], ['aur', aur], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
 }
 function waveStrip() {
   const w = E.waveStage(script, q0[st.c], now.t);
@@ -124,7 +125,7 @@ function home() {
 <div class="scroll" tabindex="0"><table class="hrs"><tbody>${tr('time', (x) => `<b>${pad(x.h)}:00</b>`)}${tr('weather', (x) => icon(x.z.ic, 36, isNight(c[6], st.d, x.h)))}${tr('temp', (x) => `<span class="tc" style="background:${x.b[1]};color:${x.b[2]}">${m(Math.round(x.z.T))}°</span>`)}${tr('pop', (x) => x.p + '%')}${tr('wind', (x) => `<span class="wd"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${x.z.dir * 45 + 180}deg)"><path d="M8 1 13 14 8 11 3 14Z" fill="#0D2C45"/></svg>${x.z.lv}</span>`)}</tbody></table></div></div></section>
 ${waveStrip()}<section><div class="wrap sec col"><h2>${t('regions')}</h2><div class="bul">${['west', 'high', 'east'].map((k, r) => `<div><h3>${t(k)}</h3><dl>${[0, 1].map((d) => `<div><dt class="inl">${bi(dn(d))}</dt><dd>${bi(regionText(r, d))}</dd></div>`).join('')}</dl></div>`).join('')}</div></div></section>
 <section class="grey"><div class="wrap sec"><h2>${bi([`${c[0]}的${D.climate[0]}`, `${D.climate[1]} de ${c[1]}`])}</h2><div class="mu inl">${t('clsub')}</div><div class="scroll"><div class="mon">${c[8].map((v, i) => `<div><b>${m(Math.round(v))}°</b><div class="br">${Math.round(c[9][i])}<i style="height:${Math.round(c[9][i] / pm * 120)}px;background:${i + 1 === now.m ? '#F28C38' : '#2B659B'}"></i></div><span class="sm">${bi([i + 1 + ' 月', MON[i]])}</span></div>`).join('')}</div></div></div></section>
-<section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
+<section class="wrap sec col"><h2>${t('bull')}</h2><div class="bul">${bulletins().map(([k, x]) => `<div><h3>${k === 'quake' ? `<a href="earthquakes.html">${t(k)}</a>` : t(k)}</h3><p>${bi(x)}</p></div>`).join('')}</div></section>`);
 }
 
 /* ---------- 地图缩放 ---------- */
@@ -132,15 +133,15 @@ const Z = {}, zbtn = () => `<div class="zb">${[['in', 'zin', 'M12 5v14M5 12h14']
 const mapbox = (id, inner, cls = '', style = '') => `<div class="mapbox ${cls}" id="${id}" style="${style}"><div class="zl">${inner}</div>${zbtn()}</div>`;
 let dragged = false;
 function zoomable(box) {
-  const s = Z[box.id] ||= { z: 1, x: 0, y: 0 }, layer = $('.zl', box), pts = new Map();
+  const s = Z[box.id] ||= { z: 1, x: 0, y: 0 }, layer = $('.zl', box), pts = new Map(), mx = box.id === 'mq' ? 30 : 10;
   let start = null, armed = false;
   const apply = () => {
-    s.z = Math.min(10, Math.max(1, s.z)); s.x = Math.min(0, Math.max(1 - s.z, s.x)); s.y = Math.min(0, Math.max(1 - s.z, s.y));
-    layer.style.transform = `translate(${s.x * 100}%, ${s.y * 100}%) scale(${s.z})`;
-    box.style.setProperty('--z', s.z); box.style.touchAction = s.z > 1 ? 'none' : 'pan-y'; box.classList.toggle('z2', s.z >= 1.7); box.classList.toggle('z3', s.z >= 3.2); box.classList.toggle('zoomed', s.z > 1);
+    s.z = Math.min(mx, Math.max(1, s.z)); const f = layer.offsetWidth / box.clientWidth || 1; s.x = Math.min(0, Math.max(1 - s.z * f, s.x)); s.y = Math.min(0, Math.max(1 - s.z, s.y));
+    layer.style.transform = `translate(${s.x * 100 / f}%, ${s.y * 100}%) scale(${s.z})`;
+    box.style.setProperty('--z', s.z); box.style.touchAction = s.z > 1 ? 'none' : 'pan-y'; box.classList.toggle('z2', s.z >= 1.7); box.classList.toggle('z3', s.z >= 3.2); box.classList.toggle('z4', s.z >= 7); box.classList.toggle('zoomed', s.z > 1);
   };
   const at = (e) => { const b = box.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; };
-  const zoom = (f, p = [.5, .5]) => { const z = Math.min(10, Math.max(1, s.z * f)), k = z / s.z; s.x = p[0] - (p[0] - s.x) * k; s.y = p[1] - (p[1] - s.y) * k; s.z = z; apply(); };
+  const zoom = (f, p = [.5, .5]) => { const z = Math.min(mx, Math.max(1, s.z * f)), k = z / s.z; s.x = p[0] - (p[0] - s.x) * k; s.y = p[1] - (p[1] - s.y) * k; s.z = z; apply(); };
   box.addEventListener('click', (e) => { const k = e.target.closest('[data-z]')?.dataset.z; if (!k) return; if (k === 're') { s.z = 1; s.x = s.y = 0; apply(); } else zoom(k === 'in' ? 1.7 : 1 / 1.7); });
   box.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) zoom(2, at(e)); });
   box.addEventListener('wheel', (e) => { if (!armed && !e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), at(e)); }, { passive: false });
@@ -151,7 +152,7 @@ function zoomable(box) {
     const p = at(e), o = pts.get(e.pointerId);
     if (pts.size === 1) {
       start ||= o;
-      if (!dragged && s.z > 1 && Math.hypot(p[0] - start[0], p[1] - start[1]) * box.clientWidth > 6) { dragged = true; box.setPointerCapture(e.pointerId); }
+      if (!dragged && (s.z > 1 || layer.offsetWidth > box.clientWidth + 2) && Math.hypot(p[0] - start[0], p[1] - start[1]) * box.clientWidth > 6) { dragged = true; box.setPointerCapture(e.pointerId); }
       if (dragged) { s.x += p[0] - o[0]; s.y += p[1] - o[1]; apply(); }
       if (dragged || s.z === 1) pts.set(e.pointerId, p);
     } else if (pts.size === 2) {
@@ -310,20 +311,114 @@ async function loadDay(y, mo, d) {
   render();
 }
 
+/* ---------- 地震 ---------- */
+// 世界地图和全国地图用同一套坐标：经度 -180 到 180，北纬 82 度到南纬 74 度
+const WX0 = -233, WW = 5307, WH = 2310, LL = ([x, y]) => [(x + 164.18852782) / .06783361, (82.12638632 - y) / .06784792], QX = (x) => ((x - WX0) / WW * 100).toFixed(3) + '%', QY = (y) => (y / WH * 100).toFixed(3) + '%';
+const LLC = B.c.map((c) => [c[4] * .06783361 - 164.18852782, c[6]]);
+const NET = K.network(E, LLC, script.filter((e) => e.kind === 'quake'));
+const QS = { d: 7, m: 0, v: 0, belt: false, stn: false, id: location.hash.slice(1) }, MIN60 = 60 / E.DAY, qmemo = new Map();
+let qseen = 0, qraf = 0;
+const QC = [[1, '#B93A2E', 'qd1'], [7, '#E58A45', 'qd7'], [99, '#F4C46A', 'qd26']], qcol = (q) => QC.find((c) => now.t - q.t <= c[0])[1];
+const quakeList = (d) => NET.list(now.t - d, now.t - MIN60);
+// 震后一分钟出自动测定，三分钟后换成正式测定
+const prelim = (q) => now.t - q.t < 3 * MIN60, mag = (q) => Math.max(2, prelim(q) ? q.m + q.js * .6 : q.m).toFixed(1);
+function info(q) {
+  if (qmemo.has(q.id)) return qmemo.get(q.id);
+  const p = LL([q.x, q.y]), land = WD.at.some((r) => E.inside(r, p[0], p[1])), c = WD.c.find((z) => z.r.some((r) => E.inside(r, p[0], p[1])));
+  let ci = 0, cd = 1e9; LLC.forEach((z, i) => { const d = K.km(q.x, q.y, z[0], z[1]); if (d < cd) { cd = d; ci = i; } });
+  const o = { home: land || (!c && cd < 900), sea: !land && !c, cd, ci };
+  if (o.home) {
+    const dir = DIR[K.bearing(LLC[ci][0], LLC[ci][1], q.x, q.y)], r = cd < 100 ? Math.max(1, Math.round(cd)) : Math.round(cd / 10) * 10;
+    o.name = cd < 12 ? [B.c[ci][0], B.c[ci][1]] : [`${B.c[ci][0]}${dir[0]}${o.sea ? '海上' : ''} ${r} 公里`, `${r} km ${dir[1]} de ${B.c[ci][1]}`];
+  } else if (c) o.name = c.n;
+  else {
+    let bd = 1e9, bc = null; for (const z of WD.c) for (const r of z.r) for (const v of r) { const d = Math.hypot((v[0] - p[0]) * Math.cos(q.y * Math.PI / 180), v[1] - p[1]) * 8.3; if (d < bd) { bd = d; bc = z; } }
+    o.name = bd < 1000 ? [bc.n[0] + '近海', `Maro de ${bc.n[1]}`] : K.BELTS[q.b].sea || ['沃尔大洋', 'Maro Vol'];
+  }
+  o.ct = LLC.map((z, i) => [i, K.intensity(q, K.km(q.x, q.y, z[0], z[1]))]).filter((z) => z[1] >= 2.5).sort((a, b) => b[1] - a[1]);
+  const top = o.ct[0]?.[1] || 0, shallow = o.sea && q.z < 70;
+  o.tsu = shallow && q.m >= 7 ? (o.home || q.m >= 8.3 ? 2 : 1) : 0;
+  o.al = o.tsu === 2 || top >= 7.5 ? 4 : top >= 5.5 ? 3 : 0;
+  qmemo.set(q.id, o);
+  return o;
+}
+const TSU = [['不会引发海啸。', 'Ni marotorva.'], ['当地可能有海啸，不会影响阿特利尔。', 'Porva marotorva en lo kantra. Ataliar esta kalmik.'], ['海啸即将到达，立刻离开海岸，前往高处，收到解除通知前不要返回。', 'Marotorva! Trava vi altara takara!']];
+const ago = (q) => { const d = Math.floor(q.t) - now.day, f = (q.t - Math.floor(q.t)) * 28, h = `${pad(Math.floor(f))}:${pad(Math.floor(f * 60 % 60))}`; return d === 0 ? [`今天 ${h}`, `Takana ${h}`] : d === -1 ? [`昨天 ${h}`, `Antekana ${h}`] : [`${dshort(d)[0]} ${h}`, `${dshort(d)[1]} ${h}`]; };
+function quakeBan() { // 地质预警没有蓝色和黄色
+  const q = quakeList(1).find((z) => z.m >= 4.5 && info(z).al);
+  if (!q) return '';
+  const o = info(q), w = WC[o.al];
+  return `<a class="ban inl" href="earthquakes.html#${q.id}" style="background:${w[0]};color:${w[3]}"><span class="wrap">${bi([`${COL[o.al][0]}${o.tsu === 2 ? '海啸' : '地震'}预警，${o.name[0]}发生 ${mag(q)} 级地震`, `${D.quakeN[1]} ${COL[o.al][1]}: ${o.name[1]}, ${mag(q)}`])}</span></a>`;
+}
+function quakeText() {
+  const l = quakeList(1).filter((q) => info(q).home), x = l.reduce((a, q) => q.m > (a?.m || 0) ? q : a, null), ts = l.find((q) => info(q).tsu === 2);
+  if (!x) return ['过去一天没有测到国内地震，没有海啸信息。', 'Al tara ko al maro esta kalmik.'];
+  const o = info(x), f = o.ct.length ? `，${B.c[o.ct[0][0]][0]}${o.ct[0][1] >= 5.5 ? '震感强烈' : '可能有震感'}` : '';
+  return [`过去一天，国内测到 ${l.length} 次地震，最大 ${mag(x)} 级，在${o.name[0]}${f}。${ts ? TSU[2][0] : '没有海啸信息。'}`, `${l.length} tremtaras. Al supra: ${mag(x)}, ${o.name[1]}. ${ts ? TSU[2][1] : 'Ni marotorva.'}`];
+}
+function viewQ() { const s = Z.mq ||= { z: 1, x: 0, y: 0 }; if (!QS.v) { s.z = 1; s.x = s.y = 0; return; } s.z = wideQ() > 1 ? 1.25 : 2.15; const fx = (1180 - WX0) / WW, fy = 640 / WH; s.x = .5 - s.z * fx * wideQ(); s.y = .5 - s.z * fy; }
+const wideQ = () => { const b = $('#mq'); return b ? $('.zl', b).offsetWidth / b.clientWidth : 1; }, fitQ = () => { const b = $('#mq'); if (b) b.style.setProperty('--u', WW / $('.zl', b).offsetWidth * (b.clientWidth < 600 ? .75 : 1)); };
+const lw = (w) => `style="stroke-width:calc(${w}px * var(--u, 4) / var(--z, 1))"`;
+function smooth(pts) {
+  const a = pts.map(LL); let s = `M${a[0].map(Math.round)}`;
+  for (let i = 0; i < a.length - 1; i++) { const p0 = a[Math.max(0, i - 1)], p1 = a[i], p2 = a[i + 1], p3 = a[Math.min(a.length - 1, i + 2)], r = Math.round; s += `C${r(p1[0] + (p2[0] - p0[0]) / 6)},${r(p1[1] + (p2[1] - p0[1]) / 6)} ${r(p2[0] - (p3[0] - p1[0]) / 6)},${r(p2[1] - (p3[1] - p1[1]) / 6)} ${r(p2[0])},${r(p2[1])}`; }
+  return s;
+}
+function quakeMap(L, sel) {
+  const svg = `<svg viewBox="${WX0} 0 ${WW} ${WH}" preserveAspectRatio="none" role="img" aria-label="${plain(D.qh)}"><g fill="#ECEDE8" stroke="#A3B0B9" stroke-linejoin="round" ${lw(.8)}><path d="${WD.ice}"/>${WD.c.map((c) => `<path d="${c.d}"/>`).join('')}</g><path d="${MP.land}" fill="#F7F6F0"/><path d="${MP.border}" fill="none" stroke="#C6C8C0" ${lw(.5)}/><path d="${MP.river}" fill="#B9D3E4"/><path d="${MP.trunk}" fill="none" stroke="#C9B98F" ${lw(1)}/><path d="${MP.land}" fill="none" stroke="#8C9BA6" ${lw(1)}/><path d="${WD.lake}" fill="#DDE5EA"/>
+${QS.belt ? `<g fill="none" stroke="#B4560B" ${lw(1.8)}>${K.BELTS.map((b) => `<path d="${smooth(b.pts)}" style="stroke-dasharray:calc(7px * var(--u, 4) / var(--z, 1)) calc(5px * var(--u, 4) / var(--z, 1))"/>`).join('')}</g>` : ''}
+<g class="qs" id="qs"${QS.stn ? '' : ' style="display:none"'}>${NET.ST.map((s, i) => { const p = LL(s), k = i < NET.land; return `<path data-i="${i}" class="${k ? (E.KEYC.includes(CN[i]) ? '' : 'l2') : 's'}" style="--x:${p[0].toFixed(0)}px;--y:${p[1].toFixed(0)}px" d="M0-5 5 4H-5Z"/>`; }).join('')}</g>
+<g class="ql">${[...L].sort((a, b) => b.m - a.m).map((q) => { const p = LL([q.x, q.y]); return `<circle data-a="q" data-v="${q.id}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" fill="${qcol(q)}" class="${now.t - q.t < 10 * MIN60 ? 'new' : ''}" style="--p:${(1.6 * 1.55 ** (q.m - 2)).toFixed(1)}"><title>${mag(q)} ${plain(info(q).name)}</title></circle>`; }).join('')}</g>${sel ? (() => { const p = LL([sel.x, sel.y]); return `<circle cx="${p[0]}" cy="${p[1]}" fill="none" stroke="#0D2C45" style="pointer-events:none;r:calc(${(6 + 1.6 * 1.55 ** (sel.m - 2)).toFixed(1)}px * var(--u, 4) / var(--z, 1));stroke-width:calc(3px * var(--u, 4) / var(--z, 1))"/>`; })() : ''}
+<g id="qw" fill="none" style="pointer-events:none"><ellipse stroke="#2B659B" ${lw(3)}/><ellipse stroke="#B93A2E" ${lw(3)}/></g></svg>`;
+  const at = (p) => `left:${QX(p[0])};top:${QY(p[1])}`;
+  return mapbox('mq', svg + WD.c.map((c) => `<div class="cy pl1" style="${at(c.p)}">${plain(c.n)}</div>`).join('') + `<div class="cy pl1 at0" style="${at([1330, 620])};color:#0D2C45;font-weight:700">${plain(['阿特利尔', 'Ataliar'])}</div>` + B.c.map((c) => `<div class="cy ${c[0] === '叙拉古' ? '' : E.KEYC.includes(c[0]) ? 'l2' : c[7] || c[2] === c[0] + '省' ? 'l3' : 'l4'}" style="${at([c[4], c[5]])}">${plain([c[0], c[1]])}</div>`).join('') + (QS.belt ? K.BELTS.map((b) => `<div class="cy bl" style="${at(LL(b.lab))}">${plain(b.since ? [`${b.n[0]}，${now.y - b.since} 年没有地震`, b.n[1]] : b.n)}</div>`).join('') : '') + (sel ? `<div class="pk on qk" style="${at(LL([sel.x, sel.y]))}"><b>${mag(sel)}</b></div>` : ''), QS.stn ? 'full stn' : 'full');
+}
+function quakes() {
+  const all = quakeList(26); qseen = all[0]?.t || 0;
+  const L = all.filter((q) => now.t - q.t <= QS.d && q.m >= QS.m), LV = L.filter((q) => !QS.v || info(q).home), sel = all.find((q) => q.id === QS.id) || null, o = sel && info(sel), pill = (a, v, on, k) => `<button class="btn" data-a="${a}" data-v="${v}" aria-pressed="${on}">${plain(D[k] || k)}</button>`;
+  const det = sel ? `<div class="qx"><b>${mag(sel)}</b><div><h3>${bi(o.name)}</h3><span class="inl">${bi(ago(sel))}${sep()}${plain(D.qz)} ${sel.z} km${sep()}${t(prelim(sel) ? 'qauto' : 'qfinal')}${sel.of ? sep() + plain(D.qafter) : ''}</span><span class="mu">${Math.abs(sel.y).toFixed(2)}°${sel.y >= 0 ? 'N' : 'S'}, ${Math.abs(sel.x).toFixed(2)}°${sel.x >= 0 ? 'E' : 'W'}</span>${o.ct.length ? `<span><b>${plain(D.qint)}</b>${mode === 'at' ? ': ' : '：'}${o.ct.slice(0, 8).map(([i, v]) => `${plain(cname(i))} ${Math.round(v)}${plain([' 度', ''])}`).join(plain(['、', ', ']))}</span>` : ''}<span>${bi(TSU[o.tsu])}</span><button class="btn inl" data-a="qw">${t('qplay')}</button></div></div>` : '';
+  return shell(`<section class="wrap sec col"><div class="row"><h2>${t('qh')}</h2><div class="btns">${pill('qv', 0, !QS.v, 'qworld')}${pill('qv', 1, !!QS.v, 'qat')}</div></div>
+<div class="row"><div class="btns">${[[1, 'qd1'], [7, 'qd7'], [26, 'qd26']].map(([v, k]) => pill('qd', v, QS.d === v, k)).join('')}</div><div class="btns">${[[0, 'qall'], [3, 'q3'], [4.5, 'q45'], [6, 'q6']].map(([v, k]) => pill('qm', v, QS.m === v, k)).join('')}</div><div class="btns">${pill('qt', 'belt', QS.belt, 'qbelt')}${pill('qt', 'stn', QS.stn, 'qst')}</div></div>
+${quakeMap(L, sel)}
+<div class="lk inl sm">${QC.map((c) => `<span><i class="rd" style="background:${c[1]}"></i>${t(c[2])}</span>`).join('')}<span>${t('qsize')}</span>${QS.stn ? `<span><svg width="14" height="12" viewBox="-6 -6 12 11"><path d="M0-5 5 4H-5Z" fill="#0D2C45"/></svg> ${t('qland')}</span><span><svg width="14" height="12" viewBox="-6 -6 12 11"><path d="M0-5 5 4H-5Z" fill="#2B659B"/></svg> ${t('qsea')}</span>` : ''}<span id="qwl" hidden><i style="height:3px;background:#2B659B"></i>${t('qp')} &nbsp; <i style="height:3px;background:#B93A2E"></i>${t('qs')}</span></div>${det}</section>
+<section class="grey"><div class="wrap sec col"><h2>${t('qlist')}</h2>${LV.length ? `<div class="scroll"><table class="tb sm qr"><thead><tr><th>${t('time')}</th><th>${t('qmag')}</th><th>${t('qplace')}</th><th class="qh4">${t('qz')}</th></tr></thead><tbody>${LV.slice(0, 40).map((q) => `<tr class="${q === sel ? 'on' : ''}"><td><button data-a="q" data-v="${q.id}">${plain(ago(q))}</button></td><td class="qmag">${mag(q)}</td><td>${bi(info(q).name)}${q.of ? ` <span class="mu">${plain(D.qafter)}</span>` : ''}</td><td class="qh4">${q.z} km</td></tr>`).join('')}</tbody></table></div>` : `<p>${t('qnone')}</p>`}</div></section>`);
+}
+function freshQ() { if (!qraf && (quakeList(1)[0]?.t || 0) > qseen) render(); }
+function stopWave() { cancelAnimationFrame(qraf); qraf = 0; }
+// 震波向外传播，到达哪座台站，哪座就亮起来
+function playWave() {
+  stopWave();
+  const q = quakeList(26).find((z) => z.id === QS.id);
+  if (!q) return;
+  const p = LL([q.x, q.y]), f = [(p[0] - WX0) / WW, p[1] / WH], s = Z.mq, far = !info(q).home;
+  s.z = far ? 1 : 5; s.x = far ? .5 - f[0] * wideQ() : .5 - s.z * f[0] * wideQ(); s.y = far ? 0 : .5 - s.z * f[1];
+  render(); $('#mq').scrollIntoView({ block: 'center' });
+  $('#qs').style.display = ''; $('#mq').classList.add('stn'); $('#qwl').hidden = false;
+  const el = [...$('#qs').children], ds = NET.ST.map((z) => K.km(q.x, q.y, z[0], z[1])), max = far ? Math.min(...ds) + 4000 : 1800, [P, S] = $('#qw').children, t0 = performance.now(), cs = Math.cos(q.y * Math.PI / 180);
+  const step = (tm) => {
+    const u = Math.min(1, (tm - t0) / 10000), rp = u * max;
+    [[P, rp], [S, rp * .57]].forEach(([e, r]) => { e.setAttribute('cx', p[0]); e.setAttribute('cy', p[1]); e.setAttribute('rx', r / 8.3 / cs); e.setAttribute('ry', r / 8.3); });
+    el.forEach((e, i) => e.classList.toggle('on', ds[i] <= rp));
+    if (u < 1) qraf = requestAnimationFrame(step); else { qraf = 0; P.setAttribute('rx', 0); S.setAttribute('rx', 0); }
+  };
+  qraf = requestAnimationFrame(step);
+}
+
 /* ---------- 运行 ---------- */
 function render() {
   const y = scrollY;
   setMode();
-  app.innerHTML = { home, warnings, radar, history, long }[page]();
+  app.innerHTML = { home, warnings, radar, history, long, quakes }[page]();
   clock();
   if (page === 'radar') startRadar(); else bindZoom();
+  if (page === 'quakes') fitQ();
   scrollTo({ top: y, behavior: 'instant' });
 }
 function pick(i) {
   if (i < 0) return;
   st.c = i;
   store.set('met-city', CN[i]);
-  if (page === 'warnings') { location.href = 'index.html?c=' + encodeURIComponent(CN[i]); return; }
+  if (page === 'warnings' || page === 'quakes') { location.href = 'index.html?c=' + encodeURIComponent(CN[i]); return; }
   if (page === 'long') { loadLong(); return; }
   if (page === 'home') window.history.replaceState(null, '', '?c=' + encodeURIComponent(CN[i]));
   render();
@@ -332,7 +427,7 @@ app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]');
   if (!b) return;
   const { a, v } = b.dataset;
-  if (a === 'lang') { mode = v; store.set('met-lang', v); render(); }
+  if (a === 'lang') { if (page === 'quakes') stopWave(); mode = v; store.set('met-lang', v); render(); }
   if (a === 'd') { st.d = +v; render(); }
   if (a === 'wd') { st.wd = +v; st.w = -1; render(); }
   if (a === 'w') { st.w = +v; if (st.hz && FC.w[st.w].h !== st.hz) st.hz = ''; render(); }
@@ -341,6 +436,12 @@ app.addEventListener('click', (e) => {
   if (a === 'play') { R.play = !R.play; if (R.play && R.k >= 30) R.k = -6; R.hold = 0; paint(); }
   if (a === 'lay') { st.lay = +v; wmap(); bindZoom($('#wm')); }
   if (a === 'city') pick(+v);
+  if (a === 'qd') { QS.d = +v; stopWave(); render(); }
+  if (a === 'qm') { QS.m = +v; stopWave(); render(); }
+  if (a === 'qv') { QS.v = +v; stopWave(); viewQ(); render(); }
+  if (a === 'qt') { QS[v] = !QS[v]; render(); }
+  if (a === 'q') { stopWave(); QS.id = v; render(); if (b.closest('table') || b.closest('.ql')) $('#mq').scrollIntoView({ block: 'center' }); }
+  if (a === 'qw') playWave();
 });
 app.addEventListener('input', (e) => {
   const x = e.target;
@@ -353,3 +454,4 @@ const hw = /^#w(\d+)$/.exec(location.hash);
 if (hw && FC.w[+hw[1]]) { st.w = +hw[1]; st.wd = FC.w[st.w].d; }
 if (page === 'history') { const p = (par.get('d') || '').split('-').map(Number), l = E.dayToDate(now.day - 1); await loadDay(...(p.length === 3 && p.every(Boolean) ? p : [l.y, l.m, l.d])); } else if (page === 'long') { st.rg = B.c[st.c][3]; loadLong(); } else render();
 setInterval(clock, 5000);
+if (page === 'quakes') { addEventListener('resize', fitQ); setInterval(freshQ, 5000); }

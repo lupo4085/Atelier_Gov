@@ -129,7 +129,7 @@ export function moment(B, t, opt = {}) {
     list.push({ k: q.k, A: I, lon, lat, rad: q.rad, rx: q.rx, ry: q.ry, rot: q.rot + age * 28 * .013, cl: Math.cos(lat * Math.PI / 180), px: lo / S[0][0], py: la / S[1][1] });
   }
   const f = ph * 12 - .5, m0 = (Math.floor(f) + 12) % 12, sc = [];
-  for (const e of opt.script || []) if (e.kind !== 'wave') { const a = dateToDay(...e.from), z = dateToDay(...e.to) + 1; if (t > a - 1 && t < z + 1) sc.push({ ...e, I: clamp(Math.min(t - a + 1, z + 1 - t), 0, 1) }); }
+  for (const e of opt.script || []) if (e.from) { const a = dateToDay(...e.from), z = dateToDay(...e.to) + 1; if (t > a - 1 && t < z + 1) sc.push({ ...e, I: clamp(Math.min(t - a + 1, z + 1 - t), 0, 1) }); }
   const cyc = Math.floor((t * 28 + 60) / 24), pf = ((t * 28 + 60) / 24) % 1;
   return { B, t, ph, ...s, h, lead, list, m0, m1: (m0 + 1) % 12, mf: f - Math.floor(f), sc, th: t * 28, cyc, pf, wv: (opt.script || []).filter((e) => e.kind === 'wave' && t > waveStart(e) - 4 && t < waveStart(e) + 34 + (e.tail || 0)), err: lead ? errW(Math.floor(opt.issue)) : null };
 }
