@@ -129,3 +129,13 @@ ol.dot{list-style:decimal}.go{display:inline-block;background:var(--d);color:#ff
 .l2{color:#a84300}.l3{color:#b10e1e}
 .bod{display:flex;flex-wrap:wrap;gap:10px}.bod li{background:#fff;border:1px solid #d5d7d8;padding:10px 16px;font-weight:700}
 @media(max-width:768px){.kv{grid-template-columns:88px 1fr;font-size:16px}}
+
+/* 分章指南与法规 */
+.gd{grid-template-columns:minmax(0,1fr) 230px}.guide .sum{font-size:22px;line-height:1.5}
+.guide section{margin-top:44px;scroll-margin-top:12px}.guide section>h2{font-size:26px;display:flex;gap:14px;align-items:baseline}.guide h2 i{font-style:normal;color:var(--d)}
+.guide section h3{font-size:19px;margin:24px 0 6px}.guide .dot li{padding-left:4px;margin-bottom:12px}.hist{font-size:16px}.hist .kv{grid-template-columns:200px 1fr;font-size:16px}
+.toc{position:sticky;top:16px;font-size:16px}.toc ol{padding-left:22px}.toc li{margin-bottom:8px}.pr{margin-top:14px;border:1px solid var(--ln);background:#fff;font:inherit;padding:10px 14px;cursor:pointer}
+.doc .to{color:var(--tx);font-size:18px;margin-bottom:10px}.doc .pre{color:var(--tx);font-size:18px;line-height:1.8;text-indent:2em;margin-bottom:22px}.only-at .doc .pre{text-indent:0}
+.art h3{grid-column:1/-1;font-size:20px;margin:22px 0 4px}.lw span{color:var(--mu);font-size:14px}
+@media(max-width:768px){.gd{grid-template-columns:1fr}.gd aside{order:-1}.toc{position:static}.hist .kv{grid-template-columns:1fr}.hist .kv dt{border:0;padding-bottom:0}}
+@media print{header,.phase,.alert,aside,footer{display:none!important}.gd{display:block}.band{background:none;color:#000;border:0}.band a{color:#000}}

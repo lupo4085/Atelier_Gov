@@ -1,9 +1,9 @@
-import * as E from './engine.js?v=tpr08a';
-import * as SK from './sky.js?v=tpr08a';
-import * as FL from './fields.js?v=tpr08a';
-import { GUIDE } from './guide.js?v=tpr08a';
-import * as K from './quake.js?v=tpr08a';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpr08a';
+import * as E from './engine.js?v=tpr0h6';
+import * as SK from './sky.js?v=tpr0h6';
+import * as FL from './fields.js?v=tpr0h6';
+import { GUIDE } from './guide.js?v=tpr0h6';
+import * as K from './quake.js?v=tpr0h6';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpr0h6';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,9 +16,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpr08a'), J('data/map.json?v=tpr08a'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpr08a'), page === 'roads' ? J('data/roads.json?v=tpr08a') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
+const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpr0h6'), J('data/map.json?v=tpr0h6'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpr0h6'), page === 'roads' ? J('data/roads.json?v=tpr0h6') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tpr08a', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpr0h6', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
@@ -109,7 +109,7 @@ function regionText(r, d) {
 function bulletins() {
   const p = now.m + now.d / 26, y = E.jetYear(now.m < 4 ? now.y - 1 : now.y), s = y > 1.05 ? ['偏强', 'forte'] : y < .95 ? ['偏弱', 'lev'] : ['正常', 'egal'];
   const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kesta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kesta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kesta venra. Al karima de nivra kesta venra.'];
-  return [['saw', saw], ['aur', auroraText()], ['tide', tideText()], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En pelga avra ni lumva. Miri al seiral ante trava.']]];
+  return [['saw', saw], ['aur', auroraText()], ['tide', tideText()], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En vildra avra ni lumva. Miri al seiral ante trava.']]];
 }
 function waveStrip() {
   const w = E.waveStage(script, q0[st.c], now.t);
@@ -492,7 +492,7 @@ function startAurora() {
 }
 
 /* ---------- 月亮与潮汐 ---------- */
-const MN = [['新月', 'Jorena nova'], ['蛾眉月', 'Jorena'], ['上弦月', 'Jorena'], ['盈凸月', 'Jorena'], ['满月', 'Jorena plena'], ['亏凸月', 'Jorena'], ['下弦月', 'Jorena'], ['残月', 'Jorena']];
+const MN = [['新月', 'Jorena rezik'], ['蛾眉月', 'Jorena'], ['上弦月', 'Jorena'], ['盈凸月', 'Jorena'], ['满月', 'Jorena plena'], ['亏凸月', 'Jorena'], ['下弦月', 'Jorena'], ['残月', 'Jorena']];
 const moonName = (tm) => MN[Math.round(SK.moonAge(tm) / 26 * 8) % 8];
 function moonIcon(tm, s) {
   const a = SK.moonAge(tm), wax = a <= 13, rx = Math.abs(Math.cos(a / 26 * 2 * Math.PI)) * 20, gib = a > 6.5 && a < 19.5;
