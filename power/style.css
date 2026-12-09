@@ -16,7 +16,7 @@ button{cursor:pointer}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
 .br{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--n)}
-.br img{width:50px;height:50px}
+.br img{width:56px;height:56px}
 .br b{display:block;font-size:22px;font-weight:800;line-height:1.2}
 .br i{font-style:normal;font-size:14px;font-weight:600}
 .hr{display:flex;gap:18px;align-items:center;font-weight:600;font-variant-numeric:tabular-nums}

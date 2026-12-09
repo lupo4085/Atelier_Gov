@@ -1,7 +1,7 @@
 // 值班台：GOV.AT 的统一后台。三栏：全国事件、联邦公报、邮政编码。
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
-import { AREA, build, parse, sample } from './postcode.js?v=tpry0d';
+import { AREA, build, parse, sample } from './postcode.js?v=tprynn';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
