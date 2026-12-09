@@ -1,9 +1,9 @@
-import * as E from './engine.js?v=tprynn';
-import * as SK from './sky.js?v=tprynn';
-import * as FL from './fields.js?v=tprynn';
-import { GUIDE } from './guide.js?v=tprynn';
-import * as K from './quake.js?v=tprynn';
-import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tprynn';
+import * as E from './engine.js?v=tpryu1';
+import * as SK from './sky.js?v=tpryu1';
+import * as FL from './fields.js?v=tpryu1';
+import { GUIDE } from './guide.js?v=tpryu1';
+import * as K from './quake.js?v=tpryu1';
+import { D, DIR, WX, COL, HZ, IMP, LIK, DO, DOS, SND, FX, MON, ST } from './i18n.js?v=tpryu1';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,9 +16,9 @@ const setMode = () => { document.body.className = mode === 'both' ? 'both' : 'on
 setMode();
 app.innerHTML = `<p class="wrap sec">${t('load')}</p>`;
 
-const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tprynn'), J('data/map.json?v=tprynn'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tprynn'), page === 'roads' ? J('data/roads.json?v=tprynn') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
+const [B, MP, script, fc0, WD, RDJ, WL] = await Promise.all([J('data/base.json?v=tpryu1'), J('data/map.json?v=tpryu1'), J('data/script.json', []), J('data/forecast.json', {}), J('data/world.json?v=tpryu1'), page === 'roads' ? J('data/roads.json?v=tpryu1') : { e: [], r: [] }, page === 'warnings' ? J('data/warnings-log.json', []) : []]);
 E.prepare(B);
-const worker = new Worker('worker.js?v=tprynn', { type: 'module' }), wait = new Map();
+const worker = new Worker('worker.js?v=tpryu1', { type: 'module' }), wait = new Map();
 let wid = 0, onFrame = null;
 worker.postMessage({ base: { W: B.W, H: B.H, x0: B.x0, y0: B.y0, st: B.st, S: B.S, T: B.T, P: B.P, L: B.L, A: B.A, c: B.c } });
 worker.onmessage = ({ data: m }) => { if ('frame' in m) onFrame?.(m); else { wait.get(m.id)?.(m.r); wait.delete(m.id); } };
