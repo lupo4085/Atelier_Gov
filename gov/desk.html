@@ -11,17 +11,20 @@ header{background:#0b0c0c;color:#fff;border-bottom:6px solid #f47738;padding:12p
 main{max-width:1040px;margin:0 auto;padding:20px 16px 60px}.card{background:#fff;border:1px solid #d8d8d8;padding:18px 20px;margin-bottom:16px}h2{margin:0 0 10px;font-size:20px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:2}
 input,select{font:inherit;padding:8px 10px;border:2px solid #0b0c0c;min-height:42px;width:100%}button{font:inherit;font-weight:700;background:#00703c;color:#fff;border:0;padding:9px 16px;min-height:42px;cursor:pointer;box-shadow:0 2px 0 #002d18}button:disabled{background:#b1b4b6;box-shadow:none;cursor:default}header button{background:#fff;color:#0b0c0c;box-shadow:none}
-form.row input{flex:1;width:auto;text-transform:uppercase}#lg{display:flex;gap:10px}#lg input{flex:1}
+form.row input{flex:1;width:auto}#ck input{text-transform:uppercase}#lg{display:flex;gap:10px}#lg input{flex:1}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15px}.grid .wide{grid-column:span 2}.grid button{grid-column:1/-1;justify-self:start}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #d8d8d8;vertical-align:top}thead th{border-bottom:2px solid #0b0c0c}tr.w td{background:#f8f5ec}
+nav{background:#1d70b8;display:flex;flex-wrap:wrap;padding:0 max(16px,calc(50% - 520px))}nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-bottom:4px solid transparent}nav a[aria-current]{border-color:#fff;background:#003078}
+.tw{overflow-x:auto}.nw{white-space:nowrap}button.sm{font-size:14px;padding:4px 10px;min-height:32px}button.del{background:#d4351c;box-shadow:0 2px 0 #55150b}button.sec{background:#f3f2f1;color:#0b0c0c;box-shadow:0 2px 0 #929191}
+.dt{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.dt input{width:4.6em;min-width:0}.dt input:first-child{width:6em}.dt small{margin-right:8px;font-weight:400}textarea{font:inherit;padding:8px 10px;border:2px solid #0b0c0c;width:100%}label input+input{margin-top:6px}
 .pt{background:#fff;color:#0b0c0c;border:1px solid #b1b4b6;box-shadow:none;font-weight:400;font-size:13px;padding:3px 8px;min-height:0;margin:2px 0}.mu{color:#505a5f}.msg{background:#fff7bf;border-left:6px solid #ffdd00;padding:10px 14px}.bad{color:#d4351c;font-weight:700}
-@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}table{font-size:13px}th:nth-child(4),td:nth-child(4){display:none}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid #d8d8d8}td{border:0;padding:1px 0}td:first-child{font-weight:700}.nw{margin-top:6px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="../github-api.js"></script>
-<script type="module" src="desk.js?v=tprxls"></script>
+<script type="module" src="desk.js?v=tpry0d"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js" defer></script>
 <script src="../firebase-config.js" defer></script>
