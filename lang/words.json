@@ -420,6 +420,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "dentira",
+   "zh": "牙",
+   "layer": "新层",
+   "form": "新词根 dent- + -ira",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "desprena",
    "zh": "剥夺",
    "layer": "新层",
@@ -799,6 +807,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "fumral",
+   "zh": "熏香、焚香",
+   "layer": "新层",
+   "form": "fumra（熏）+ -al",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "funda",
    "zh": "深度",
    "layer": "新层",
@@ -916,6 +932,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "interna",
+   "zh": "内侧的、里面的",
+   "layer": "新层",
+   "form": "新形容词",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "intra",
@@ -1133,6 +1157,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "komunik",
+   "zh": "通用的（学名药 medikmo komunik）",
+   "layer": "新层",
+   "form": "手册书名 Komunik 的形容词",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "Konkeltal",
@@ -1358,6 +1390,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "lumpikra",
+   "zh": "照片",
+   "layer": "新层",
+   "form": "lumva（光）+ pikra（画）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "magta",
@@ -1605,6 +1645,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nalforsa",
+   "zh": "残疾",
+   "layer": "新层",
+   "form": "nal- + forsa（失去能力）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "nalnordal",
@@ -2463,6 +2511,14 @@
    "use": "elektrokantra"
   },
   {
+   "w": "sekurik",
+   "zh": "安全的",
+   "layer": "新层",
+   "form": "sekurte 的形容词，-ik",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "sekurte",
    "zh": "安全；治安",
    "layer": "新层",
@@ -2526,6 +2582,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "sivil",
+   "zh": "民事的（leksmo sivil 民法）",
+   "layer": "新层",
+   "form": "手册词根 sivil- 作形容词",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "sivilanordal",
    "zh": "内政与司法（部）",
    "layer": "新层",
@@ -2578,6 +2642,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "skridit",
+   "zh": "书面的、写成的",
+   "layer": "新层",
+   "form": "skrida + -it（手册版权页已有）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "skrimo",
