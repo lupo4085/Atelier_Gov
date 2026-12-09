@@ -279,7 +279,7 @@
    "zh": "图纸、设计图",
    "layer": "新层",
    "form": "arkta（设计）+ -al",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -379,7 +379,7 @@
    "zh": "生物武器",
    "layer": "新层",
    "form": "bio- + armika",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -424,7 +424,7 @@
    "zh": "牙",
    "layer": "新层",
    "form": "新词根 dent- + -ira",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -504,7 +504,7 @@
    "zh": "送达的、给予的",
    "layer": "新层",
    "form": "dovo + -it",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -656,7 +656,7 @@
    "zh": "卫星（人造）",
    "layer": "新层",
    "form": "esira（星）+ -mek",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -673,7 +673,7 @@
    "zh": "空隙、缝",
    "layer": "新层",
    "form": "新词根 fend- + -ala",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -819,7 +819,7 @@
    "zh": "熏香、焚香",
    "layer": "新层",
    "form": "fumra（熏）+ -al",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -836,7 +836,7 @@
    "zh": "菌、菌类",
    "layer": "新层",
    "form": "新词根 fung- + -ala",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -946,7 +946,7 @@
    "zh": "内侧的、里面的",
    "layer": "新层",
    "form": "新形容词",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -954,7 +954,7 @@
    "zh": "在……之间（介词）",
    "layer": "新层",
    "form": "新介词；语法词，按惯例可短",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1069,7 +1069,7 @@
    "zh": "条约",
    "layer": "新层",
    "form": "kelta（结盟）+ torma",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1171,8 +1171,9 @@
    "zh": "通用的（学名药 medikmo komunik）",
    "layer": "新层",
    "form": "手册书名 Komunik 的形容词",
-   "status": "待审",
-   "source": "重译（2026-12-09）"
+   "status": "弃用",
+   "source": "重译（2026-12-09）",
+   "use": "generik"
   },
   {
    "w": "Konkeltal",
@@ -1188,7 +1189,7 @@
    "zh": "融合、合塑",
    "layer": "新层",
    "form": "kon- + molda",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1232,7 +1233,7 @@
    "zh": "义体",
    "layer": "新层",
    "form": "korpo + -mek",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1404,7 +1405,7 @@
    "zh": "照片",
    "layer": "新层",
    "form": "lumva（光）+ pikra（画）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1515,7 +1516,7 @@
    "zh": "机械（名词）",
    "layer": "新层",
    "form": "-mek 词根 + -ana",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1541,7 +1542,7 @@
    "zh": "家养动物、宠物",
    "layer": "新层",
    "form": "mela + vivra + -anta，仿 vildavivanta",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1659,7 +1660,7 @@
    "zh": "残疾",
    "layer": "新层",
    "form": "nal- + forsa（失去能力）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1817,7 +1818,7 @@
    "zh": "法学家、律师",
    "layer": "新层",
    "form": "Nordlogi + -or（手册：学者＝学科名 + -or）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1863,7 +1864,7 @@
    "zh": "核的（核武器 armikas nuklik）",
    "layer": "新层",
    "form": "nukle- + -ik",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1917,7 +1918,7 @@
    "zh": "存储介质",
    "layer": "新层",
    "form": "numra + -mek",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -1984,7 +1985,7 @@
    "zh": "支票",
    "layer": "新层",
    "form": "pagal + torma",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2001,7 +2002,7 @@
    "zh": "通讯设备",
    "layer": "新层",
    "form": "parlo + -mek",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2056,7 +2057,7 @@
    "zh": "常设的、常驻的",
    "layer": "新层",
    "form": "perma + -ant",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2085,7 +2086,7 @@
    "zh": "电视",
    "layer": "新层",
    "form": "pikra（画）+ -mek",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2175,7 +2176,7 @@
    "zh": "准备、做好准备",
    "layer": "新层",
    "form": "pre-（预先）+ -para，-a 外向动作动词",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2374,7 +2375,7 @@
    "zh": "改造、重塑",
    "layer": "新层",
    "form": "re- + molda（塑造）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2420,7 +2421,7 @@
    "zh": "结果",
    "layer": "新层",
    "form": "新词根",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2446,7 +2447,7 @@
    "zh": "革命（八月革命 Revoltal de Oldkama）",
    "layer": "新层",
    "form": "新词根 revolt- + -al",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2531,7 +2532,7 @@
    "zh": "安全的",
    "layer": "新层",
    "form": "sekurte 的形容词，-ik",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2602,7 +2603,7 @@
    "zh": "民事的（leksmo sivil 民法）",
    "layer": "新层",
    "form": "手册词根 sivil- 作形容词",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2664,7 +2665,7 @@
    "zh": "书面的、写成的",
    "layer": "新层",
    "form": "skrida + -it（手册版权页已有）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2721,7 +2722,7 @@
    "zh": "呼吸（名词）、呼出的气",
    "layer": "新层",
    "form": "spira + -al",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2729,7 +2730,7 @@
    "zh": "站台",
    "layer": "新层",
    "form": "stasra + planka（地板）",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2864,7 +2865,7 @@
    "zh": "翻译（人）",
    "layer": "新层",
    "form": "trans- + parlo + -or",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2936,7 +2937,7 @@
    "zh": "狼（动物）",
    "layer": "新层",
    "form": "ulva（嚎叫）+ -anta",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -2981,7 +2982,7 @@
    "zh": "旧的、陈旧的",
    "layer": "新层",
    "form": "vel-（先）+ kara（时间）+ -ik",
-   "status": "待审",
+   "status": "正典",
    "source": "重译（2026-12-09）"
   },
   {
@@ -3123,6 +3124,12 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "generik",
+   "zh": "通用的（学名药 medikmo generik）",
+   "form": "新形容词，作者在审定表选定（替代 komunik）",
+   "status": "正典"
   }
  ],
  "names": [

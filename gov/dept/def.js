@@ -74,6 +74,7 @@ export default {
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式；写明救援由边境警察和搜救队负责，补充等待救援的做法。', 'Ta torma kavo re-skrida. Vira kavo dovo kvera dovo salvakorda vi ena, ko kve ena devu fara ven ena perma.']]] },
     fire: { n: ['实弹训练时间', 'Al kara de enstral de rifla'], x: ['出门打猎、采菌、远足之前看一眼', 'Miri ta ante ena sorta por voltra, por kolva fungalas o por travla en vildra'],
       sum: ['国防部在四个训练场进行实弹训练。训练期间，训练场周围的荒野不能进入。下表是今后六天的安排，每天更新。', 'Defralofra avra enstral de rifla en kesta kantras de enstral. En ta karas, nova entra al vildra proksim al kantras. Al tabra esta al planka de al seka kanas posta takana; olu ver re-skrida en al soma kana.'],
+      liveN: ['今后六天的训练时间', 'Al enstral de al seka kanas posta takana'],
       live: (c) => {
         const days = [...Array(6)].map((_, k) => c.now.day + k);
         return `<div class="sc"><table><thead><tr><th scope="col">${c.plain(['日期', 'Kana'])}</th>${RANGE.map((r) => `<th scope="col">${c.plain(r[0])}</th>`).join('')}</tr></thead><tbody>${days.map((d) => `<tr><th scope="row">${c.plain(c.date(c.E.dayToDate(d)))}</th>${RANGE.map((_, i) => { const f = fire(c, d, i); return !f ? `<td class="mu">${c.plain(['不打', 'Silve'])}</td>` : f.off ? `<td class="mu"><s>${span(f)}</s> ${c.plain(['因天气取消', 'Ni, ki torva'])}</td>` : `<td>${span(f)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -170,7 +171,7 @@ export default {
           ['p', ['军人举报违法命令，不因举报受到处分。', 'Si un soldik parlo vi Inspektkonsil de un nordaral ke brisa al leksmo, vira ni dovo un punital vi olu por ta.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，补充投降的方式、对投降者的照顾和举报。', 'Ta torma kavo re-skrida. Vira kavo dovo kve un kina renda, kve al rendika prena, ko kve ena parlo vi Inspektkonsil.']]] },
-    nuke: { n: ['关于核武器', 'Al armikas nuklik'], x: ['AG 2093 年的声明', 'Al parlal de 2093'],
+    nuke: { n: ['关于核武器', 'Al armikas nuklik'], x: ['AG 2093 年的声明', 'Al parlal de 2093'], type: ['声明', 'Parlal'],
       sum: ['阿特利尔不首先使用核武器。如果受到核攻击，阿特利尔保留采取对等反制措施的权利。', 'Ataliar ni kiru ataka primik ko armikas nuklik. Si un tara ataka Ataliar ko armikas nuklik, Ataliar perma al nordal de respo ko un respal egal.'],
       meta: [[['文件编号', 'Numra'], ['DEF/S-01', 'DEF/S-01']], [['发布', 'Publiko de'], ['行政院；国防部', 'Goverkonsil; Defralofra']], [['发布日期', 'Kana'], ['AG 2093 年 4 月', 'Keskama, 2093']]],
       ch: [

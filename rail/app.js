@@ -103,7 +103,7 @@ const stlist = (d) => { const bad = REGIONAL.filter((l) => lineSt(l, d).l), w = 
 
 /* ---------- 行程 ---------- */
 let pick = -1, cls = 0, who = store.get('anr-n') || '';
-const CLS = () => [[t('普通席', 'Komunik'), 1], [t('一等席', 'Primik'), 1.6], [t('特等席', 'Supra'), 2.6]];
+const CLS = () => [[t('普通席', 'Generik'), 1], [t('一等席', 'Primik'), 1.6], [t('特等席', 'Supra'), 2.6]];
 let RS = null;
 function plan() {
   const d = Math.min(11, Math.max(0, +Q.get('d') || 0)), h = Q.has('h') ? +Q.get('h') || 0 : Math.floor(now.hour), same = from0 === to0;
