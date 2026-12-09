@@ -275,6 +275,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "arktal",
+   "zh": "图纸、设计图",
+   "layer": "新层",
+   "form": "arkta（设计）+ -al",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "arktit",
    "zh": "计划的（检修）",
    "layer": "新层",
@@ -1136,6 +1144,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "konmolda",
+   "zh": "融合、合塑",
+   "layer": "新层",
+   "form": "kon- + molda",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "konte",
    "zh": "（席别）等级",
    "layer": "新层",
@@ -1170,6 +1186,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "korpomek",
+   "zh": "义体",
+   "layer": "新层",
+   "form": "korpo + -mek",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "kosta",
@@ -1437,6 +1461,14 @@
    "note": "与 medikmo（药品）重复",
    "reviewed": "2026-12-09",
    "use": "medikmo（药品）/ medikal（医疗）"
+  },
+  {
+   "w": "mekana",
+   "zh": "机械（名词）",
+   "layer": "新层",
+   "form": "-mek 词根 + -ana",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "mekkorda",
@@ -1825,6 +1857,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "numramek",
+   "zh": "存储介质",
+   "layer": "新层",
+   "form": "numra + -mek",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "obra",
    "zh": "工作、劳动；运行",
    "layer": "新层",
@@ -1882,6 +1922,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "pagaltorma",
+   "zh": "支票",
+   "layer": "新层",
+   "form": "pagal + torma",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "palmal",
