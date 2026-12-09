@@ -1,7 +1,7 @@
 // 通告：冬季供暖。由 tools/gazette.mjs 编入公报
 export default (y) => ({ key: 'heat' + y, kind: 'notice', org: 'for',
   t: [`关于 AG ${y} 至 ${y + 1} 年度冬季供暖事项的通告`, `Publikal por al termoservo en froma, de al kavora ${y} vi ${y + 1}`],
-  to: ['各联邦省政府，叙拉古特别行政区政府，各市议会，各供热经营单位', 'Vi al goverkorpas de kantra, al konsils de urba ko al obrakorpas de termoservo'],
+  to: ['各联邦省政府，叙拉古特别行政区政府，各市议会，各供热经营单位', 'Vi al goverkorpas de kantra, al goverkorpa de Syrakuse, al konsils de urba ko al obrakorpas de termoservo'],
   pre: ['为保障居民冬季基本生活，依照公用能源管理的有关规定，现将本年度冬季供暖事项通告如下：', 'Por korda al vivral de al melasidons en froma, ko komo al nordova de al forsa publikal parlo, vira publiko al nordova de al termoservo en al froma de ta kavora:'],
   b: [
     ['c', ['一、供暖期与标准', '1. Al kara de termoservo ko al gral']],
@@ -20,6 +20,8 @@ export default (y) => ({ key: 'heat' + y, kind: 'notice', org: 'for',
     ['用户不得擅自改动供热设施、排放管网热水或者安装增压装置。', 'Al kinas ni povu kamba sola al termomeks o al Termotral, prena al akva krasant de al Termotral, o elevra un mekana ke monta al forsa de akva.'],
     ['室内温度低于标准的，用户可以向供热经营单位报修。供热经营单位应当在四小时内到场，有幼儿、老人或者病人的，在一小时内到场。中断供热超过一日的，按日免收热费。', 'Si al termanta en mela esta meno pra al gral, al kina povu prevalo un mekkorda de al obrakorpa de termoservo. Al obrakorpa sevu venra ante kes kaoras; si nolkas, velders o kinas ko malte esta en al mela, ante un kaora. Si al termoservo merka mora pra un kana, al kina ni paga al termoservo de ta kanas.'],
     ['c', ['五、附则', '5. Al fina']],
-    ['违反本通告的，由市议会责令改正；造成人身伤害的，依法追究责任。', 'Kvera brisa ta publikal devu re-fara. Si un kina avra vunda, al tribunal dekra.'],
+    ['违反本通告的，由市议会责令改正；造成人身伤害的，依法追究责任。', 'Si un kina o un obrakorpa brisa ta publikal, al konsil de urba nordaro ke olu fara komo ta publikal parlo. Si un kina avra vunda por ta, al tribunal dekra al punital komo al leksmo.'],
     ['本通告自公布之日起施行。', 'Ta publikal valga de al kana ke olu ver publiko.'],
-  ] });
+  ],
+  end: ['特此通告。', 'Vira publiko ta.'],
+  note: ['联系单位：能源、工业与基础设施部；国家能源监管委员会', 'Ofra: al Forsafondralofra; al Konsil de Inspekta de Forsa de Ataliar'] });

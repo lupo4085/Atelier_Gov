@@ -17,7 +17,7 @@
     ],
     "to": [
      "各联邦省政府，叙拉古特别行政区政府，各市议会，各供热经营单位",
-     "Vi al goverkorpas de kantra, al konsils de urba ko al obrakorpas de termoservo"
+     "Vi al goverkorpas de kantra, al goverkorpa de Syrakuse, al konsils de urba ko al obrakorpas de termoservo"
     ],
     "pre": [
      "为保障居民冬季基本生活，依照公用能源管理的有关规定，现将本年度冬季供暖事项通告如下：",
@@ -105,7 +105,7 @@
      ],
      [
       "违反本通告的，由市议会责令改正；造成人身伤害的，依法追究责任。",
-      "Kvera brisa ta publikal devu re-fara. Si un kina avra vunda, al tribunal dekra."
+      "Si un kina o un obrakorpa brisa ta publikal, al konsil de urba nordaro ke olu fara komo ta publikal parlo. Si un kina avra vunda por ta, al tribunal dekra al punital komo al leksmo."
      ],
      [
       "本通告自公布之日起施行。",
@@ -113,7 +113,15 @@
      ]
     ],
     "dn": 114,
-    "doc": "FOR 2093/114"
+    "doc": "FOR 2093/114",
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "note": [
+     "联系单位：能源、工业与基础设施部；国家能源监管委员会",
+     "Ofra: al Forsafondralofra; al Konsil de Inspekta de Forsa de Ataliar"
+    ]
    }
   ]
  },
@@ -130,21 +138,45 @@
     "kind": "notice",
     "org": "for",
     "t": [
-     "圣火经过的公路",
-     "Al veras de fogra ankora"
+     "关于圣火传递期间有关公路通行安排的通告",
+     "Publikal por al veras en al kara ke al fogra ankora trava"
     ],
     "b": [
      [
-      "圣火正从温尔斯特送往各城，经过 M2 和 M5 至 M9，最迟 12 月 17 日送达。",
-      "Al fogra ankora kasta trava de Wennerster vi al urbas, su M2 ko de M5 vi M9. Olu kiru venra ante 18 de Dedovkama."
+      "传递时间为 12 月 8 日至 12 月 17 日，路线经 M2 公路和 M5 至 M9 公路。圣火到达各城的时间，由当地市议会公布。",
+      "Al fogra trava de 8 vi 17 de Dedovkama, su M2 ko de M5 vi M9. Al konsil de al soma urba publiko kveka al fogra kiru venra en sev urba."
      ],
      [
-      "在路上遇到圣火队伍，请慢行，保持距离。",
-      "Si ena miri al kinas ke trava ko al fogra ankora su al vera, trava lev ko perma dista, doru."
+      "传递队伍前后各五百米以内，车辆时速不得超过四十公里，不得超越队伍。",
+      "Ante ko posta al kinas ke trava ko al fogra, en 500 m, al motrals ni povu trava supra pra 40 km en un kaora, ko ni povu pasa al kinas."
+     ],
+     [
+      "队伍通过时，联邦交通警察可以临时封闭车道，每次封闭不超过三十分钟。",
+      "Ven al kinas pasa, al Kordors Federik de Transra povu klosa un parta de al vera por un kara, mi ni supra pra 30 kaminras en un."
+     ],
+     [
+      "驾驶人应当服从现场交通警察的指挥。实时路况由联邦交通局网站和广播发布。",
+      "Al kinas ke trava en motrals sevu fara komo al Kordors Federik de Transra en al vera nordaro. Al Travofra publiko al veras takara en sev mela de Komputtral ko en al radio."
      ]
     ],
     "dn": 113,
-    "doc": "FOR 2093/113"
+    "doc": "FOR 2093/113",
+    "to": [
+     "各联邦省政府，叙拉古特别行政区政府，各市议会，联邦交通警察",
+     "Vi al goverkorpas de kantra, al goverkorpa de Syrakuse, al konsils de urba ko al Kordors Federik de Transra"
+    ],
+    "pre": [
+     "圣安卡洛斯日圣火自温尔斯特出发，经公路送往各城。为保障传递队伍和其他车辆的安全，现将有关公路的通行安排通告如下：",
+     "Al fogra ankora de Ankaloskana sorta de Wennerster ko trava su al veras vi al urbas. Por al sekurte de al kinas ke trava ko al fogra ko de al altrik motrals, vira publiko kvemo al motrals trava su al veras:"
+    ],
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "note": [
+     "联系单位：联邦交通局",
+     "Ofra: Travofra"
+    ]
    }
   ]
  },
@@ -161,25 +193,49 @@
     "kind": "notice",
     "org": "gover",
     "t": [
-     "关于年末公文与假期值班",
-     "Al skrimos de kavora ko al viglors de festa"
+     "关于做好年末公文办理和公共假期值班工作的通告",
+     "Publikal por al finala de al skrimos de kavora ko por al viglors en al festas publikal"
     ],
     "b": [
      [
-      "各部本年度的公文，请在 12 月 18 日以前办结。",
-      "Al nor ofras devu finala al skrimos de ta kavora ante 18 de Dedovkama."
+      "各部本年度应当办结的公文，应当于 12 月 17 日下班前办结。不能按期办结的，承办部门应当书面说明原因和预计办结日期，报内阁办公厅。",
+      "Al skrimos ke al nor ofras devu finala en ta kavora sevu ver finala ante al fina de al obra en 17 de Dedovkama. Si un skrimo ni povu ver finala ante ta kana, al ofra sevu skrida kvelo, ko kveka olu kiru ver finala, ko dovo ta vi al Kabinetofra."
      ],
      [
-      "假期里各部昼夜有人值班。行政院紧急电话 01 2092 0000 不中断。",
-      "En al kara de festa, al nor ofras kiru avra viglors en ankana ko nokra. Al distaparlo urgent de Goverkonsil, 01 2092 0000, kiru perma."
+      "12 月 18 日至次年 1 月 5 日，各部实行昼夜值班，每日由一名高级公务员带班。",
+      "De 18 de Dedovkama vi 5 de Unkama de al kavora posta, al nor ofras avra viglors en ankana ko nokra, ko en al soma kana un servon supra regna al viglors."
      ],
      [
-      "不值班的公务员，请回家过节。工作可以停，家不能停。",
-      "Al servons ke ni esta viglors sevu retrava vi sev dorvas. Al obra povu merka; al mela ni povu merka."
+      "各部应当于 12 月 12 日前将值班表和值班电话报内阁办公厅备案。",
+      "Ante 12 de Dedovkama, al nor ofras sevu dovo vi al Kabinetofra sev tabra de viglors ko sev distaparlo de viglors, por al registral."
+     ],
+     [
+      "行政院紧急电话 01 2092 0000 在假期内全天开通。发生突发事件的，值班人员应当在一小时内报告本部部长和内阁办公厅。",
+      "Al distaparlo urgent de Goverkonsil, 01 2092 0000, kiru perma en al soma kara de festa. Si un trumbal venra, al viglors sevu parlo olu vi sev Goveron ko vi al Kabinetofra ante un kaora."
+     ],
+     [
+      "不值班的公务员，假期期间不安排工作。确需联系的，经本部值班电话转达。",
+      "Al servons ke ni esta viglors ni kiru obra en al festas. Si vira devu parlo vi olu, vira parlo tra al distaparlo de viglors de sev ofra."
      ]
     ],
     "dn": 110,
-    "doc": "GOV 2093/110"
+    "doc": "GOV 2093/110",
+    "to": [
+     "联邦各部，行政院各直属机构",
+     "Vi al nor ofras ko al ofras de al Goverkonsil"
+    ],
+    "pre": [
+     "圣安卡洛斯日及新年公共假期将至。为保证假期期间政务不中断，现将有关事项通告如下：",
+     "Al festas publikal de Ankaloskana ko de Primkana kiru venra. Por ke al obra de al goverkorpa ni merka en al festas, vira publiko tas:"
+    ],
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "note": [
+     "联系单位：内阁办公厅值班室，电话 01 2092 0000",
+     "Ofra: al viglors de Kabinetofra, distaparlo 01 2092 0000"
+    ]
    }
   ]
  },
@@ -201,28 +257,44 @@
     ],
     "b": [
      [
-      "圣安卡洛斯日公共假期为 12 月 18 日至 12 月 21 日。",
-      "Al festa publikal de Ankaloskana esta de 18 vi 21 de Dedovkama."
+      "圣安卡洛斯日公共假期为 12 月 18 日至 12 月 21 日，共四日。",
+      "Al festa publikal de Ankaloskana esta de 18 vi 21 de Dedovkama: kesta kanas."
      ],
      [
-      "新年公共假期为 1 月 1 日至 1 月 5 日。12 月 22 日至 12 月 26 日为工作日，各单位可自行安排轮休。",
-      "Al festa publikal de Primkana esta de 1 vi 5 de Unkama. De 22 vi 26 de Dedovkama esta kanas de obra; al soma ofra povu dekra sola kveka sev servons reposa."
+      "新年公共假期为次年 1 月 1 日至 1 月 5 日，共五日。",
+      "Al festa publikal de Primkana esta de 1 vi 5 de Unkama de al kavora posta: pim kanas."
      ],
      [
-      "12 月 19 日至 12 月 21 日教堂闭堂期间，联邦各机关保留值班；消防、医疗、铁路等紧急与基本服务不受本令影响。",
-      "De 19 vi 21 de Dedovkama, ven al talonas silve, al ofras federik perma viglors; al servos urgent ko primik, komo al kordors de fogra, al medikal ko al fernikvera, ni kamba por ta leksal."
+      "12 月 22 日至 12 月 26 日为工作日。在此期间，各机关和用人单位可以安排职工轮流休假，轮休天数由用人单位与职工商定。",
+      "De 22 vi 26 de Dedovkama esta kanas de obra. En ta kara, al ofras ko al obrakorpas povu dekra ke sev servons reposa, un posta un altrik; al obrakorpa ko al servons dekra kon al numra de kanas de reposa."
      ],
      [
-      "鬼灵节仍为相关联邦省的地区性公共假期，不在本令规定范围之内。",
-      "Al Festa de Sulmas perma un festa publikal de al kantras federik ke avra olu; ta leksal ni parlo de olu."
+      "12 月 19 日至 12 月 21 日教堂闭堂期间，联邦各机关保留值班。各部应当于 12 月 12 日前将值班表报内阁办公厅备案。",
+      "De 19 vi 21 de Dedovkama, ven al talonas silve, al ofras federik perma viglors. Ante 12 de Dedovkama, al nor ofras sevu dovo sev tabra de viglors vi al Kabinetofra por al registral."
      ],
      [
-      "本令自公布之日起施行。",
+      "消防、医疗、供电、供暖、铁路和联邦交通警察等紧急与基本服务照常运行，不受本规定影响。",
+      "Al servos urgent ko primik, komo al kordors de fogra, al medikal, al elektro, al termoservo, al fernikvera ko al Kordors Federik de Transra, servo komo en al kanas altrik; ta leksal ni kamba olu."
+     ],
+     [
+      "在公共假期内工作的人员，用人单位应当在假期结束后一个月内安排同等天数的补休。",
+      "Si un kina obra en un festa publikal, sev obrakorpa sevu dovo vi olu al soma numra de kanas de reposa, ante un kama posta al festa."
+     ],
+     [
+      "鬼灵节是相关联邦省的地区性公共假期，由各该联邦省规定，不适用本规定。",
+      "Al Festa de Sulmas esta un festa publikal de al kantras federik ke avra olu, ko al kantras dekra olu; ta leksal ni parlo de olu."
+     ],
+     [
+      "本规定自公布之日起施行。",
       "Ta leksal valga de al kana ke olu ver publiko."
      ]
     ],
     "dn": 107,
-    "doc": "GOV 2093/107"
+    "doc": "GOV 2093/107",
+    "pre": [
+     "依照《阿特利尔行政法》，经 AG 2093 年 11 月 19 日行政院会议表决通过，现就本年度圣安卡洛斯日及新年公共假期规定如下：",
+     "Komo al Goveral de Ataliar parlo, ko posta al Goverkonsil kavo vokro en 19 de Deunkama, 2093, vira dekra al festas publikal de Ankaloskana ko de Primkana de ta kavora:"
+    ]
    }
   ]
  }

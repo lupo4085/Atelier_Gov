@@ -119,14 +119,18 @@ function lay() {
     put(el(`<div class="pt"><small>${plain(KIND[i.kind])}</small><h1>${bi(i.t)}</h1><em>${i.doc}　${plain(full(g))}</em></div>`));
     if (i.to) put(el(`<p class="pto">${bi([i.to[0] + '：', i.to[1] + ':'])}</p>`));
     if (pre) put(el(`<p class="ppre">${bi(pre)}</p>`));
-    A.forEach((p) => put(p.c ? el(`<h3 class="ph3">${bi(p.c)}</h3>`) : many ? el(`<div class="pa"><b>${plain([`第 ${p.n} 条`, `Art. ${p.n}`])}</b><span>${bi(p.x)}</span></div>`) : el(`<p class="ppre">${bi(p.x)}</p>`)));
-    put(el(`<div class="ps"><p>${plain([`叙拉古，${full(g)[0]}`, `Syrakuse, ${full(g)[1]}`])}</p><div>${signer(i).map(([t, n]) => `<span><small>${plain(t)}</small>${n ? plain(n) : `<i>${plain(['（签署）', '(signmo)'])}</i>`}</span>`).join('')}</div><img src="${SEAL(i)}" alt="${plain(['印章', 'Stempla'])}"></div>`));
+    A.forEach((p) => put(p.c ? el(`<h3 class="ph3">${bi(p.c)}</h3>`) : many ? el(`<div class="pa"><b>${plain(p.lab)}</b><span>${bi(p.x)}</span></div>`) : el(`<p class="ppre">${bi(p.x)}</p>`)));
+    if (i.end) put(el(`<p class="pend">${bi(i.end)}</p>`));
+    put(el(`<div class="ps"><p>${plain([`叙拉古，${full(g)[0]}`, `Syrakuse, ${full(g)[1]}`])}</p><div>${signer(i).map(([t, n]) => `<span><small>${plain(t)}</small>${n ? plain(n) : `<i>${plain(['（签署）', '(signmo)'])}</i>`}</span>`).join('')}</div><img src="${SEAL(i)}" alt="${plain(['印章', 'Stempla'])}">${i.note ? `<p class="pnote">${bi([`（${i.note[0]}）`, `(${i.note[1]})`])}</p>` : ''}</div>`));
+    if (i.cc) put(el(`<p class="pcc">${bi([`抄送：${i.cc[0]}`, `Dovit anke vi: ${i.cc[1]}`])}</p>`));
   });
   pages.forEach((p, x) => { p.querySelector('.pf span:last-child').textContent = long ? plain(['经阿特利尔邮政法定专递', 'Dovit tra al leksskrimo de al Skrimos de Ataliar']) : plain([`经阿特利尔邮政法定专递 · 第 ${x + 1} 页，共 ${pages.length} 页`, `Dovit tra al leksskrimo de al Skrimos de Ataliar · Folia ${x + 1} de ${pages.length}`]); });
   pages[0].querySelectorAll('.pc em').forEach((e, x) => { e.textContent = long ? '' : plain([`第 ${at[x]} 页`, `${at[x]}`]); });
 }
 
-const arts = (i) => { let n = 0; return i.b.map((p) => p[0] === 'c' ? { c: p[1] } : { n: ++n, x: p }); };
+// 条文编号：法令、命令用「第 n 条」；通告不分章时用「一、」，分章时每章重新编「（一）」
+const CN = (n) => n <= 10 ? '〇一二三四五六七八九十'[n] : n < 20 ? '十' + (n % 10 ? CN(n % 10) : '') : CN(Math.floor(n / 10)) + '十' + (n % 10 ? CN(n % 10) : '');
+const arts = (i) => { let n = 0, s = 0; const sec = i.b.some((p) => p[0] === 'c'), law = i.kind !== 'notice'; return i.b.map((p) => { if (p[0] === 'c') { s = 0; return { c: p[1] }; } n++; s++; return { n, x: p, lab: law ? [`第 ${n} 条`, `Art. ${n}`] : sec ? [`（${CN(s)}）`, `(${s})`] : [`${CN(n)}、`, `${n}.`] }; }); };
 
 /* ---------- 法规库 ---------- */
 const LST = { v: ['现行', 'Valgiv'], d: ['起草中', 'Ver skrida'], r: ['重订中', 'Ver re-leksa'] };

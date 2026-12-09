@@ -93,8 +93,12 @@ function gzTab() {
 <label>发文机关<select name="org">${Object.entries(ORG).map(([a, b]) => `<option value="${a}"${e?.org === a ? ' selected' : ''}>${b}</option>`).join('')}</select></label>
 <label class="wide">标题（中文）<input name="t0" required value="${esc(e?.t[0])}"></label><label class="wide">标题（阿特利尔语）<input name="t1" required value="${esc(e?.t[1])}"></label>
 <label class="wide">主送（中文，可空）<input name="to0" value="${esc(e?.to?.[0])}"></label><label class="wide">主送（阿特利尔语）<input name="to1" value="${esc(e?.to?.[1])}"></label>
+<label class="wide">导语（中文，可空）<input name="pre0" value="${esc(e?.pre?.[0])}" placeholder="如：依照《阿特利尔行政法》，现将有关事项通告如下："></label><label class="wide">导语（阿特利尔语）<input name="pre1" value="${esc(e?.pre?.[1])}"></label>
 <label class="wide">正文（中文）<textarea name="b0" rows="9" required placeholder="一行一段。以 # 开头的行是章节标题，如：# 一、供暖期与标准">${esc(lines(0))}</textarea></label>
 <label class="wide">正文（阿特利尔语）<textarea name="b1" rows="9" required placeholder="与中文逐行对应">${esc(lines(1))}</textarea></label>
+<label class="wide">结语（中文，可空）<input name="end0" value="${esc(e?.end?.[0])}" placeholder="通告一般写：特此通告。"></label><label class="wide">结语（阿特利尔语）<input name="end1" value="${esc(e?.end?.[1])}" placeholder="Vira publiko ta."></label>
+<label class="wide">附注（中文，可空，印在落款之后）<input name="note0" value="${esc(e?.note?.[0])}" placeholder="如：联系单位：内阁办公厅值班室，电话 01 2092 0000"></label><label class="wide">附注（阿特利尔语）<input name="note1" value="${esc(e?.note?.[1])}"></label>
+<label class="wide">抄送（中文，可空）<input name="cc0" value="${esc(e?.cc?.[0])}"></label><label class="wide">抄送（阿特利尔语）<input name="cc1" value="${esc(e?.cc?.[1])}"></label>
 <div class="wide row"><button>${e ? '保存修改（尚未发布）' : '加入（尚未发布）'}</button>${e ? '<button type="button" class="sec" id="cx">取消</button>' : ''}</div></form>
 <p class="mu">天灾临时命令由联邦主席签发，发文机关会自动改为联邦主席。</p></section>`;
 }
@@ -103,7 +107,7 @@ function readGz(f, old) {
   const a = String(f.get('b0')).split('\n').map((s) => s.trim()).filter(Boolean), z = String(f.get('b1')).split('\n').map((s) => s.trim()).filter(Boolean);
   if (a.length !== z.length) throw new Error(`中文 ${a.length} 段，阿特利尔语 ${z.length} 段，要逐行对应。`);
   const o = { key: old?.key || `man${d.join('-')}-${Date.now().toString(36)}`, y: d[0], m: d[1], d: d[2], kind: f.get('kind'), org: f.get('org'), t: [f.get('t0').trim(), f.get('t1').trim()], b: a.map((s, j) => s.startsWith('#') ? ['c', [s.replace(/^#\s*/, ''), z[j].replace(/^#\s*/, '')]] : [s, z[j]]) };
-  if (String(f.get('to0') || '').trim()) o.to = [f.get('to0').trim(), String(f.get('to1') || '').trim()];
+  for (const k of ['to', 'pre', 'end', 'note', 'cc']) { const a0 = String(f.get(k + '0') || '').trim(), a1 = String(f.get(k + '1') || '').trim(); if (a0 && !a1) throw new Error('写了中文的栏目，阿特利尔语也要写。'); if (a0) o[k] = [a0, a1]; }
   if (o.kind === 'urgent') o.org = 'pres';
   return o;
 }
