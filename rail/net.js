@@ -1,4 +1,6 @@
 // 国家铁路的线路与时刻表。交通局也从这里读取线路。
+import { BRANCH, ROAD_ONLY } from './branch.js?v=0';
+export { ROAD_ONLY };
 const H = (a, z, s) => { const o = []; for (let h = a; h <= z; h += s) o.push(h); return o; };
 export const LINES = [
   { id: 'sm', c: '#012269', n: ['叙拉古–米斯特干线', 'Fernikvera Syrakuse – Mist'], st: '叙拉古 特米尔 吕斯哈恩 塔尔哈恩 博落格 多尔斯泰 埃尔登 托尔斯克 诺德菲尔 伊斯克达尔 诺德斯特 温尔斯特 斯滕基恩 格里德霍尔德 托尔基恩 赫尔霍尔德 切尔 米斯特', hrs: 19, runs: [['M', 1, [8, 10, 14, 18, 22, 26, 6], 0, 17], ['M', 101, H(5, 25, 4), 0, 11], ['M', 708, [7, 12, 16, 20, 23, 26].map((h) => h + 1 / 6), 0, 6], ['M', 301, H(7, 23, 4), 11, 17]] },
@@ -9,7 +11,10 @@ export const LINES = [
   { id: 'ed', c: '#C77700', n: ['东部荒漠线', 'Fernikvera de Duna'], st: '米斯特 克雷夫达尔 赫恩凯斯 敦洛克 佐尔达尔 米尔凯恩斯', v: 400, runs: [['M', 801, H(6.75, 24.75, 3), 0, 5]] },
   { id: 'ec', c: '#0E8C8C', n: ['东部沿海线', 'Fernikvera de Orta'], st: '西尔哈尔德 佐尔瓦恩 奥斯特瓦恩 凯什达尔 米尔凯恩斯 佐尔洛克 纳尔凯斯', v: 380, runs: [['M', 901, H(6, 24, 3), 0, 6]] },
   { id: 'sy', c: '#E0559A', n: ['叙拉古都会区线', 'Fernikvera de Ronda Syrakuse'], st: '法尔哈恩 多尔克雷斯特 叙拉古 奥斯特沃恩 安瑟尔姆', v: 260, commuter: 1, runs: [['C', 1, H(5, 27, 1), 0, 4]] },
+  // 区域线（R 字头）：由公路网推出，见 rail/branch.js
+  ...BRANCH.map((b) => ({ id: b.id, c: '#5E6B7B', n: b.n, st: b.st, v: b.v, r: 1, g: b.g, runs: [['R', b.n0, H(6, 24, b.step), 0, b.st.split(' ').length - 1]] })),
 ].map((l) => ({ ...l, st: l.st.split(' ') }));
+export const TRUNK = LINES.filter((l) => !l.r), REGIONAL = LINES.filter((l) => l.r);
 export const KM = 8.3;
 export function network(E, B) {
   const ix = new Map(B.c.map((c, i) => [c[0], i])), S = [...new Set(LINES.flatMap((l) => l.st))], T = [];
