@@ -31,7 +31,7 @@ export default { n: ['恢复公民身份', 'Re-dovo de sivilte'], x: ['2083 年�
       ['p', ['因证据不足被驳回的，取得新证据后可以再次申请，不限次数。', 'Ko un pruva rezik, ena povu re-petro.']]]],
     [['恢复登记之后', 'Posta'], [
       ['l', [['**婚姻**：曾被登记为死亡的，原婚姻关系自恢复之日起恢复。配偶已经再婚的，后一婚姻有效。', '**Mevra.** Al mevra re-valga. Si al sporna kasova re-mevra, al posta mevra valga.'], ['**财产**：被没收的财产，向财政、劳动与经济部申请返还。', '**Avral.** Kvera vi Fiskobramerkatofra.'], ['**学历与资格**：恢复登记溯及原登记被注销之日，中断期间取得的学历和资格继续有效。', '**Skolra.** Tev verdatormas valga.'], ['**兵役**：流亡期间未应征的，不追究责任。', '**Armada.** Ni un pena.'], ['**他国国籍**：无须放弃。', '**Altrik sivilte.** Ena povu korda olu.']]]]],
-    [['常见情形', 'Al kveras'], [
+    [['常见情形', 'Kve povu esta'], [
       ['h', ['亲人都已经去世，没有人可以作证', 'Ni un kina vivra ke sable ena']], ['p', ['可以请登记处代为查找档案，范围包括各地教堂的契礼名册。需要与遗骸比对的，由国防部寻人机构协助。', 'Al registralofra viski en al arkivas, ko en al tormas de avanara de talonas. Al Defralofra povu servo.']],
       ['h', ['不希望别人知道自己回来了', 'Ena ni volu ke un kina sable']], ['p', ['可以在申请书上勾选"登记保密"。保密登记不供任何人查询，包括家属。', 'Skrida "silvante" su al tabra. Ni un kina povu lerda, anke al dorva.']],
       ['h', ['旧档案里记载的是假名', 'Al arkiva avra un namro ni verdik']], ['p', ['为躲避追捕而使用假名的，不属于冒用身份。登记处可以将两个姓名并案审查。', 'Un namro por vivra ni esta un krimda. Vira reviza al dov namros en un.']]]],

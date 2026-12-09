@@ -51,7 +51,7 @@ export default {
       ['p', ['从本届政府开始，所有应征者在入伍前参加同一场考试，按成绩分到陆军、海军、空军或宪兵。', 'Al kinas ke volu o devu servo, en un kana, respo al kveras egal. Posta ta, vira dekra kvepa olu kiru servo.']],
       ['p', ['考试结果不适合军队的人，会分到公共服务部门。这不是落选。', 'Uns kiru servo en lo ofras. Ta ni esta perda.']],
       ['h', ['没有人例外', 'Egal']],
-      ['p', ['不看家族，不看学校，也不看你的长辈是谁。', 'Vira ni kvera tev klanova, tev skolra o tev velders.']],
+      ['p', ['不看家族，不看学校，也不看你的长辈是谁。', 'Vira ni miri tev klanova, tev skolra o tev velders.']],
       ['p', ['下一次考试的日期，会在联邦公报上公布。', 'Al kana kiru ver skrida en Folia Leksik.']]] },
     find: { n: ['寻找失踪的军人', 'Viski un soldik'], x: ['2083 年至 2092 年间失去联系的人', 'De 2083 vi 2092'], b: [
       ['p', ['兰德政府没有如实记录伤亡。我们正在重新核对每一个名字。', 'Al nalgov ni kavo skrida al namros verdik. Vira kesta lerda al soma.']],

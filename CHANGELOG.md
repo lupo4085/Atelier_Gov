@@ -4,6 +4,24 @@
 
 ---
 
+## v0.24.1 — 2026-12-09 | 按审定表更新词库
+
+### 修改内容
+
+- `lang/words.json`：按「GOV.AT 阿特利尔语新词审定表」更新。收录的 242 个词改为正典；要改 11 个、再议 4 个；marova、kasa 弃用（改用手册的 tidra、dorva）；同形冲突各组记下审定结果（改手册／两边都改）
+- `lang/check.mjs`：新增「要改」「再议」两种状态，单独列出，不算错误
+- 网站上不需要新词就能改的几处：
+  - `gov/dept/def.js`「不看家族……」kvera → miri
+  - `gov/dept/siv-back.js`「常见情形」Al kveras → Kve povu esta
+  - `weather/i18n.js`「告诉家人」Parla vi al kasa → Parlo vi al dorva；潮汐 Marova → Tidra（三处）
+
+### 未完成
+
+- 要改、再议的词，以及同形冲突各组，等作者从候选新词里选定后再替换
+- kvera 作「申请」的各处原定改为 petro，但 petro 本身被审定为要改，等「申请」的新词定下后一起改；「考试」kveral 同理
+
+---
+
 ## v0.24.0 — 2026-12-09 | 阿特利尔语词库
 
 ### 修改内容
