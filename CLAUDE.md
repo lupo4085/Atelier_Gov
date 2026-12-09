@@ -139,6 +139,17 @@ GITHUB_PAGES_BASE = 'https://lupo4085.github.io/Atelier_Gov'
 - 并发编辑 `index.json` 可能产生 SHA 冲突（需刷新重试）
 - GitHub PAT 存储在 localStorage，注销时清除
 
+## 阿特利尔语
+
+网站上的阿特利尔语只能用 `lang/` 词库里的词。规则见 `lang/README.md`，要点：
+
+- 写阿特利尔语之前，先查 `lang/manual.md`（手册 v8.1）和 `lang/words.json`（手册以外的词）。
+- 新造的词登记进 `lang/words.json`，状态 `待审`；新层词至少三个音节，不新造两音节裸词根。
+- 阿特利尔语逐句对应中文，不压缩成大意。
+- 古典语（国家格言 *Whir nol kron. Whir hald na kron.*、最高法院等）不按通用语改动。
+- 国名是 *Ataliar Federik Republal*。
+- 每次改动文字后运行 `node lang/check.mjs`，结果须为「未登记 0、已弃用 0」。
+
 ## 迭代日志
 
 **每次代码变更后，必须在 `CHANGELOG.md` 中记录：**

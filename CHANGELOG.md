@@ -4,6 +4,33 @@
 
 ---
 
+## v0.24.0 — 2026-12-09 | 阿特利尔语词库
+
+### 修改内容
+
+- 新增 `lang/`，仓库里唯一的阿特利尔语词库
+  - `lang/manual.md`：手册 v8.1 底稿。即项目里的 v8，加上找回的 §3.9 引语与转述、§3.10 话语标记、§4.2 时间表达（2026-08-21 写入过 v8 的 docx，但项目里那份没有）；例句里 sidoni、kini、viska、deva 四处旧拼写按正文更正，§3.6 例句 parla 改 parlo
+  - `lang/words.json`：手册以外的 259 个网站用词（全部待审，kavokana、publika 弃用）、古典语、国名、11 组同形冲突、239 个专名、忽略的代码词
+  - `lang/check.mjs`：扫描网站上的阿特利尔语，列出未登记和已弃用的词
+  - `lang/README.md`：造词流程、词长规则（甲：新层至少三音节；丙：数词和语法词不动、改实词）、古典语与国名
+- `CLAUDE.md`：新增「阿特利尔语」一节
+- 国名统一为 Ataliar Federik Republal：`gov/gov.js`（页脚）、`gov/go.js`（跳转页）、`weather/i18n.js`、`gov/tools/gazette.mjs`（建国日公报）
+- 拼写更正：`gov/orgs.js`、`gov/dept/fis.js` 宪法法庭 Konstitribunal → Konstittribunal；`weather/i18n.js` 未来四天 Keska kanas → Kes kanas；`gov/dept/def.js` 昨天 kavokana → antekana
+
+### 架构
+
+- 词库 = `lang/manual.md` + `lang/words.json`，检查脚本每次运行都直接读取两者，不生成中间文件
+- 古典语句子登记在 `words.json` 的 `classical.phrases`，检查时跳过
+
+### 未完成
+
+- 259 个待审词等作者在「GOV.AT 阿特利尔语新词审定表」里审定后同步
+- kvera 误用（考试、检查、情形）与「申请」改 petro 等，等审定表结果
+- 同形冲突各组的新词待定；kvera 一组作者决定暂不处理
+- 翻译压缩：报站（`rail/app.js`）、各部页面、`weather/i18n.js` 的 law 行（只译了国名）等，需按中文逐句重译
+
+---
+
 ## v0.23.1 — 2026-12-09 | 电力公司标志定稿
 
 ### 修改内容

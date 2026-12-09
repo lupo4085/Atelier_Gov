@@ -1,0 +1,2607 @@
+{
+ "about": "阿特利尔语词库（手册以外的部分）。手册词在 lang/manual.md；两者合起来就是全部词库。规则见 lang/README.md。",
+ "updated": "2026-12-09",
+ "classical": {
+  "note": "古典（文言）阿特利尔语，不按通用语规则检查，也不许批量替换。",
+  "phrases": [
+   "Whir nol kron. Whir hald na kron."
+  ],
+  "words": [
+   "whir",
+   "nol",
+   "kron",
+   "hald",
+   "na"
+  ],
+  "where": [
+   "国家格言（GOV.AT 页头页脚、跳转页、气象厅页脚）",
+   "最高法院门面（第四批，未做）"
+  ]
+ },
+ "national_name": {
+  "w": "Ataliar Federik Republal",
+  "zh": "阿特利尔联邦共和国",
+  "status": "正典",
+  "decided": "2026-12-09"
+ },
+ "conflicts": [
+  {
+   "words": [
+    "kesta"
+   ],
+   "issue": "数词「四」与进行体标记同形；进行体不以 ka- 起首，违反 §3.1",
+   "plan": "数词不动，进行体改为 ka- 起首的新形式",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "nivra"
+   ],
+   "issue": "数词「九」与「雪」同形",
+   "plan": "数词不动，「雪」另起较长的词；连带 nivratorva、nivramek",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "norva"
+   ],
+   "issue": "数词「七」与「命令」同形",
+   "plan": "数词不动，「命令」改长（参照 preva）",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "seka"
+   ],
+   "issue": "数词「六」与「切」同形",
+   "plan": "数词不动，「切」改长（手册已有 sekra 切割，可并入）",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "vinka"
+   ],
+   "issue": "「胜」与「葡萄酒」同形",
+   "plan": "改用量较少的一义",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "legra"
+   ],
+   "issue": "「传说」与「军团」同形",
+   "plan": "改用量较少的一义",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "korda"
+   ],
+   "issue": "「守护」与「心脏」同形",
+   "plan": "「守护」网站大量使用，改「心脏」",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "volu"
+   ],
+   "issue": "情态动词「想要」与敬称「他」同形",
+   "plan": "待定",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "vera"
+   ],
+   "issue": "「道路」（§5.15）与 en vera「确实」里的「真实」（§3.10）同形",
+   "plan": "「真实」本有 verda- 词根，en vera 可改 en verda",
+   "status": "待定"
+  },
+  {
+   "words": [
+    "kvera"
+   ],
+   "issue": "「谁」（§3.3）与「问」（第六章）同形",
+   "plan": "作者决定暂不处理（2026-12-09）",
+   "status": "暂不动"
+  },
+  {
+   "words": [
+    "medikal",
+    "medikor"
+   ],
+   "issue": "两个词都表示「医师」；medikal 又是 Medikalofra 的词根",
+   "plan": "待定",
+   "status": "待定"
+  }
+ ],
+ "words": [
+  {
+   "w": "adik",
+   "zh": "备用的",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "aksepa",
+   "zh": "受理",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "aktiva",
+   "zh": "活跃",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "akuzo",
+   "zh": "追究责任",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "altara",
+   "zh": "高原",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "altrik",
+   "zh": "其他的、他国的",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "ambravera",
+   "zh": "琥珀线（药品）",
+   "layer": "新层",
+   "form": "ambra + vera",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "amika",
+   "zh": "朋友",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "ankaloskana",
+   "zh": "圣安卡洛斯日",
+   "layer": "新层",
+   "form": "Ankalos + kana",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "antamek",
+   "zh": "计量表",
+   "layer": "新层",
+   "form": "-anta + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "aproba",
+   "zh": "批准",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "arkiva",
+   "zh": "档案、记录",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "arkivas",
+   "zh": "档案（复数）",
+   "layer": "新层",
+   "form": "arkiva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "arktit",
+   "zh": "计划的（检修）",
+   "layer": "新层",
+   "form": "arkta + -it",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "artila",
+   "zh": "条（法条）",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "asila",
+   "zh": "庇护",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 skudal（庇护）重复"
+  },
+  {
+   "w": "asilmela",
+   "zh": "避难所",
+   "layer": "新层",
+   "form": "asila + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "astrolofra",
+   "zh": "国家天文台",
+   "layer": "新层",
+   "form": "astro- + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "automek",
+   "zh": "自动测定",
+   "layer": "新层",
+   "form": "auto- + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "avral",
+   "zh": "财产",
+   "layer": "新层",
+   "form": "avra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "barkarta",
+   "zh": "气压图",
+   "layer": "新层",
+   "form": "bar- + karta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "bileta",
+   "zh": "车票",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "brisamo",
+   "zh": "故障",
+   "layer": "新层",
+   "form": "brisa + -mo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "defral",
+   "zh": "国防（部长职务用）",
+   "layer": "新层",
+   "form": "defra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册部名 Defralofra 一致"
+  },
+  {
+   "w": "dekral",
+   "zh": "决定、命令",
+   "layer": "新层",
+   "form": "dekra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "demerka",
+   "zh": "停止（供热）",
+   "layer": "新层",
+   "form": "des- + merka",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "desprena",
+   "zh": "剥夺",
+   "layer": "新层",
+   "form": "des- + prena",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "desvalga",
+   "zh": "撤除、失效",
+   "layer": "新层",
+   "form": "des- + valga",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "deval",
+   "zh": "义务",
+   "layer": "新层",
+   "form": "devu + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "dista",
+   "zh": "远",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "distaparlo",
+   "zh": "电话",
+   "layer": "新层",
+   "form": "dista- + parlo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "domkamba",
+   "zh": "搬家",
+   "layer": "新层",
+   "form": "domra + kamba",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "domon",
+   "zh": "住户",
+   "layer": "新层",
+   "form": "domra + -on",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "dovima",
+   "zh": "副（部长）",
+   "layer": "新层",
+   "form": "dov + -ima 第二",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "dovotral",
+   "zh": "配电线",
+   "layer": "新层",
+   "form": "dovo + -tral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "dunatorva",
+   "zh": "扬沙",
+   "layer": "新层",
+   "form": "duna + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "egal",
+   "zh": "相同、统一",
+   "layer": "新层",
+   "form": "手册 egalte/egalra 的词根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "eksal",
+   "zh": "外事与外交（部）",
+   "layer": "新层",
+   "form": "eks- + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "eksalofra",
+   "zh": "外事与外交（部）",
+   "layer": "新层",
+   "form": "eks- + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "eksilnik",
+   "zh": "流亡者",
+   "layer": "新层",
+   "form": "eksil- + -nik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elektra",
+   "zh": "电流",
+   "layer": "新层",
+   "form": "elektro- + -a",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elektrokantra",
+   "zh": "供电（区）",
+   "layer": "新层",
+   "form": "elektro- + kantra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elektromek",
+   "zh": "发电机",
+   "layer": "新层",
+   "form": "elektro- + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elektromela",
+   "zh": "电站",
+   "layer": "新层",
+   "form": "elektro- + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elektromerkal",
+   "zh": "停电",
+   "layer": "新层",
+   "form": "elektro- + merka + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "elonga",
+   "zh": "延长",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "enstral",
+   "zh": "教育",
+   "layer": "新层",
+   "form": "enstro + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "enstraresk",
+   "zh": "教育与科学（部）",
+   "layer": "新层",
+   "form": "enstro + reskal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "enstrareskofra",
+   "zh": "教育与科学（部）",
+   "layer": "新层",
+   "form": "enstro + reskal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "entratorma",
+   "zh": "签证",
+   "layer": "新层",
+   "form": "entra + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "faltra",
+   "zh": "断层",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "fina",
+   "zh": "附则；剩下的",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "finala",
+   "zh": "办结",
+   "layer": "新层",
+   "form": "fina + -la",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "fiskobramerkatal",
+   "zh": "财政、劳动与经济（部）",
+   "layer": "新层",
+   "form": "fiskal + obra + merkatal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "很长；你说过造词可以长一点"
+  },
+  {
+   "w": "fiskobramerkatofra",
+   "zh": "财政、劳动与经济（部）",
+   "layer": "新层",
+   "form": "fiskal + obra + merkatal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "很长；你说过造词可以长一点"
+  },
+  {
+   "w": "fleral",
+   "zh": "气味",
+   "layer": "新层",
+   "form": "fleri + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "folia",
+   "zh": "联邦公报",
+   "layer": "新层",
+   "form": "folia 叶/页 + leksa -ik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "folia",
+   "zh": "叶；页",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "foliastrada",
+   "zh": "枫叶路",
+   "layer": "新层",
+   "form": "folia + strada",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "forgal",
+   "zh": "建设（重建 re-forgal）",
+   "layer": "新层",
+   "form": "forga + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "forsa",
+   "zh": "能力、负荷、力量",
+   "layer": "新层",
+   "form": "手册 forsanta 的词根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "forsafondral",
+   "zh": "能源、工业与基础设施（部）",
+   "layer": "新层",
+   "form": "forsa + fondra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "forsafondralofra",
+   "zh": "能源、工业与基础设施（部）",
+   "layer": "新层",
+   "form": "forsa + fondra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "forsal",
+   "zh": "影响",
+   "layer": "新层",
+   "form": "forsa + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "froma",
+   "zh": "寒冷",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "派生 fromatorva 寒潮"
+  },
+  {
+   "w": "fromatorva",
+   "zh": "寒潮",
+   "layer": "新层",
+   "form": "froma + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "funda",
+   "zh": "深度",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "geljara",
+   "zh": "零度线",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "genoverdamo",
+   "zh": "基因比对结论",
+   "layer": "新层",
+   "form": "geno- + verdamo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "gorkagaror",
+   "zh": "铲山甲（除雪车绰号）",
+   "layer": "新层",
+   "form": "gorka + gara + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "gral",
+   "zh": "标准、等级、指数",
+   "layer": "新层",
+   "form": "手册 progral 的 gral-（步伐）",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "借步伐引申为等级"
+  },
+  {
+   "w": "grava",
+   "zh": "严重、紧张",
+   "layer": "新层",
+   "form": "grav-（手册 gravunda）",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "grifakordor",
+   "zh": "脚垫守护者（除雪车绰号）",
+   "layer": "新层",
+   "form": "grifa + kordor",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "infra",
+   "zh": "低于",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 supra 相对"
+  },
+  {
+   "w": "inspekta",
+   "zh": "监管",
+   "layer": "新层",
+   "form": "inspekt- + -a",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "inspektor",
+   "zh": "检查员",
+   "layer": "新层",
+   "form": "inspekt- + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kabinetofra",
+   "zh": "内阁办公厅",
+   "layer": "新层",
+   "form": "kabinet- + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "新词根"
+  },
+  {
+   "w": "kalmal",
+   "zh": "和平",
+   "layer": "新层",
+   "form": "kalmik + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kargranta",
+   "zh": "负荷",
+   "layer": "新层",
+   "form": "kargra + -anta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "karimal",
+   "zh": "季节常值（同期平均）",
+   "layer": "新层",
+   "form": "karima + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "karonseiral",
+   "zh": "历史天气",
+   "layer": "新层",
+   "form": "karona + seiral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kasa",
+   "zh": "家人（Parla vi al kasa）",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册已有 dorva（家庭）/mela（家）；同句 parla 与手册 parlo 不一致"
+  },
+  {
+   "w": "kavokana",
+   "zh": "昨天",
+   "layer": "新层",
+   "form": "kavo + kana",
+   "status": "弃用",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 antekana 同义，建议留一个",
+   "use": "antekana"
+  },
+  {
+   "w": "keltal",
+   "zh": "外交关系",
+   "layer": "新层",
+   "form": "kelta + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "keltik",
+   "zh": "联邦的（Keltik）/ 联合的（Vol Keltik）",
+   "layer": "新层",
+   "form": "kelta 结盟 + -ik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "国名用 Keltik，手册用 Federik，需二选一"
+  },
+  {
+   "w": "keltkamra",
+   "zh": "参议院",
+   "layer": "新层",
+   "form": "kelta + kamra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "同上"
+  },
+  {
+   "w": "kervo",
+   "zh": "鹿",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kinal",
+   "zh": "身份",
+   "layer": "新层",
+   "form": "kina + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "klama",
+   "zh": "应急广播",
+   "layer": "新层",
+   "form": "klamo 喊 + -a",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 klamal（求救桩）、klamek（求救装置）太近，易混"
+  },
+  {
+   "w": "klamal",
+   "zh": "求救桩",
+   "layer": "新层",
+   "form": "klamo + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "klamek",
+   "zh": "求救装置",
+   "layer": "新层",
+   "form": "klamo + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "klameks",
+   "zh": "求救桩（复数）",
+   "layer": "新层",
+   "form": "klamo + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 klamal 同指求救桩"
+  },
+  {
+   "w": "klamtorma",
+   "zh": "结论通知",
+   "layer": "新层",
+   "form": "klamo + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "klosa",
+   "zh": "关闭、封闭",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "klosmo",
+   "zh": "栏杆、封闭设施",
+   "layer": "新层",
+   "form": "klosa + -mo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kompral",
+   "zh": "理解",
+   "layer": "新层",
+   "form": "kompre + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "konte",
+   "zh": "（席别）等级",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kontorma",
+   "zh": "劳动合同",
+   "layer": "新层",
+   "form": "kon- + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "konvole",
+   "zh": "同意",
+   "layer": "新层",
+   "form": "kon- + volu + -e",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kordnumra",
+   "zh": "社会保险账号",
+   "layer": "新层",
+   "form": "korda + numra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kosta",
+   "zh": "价格、费用",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 pagal 分工：kosta 价、pagal 付的钱"
+  },
+  {
+   "w": "krasal",
+   "zh": "暖风、暖气",
+   "layer": "新层",
+   "form": "krasa + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "krasamek",
+   "zh": "锅炉",
+   "layer": "新层",
+   "form": "krasa + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "krimda",
+   "zh": "犯罪（记录）",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kruvante",
+   "zh": "信心",
+   "layer": "新层",
+   "form": "kruve + -ant + -te",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "kulpal",
+   "zh": "（战争）责任",
+   "layer": "新层",
+   "form": "kulpe + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "lavratorva",
+   "zh": "风雨",
+   "layer": "新层",
+   "form": "lavra + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "leksal",
+   "zh": "法令、命令",
+   "layer": "新层",
+   "form": "leksa + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "leksik",
+   "zh": "联邦公报",
+   "layer": "新层",
+   "form": "folia 叶/页 + leksa -ik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "leksmo",
+   "zh": "法（具体法律）",
+   "layer": "新层",
+   "form": "leksa + -mo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 leksal（法令）分工待定"
+  },
+  {
+   "w": "leksskrimo",
+   "zh": "法定专递",
+   "layer": "新层",
+   "form": "leksa + skrimo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "limporta",
+   "zh": "口岸",
+   "layer": "新层",
+   "form": "limra + porta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "limra",
+   "zh": "边境",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "limta",
+   "zh": "期限",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "linia",
+   "zh": "线",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "litra",
+   "zh": "升",
+   "layer": "国际词",
+   "form": "国际词",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "magta",
+   "zh": "磁情",
+   "layer": "新层",
+   "form": "mag- + -ta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "magtorva",
+   "zh": "磁暴",
+   "layer": "新层",
+   "form": "mag- + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "maretral",
+   "zh": "海底电缆",
+   "layer": "新层",
+   "form": "maro + -tral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "marofunda",
+   "zh": "海沟",
+   "layer": "新层",
+   "form": "maro + funda",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "marotorva",
+   "zh": "海啸",
+   "layer": "新层",
+   "form": "maro + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "marova",
+   "zh": "潮汐",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册已有 tidra（潮汐），网站两词并用"
+  },
+  {
+   "w": "materla",
+   "zh": "材料",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "medikmek",
+   "zh": "医疗设备",
+   "layer": "新层",
+   "form": "medike + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "medikmela",
+   "zh": "医院",
+   "layer": "新层",
+   "form": "medike + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "medikmo",
+   "zh": "药品",
+   "layer": "新层",
+   "form": "medike + -mo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "medikte",
+   "zh": "药品（送药）",
+   "layer": "新层",
+   "form": "medike + -te",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 medikmo（药品）重复"
+  },
+  {
+   "w": "melregistral",
+   "zh": "户籍",
+   "layer": "新层",
+   "form": "mela + registral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "merkatal",
+   "zh": "市场、经济",
+   "layer": "新层",
+   "form": "merkat- + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "merkorpa",
+   "zh": "公司、法人、用人单位",
+   "layer": "新层",
+   "form": "merkat- + korpo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "mestra",
+   "zh": "有经验的人",
+   "layer": "新层",
+   "form": "mestror 反推",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "meteorofra",
+   "zh": "国家气象厅",
+   "layer": "新层",
+   "form": "meteor- + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "新词根 meteor-"
+  },
+  {
+   "w": "miral",
+   "zh": "观测；检查",
+   "layer": "新层",
+   "form": "mira + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "\"食品检查\"用 miral 合适"
+  },
+  {
+   "w": "miramek",
+   "zh": "公路屏",
+   "layer": "新层",
+   "form": "mira + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "morkal",
+   "zh": "死亡（登记）",
+   "layer": "新层",
+   "form": "morka + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "morkit",
+   "zh": "已死亡的",
+   "layer": "新层",
+   "form": "morka + -it",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "motron",
+   "zh": "司机",
+   "layer": "新层",
+   "form": "motral + -on",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "naksal",
+   "zh": "出生（登记）",
+   "layer": "新层",
+   "form": "naksa + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "naksatorma",
+   "zh": "出生证明",
+   "layer": "新层",
+   "form": "naksa + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nalnordal",
+   "zh": "犯罪、不义",
+   "layer": "新层",
+   "form": "nal- + nordal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nalvalgiv",
+   "zh": "自始无效",
+   "layer": "新层",
+   "form": "nal- + valgiv",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "namra",
+   "zh": "名字",
+   "layer": "新层",
+   "form": "namro + -a",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册 namro 是动词\"命名\"，名词另造"
+  },
+  {
+   "w": "naturofra",
+   "zh": "自然保护署",
+   "layer": "新层",
+   "form": "natur- + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nebra",
+   "zh": "雾",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nivragaror",
+   "zh": "雪糕终结者（除雪车绰号）",
+   "layer": "新层",
+   "form": "nivra + gara + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nivrakada",
+   "zh": "雪崩",
+   "layer": "新层",
+   "form": "nivra + kada",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nivramek",
+   "zh": "除雪车",
+   "layer": "新层",
+   "form": "nivra 雪 + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "nivra 在手册里同时是\"雪\"和\"九\"，月份 Nivkama 也用它"
+  },
+  {
+   "w": "nivratorva",
+   "zh": "风雪",
+   "layer": "新层",
+   "form": "nivra + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "norkorta",
+   "zh": "东北",
+   "layer": "新层",
+   "form": "norka + orta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "norkvespa",
+   "zh": "西北",
+   "layer": "新层",
+   "form": "norka + vespa",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "norval",
+   "zh": "命令、处置权",
+   "layer": "新层",
+   "form": "norva + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nuklemela",
+   "zh": "核电站",
+   "layer": "新层",
+   "form": "nukle- + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "新词根 nukle-"
+  },
+  {
+   "w": "nulgakarta",
+   "zh": "卫星云图",
+   "layer": "新层",
+   "form": "nulga + karta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "nulgos",
+   "zh": "多云",
+   "layer": "新层",
+   "form": "nulga + -os",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "numer",
+   "zh": "编号",
+   "layer": "新层",
+   "form": "numer-",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 numra 并存"
+  },
+  {
+   "w": "numerofra",
+   "zh": "国家统计办公室",
+   "layer": "新层",
+   "form": "numer- + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "numra",
+   "zh": "号码、数据",
+   "layer": "新层",
+   "form": "numer- 词根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "obra",
+   "zh": "工作、劳动；运行",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册有 obrika（工坊），可视为同根"
+  },
+  {
+   "w": "obrador",
+   "zh": "用人单位 / 经营单位",
+   "layer": "新层",
+   "form": "obra + -dor",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册 -dor 只用于 -i 结尾感知动词"
+  },
+  {
+   "w": "paga",
+   "zh": "费用（同句另有 pagal）",
+   "layer": "新层",
+   "form": "pagal 的变体",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 pagal 重复，建议统一为 pagal"
+  },
+  {
+   "w": "pagal",
+   "zh": "费用、钱；镑（复数 pagals）",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "出现 45 次，是最常用的新词，值得写进手册"
+  },
+  {
+   "w": "pagalto",
+   "zh": "计费",
+   "layer": "新层",
+   "form": "pagal + -to",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "palmal",
+   "zh": "按钮",
+   "layer": "新层",
+   "form": "palmi + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "parlotral",
+   "zh": "国家电信公司",
+   "layer": "新层",
+   "form": "parlo + -tral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "parta",
+   "zh": "章、部分",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "pasatorma",
+   "zh": "护照、旅行证件",
+   "layer": "新层",
+   "form": "pasa + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "pena",
+   "zh": "追究、处罚",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "与 pense（想）只差一音，且无 -al 名词后缀"
+  },
+  {
+   "w": "perdit",
+   "zh": "失踪的",
+   "layer": "新层",
+   "form": "perda + -it",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "petro",
+   "zh": "申请",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "已有 petro，kvera 作\"申请\"可统一改为 petro"
+  },
+  {
+   "w": "petror",
+   "zh": "申请人",
+   "layer": "新层",
+   "form": "petro + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "pila",
+   "zh": "电池",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "plana",
+   "zh": "计划",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "plena",
+   "zh": "满（满月）",
+   "layer": "新层",
+   "form": "手册 pleniv 的词根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "porsa",
+   "zh": "配额",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "postkara",
+   "zh": "下一次（时间）",
+   "layer": "新层",
+   "form": "posta + kara",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "postkoda",
+   "zh": "邮编",
+   "layer": "新层",
+   "form": "posta + koda",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "posta 在手册里是\"之后\"，作邮政易混"
+  },
+  {
+   "w": "preklamal",
+   "zh": "预警",
+   "layer": "新层",
+   "form": "pre- + klamo + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "premira",
+   "zh": "预计",
+   "layer": "新层",
+   "form": "pre- + mira",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "premiral",
+   "zh": "预报",
+   "layer": "新层",
+   "form": "pre- + mira + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "primkana",
+   "zh": "新年",
+   "layer": "新层",
+   "form": "prim- + kana",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "proibit",
+   "zh": "禁止的",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "proksim",
+   "zh": "最近的",
+   "layer": "新层",
+   "form": "proksra 反推",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "pruva",
+   "zh": "证据、证明",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "publika",
+   "zh": "共和国（Publika Keltik de Ataliar）",
+   "layer": "新层",
+   "form": "新根",
+   "status": "弃用",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册封面国名是 Ataliar Federik Republal；两种国名并存",
+   "use": "Ataliar Federik Republal（国名）"
+  },
+  {
+   "w": "publikal",
+   "zh": "通告、公告",
+   "layer": "新层",
+   "form": "publiko + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "publikit",
+   "zh": "已公布的",
+   "layer": "新层",
+   "form": "publiko + -it",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "publiko",
+   "zh": "公布",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "radarmek",
+   "zh": "雷达",
+   "layer": "国际词",
+   "form": "radar + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "radio",
+   "zh": "收音机、广播",
+   "layer": "国际词",
+   "form": "国际词",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "refuza",
+   "zh": "驳回",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "registra",
+   "zh": "登记",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "registral",
+   "zh": "登记（名词）、户籍",
+   "layer": "新层",
+   "form": "registra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "registralofra",
+   "zh": "登记处",
+   "layer": "新层",
+   "form": "registral + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "reklamo",
+   "zh": "申诉",
+   "layer": "新层",
+   "form": "re- + klamo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "remal",
+   "zh": "依据",
+   "layer": "新层",
+   "form": "rema + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "reposa",
+   "zh": "休假",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "residon",
+   "zh": "居民",
+   "layer": "新层",
+   "form": "re- + sida + -on",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "\"re-\"在手册里是\"再次\"，这里不合"
+  },
+  {
+   "w": "reskal",
+   "zh": "科学研究",
+   "layer": "新层",
+   "form": "reskror 反推",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "respal",
+   "zh": "答复、录取通知",
+   "layer": "新层",
+   "form": "respo + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "revera",
+   "zh": "铲后恢复（道路）",
+   "layer": "新层",
+   "form": "re- + vera",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "reviza",
+   "zh": "审查",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "rezik",
+   "zh": "新的；合理的",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "两义：medikmo rezik 新药，vera rezik 合理路线"
+  },
+  {
+   "w": "salvagriktarel",
+   "zh": "卫生、农业与环境（部）",
+   "layer": "新层",
+   "form": "salve + agriko + tarel",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册单列卫生部 Salvalofra、环境署 Tarelofra，七部合并后需更新手册"
+  },
+  {
+   "w": "salvagriktarelofra",
+   "zh": "卫生、农业与环境（部）",
+   "layer": "新层",
+   "form": "salve + agriko + tarel",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册单列卫生部 Salvalofra、环境署 Tarelofra，七部合并后需更新手册"
+  },
+  {
+   "w": "sangral",
+   "zh": "亲缘位点",
+   "layer": "新层",
+   "form": "sangra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "seirakarta",
+   "zh": "天气图",
+   "layer": "新层",
+   "form": "seira + karta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "seiral",
+   "zh": "天气",
+   "layer": "新层",
+   "form": "seira + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sektra",
+   "zh": "（电网）分区",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "扫描未见实例，可能已删"
+  },
+  {
+   "w": "sekurte",
+   "zh": "安全",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sentralmela",
+   "zh": "巡护站",
+   "layer": "新层",
+   "form": "sentror + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "serklavera",
+   "zh": "环岛",
+   "layer": "新层",
+   "form": "serkla + vera",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "servomela",
+   "zh": "服务处",
+   "layer": "新层",
+   "form": "servo + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sidal",
+   "zh": "席位",
+   "layer": "新层",
+   "form": "sida + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "signmo",
+   "zh": "签名",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "silvante",
+   "zh": "保密",
+   "layer": "新层",
+   "form": "silve + -ant + -te",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sivilanordal",
+   "zh": "内政与司法（部）",
+   "layer": "新层",
+   "form": "sivil- + nordal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sivilanordofra",
+   "zh": "内政与司法（部）",
+   "layer": "新层",
+   "form": "sivil- + nordal",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sivilon",
+   "zh": "公民",
+   "layer": "新层",
+   "form": "sivil- + -on",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sivilte",
+   "zh": "公民身份、国籍",
+   "layer": "新层",
+   "form": "sivil- + -te",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "siviltorma",
+   "zh": "身份证",
+   "layer": "新层",
+   "form": "sivil- + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "skindal",
+   "zh": "断交",
+   "layer": "新层",
+   "form": "skinda + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "skrimo",
+   "zh": "文书、书面通知；（标记上的）文字",
+   "layer": "新层",
+   "form": "手册版权页 Prim-skrimo（初版印次）的 skrimo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册里只作「印次」，网站扩成「文书/通知」，需定义"
+  },
+  {
+   "w": "skudal",
+   "zh": "保护、救援；庇护",
+   "layer": "新层",
+   "form": "skuda 盾 + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "\"救援\"与\"庇护\"同一个词"
+  },
+  {
+   "w": "sola",
+   "zh": "只、仅",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "solvit",
+   "zh": "冰释前嫌（除雪车绰号 Grima Solvit）",
+   "layer": "新层",
+   "form": "solvo + -it",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "soma",
+   "zh": "全部、全国",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "\"al soma de Ataliar\"＝全国"
+  },
+  {
+   "w": "sudorta",
+   "zh": "东南",
+   "layer": "新层",
+   "form": "suda + orta",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "sudvespa",
+   "zh": "西南",
+   "layer": "新层",
+   "form": "suda + vespa",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "supraservon",
+   "zh": "行政院文官长",
+   "layer": "新层",
+   "form": "supra + servon",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tabra",
+   "zh": "表格",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "takara",
+   "zh": "正在发生的事、现况",
+   "layer": "新层",
+   "form": "ta + kara",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "taratermela",
+   "zh": "地热电站",
+   "layer": "新层",
+   "form": "tara + termo- + mela",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tardal",
+   "zh": "延误、受影响",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tarel",
+   "zh": "全国的",
+   "layer": "新层",
+   "form": "tara + -el",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册 -el 是\"本质归属\"，此处可"
+  },
+  {
+   "w": "telegra",
+   "zh": "电报",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "termomek",
+   "zh": "热泵、电锅炉",
+   "layer": "新层",
+   "form": "termo- + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "termoservo",
+   "zh": "供暖、供热服务",
+   "layer": "新层",
+   "form": "termo- + servo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "termotral",
+   "zh": "供热管网",
+   "layer": "新层",
+   "form": "termo- + -tral",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "testmo",
+   "zh": "证言",
+   "layer": "新层",
+   "form": "test- + -mo",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "testor",
+   "zh": "证人",
+   "layer": "新层",
+   "form": "test- + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "travofra",
+   "zh": "联邦交通局",
+   "layer": "新层",
+   "form": "trava + -ofra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tremek",
+   "zh": "地震台站",
+   "layer": "新层",
+   "form": "tremo- + -mek",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tremtara",
+   "zh": "地震",
+   "layer": "新层",
+   "form": "tremo- + tara",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tremtaras",
+   "zh": "地震（复数）",
+   "layer": "新层",
+   "form": "tremtara",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "tremva",
+   "zh": "震波",
+   "layer": "新层",
+   "form": "tremo- + -va",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "trezora",
+   "zh": "国库 / 银行营业所",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "两义混用：Al Trezora 指国库，Al trezoras 指各银行营业所"
+  },
+  {
+   "w": "trumbal",
+   "zh": "事故",
+   "layer": "新层",
+   "form": "trumba + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "valga",
+   "zh": "生效、有效",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "派生 valgiv、nalvalgiv、desvalga"
+  },
+  {
+   "w": "valgiv",
+   "zh": "有效的；适用（日期）",
+   "layer": "新层",
+   "form": "valga + -iv",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "verdatorma",
+   "zh": "证明（书）；学历证书",
+   "layer": "新层",
+   "form": "verda + torma",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "verdik",
+   "zh": "如实的",
+   "layer": "新层",
+   "form": "verda + -ik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "vernatorva",
+   "zh": "大风",
+   "layer": "新层",
+   "form": "verna + torva",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "viglor",
+   "zh": "值班人员",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "vildra",
+   "zh": "荒野",
+   "layer": "新层",
+   "form": "新根",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "出现 33 次"
+  },
+  {
+   "w": "vitamina",
+   "zh": "维生素",
+   "layer": "国际词",
+   "form": "国际词",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "vivor",
+   "zh": "野生动物",
+   "layer": "新层",
+   "form": "vivra + -or",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "-or 是施事者，指\"生物\"有点勉强"
+  },
+  {
+   "w": "vivral",
+   "zh": "基本生活保障",
+   "layer": "新层",
+   "form": "vivra + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "vivralte",
+   "zh": "基本生活保障配额",
+   "layer": "新层",
+   "form": "vivral + -te",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "-te 本用于形容词→抽象名词"
+  },
+  {
+   "w": "vokalkamra",
+   "zh": "民议院",
+   "layer": "新层",
+   "form": "vokal- + kamra",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "note": "手册只有 Parlamkamra（国家议会）"
+  },
+  {
+   "w": "volal",
+   "zh": "申请（意愿）",
+   "layer": "新层",
+   "form": "volu + -al",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  },
+  {
+   "w": "volik",
+   "zh": "自愿的",
+   "layer": "新层",
+   "form": "volu + -ik",
+   "status": "待审",
+   "source": "GOV.AT 网站（2026-12 之前各次会话）"
+  }
+ ],
+ "names": [
+  "abemit",
+  "alma",
+  "alvdal",
+  "alvrek",
+  "alvrok",
+  "ancarlos",
+  "angeat",
+  "ankomi",
+  "anselm",
+  "ansvorn",
+  "antrdar",
+  "antrken",
+  "antrkov",
+  "antrlok",
+  "antrolm",
+  "antrvarn",
+  "antryeth",
+  "arakaris",
+  "arakdar",
+  "arakhald",
+  "araklok",
+  "arakvarn",
+  "assurpadia",
+  "aves",
+  "barra",
+  "bolokg",
+  "bran",
+  "brenholt",
+  "cairns",
+  "cellebia",
+  "chelm",
+  "dorin",
+  "dorkrest",
+  "dorlan",
+  "dorstead",
+  "drasaris",
+  "drasdar",
+  "draskeis",
+  "drasken",
+  "draskov",
+  "draslok",
+  "drasvarn",
+  "drasyeth",
+  "dundar",
+  "dunhald",
+  "dunkeis",
+  "dunken",
+  "dunkov",
+  "dunlok",
+  "dunyeth",
+  "durnfel",
+  "durnhold",
+  "elton",
+  "faldris",
+  "falgate",
+  "falharn",
+  "fervin",
+  "frostvell",
+  "galo",
+  "galstead",
+  "galvorn",
+  "globo",
+  "grela",
+  "gridhold",
+  "gridkirn",
+  "grimhold",
+  "gulfa",
+  "haldfel",
+  "haldkirn",
+  "halvorn",
+  "heldal",
+  "helhold",
+  "helskog",
+  "helvurn",
+  "hernaris",
+  "herndar",
+  "hernhald",
+  "hernlok",
+  "hernskeis",
+  "hernyeth",
+  "holt",
+  "ildstead",
+  "isa",
+  "isabefald",
+  "iskdal",
+  "iskfel",
+  "iskmor",
+  "iskskog",
+  "islas",
+  "kaldfel",
+  "kaldhold",
+  "kaldkirn",
+  "kaldren",
+  "karlos",
+  "kavena",
+  "kesharis",
+  "keshdar",
+  "keshkov",
+  "keshlok",
+  "keshvarn",
+  "keshyeth",
+  "kihulia",
+  "kordris",
+  "korstead",
+  "korthen",
+  "korvorn",
+  "krevdar",
+  "krevhald",
+  "krevkeis",
+  "krevken",
+  "krevkov",
+  "krevlok",
+  "krevost",
+  "krevyeth",
+  "lars",
+  "lenia",
+  "liaser",
+  "lorin",
+  "lysharn",
+  "lyskern",
+  "lyskrest",
+  "lysthen",
+  "milcairns",
+  "milfalos",
+  "milos",
+  "mist",
+  "murn",
+  "murnskog",
+  "nararis",
+  "nardar",
+  "narkeis",
+  "narken",
+  "narkov",
+  "narvarn",
+  "naryeth",
+  "nolkrest",
+  "nord",
+  "nordfel",
+  "nordkirn",
+  "nordrok",
+  "nordskog",
+  "nordster",
+  "nordvald",
+  "olmstead",
+  "orvin",
+  "ostdar",
+  "osthald",
+  "ostharn",
+  "ostkeis",
+  "ostken",
+  "ostlok",
+  "ostvarn",
+  "ostvorn",
+  "pela",
+  "redsk",
+  "reforgal",
+  "reve",
+  "rinfel",
+  "ringard",
+  "rinkirn",
+  "rinrok",
+  "rinvald",
+  "roslavlia",
+  "rynloris",
+  "rynstead",
+  "rynthen",
+  "saltaris",
+  "saltdar",
+  "salthen",
+  "saltkeis",
+  "saltkov",
+  "saltvarn",
+  "sirdar",
+  "sirhald",
+  "sirken",
+  "sirkov",
+  "skarkirn",
+  "skarster",
+  "sorn",
+  "stendal",
+  "stenkirn",
+  "stenskog",
+  "stenster",
+  "stenvald",
+  "syrakuse",
+  "tarharn",
+  "tarstead",
+  "temir",
+  "thorvald",
+  "throndak",
+  "tira",
+  "torkirn",
+  "torsk",
+  "torskog",
+  "trelhan",
+  "trethen",
+  "tul",
+  "tulhald",
+  "tulkeis",
+  "tulken",
+  "tulmek",
+  "uff",
+  "ulfgard",
+  "ulfhold",
+  "ulfster",
+  "ulfvald",
+  "uloriak",
+  "utri",
+  "valeriu",
+  "varidos",
+  "varn",
+  "velmirs",
+  "velstead",
+  "velthen",
+  "vilsk",
+  "vokral",
+  "vol",
+  "vorkaris",
+  "vorkdar",
+  "vorkhald",
+  "vorkvarn",
+  "vorkyeth",
+  "walter",
+  "wennerster",
+  "windrath",
+  "wyn",
+  "xan",
+  "yeva",
+  "yin",
+  "zor",
+  "zoraris",
+  "zordar",
+  "zorhald",
+  "zorkeis",
+  "zorken",
+  "zorkov",
+  "zorlok",
+  "zorvarn",
+  "zoryeth"
+ ],
+ "ignore": [
+  "abdefghjklnpqrstuwxyz",
+  "art",
+  "at",
+  "aurora",
+  "base",
+  "bi",
+  "big",
+  "blackout",
+  "bodies",
+  "both",
+  "btn",
+  "bulletins",
+  "cat",
+  "child",
+  "ci",
+  "class",
+  "click",
+  "clk",
+  "cls",
+  "cm",
+  "col",
+  "cold",
+  "data",
+  "depth",
+  "dt",
+  "ev",
+  "evf",
+  "fog",
+  "forecast",
+  "from",
+  "front",
+  "gov",
+  "gzf",
+  "hashchange",
+  "heat",
+  "help",
+  "hpa",
+  "html",
+  "icon",
+  "ilas",
+  "index",
+  "inl",
+  "join",
+  "json",
+  "kd",
+  "keys",
+  "km",
+  "lang",
+  "last",
+  "length",
+  "lines",
+  "ln",
+  "ls",
+  "ly",
+  "main",
+  "man",
+  "manual",
+  "map",
+  "milestone",
+  "mini",
+  "mm",
+  "mu",
+  "name",
+  "nb",
+  "num",
+  "number",
+  "nw",
+  "only",
+  "out",
+  "pair",
+  "pc",
+  "pcf",
+  "pf",
+  "pin",
+  "png",
+  "post",
+  "postcodes",
+  "ppr",
+  "pt",
+  "rain",
+  "raint",
+  "responsiv",
+  "rgd",
+  "rise",
+  "row",
+  "rp",
+  "sd",
+  "seal",
+  "selected",
+  "shut",
+  "siv",
+  "snow",
+  "span",
+  "temp",
+  "text",
+  "town",
+  "tps",
+  "tr",
+  "two",
+  "updated",
+  "weather",
+  "west",
+  "when",
+  "wind",
+  "windt",
+  "zh",
+  "zm"
+ ]
+}

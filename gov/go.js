@@ -51,7 +51,7 @@
   // 国家标识：加载、迁移、政府机构之间。独立公司不得使用国旗
   function card(state, name, indep, small, wait) {
     return '<div class="gogo k' + (wait ? ' wait' : '') + '" role="status"><div class="id">' + (indep ? '<h1>' + t(S[indep]) + '</h1><p class="mo" style="font:inherit">' + t(INDEP[indep]) + '</p>'
-      : '<img src="' + root + 'gov/seal/flag.png" alt=""><h1>' + t(['阿特利尔<br>联邦共和国', 'Publika Keltik<br>de Ataliar']) + '</h1><p class="mo">Whir nol kron. Whir hald na kron.</p>')
+      : '<img src="' + root + 'gov/seal/flag.png" alt=""><h1>' + t(['阿特利尔<br>联邦共和国', 'Ataliar Federik<br>Republal']) + '</h1><p class="mo">Whir nol kron. Whir hald na kron.</p>')
       + '<p class="to">' + one(state) + (name ? '<b>' + one(name) + '</b>' : '') + '</p><div class="ln"></div><small id="gol">' + (small || '') + '</small></div></div>';
   }
   // 离开政府网站：须由访问者确认

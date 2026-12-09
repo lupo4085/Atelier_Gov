@@ -77,7 +77,7 @@ export default {
     const R = name(list(red)), O = name(list(or));
     return [
       [['救援部队', 'Skudal'], red.length ? [`出动：${R[0]}`, `Olu kesta servo en ${R[1]}`] : or.length ? [`待命：${O[0]}`, `Olu ranka en ${O[1]}`] : ['正常值班', 'Klara'], 'storm'],
-      [['昨天的求救桩呼叫', 'Klamals en vildra, kavokana'], [`${calls} 次`, `${calls}`], 'beacon'],
+      [['昨天的求救桩呼叫', 'Klamals en vildra, antekana'], [`${calls} 次`, `${calls}`], 'beacon'],
       [['今天的实弹训练', 'Rifla takana'], act.length ? [act.map((x) => x[0][0]).join('、'), act.map((x) => x[0][1]).join(', ')] : ['没有', 'Silve'], 'fire'],
       [['南部边境', 'Al limra de suda'], ['关闭', 'Klosa']],
     ];
