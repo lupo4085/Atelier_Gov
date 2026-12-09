@@ -1,0 +1,9 @@
+{
+  "note": "阿特利尔邮政编码的人工部分：荒野投递点等。由后台维护，网页读取后覆盖推算结果。",
+  "updated": "AG 2093-12-09",
+  "points": [
+    { "out": "SY30", "in": "1AB", "n": ["叙拉古港引航站", "Stasra de navrors de Syrakuse"], "k": "station" },
+    { "out": "EL30", "in": "1AA", "n": ["埃尔登白桦林巡护站", "Sentralmela de silkas blava de Elton"], "k": "ranger" },
+    { "out": "KV30", "in": "2AA", "n": ["克雷沃斯特求救桩维护基地", "Mela de korda de al klamals"], "k": "beacon" }
+  ]
+}
