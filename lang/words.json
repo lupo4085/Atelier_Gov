@@ -3130,6 +3130,30 @@
    "zh": "通用的（学名药 medikmo generik）",
    "form": "新形容词，作者在审定表选定（替代 komunik）",
    "status": "正典"
+  },
+  {
+   "w": "skrimkargra",
+   "zh": "包裹",
+   "layer": "新层",
+   "form": "skrim-（skrimo 邮件）+ kargra（货物）：交邮寄送的货物",
+   "status": "待审",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
+  },
+  {
+   "w": "gravanta",
+   "zh": "重量",
+   "layer": "新层",
+   "form": "grav-（grava/gravunda 的「重」）+ -anta（可测量的物理量，同 termanta、forsanta）",
+   "status": "待审",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
+  },
+  {
+   "w": "skrimfendala",
+   "zh": "邮筒（投信口）",
+   "layer": "新层",
+   "form": "skrim-（邮件）+ fendala（缝、空隙）：投信的缝口",
+   "status": "待审",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
   }
  ],
  "names": [
@@ -3386,6 +3410,7 @@
   "both",
   "btn",
   "bulletins",
+  "ca",
   "cat",
   "child",
   "ci",
@@ -3421,6 +3446,7 @@
   "kd",
   "keys",
   "km",
+  "kr",
   "lang",
   "last",
   "length",
@@ -3467,6 +3493,7 @@
   "siv",
   "snow",
   "span",
+  "sy",
   "temp",
   "text",
   "town",
