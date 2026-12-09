@@ -1,11 +1,11 @@
-import * as E from '../weather/engine.js?v=tprsu0';
-import * as FL from '../weather/fields.js?v=tprsu0';
-import * as SK from '../weather/sky.js?v=tprsu0';
-import { roadnet, rkind } from '../weather/roadnet.js?v=tprsu0';
-import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tprsu0';
-import { TRUNK, REGIONAL } from '../rail/net.js?v=tprsu0';
-import * as LV from './live.js?v=tprsu0';
-import { Z, mapbox, bindZoom } from './zoom.js?v=tprsu0';
+import * as E from '../weather/engine.js?v=tprwgy';
+import * as FL from '../weather/fields.js?v=tprwgy';
+import * as SK from '../weather/sky.js?v=tprwgy';
+import { roadnet, rkind } from '../weather/roadnet.js?v=tprwgy';
+import { DIR, WX, COL, HZ, MON } from '../weather/i18n.js?v=tprwgy';
+import { TRUNK, REGIONAL } from '../rail/net.js?v=tprwgy';
+import * as LV from './live.js?v=tprwgy';
+import { Z, mapbox, bindZoom } from './zoom.js?v=tprwgy';
 
 const $ = (q, r = document) => r.querySelector(q), page = document.body.dataset.page, app = $('#app');
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -13,7 +13,7 @@ const J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }
 let mode = ['zh', 'at', 'both'].includes(store.get('met-lang')) ? store.get('met-lang') : 'at';
 const bi = (p) => !p[1] || p[0] === p[1] ? `<span>${p[0]}</span>` : `<span class="bi"><span class="zh">${p[0]}</span> <span class="at">${p[1]}</span></span>`, plain = (p) => mode === 'at' ? String(p[1] || p[0]) : String(p[0]), sep = () => mode === 'at' ? ', ' : '，';
 app.innerHTML = '<p class="wrap sec">正在更新路况</p>';
-const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tprsu0'), J('../weather/data/map.json?v=tprsu0'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tprsu0')]);
+const [B, MP, script, FC, RDJ] = await Promise.all([J('../weather/data/base.json?v=tprwgy'), J('../weather/data/map.json?v=tprwgy'), J('../weather/data/script.json', []), J('../weather/data/forecast.json', {}), J('../weather/data/roads.json?v=tprwgy')]);
 E.prepare(B);
 let now = E.volNow(Date.now());
 const moms = new Map(), opt = { issue: now.day, script }, mom = (t) => { const k = t.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, t, opt)); return moms.get(k); };
@@ -72,9 +72,9 @@ const led = (z) => `<div class="led">${z.msg.map((r) => `<div class="${r[4] ? 'n
 function shell(body) {
   const nav = [['home', 'index.html', ['实时路况', 'Al veras takara']], ['winter', 'winter.html', ['冬季道路', 'Al veras en nivra']], ['public', 'public-transport.html', ['铁路、渡轮与航空', 'Fernikvera, nava ko aerava']], ['help', 'emergency.html', ['遇到危险', 'En teme']]], n = S.shut.reduce((s, z) => s + z.ks.length, 0), big = [...new Set(S.shut.filter((z) => N.n(z.k)[0] === 'M').map((z) => N.n(z.k)))];
   return `<div class="top"><div class="wrap"><a href="../index.html">GOV.AT</a><span id="clk"></span><div class="lang" role="group" aria-label="${plain(['语言', 'Parlal'])}">${[['zh', '中文'], ['both', plain(['对照', 'Dov'])], ['at', 'Ataliar']].map(([k, x]) => `<button data-a="lang" data-v="${k}" aria-pressed="${mode === k}">${x}</button>`).join('')}</div></div></div>
-<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg?v=tprsu0" alt=""><span>${mode === 'at' ? '<b>Travofra de Ataliar</b>' : `<b>阿特利尔联邦交通局</b>${mode === 'both' ? '<i>Travofra de Ataliar</i>' : ''}`}</span></a><nav aria-label="${plain(['主导航', 'Al veras'])}">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
+<header class="th"><div class="wrap"><a class="tb0" href="index.html"><img src="logo.svg?v=tprwgy" alt=""><span>${mode === 'at' ? '<b>Travofra de Ataliar</b>' : `<b>阿特利尔联邦交通局</b>${mode === 'both' ? '<i>Travofra de Ataliar</i>' : ''}`}</span></a><nav aria-label="${plain(['主导航', 'Al veras'])}">${nav.map(([k, h, x]) => `<a href="${h}"${page === k ? ' aria-current="page"' : ''}>${bi(x)}</a>`).join('')}</nav></div></header>
 <main>${n ? `<a class="ban inl" href="index.html#news" style="background:#C8202A;color:#fff"><span class="wrap">${bi([`全国有 ${n} 段路封闭${big.length ? `，包括 ${big.slice(0, 5).join('、')}` : ''}。没有急事，请不要出城。`, `${n} veras esta klosa${big.length ? `: ${big.slice(0, 5).join(', ')}` : ''}. Nova trava de al urba.`])}</span></a>` : ''}${body}</main>
-<footer><div class="wrap"><div class="x"><img src="logo.svg?v=tprsu0" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofra de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', 'Forsafondralofra'])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Al seiral de'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofra de Ataliar'])}</a></div><div>${bi(['阿特利尔与沃尔均为虚构，这里的路况不是现实路况', 'Ataliar ko Vol esta un narva. Ta veras ni esta verdik.'])}</div></div></div></footer>`;
+<footer><div class="wrap"><div class="x"><img src="logo.svg?v=tprwgy" alt="" style="padding:0;width:56px"><div><b style="color:#fff;font-size:18px">${bi(['阿特利尔联邦交通局', 'Travofra de Ataliar'])}</b><div>${bi(['能源、工业与基础设施部', 'Forsafondralofra'])}</div></div></div><div class="sm"><div>${bi(['天气与路面资料来自', 'Al seiral de'])} <a style="color:#fff" href="../weather/index.html">${bi(['国家气象厅', 'Meteorofra de Ataliar'])}</a></div><div>${bi(['阿特利尔与沃尔均为虚构，这里的路况不是现实路况', 'Ataliar ko Vol esta un narva. Ta veras ni esta verdik.'])}</div></div></div></footer>`;
 }
 function clock() {
   const n = E.volNow(Date.now());

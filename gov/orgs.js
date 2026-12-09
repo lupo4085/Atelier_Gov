@@ -27,6 +27,6 @@ export const FREE = [
 ];
 export const FIRM = [
   { n: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], x: ['独立运营的铁路公司。', 'Un merkorpa librik.'], h: 'rail/index.html' },
-  { n: ['国家电力公司', 'Elektral de Ataliar'], x: ['发电与输电。', 'Elektro.'], h: O + 'national-power-company.html' },
+  { n: ['国家电力公司', 'Elektral de Ataliar'], x: ['发电、输电与配电。公营法定公司。', 'Elektro.'], h: 'power/index.html' },
   { n: ['叙拉古市议会', 'Konsil de Syrakuse'], x: ['首都的地方政府。', 'Al konsil de urba.'], h: 'local_gov/localgov.html' },
 ];

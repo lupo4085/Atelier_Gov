@@ -5,12 +5,12 @@
   var t = function (p) { return lang === 'zh' ? p[0] : lang === 'both' ? p[0] + '<i>' + p[1] + '</i>' : p[1]; };
   var one = function (p) { return lang === 'zh' || lang === 'both' ? p[0] : p[1]; };
   var S = {
-    gov: ['阿特利尔联邦政府', 'Gover de Ataliar'], weather: ['国家气象厅', 'Meteorofra de Ataliar'], transport: ['联邦交通局', 'Travofra de Ataliar'], rail: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'],
+    gov: ['阿特利尔联邦政府', 'Gover de Ataliar'], weather: ['国家气象厅', 'Meteorofra de Ataliar'], transport: ['联邦交通局', 'Travofra de Ataliar'], rail: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], power: ['阿特利尔国家电力公司', 'Elektral de Ataliar'],
   }, P = {
     'gazette.html': ['联邦公报', 'Folia Leksik'], 'defence.html': ['国防部', 'Defralofra'], 'home-affairs.html': ['内政与司法部', 'Sivilanordofra'], 'foreign-affairs.html': ['外事与外交部', 'Eksalofra'], 'economy.html': ['财政、劳动与经济部', 'Fiskobramerkatofra'], 'infrastructure.html': ['能源、工业与基础设施部', 'Forsafondralofra'], 'education.html': ['教育与科学部', 'Enstrareskofra'], 'health.html': ['卫生、农业与环境部', 'Salvagriktarelofra'],
   };
   var rel = function (u) { return new URL(u, location.href).href.replace(root, ''); };
-  var site = function (u) { var m = rel(u).match(/^(weather|transport|rail)\//); return m ? m[1] : 'gov'; };
+  var site = function (u) { var m = rel(u).match(/^(weather|transport|rail|power)\//); return m ? m[1] : 'gov'; };
   var nameOf = function (u) { return P[rel(u).split(/[?#]/)[0]] || S[site(u)]; };
 
   var css = '.gogo{position:fixed;inset:0;z-index:9999;background:#0b1020;color:#fff;overflow:hidden;font-family:"Helvetica Neue",Helvetica,Arial,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}'
@@ -47,10 +47,10 @@
     o += '<path d="M0 640C260 560 420 610 620 560S980 520 1200 590V690C960 600 800 640 620 660S240 660 0 740Z" fill="#33445a" opacity=".55"/><path d="M0 700C300 640 560 700 800 650S1100 640 1200 660V800H0Z" fill="#26344a" opacity=".85"/>';
     return o + '</svg>';
   }
-  var LOAD = ['正在加载', 'Al torma kesta venra'], INDEP = ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de gover'];
+  var LOAD = ['正在加载', 'Al torma kesta venra'], INDEP = { rail: ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de gover'], power: ['公营法定公司，不是政府网站', 'Un merkorpa publikal, ni un ofra de gover'] };
   // 国家标识：加载、迁移、政府机构之间。独立公司不得使用国旗
   function card(state, name, indep, small, wait) {
-    return '<div class="gogo k' + (wait ? ' wait' : '') + '" role="status"><div class="id">' + (indep ? '<h1>' + t(S.rail) + '</h1><p class="mo" style="font:inherit">' + t(INDEP) + '</p>'
+    return '<div class="gogo k' + (wait ? ' wait' : '') + '" role="status"><div class="id">' + (indep ? '<h1>' + t(S[indep]) + '</h1><p class="mo" style="font:inherit">' + t(INDEP[indep]) + '</p>'
       : '<img src="' + root + 'gov/seal/flag.png" alt=""><h1>' + t(['阿特利尔<br>联邦共和国', 'Publika Keltik<br>de Ataliar']) + '</h1><p class="mo">Whir nol kron. Whir hald na kron.</p>')
       + '<p class="to">' + one(state) + (name ? '<b>' + one(name) + '</b>' : '') + '</p><div class="ln"></div><small id="gol">' + (small || '') + '</small></div></div>';
   }
@@ -97,7 +97,7 @@
   var here = site(location.href), fresh = false;
   try { fresh = Date.now() - sessionStorage.getItem('go-t') < 8000; sessionStorage.removeItem('go-t'); } catch (e) { /* 无痕模式 */ }
   if (app && !app.children.length) {
-    app.innerHTML = card(LOAD, here === 'rail' ? null : nameOf(location.href), here === 'rail', '', !fresh);
+    var co = INDEP[here] ? here : ''; app.innerHTML = card(LOAD, co ? null : nameOf(location.href), co, '', !fresh);
     setTimeout(function () { var g = document.getElementById('gol'); if (g) g.innerHTML = one(['加载时间过长。', 'Al torma ni venra. ']) + ' <a href="">' + one(['重试', 'Re-trava']) + '</a>'; }, 15000);
   }
   // 点击链接：政府机构之间显示国家标识，离开政府须确认，同一网站内只走一条橙线
@@ -111,7 +111,7 @@
     e.preventDefault();
     if (s === 'rail') return ask(u.href, here);
     try { sessionStorage.setItem('go-t', Date.now() + 500); } catch (x) { /* 无痕模式 */ }
-    show(card(['正在前往', 'Vira kesta trava'], S[s]));
+    show(INDEP[s] ? card(['正在前往', 'Vira kesta trava'], null, s) : card(['正在前往', 'Vira kesta trava'], S[s]));
     setTimeout(function () { location.href = u.href; }, 600);
   });
   addEventListener('pageshow', function (e) { if (!e.persisted) return; document.documentElement.classList.remove('going'); var g = document.getElementById('goo'); if (g) g.remove(); });

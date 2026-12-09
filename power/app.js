@@ -1,0 +1,127 @@
+// 阿特利尔国家电力公司：停电查询、停电与检修、用电服务。
+// 电网沿铁路走廊铺设：干线走廊是超导骨干网，区域线走廊是区域高压网，只通公路的城镇由配电线接入。
+import * as E from '../weather/engine.js?v=tprwgy';
+import { MON } from '../weather/i18n.js?v=tprwgy';
+import { TRUNK, REGIONAL, ROAD_ONLY, wx } from '../rail/net.js?v=tprwgy';
+import { mapbox, bindZoom } from '../transport/zoom.js?v=tprwgy';
+
+const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
+let at = !['zh', 'both'].includes(store.get('met-lang'));
+const t = (zh, a) => at ? a : zh, J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
+const [FC, B, MP, RD, script] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tprwgy'), J('../weather/data/map.json?v=tprwgy'), J('../weather/data/roads.json?v=tprwgy'), J('../weather/data/script.json', [])]);
+E.prepare(B);
+let now = E.volNow(Date.now());
+const moms = new Map(), mom = (x) => { const k = x.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, x, { issue: now.day, script })); return moms.get(k); };
+const O = { M: (d, h) => mom(d + h / 28) };
+const pad = (n) => String(n).padStart(2, '0'), hm = (h) => { const x = Math.round((((h % 28) + 28) % 28) * 60) % 1680; return pad(Math.floor(x / 60)) + ':' + pad(x % 60); };
+const dt = (d) => { const a = E.dayToDate(now.day + d); return t(`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`); }, dn = (d) => d === 0 ? t('今天', 'Takana') : d === 1 ? t('明天', 'Postkana') : dt(d);
+const ix = new Map(B.c.map((c, i) => [c[0], i])), cn = (i) => at ? B.c[i][1] : B.c[i][0], prov = (i) => B.c[i][2];
+const seed = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
+
+/* ---------- 电网与电站 ---------- */
+const cap = (i) => B.c[i][2] === B.c[i][0] + '省';
+// 聚变电站在主要城市；高原各省省会有地热电站
+const ST = [...E.KEYC.map((s) => ix.get(s)).filter((i) => B.c[i][3] !== 1).map((i) => ({ i, k: 'f' })), ...B.c.map((c, i) => i).filter((i) => B.c[i][3] === 1 && cap(i)).map((i) => ({ i, k: 'g' }))];
+const SI = new Set(ST.map((s) => s.i));
+const dist = (a, b) => Math.hypot(B.c[a][4] - B.c[b][4], B.c[a][5] - B.c[b][5]) * 8.3;
+const feed = (i) => ST.reduce((p, s) => dist(i, s.i) < dist(i, p.i) ? s : p);
+const nb = B.c.map(() => []); RD.e.forEach((e) => { nb[e[0]].push(e[1]); nb[e[1]].push(e[0]); });
+// 只通公路的城镇由配电线接入；海岛由海底电缆接到最近的城镇
+const DIST = ROAD_ONLY.map((s) => { const i = ix.get(s); return nb[i].length ? [i, nb[i][0], 0] : [i, B.c.map((c, j) => j).filter((j) => j !== i && nb[j].length).reduce((p, j) => dist(i, j) < dist(i, p) ? j : p), 1]; });
+const heat = (i) => SI.has(i) ? (B.c[i][3] === 1 ? ['地热，由市公用事业经城市热网供应', 'Termoservo de al tara'] : ['电站余热，由市公用事业经城市热网供应', 'Termoservo de al fusmela'])
+  : B.c[i][3] === 1 ? ['社区共用地热井或热泵', 'Termoservo de al tara'] : cap(i) || B.c[i][7] ? ['市公用事业的电锅炉与热泵集中供热', 'Termoservo de al urba'] : ['各户电锅炉或热泵，单独计量', 'Termoservo en al domas'];
+
+/* ---------- 停电与检修 ---------- */
+// 由天气和日期推算，所有人看到同样的结果。k：f 故障，p 计划检修
+const W = new Map();
+const wxOf = (i, d) => { const k = i + '|' + d; if (!W.has(k)) { const c = B.c[i]; W.set(k, wx(E.daySummary(B, E.site(B, c[4], c[5], c[8], c[9]), now.day + d, O, 4))); } return W.get(k); };
+const WHY = { snow: ['积雪覆冰，线路故障', 'Nivra en al elektra'], wind: ['大风刮断线路', 'Verna grava'], cold: ['严寒，设备故障', 'Froma grava'], '': ['设备故障', 'Al elektra avra un torva'] };
+const holy = (d) => { const a = E.dayToDate(now.day + d); return a.m === 12 && a.d >= 18 && a.d <= 21; };
+const EV = new Map();
+function events(i, d) {
+  const key = i + '|' + d; if (EV.has(key)) return EV.get(key);
+  const g = E.rng((now.day + d) * 977 + seed(B.c[i][0])), x = g(), s = g(), u = g(), p = g(), [l, why] = wxOf(i, d), o = [];
+  if (x < [.004, .01, .12, .55][l]) { const a = 2 + s * 22, b = a + (l === 3 ? 3 + u * 8 : l === 2 ? 2 + u * 4 : 1 + u * 2.5); o.push({ k: 'f', a, b, why: WHY[l >= 2 ? why : ''], n: Math.round((cap(i) ? 9000 : 900) * (.2 + u)) }); }
+  if (!holy(d) && l < 2 && p < .02) { const a = p < .01 ? 9 : 14; o.push({ k: 'p', a, b: a + 4, why: ['计划检修', 'Kvera de al elektra'], n: Math.round((cap(i) ? 2400 : 300) * (.3 + s)) }); }
+  EV.set(key, o); return o;
+}
+const NH = () => now.hour;
+const live = (e, d) => d === 0 && e.a <= NH() && NH() < e.b, done = (e, d) => d === 0 && NH() >= e.b;
+const ALL = (d) => B.c.flatMap((c, i) => events(i, d).map((e) => ({ ...e, i })));
+const red = FC.day === now.day && (FC.w || []).some((w) => w.d === 0 && w.l === 4);
+
+/* ---------- 外壳 ---------- */
+const nav = () => [['home', 'index.html', t('查询停电', 'Elektro takana')], ['out', 'outages.html', t('停电与检修', 'Sina elektro')], ['help', 'help.html', t('用电服务', 'Servo')]];
+function shell(body) {
+  const off = ALL(0).filter((e) => e.k === 'f' && live(e, 0));
+  document.title = `${{ home: '', out: t('停电与检修', 'Sina elektro') + ' - ', help: t('用电服务', 'Servo') + ' - ' }[page]}${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}`; document.documentElement.lang = at ? 'art-x-ataliar' : 'zh-CN';
+  return `<a class="skip" href="#main">${t('跳到正文', 'Vi al torma')}</a><header><div class="w hd"><a class="br" href="index.html"><img src="logo.svg?v=tprwgy" alt=""><span><b>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}</b>${at ? '' : '<i>Elektral de Ataliar</i>'}</span></a><div class="hr"><span id="clk"></span><button class="lg" data-a="lang">${at ? '中文' : 'Ataliar'}</button></div></div><nav aria-label="${t('主导航', 'Al veras')}"><div class="w">${nav().map(([k, h, n]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></nav></header>
+${red ? `<a class="al r" href="outages.html"><span class="w">${t('国家气象厅发布红色预警，全国电网进入应急值守。请准备照明和收音机。', 'Al Meteorofra kavo dovo preklamal ruda. Un radio ko un lumva.')}<b>${t('查看', 'Miri')}</b></span></a>` : off.length >= 6 && page !== 'out' ? `<a class="al" href="outages.html"><span class="w">${t(`全国有 ${off.length} 处正在停电`, `${off.length} urbas: sina elektro`)}<b>${t('查看', 'Miri')}</b></span></a>` : ''}
+<main id="main">${body}</main>
+<footer><div class="w ft"><div><img src="logo-white.svg?v=tprwgy" alt=""><p>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}<br>${t('公营法定公司，归能源、工业与基础设施部监督', 'Un merkorpa publikal')}</p></div><ul>${nav().map(([, h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul><ul><li><a href="../infrastructure.html">${t('能源、工业与基础设施部', 'Forsafondralofra')}</a></li><li><a href="../weather/index.html">${t('国家气象厅', 'Meteorofra de Ataliar')}</a></li><li><a href="../rail/index.html">${t('阿特利尔国家铁路', 'Fernikvera de Ataliar')}</a></li></ul><p class="fi">${t('阿特利尔与沃尔均为虚构。停电专线 105，生命危险请拨打 999。', 'Ataliar ko Vol esta un narva.')}</p></div></footer>`;
+}
+function clock() { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; const el = $('#clk'); if (el) el.textContent = t(`${n.m} 月 ${n.d} 日 ${hm(Math.floor(n.hour * 60) / 60)}`, `${n.d} de ${MON[n.m - 1]}, ${hm(Math.floor(n.hour * 60) / 60)}`); }
+
+/* ---------- 查询停电 ---------- */
+const copt = (sel) => [...B.c.keys()].sort((a, b) => B.c[a][1].localeCompare(B.c[b][1])).map((i) => `<option value="${B.c[i][1]}"${i === sel ? ' selected' : ''}>${cn(i)}</option>`).join('');
+function card(i) {
+  const ev = events(i, 0), nx = [1, 2, 3, 4, 5].flatMap((d) => events(i, d).filter((e) => e.k === 'p').map((e) => ({ ...e, d })));
+  const cur = ev.find((e) => live(e, 0)), past = ev.filter((e) => done(e, 0)), soon = ev.filter((e) => e.a > NH()), f = feed(i), w = wxOf(i, 0)[0], road = DIST.find((x) => x[0] === i);
+  const head = cur ? [cur.k === 'f' ? 'x' : 'p', cur.k === 'f' ? t('正在停电', 'Sina elektro') : t('计划检修，暂停供电', 'Kvera de al elektra'), t(`${hm(cur.a)} 起，${cur.why[0]}。预计 ${hm(cur.b)} 恢复，约 ${cur.n} 户受影响。`, `De ${hm(cur.a)}. ${cur.why[1]}. Vi ${hm(cur.b)}.`)]
+    : ['ok', t('正常供电', 'Klara'), past.length ? t(`今天 ${hm(past[0].a)} 至 ${hm(past[0].b)} 曾经停电（${past[0].why[0]}），已经恢复。`, `${hm(past[0].a)}–${hm(past[0].b)}: sina elektro. Takara klara.`) : w >= 2 ? t('今天天气恶劣，线路可能出故障。请准备照明和收音机。', 'Seiral grava. Un radio ko un lumva.') : t('目前没有停电。', 'Ni un torva.')];
+  const rows = [
+    [t('供电', 'Elektro'), road ? (road[2] ? t(`海底电缆，接自${cn(road[1])}`, `De ${cn(road[1])}`) : t(`配电线，接自${cn(road[1])}`, `De ${cn(road[1])}`)) : t(`${cn(f.i)}${f.k === 'f' ? '聚变' : '地热'}电站，经${SI.has(i) ? '本地' : '区域高压网'}`, `${cn(f.i)}, ${f.k === 'f' ? 'fusmela' : 'mela de tara'}`)],
+    [t('供暖', 'Termoservo'), t(...heat(i))],
+    ...soon.map((e) => [t('今天稍后', 'Takana'), t(`${hm(e.a)} 至 ${hm(e.b)}，${e.why[0]}`, `${hm(e.a)}–${hm(e.b)}`)]),
+    ...nx.map((e) => [dn(e.d), t(`${hm(e.a)} 至 ${hm(e.b)}，计划检修，已书面通知受影响的住户`, `${hm(e.a)}–${hm(e.b)}: kvera`)]),
+  ];
+  return `<div class="res ${head[0]}"><p class="pl">${cn(i)}<span>${prov(i) === B.c[i][0] ? '' : t(prov(i), '')}</span></p><h2>${head[1]}</h2><p>${head[2]}</p><dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`;
+}
+function home() {
+  const q = Q.get('c') || store.get('pw-c'), i = B.c.findIndex((c) => c[1] === q), all = ALL(0), off = all.filter((e) => e.k === 'f' && live(e, 0)), pl = all.filter((e) => e.k === 'p');
+  return shell(`<section class="top"><div class="w"><h1>${t('您那里有电吗？', 'Ena avra elektro?')}</h1><form class="ask"><label for="c">${t('城镇', 'Urba')}</label><div><select id="c" name="c">${i < 0 ? `<option value="">${t('选择城镇', 'Urba')}</option>` : ''}${copt(i)}</select><button>${t('查询', 'Kvera')}</button></div></form>${i >= 0 ? card(i) : ''}</div></section>
+<section class="w sx"><h2>${t('全国电网', 'Al elektra de Ataliar')}</h2><div class="nums"><a href="outages.html"><b>${off.length}</b>${t('处正在停电', 'sina elektro')}</a><a href="outages.html#plan"><b>${pl.length}</b>${t('处今天计划检修', 'kvera takana')}</a><a href="outages.html#st"><b>${ST.length}</b>${t('座电站全部运行', 'melas klara')}</a></div>
+<h2 class="mt">${t('用电服务', 'Servo')}</h2><div class="tiles">${[['out', t('报告停电', 'Parla'), t('停电专线 105，昼夜有人接听', '105')], ['life', t('优先供电登记', 'Elektro de medikte'), t('家里有制氧机、透析机等设备', 'Medikte')], ['bill', t('电价与配额', 'Pagal'), t('配额以内免费', 'Vivral: sina kosta')], ['move', t('开户、过户与搬家', 'Rezik dom'), t('提前五天告诉我们', '5 kanas')]].map(([h, a, b]) => `<a href="help.html#${h}"><b>${a}</b><span>${b}</span></a>`).join('')}</div></section>`);
+}
+
+/* ---------- 停电与检修 ---------- */
+let sd = 0;
+const X = (x) => ((x - 150) / 23.6).toFixed(2) + '%', Y = (y) => ((y + 50) / 13.72).toFixed(2) + '%';
+const path = (l) => `M${l.st.map((s) => { const c = B.c[ix.get(s)]; return c[4] + ' ' + c[5]; }).join('L')}`;
+function out() {
+  const all = ALL(sd).sort((a, b) => a.a - b.a), f = all.filter((e) => e.k === 'f'), p = all.filter((e) => e.k === 'p'), cur = (e) => sd === 0 && live(e, 0);
+  const svg = `<svg viewBox="150 -50 2360 1372" preserveAspectRatio="none" role="img" aria-label="${t('电网地图', 'Karta')}"><path d="${MP.nb}" fill="#E3E1DA"/><path d="${MP.land}" fill="#FAF8F2"/><path d="${MP.land}" fill="none" stroke="#C9C2B0" stroke-width="1" vector-effect="non-scaling-stroke"/>${DIST.map(([a, b, sea]) => `<path d="M${B.c[a][4]} ${B.c[a][5]}L${B.c[b][4]} ${B.c[b][5]}" stroke="#8C877A" fill="none" vector-effect="non-scaling-stroke" style="stroke-width:1.5px${sea ? ';stroke-dasharray:5 4' : ''}"/>`).join('')}${REGIONAL.map((l) => `<path d="${path(l)}" fill="none" stroke="#8C877A" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:1.8px"/>`).join('')}${TRUNK.map((l) => `<path d="${path(l)}" fill="none" stroke="#13294B" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:4px"/>`).join('')}</svg>${ST.map((s) => `<div class="stn ${s.k}" style="left:${X(B.c[s.i][4])};top:${Y(B.c[s.i][5])}" title="${cn(s.i)}"></div>`).join('')}${[...new Map(all.map((e) => [e.i, e])).values()].map((e) => { const x = all.filter((z) => z.i === e.i), k = x.some((z) => z.k === 'f' && (cur(z) || sd)) ? 'x' : x.some(cur) ? 'p' : x.some((z) => z.k === 'p') ? 'p' : 'h'; return `<a class="pin ${k}" href="index.html?c=${B.c[e.i][1]}" title="${cn(e.i)}" style="left:${X(B.c[e.i][4])};top:${Y(B.c[e.i][5])}"></a>`; }).join('')}`;
+  const tb = (a, cap0) => a.length ? `<table class="tb"><thead><tr><th>${t('城镇', 'Urba')}</th><th>${t('时间', 'Kara')}</th><th>${t('原因', 'Kve')}</th><th>${t('住户', 'Domas')}</th></tr></thead><tbody>${a.map((e) => `<tr class="${cur(e) ? 'on' : sd === 0 && done(e, 0) ? 'dn' : ''}"><td><a href="index.html?c=${B.c[e.i][1]}">${cn(e.i)}</a><small>${t(prov(e.i), '')}</small></td><td>${hm(e.a)}–${hm(e.b)}${cur(e) ? `<em>${e.k === 'p' ? t('正在检修', 'Kvera') : t('正在停电', 'Sina elektro')}</em>` : sd === 0 && done(e, 0) ? `<em>${t('已恢复', 'Klara')}</em>` : ''}</td><td>${t(...e.why)}</td><td>${e.n.toLocaleString()}</td></tr>`).join('')}</tbody></table>` : `<p class="none">${cap0}</p>`;
+  const sts = ST.map((s) => { const lo = wxOf(s.i, sd), lot = E.daySummary(B, E.site(B, B.c[s.i][4], B.c[s.i][5], B.c[s.i][8], B.c[s.i][9]), now.day + sd, O, 4).lo; return [s, s.k === 'g' ? 0 : lot <= -38 ? 2 : lot <= -25 ? 1 : 0, lot, lo]; });
+  return shell(`<section class="w sx"><div class="rw"><h1>${t('停电与检修', 'Sina elektro')}</h1><div class="tabs">${[0, 1, 2, 3].map((d) => `<button data-a="sd" data-v="${d}" aria-pressed="${sd === d}">${dn(d)}</button>`).join('')}</div></div><p class="mu">${sd ? t('故障停电根据天气预报估计；计划检修提前五天确定，并书面通知受影响的住户。', 'Premiral de seiral.') : t('点一下地图上的城镇，查看那里的情况。粗线是超导骨干网，细线是区域高压网，虚线是海底电缆。', 'Miri al urba.')}</p>${mapbox('pz', svg)}<p class="lgd"><span class="pin x"></span>${t('故障停电', 'Torva')}<span class="pin p"></span>${t('计划检修', 'Kvera')}<span class="stn f"></span>${t('聚变电站', 'Fusmela')}<span class="stn g"></span>${t('地热电站', 'Mela de tara')}</p>
+<h2 id="fault">${t('故障停电', 'Torva')}</h2>${tb(f, t('没有故障停电。', 'Ni un torva.'))}
+<h2 id="plan">${t('计划检修', 'Kvera de al elektra')}</h2>${tb(p, t('没有计划检修。', 'Ni un kvera.'))}
+<h2 id="st">${t('电站与供热', 'Al melas ko al termoservo')}</h2><p class="mu">${t('聚变电站的冷却水同时供给城市热网。冬季严寒时，电站对冷却系统进行防冻值守。高原的地热不受地面气温影响。', 'En vespa ko en orta, al fusmelas dovo termoservo vi al urbas. En altara, al termoservo venra de al tara.')}</p><table class="tb"><thead><tr><th>${t('电站', 'Mela')}</th><th>${t('发电', 'Elektro')}</th><th>${t('向城市供热', 'Termoservo')}</th></tr></thead><tbody>${sts.map(([s, h, lo]) => `<tr><td>${cn(s.i)}<small>${s.k === 'f' ? t('聚变电站', 'Fusmela') : t('地热电站', 'Mela de tara')}</small></td><td>${t('正常', 'Klara')}</td><td>${s.k === 'g' ? t('地热供热', 'Klara') : [t('余热供热', 'Klara'), t(`余热供热，最低 ${Math.round(lo)}°C`, `${Math.round(lo)}°C`), `<em>${t(`防冻值守，最低 ${Math.round(lo)}°C`, `Froma: ${Math.round(lo)}°C`)}</em>`][h]}</td></tr>`).join('')}</tbody></table><p class="mu">${t('城市热网与暖气费由各市公用事业负责，暖气不热请联系所在城市。', 'Al termoservo de al urba: al konsil de urba.')}</p></section>`);
+}
+
+/* ---------- 用电服务 ---------- */
+const sec = (id, n, x) => `<section id="${id}"><h2>${n}</h2>${x}</section>`, ol = (a) => `<ol class="st">${a.map((x) => `<li>${x}</li>`).join('')}</ol>`, ul = (a) => `<ul class="bl">${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+function help() {
+  return shell(`<div class="w sx tx"><h1>${t('用电服务', 'Servo')}</h1><p class="lead">${t('本公司负责全国的发电、输电和配电。暖气由各市公用事业负责。', 'Vira dovo al elektro de Ataliar. Al termoservo: al urba.')}</p>
+${sec('out', t('停电了怎么办', 'Sina elektro'), ol([t('先看自己家的总开关有没有跳闸。', 'Kvera al dom.'), t('看邻居是否也停电。只有自己家停电的，请找电工。', 'Kvera al ronda.'), t(`<a href="index.html">查询所在城镇</a>。已经列出的停电，我们已经知道，正在抢修，不必再报。`, '<a href="index.html">Kvera al urba.</a>'), t('没有列出的，拨打停电专线 105 报告。电线落地、冒火花的，离开十米以上，立即拨打 105。', '105.'), t('停电期间关闭电炉、熨斗等电器，只留一盏灯，以免来电时出危险。', 'Klosa al elektras.')]))}
+${sec('life', t('优先供电登记', 'Elektro de medikte'), `<p>${t('家里有人依靠用电的医疗设备维持生命或健康，例如制氧机、家用透析机、呼吸机、电动吸痰器，可以登记为优先供电住户。登记免费。', 'Si un kina avra medikte de elektro, ena povu registra.')}</p>${ul([t('**登记**：由国民保健署的医生在设备处方上签字，连同电表编号寄到本公司，或在当地电力营业厅办理。', 'Registra.'), t('**计划检修**：提前五天书面通知，必要时上门送发电机。', '5 kanas.'), t('**故障停电**：优先抢修，并打电话确认情况；八小时内不能恢复的，免费送发电机或协助转到医院。', 'Vira trava vi ena.'), t('设备不再使用、搬家或住户去世的，请在三十天内告诉我们。', '30 kanas.')].map((x) => x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')))}<p class="nb">${t('优先供电不能保证不停电。设备应当配有备用电池，生命危险请拨打 999。', '999.')}</p>`)}
+${sec('bill', t('电价与配额', 'Pagal'), `<p>${t('基本生活保障配额以内的用电免费，超出部分按户计收。配额按住户人数和所在地区核定，冬季上调，数额印在每张账单上。', 'En al vivral, sina kosta.')}</p>${ul([t('超出部分的电价由国家能源监管委员会核定，全国统一，城市和荒野边的小镇同价。', 'Al pagal esta egal en al soma de Ataliar.'), t('电和热分别计量、分别计费。暖气费由所在城市的公用事业收取。', 'Elektro ko termoservo avra dov pagals.'), t('账单每月一张，邮寄到户。对读数有疑问的，可以申请免费复核电表。', 'Un pagal de kama, en skrimo.'), t('基本生活保障配额不得以任何理由削减，欠费也不会切断配额以内的供电。', 'Ni un kina povu prena al vivral.')])}`)}
+${sec('move', t('开户、过户与搬家', 'Rezik dom'), ol([t('搬入或搬出前五天，告诉我们地址、日期和当天的电表读数。可以在营业厅办理，也可以邮寄。', '5 kanas.'), t('新住户以自己的名字开户，配额从入住当天起算。', 'Ena avra sev vivral.'), t('旧住户的最后一张账单寄到新地址。', 'Un pagal vi al mela rezik.'), t('新建房屋接电，由建房人申请，本公司负责接到房屋外墙的电表为止。', 'Al dom rezik: petro.')]))}
+${sec('notice', t('计划检修怎样通知', 'Kvera'), `<p>${t('计划检修至少提前五天，以书面通知寄给每一户受影响的住户，同时在本网站和当地电台公布。12 月 18 日至 21 日圣安卡洛斯日期间不安排计划检修。气象厅发布橙色以上预警的地区，计划检修顺延。', '5 kanas, en skrimo.')}</p>`)}
+${sec('about', t('关于本公司', 'Elektral de Ataliar'), `<p>${t('阿特利尔国家电力公司是公营法定公司，由国家所有，归能源、工业与基础设施部监督，电价由国家能源监管委员会核定。本公司负有普遍服务义务：全国每一处常住地点都必须通电，不论成本。', 'Un merkorpa publikal. Vira dovo al elektro vi al soma de Ataliar.')}</p><p>${t('电网沿铁路走廊铺设，不在荒野里另开通道。干线走廊上是超导骨干网，区域线走廊上是区域高压网，路尽头的小镇由配电线接入，海岛由海底电缆接入。', 'Al elektra trava ko al fernikvera.')}</p>`)}</div>`);
+}
+
+/* ---------- 运行 ---------- */
+function render() { const y = scrollY; document.body.classList.toggle('only-at', at); app.innerHTML = { home, out, help }[page](); clock(); bindZoom(); scrollTo(0, y); }
+app.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const { a, v } = b.dataset;
+  if (a === 'lang') { at = !at; store.set('met-lang', at ? 'at' : 'zh'); render(); }
+  if (a === 'sd') { sd = +v; render(); }
+});
+app.addEventListener('submit', (e) => { if (e.target.closest('.ask')) { const v = $('#c').value; if (v) store.set('pw-c', v); } });
+app.addEventListener('change', (e) => { if (e.target.id === 'c') e.target.form.requestSubmit(); });
+render();
+if (location.hash) $(location.hash)?.scrollIntoView();
+setInterval(clock, 5000);
+setInterval(() => { if (!document.hidden && !['SELECT', 'INPUT'].includes(document.activeElement?.tagName)) render(); }, 60000);
