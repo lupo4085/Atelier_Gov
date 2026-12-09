@@ -1,7 +1,9 @@
-// 值班台：GOV.AT 的统一后台。三栏：全国事件、联邦公报、邮政编码。
+// 值班台：GOV.AT 的统一后台。四栏：全国事件、联邦公报、邮政编码、邮件单号。
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
 import { AREA, build, parse, sample } from './postcode.js?v=tps0ln';
+import { KINDS, WCLASS, encode, fmt, districts } from '../post/mail.js?v=ps4';
+import { dateToDay } from '../weather/engine.js?v=tps0ln';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -18,6 +20,7 @@ const F = {
   ev: { path: 'weather/data/script.json', n: '全国事件', data: [], sha: null, dirty: false },
   gz: { path: 'gov/data/manual.json', n: '联邦公报', data: [], sha: null, dirty: false },
   pc: { path: 'gov/data/postcodes.json', n: '邮政编码', data: { points: [] }, sha: null, dirty: false },
+  ml: { path: 'post/data/mail.json', n: '邮件单号', data: [], sha: null, dirty: false },
 };
 let tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev', msg = '', busy = false, edit = null, P, area = 'SY', kind = 'wave';
 async function load(k) {
@@ -34,7 +37,7 @@ async function save() {
     const body = JSON.stringify(f.data, null, tab === 'gz' ? 1 : 2) + '\n';
     const r = await window.githubApiRequest(`/contents/${f.path}`, 'PUT', { message: `值班台：更新${f.n}`, content: enc(body), branch: 'main', ...(f.sha ? { sha: f.sha } : {}) });
     f.sha = r.content.sha; f.dirty = false;
-    msg = `${f.n}已发布。${tab === 'pc' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
+    msg = `${f.n}已发布。${tab === 'pc' || tab === 'ml' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
   } catch (e) { msg = /sha|match/i.test(e.message) ? '发布失败：文件已被别处修改（多半是自动程序刚运行过）。请点「重新读取」后再改。' : `发布失败：${esc(e.message)}`; }
   busy = false; render();
 }
@@ -126,6 +129,43 @@ function pcTab() {
 <div class="wide"><button>加入（尚未发布）</button></div></form></section>`;
 }
 
+/* ---------- 邮件单号 ---------- */
+// 给故事里的邮件开单号。单号由路线和交寄日算出（第二个字母为 X），邮政子站查件时读这份记录：
+// 交寄时刻按这里填的算，加写的记录排进自动记录；勾选「只显示加写的记录」时，自动记录只留受理一条。
+const dtIn = (n, v = []) => `<span class="dt">${['年', '月', '日', '时', '分'].map((u, j) => `<input name="${n}${j}" inputmode="numeric" value="${v[j] ?? ['2093', '12', '', '9', '0'][j]}" aria-label="${u}"${j < 3 ? ' required' : ''}><small>${u}</small>`).join('')}</span>`;
+const evLine = (e) => `${e.at[0]}-${e.at[1]}-${e.at[2]} ${e.at[3] ?? 0}:${String(e.at[4] ?? 0).padStart(2, '0')} | ${e.town} | ${e.zh} | ${e.a}${e.st !== undefined ? ` | ${e.st}` : ''}`;
+function mlTab() {
+  const e = edit != null ? F.ml.data[edit] : null;
+  return `<section class="card"><h2>邮件单号</h2><p class="mu">给故事里的邮件开单号。邮政子站的查件页会按这里的交寄时刻推算全程，并把加写的记录排进去。网上寄件页开的单号不在这里。</p>
+<div class="tw"><table><thead><tr><th>单号</th><th>种类</th><th>路线</th><th>交寄</th><th>加写</th><th></th></tr></thead><tbody>${F.ml.data.map((x, i) => `<tr${i === edit ? ' class="w"' : ''}><td class="nw"><b>${fmt(x.n)}</b></td><td>${KINDS[x.kind][0]}</td><td>${esc(x.from)} → ${esc(x.to)}</td><td class="nw">${dts(x.at)}</td><td>${(x.ev || []).length} 条${x.only ? '（只显示加写）' : ''}</td><td class="nw"><a href="../post/track.html?n=${x.n}" target="_blank" rel="noopener">查件</a> <button class="sm" data-ed="${i}">修改</button> <button class="sm del" data-rm="${i}">删除</button></td></tr>`).join('') || '<tr><td colspan="6">还没有单号。</td></tr>'}</tbody></table></div></section>
+<section class="card" id="form"><h2>${e ? `修改：${fmt(e.n)}` : '开单号'}</h2><form id="mlf" class="grid">
+<label>种类<select name="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}"${(e?.kind || 'R') === k ? ' selected' : ''}>${v[0]}</option>`).join('')}</select></label>
+<label>寄件人邮编<input name="from" required placeholder="SY12 4KR" value="${esc(e?.from)}"></label><label>收件人邮编（回寄挂号可空）<input name="to" placeholder="EL3 2AB" value="${esc(e?.to)}"></label>
+<label>重量（只对包裹）<select name="w">${WCLASS.map((x, k) => `<option value="${k}"${(e?.w || 0) === k ? ' selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+<label class="wide">交寄时刻${dtIn('at', e?.at)}</label><label class="wide"><span><input type="checkbox" name="only" style="width:auto;min-height:0"${e?.only ? ' checked' : ''}> 只显示加写的记录（不自动推算运输和派送）</span></label>
+<label class="wide" style="grid-column:1/-1">加写的记录（每行一条：年-月-日 时:分 | 城镇 | 中文 | 阿特利尔语 | 阶段 0–3，可空，默认 1 运输中）<textarea name="ev" rows="5" placeholder="2093-12-10 14:30 | 叙拉古 | 邮件在叙拉古邮件处理中心等待海关查验。 | Al skrimo perma en al magra de Skrimos de Syrakuse.">${esc((e?.ev || []).map(evLine).join('\n'))}</textarea></label>
+<div class="wide row"><button>${e ? '保存修改（尚未发布）' : '开单号（尚未发布）'}</button>${e ? '<button type="button" class="sec" id="cx">取消</button>' : ''}</div></form>
+<p class="mu">阶段：0 已受理，1 运输中，2 派送中或在邮局待领，3 已送达。历法：每月 26 天，每天 28 小时（0–27 时）。</p></section>`;
+}
+function readMl(f, old) {
+  const g = (n) => String(f.get(n) || '').trim(), kind = g('kind'), w = kind === 'C' ? +g('w') : 0;
+  const pc = (v, who) => { const q = parse(P, v); if (!q.ok || !q.full) throw new Error(`${who}不对：要填完整的邮编，例如 SY12 4KR。`); return q; };
+  const A = pc(g('from'), '寄件人邮编'), Bq = kind === 'V' && !g('to') ? A : pc(g('to'), '收件人邮编');
+  const at = [0, 1, 2, 3, 4].map((j) => +g('at' + j)), bad = (a) => a.some(isNaN) || a[1] < 1 || a[1] > 12 || a[2] < 1 || a[2] > 26 || a[3] >= 28 || a[4] >= 60;
+  if (bad(at)) throw new Error('交寄时刻不对：每月 26 天，每天 0–27 时。');
+  const ev = g('ev').split('\n').map((l) => l.trim()).filter(Boolean).map((l, k) => {
+    const p = l.split('|').map((x) => x.trim()), m = (p[0] || '').match(/^(\d+)-(\d+)-(\d+)\s+(\d+):(\d+)$/);
+    if (!m || p.length < 4) throw new Error(`第 ${k + 1} 行格式不对：年-月-日 时:分 | 城镇 | 中文 | 阿特利尔语 | 阶段`);
+    const a = m.slice(1).map(Number); if (bad(a)) throw new Error(`第 ${k + 1} 行的时间不对。`);
+    if (!town(p[1])) throw new Error(`第 ${k + 1} 行：没有「${p[1]}」这个城镇。`);
+    if (!p[2] || !p[3]) throw new Error(`第 ${k + 1} 行：中文和阿特利尔语都要写。`);
+    const o = { at: a, town: p[1], zh: p[2], a: p[3] }; if (p[4] !== undefined && p[4] !== '') { o.st = Math.max(0, Math.min(3, +p[4] | 0)); } return o;
+  });
+  const DSL = districts(P), n = encode(P, kind, DSL.indexOf(A.d), DSL.indexOf(Bq.d), dateToDay(at[0], at[1], at[2]), w, 'X');
+  if (F.ml.data.some((x) => x.n === n && x !== old)) throw new Error('同一天、同一路线、同一种类已经有一个单号了。请改一下交寄日或邮编。');
+  return { n, kind, from: A.full, to: Bq.full, at, ...(kind === 'C' ? { w } : {}), ...(f.get('only') ? { only: 1 } : {}), ev };
+}
+
 /* ---------- 外壳 ---------- */
 function render() {
   const f = F[tab], other = Object.values(F).filter((x) => x.dirty && x !== f);
@@ -133,7 +173,7 @@ function render() {
 <nav>${Object.entries(F).map(([k, x]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}>${x.n}${x.dirty ? ' ●' : ''}</a>`).join('')}</nav><main>
 ${msg ? `<p class="msg">${msg}</p>` : ''}${token() ? '' : `<section class="card"><h2>登录</h2><p>值班台只给项目作者使用。输入 GitHub 访问令牌（需要本仓库的 Contents 写入权限）。令牌只保存在这个标签页，关闭即清除。不登录可以浏览和试填，但不能发布。</p><form id="lg" class="row"><input type="password" name="t" autocomplete="off" placeholder="github_pat_…" required><button>登录</button></form></section>`}
 <section class="card bar"><span>${f.n}：${f.dirty ? '有未发布的改动' : '与网站一致'}${other.length ? `（${other.map((x) => x.n).join('、')}也有未发布的改动）` : ''}</span><span class="row"><button class="sec" id="rl">重新读取</button><button id="sv"${f.dirty && token() && !busy ? '' : ' disabled'}>${busy ? '发布中…' : '发布'}</button></span></section>
-${{ ev: evTab, gz: gzTab, pc: pcTab }[tab]()}</main>`;
+${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab }[tab]()}</main>`;
 }
 
 addEventListener('hashchange', () => { tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev'; edit = null; msg = ''; render(); });
@@ -144,6 +184,7 @@ app.addEventListener('submit', (e) => {
     if (id === 'ck') { const r = parse(P, f.get('q')); $('#ckr').innerHTML = r.ok ? `<p><b>${r.full || r.out}</b> 有效：${AREA[r.d.a]}，${r.d.wild ? `荒野投递区（靠近${B.c[r.d.town][0]}）` : B.c[r.d.town][0]}${r.pt ? `，${esc(r.pt.n[0])}` : ''}${r.partial ? '（只有外码）' : ''}</p>` : `<p class="bad">无效：${{ format: '格式不对', area: '没有这个邮区', district: '没有这个投递区', sector: '没有这个扇区', unit: '没有这个单元' }[r.why]}</p>`; return; }
     if (id === 'evf') { const o = readEv(f, edit != null ? F.ev.data[edit].kind : kind); if (edit != null) F.ev.data[edit] = o; else F.ev.data.push(o); F.ev.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.name)}」，点「发布」才会生效。`; edit = null; }
     if (id === 'gzf') { const o = readGz(f, edit != null ? F.gz.data[edit] : null); if (edit != null) F.gz.data[edit] = o; else F.gz.data.push(o); F.gz.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.t[0])}」，点「发布」才会生效。`; edit = null; }
+    if (id === 'mlf') { const o = readMl(f, edit != null ? F.ml.data[edit] : null); if (edit != null) F.ml.data[edit] = o; else F.ml.data.push(o); F.ml.dirty = true; msg = `已${edit != null ? '修改' : '开出'}单号 ${fmt(o.n)}，点「发布」才会生效。`; edit = null; }
     if (id === 'pcf') {
       const out = f.get('out'), sec = +f.get('sec'), d = P.D.get(out), used = new Set((d.points || []).map((p) => p.in)), L = 'ABDEFGHJKLNPQRSTUWXYZ';
       let unit = String(f.get('unit') || '').toUpperCase().replace(/[^A-Z]/g, '');

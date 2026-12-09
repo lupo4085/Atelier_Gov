@@ -4,12 +4,13 @@
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
 import { AREA, build, parse, sample, norm } from '../gov/postcode.js?v=tps0ln';
+import { KINDS, WCLASS, KEEP, fmt as fmtN, hash, hourOf, encode, decode, letterFor, districts } from './mail.js?v=ps4';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
 let at = !['zh', 'both'].includes(store.get('met-lang'));
 const t = (zh, a) => at ? a : zh, J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
-const [FC, B, script, PX] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0ln'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {})]);
+const [FC, B, script, PX, MAIL] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0ln'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {}), J('data/mail.json', [])]);
 E.prepare(B);
 const P = build(B, PX);
 let now = E.volNow(Date.now());
@@ -19,7 +20,6 @@ const hmR = (x) => { const m = Math.round((x % 1) * 28 * 60); return pad(Math.fl
 const dA = (n) => { const a = E.dayToDate(n); return t(`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`); };
 const dt = (d) => dA(now.day + d), dn = (d) => d === 0 ? t('今天', 'Takana') : d === 1 ? t('明天', 'Postkana') : dt(d);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 
 // 省名的阿特利尔语写法（与气象厅地图一致）
 const PROV = { 叙拉古特别行政区: 'Syrakuse', 叙拉古省: 'Syrakuse', 特米尔省: 'Temir', 博落格省: 'Bolokg', 埃尔登省: 'Elton', 格洛博省: 'Globo', 特雷尔汗省: 'Trelhan', 维尔米斯省: 'Velmirs', 科尔斯泰省: 'Korstead', 安瑟尔姆省: 'Anselm', 哈尔沃恩省: 'Halvorn', 诺尔克雷斯特省: 'Nolkrest', 法尔德里斯省: 'Faldris', 奥尔姆斯泰省: 'Olmstead', 温德拉斯省: 'Windrath', 吕斯科恩省: 'Lyskern', 温尔斯特省: 'Wennerster', 维尔斯克省: 'Vilsk', 赫尔弗恩省: 'Helvurn', 斯隆达克省: 'Throndak', 格里姆霍尔德省: 'Grimhold', 卡尔德伦省: 'Kaldren', 伊斯克莫省: 'Iskmor', 斯坦瓦尔德省: 'Stenvald', 杜恩菲尔省: 'Durnfel', 托尔斯克省: 'Torsk', 阿尔弗雷克省: 'Alvrek', 布伦霍尔特省: 'Brenholt', 弗罗斯特韦尔省: 'Frostvell', 赫恩凯斯省: 'Hernskeis', 安可米省: 'Ankomi', 切尔省: 'Chelm', 德拉斯科夫省: 'Draskov', 米尔凯恩斯省: 'Milcairns', 萨尔森省: 'Salthen', 沃克哈尔德省: 'Vorkhald', 雷德斯克省: 'Redsk', 安特洛姆省: 'Antrolm', 克雷沃斯特省: 'Krevost', 图尔梅克省: 'Tulmek', 奥斯特瓦恩省: 'Ostvarn', 穆恩斯科格省: 'Murnskog' };
@@ -53,12 +53,12 @@ const both = (f) => { const a0 = at; at = false; const z = f(); at = true; const
 const SN = [['正常', 'Sina tardal'], ['可能延误', 'Porva tardal'], ['暂停', 'Al dovo merka']], SC = ['ok', 'p', 'x'];
 
 /* ---------- 外壳 ---------- */
-const nav = () => [['track', 'track.html', t('查件追踪', 'Viski un skrimo')], ['home', 'index.html', t('邮编与投递', 'Postkoda ko dovo')], ['rates', 'rates.html', t('邮资与寄件', 'Kosta ko dovo')], ['status', 'status.html', t('投递动态', 'Al dovo takara')]];
+const nav = () => [['track', 'track.html', t('查件追踪', 'Viski un skrimo')], ['send', 'send.html', t('寄件', 'Dovo un skrimo')], ['home', 'index.html', t('邮编与投递', 'Postkoda ko dovo')], ['rates', 'rates.html', t('邮资', 'Kosta')], ['status', 'status.html', t('投递动态', 'Al dovo takara')]];
 const links = () => nav().map(([k, h, n]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${n}</a>`).join('');
 const nationwide = () => { const s = STOP(0), r = [...new Set(warn(0).filter((w) => w.l >= 4).flatMap((w) => w.pr))]; return s ? t(`今天是${s[0]}，全国停送。电报照常收发。`, `Takana esta ${s[1]}: en al soma Ataliar, vira ni dovo skrimos. Vira aksepa ko dovo al telegras komo en al kanas altrik.`) : r.length ? t(`红色预警：${r.join('、')}暂停投递，${HOLD[0]}`, `Preklamal ruda: en ${r.map(pv).join(', ')}, vira merka al dovo. ${HOLD[1]}`) : ''; };
 function shell(body) {
   const nw = nationwide();
-  document.title = `${{ home: t('邮编与投递', 'Postkoda ko dovo') + ' - ', track: t('查件追踪', 'Viski un skrimo') + ' - ', rates: t('邮资与寄件', 'Kosta ko dovo') + ' - ', status: t('投递动态', 'Al dovo takara') + ' - ' }[page] || ''}${t('阿特利尔邮政', 'Skrimos de Ataliar')}`; document.documentElement.lang = at ? 'art-x-ataliar' : 'zh-CN';
+  document.title = `${{ home: t('邮编与投递', 'Postkoda ko dovo') + ' - ', track: t('查件追踪', 'Viski un skrimo') + ' - ', send: t('寄件', 'Dovo un skrimo') + ' - ', rates: t('邮资', 'Kosta') + ' - ', status: t('投递动态', 'Al dovo takara') + ' - ' }[page] || ''}${t('阿特利尔邮政', 'Skrimos de Ataliar')}`; document.documentElement.lang = at ? 'art-x-ataliar' : 'zh-CN';
   return `<a class="skip" href="#main">${t('跳到正文', 'Vi al torma')}</a><header><div class="w hd"><a class="br" href="index.html"><img src="mark.svg?v=tps0ln" alt=""><b>skrimos<i>.</i></b><small>${t('阿特利尔邮政', 'Skrimos de Ataliar')}</small></a><nav class="mn" aria-label="${t('主菜单', 'Al partas')}">${links()}</nav><div class="hr"><span id="clk"></span><button class="lg" data-a="lang">${at ? '中文' : 'Ataliar'}</button></div></div><nav class="mn m" aria-label="${t('主菜单', 'Al partas')}">${links()}</nav></header>
 ${nw ? `<a class="al ${STOP(0) ? '' : 'r'}" href="status.html"><span class="w"><span>${nw}</span><b>${t('投递动态', 'Al dovo takara')}</b></span></a>` : ''}
 <main id="main">${body}</main>
@@ -70,26 +70,20 @@ ${nw ? `<a class="al ${STOP(0) ? '' : 'r'}" href="status.html"><span class="w"><
 function clock() { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; const el = $('#clk'); if (el) el.textContent = `${dA(n.day)} ${hm(Math.floor(n.hour * 60) / 60)}`; }
 
 /* ---------- 查件追踪 ---------- */
-// 单号仿万国邮联格式：两个字母 + 八位序号 + 一位校验数字 + AT。第一个字母是邮件种类。
-const KIND = { C: ['包裹', 'Skrimkargra'], R: ['挂号信', 'Skrimo de registral'], L: ['法定专递', 'Leksskrimo'], V: ['回寄挂号', 'Skrimo ke retrava'] };
-const W8 = [8, 6, 4, 2, 3, 5, 9, 7], chk = (s) => { const r = 11 - [...s].reduce((p, c, k) => p + c * W8[k], 0) % 11; return r === 10 ? 0 : r === 11 ? 5 : r; };
-const fmtN = (n) => `${n.slice(0, 2)} ${n.slice(2, 6)} ${n.slice(6, 10)} ${n.slice(10, 11)} AT`;
-const KEEP = 52; // 网上保留 52 天（两个月）
-function tparse(s) {
-  const x = norm(s), m = x.match(/^([A-Z]{2})(\d{8})(\d)AT$/);
-  if (!m) return { ok: 0, why: 'format' };
-  if (!KIND[m[1][0]]) return { ok: 0, why: 'kind' };
-  if (chk(m[2]) !== +m[3]) return { ok: 0, why: 'check' };
-  return { ok: 1, n: x, kind: m[1][0] };
-}
-const DS = [...P.D.values()], DT = DS.filter((d) => !d.wild);
+// 单号的格式与编码见 mail.js。值班台开的单号另外写在 data/mail.json。
+const DSL = districts(P), DT = DSL.filter((d) => !d.wild);
+const tparse = (r) => decode(P, r);
+const dayOf = (a) => E.dateToDay(a[0], a[1], a[2]) + ((a[3] || 0) + (a[4] || 0) / 60) / 28;
+const tidx = (zh) => { const k = B.c.findIndex((c) => c[0] === zh); return k < 0 ? null : k; };
 const hub = (d) => P.D.get(P.byArea[d.a][0]).town; // 每个邮区里排在最前的城镇设邮件处理中心
-// 由单号推算一件邮件的全程。所有人看到同样的记录；每个单号每 420 天轮换一次。
-function journey(n, kind) {
-  const h = hash(n), age = (now.day + h) % 420, day0 = now.day - age;
-  const O = DT[(h >>> 3) % DT.length], D = kind === 'V' ? O : DS[(h >>> 11) % DS.length];
-  const oi = O.town, di = D.town, oh = hub(O), dh = hub(D), wild = !!D.wild;
-  const h0 = 9 + (h >>> 7) % 9, ev = [];
+// 由单号推算一件邮件的全程；值班台的记录 rec 可以改交寄时刻、加写记录
+function journey(q, rec) {
+  const n = q.n, kind = q.kind, h = hash(n);
+  let O = DSL[q.o], D = kind === 'V' ? O : DSL[q.d], age = ((now.day - q.dmod) % 64 + 64) % 64, h0 = hourOf(n);
+  if (age >= 60) age -= 64; // 交寄日还没到
+  let day0 = now.day - age;
+  if (rec) { O = parse(P, rec.from).d || O; D = kind === 'V' ? O : parse(P, rec.to).d || D; const x = dayOf(rec.at); day0 = Math.floor(x); h0 = (x - day0) * 28; age = now.day - day0; }
+  const oi = O.town, di = D.town, oh = hub(O), dh = hub(D), wild = !!D.wild, ev = [];
   const add = (x, i, zh, a, s) => ev.push({ x, i, zh, a, s });
   add(day0 + h0 / 28, oi, `${B.c[oi][0]}邮局已受理。`, `Al servomela de Skrimos de ${B.c[oi][1]} kavo aksepa al skrimo.`, 0);
   add(day0 + (last(oi) + 2) / 28, oh, `到达${B.c[oh][0]}邮件处理中心。`, `Al skrimo kavo venra en al magra de Skrimos de ${B.c[oh][1]}.`, 1);
@@ -109,8 +103,7 @@ function journey(n, kind) {
   if (wild) {
     add(dd + 9 / 28, di, `已到达${D0}邮局。荒野投递区不投递到户，请收件人到邮局领取，保管 26 日。`, `Al skrimo kavo venra en al servomela de Skrimos de ${D1}. En al vildra, vira ni dovo al skrimos vi al melas; al kina ke prena olu devu venra por prena olu. Vira korda olu por 26 kanas.`, 2);
     if (h % 3) add(dd + 1 + (11 + h % 6) / 28 + m0 / 28, di, '收件人已在邮局领取。', 'Al kina ke prena olu kavo venra en al servomela por prena al skrimo.', 3);
-    return { ev, O, D, oi, di, dd, day0, age };
-  }
+  } else {
   const go = dd + (8 + late * 3) / 28, done = dd + (10 + h % 4 + late * 3) / 28 + m0 / 28;
   add(go, di, `${D0}邮局的投递员已出发派送。`, `Vira kasta dovo al skrimo en ${D1}.`, 2);
   if (kind === 'L' && h % 5 === 0) {
@@ -119,6 +112,9 @@ function journey(n, kind) {
   } else if (kind === 'L') add(done, di, '收件人本人出示身份证件后签收。', 'Al kina ke prena olu kavo dovo sev siviltorma por miri, ko kavo skrida sev signmo.', 3);
   else if (kind === 'V') add(done, di, '已原样寄回寄件人。邮戳记下了出发和到达的时间。', 'Al skrimo kavo retrava vi al kina ke dovo olu, komo ante. Al signmo de kara skrida al kara kepa olu kavo sorta, ko al kara kepa olu kavo venra.', 3);
   else add(done, di, '已签收。收件人已签名。', 'Al kina ke prena olu kavo skrida sev signmo.', 3);
+  }
+  // 值班台加写的记录；only 为真时只留受理和加写的记录
+  if (rec) { if (rec.only) ev.splice(1); for (const e of rec.ev || []) add(dayOf(e.at), tidx(e.town) ?? di, e.zh, e.a, e.st ?? 1); }
   return { ev, O, D, oi, di, dd, day0, age };
 }
 const STAGE = [['已受理', 'Aksepa'], ['运输中', 'En vera'], ['派送中', 'Dovo'], ['已送达', 'Dovit']];
@@ -126,25 +122,28 @@ const HEAD = [['已受理', 'Vira kavo aksepa al skrimo'], ['运输中', 'Al skr
 const TWHY = { format: ['单号的格式是两个字母、九位数字和 AT，例如 CA 1234 5678 9 AT。', 'Al forma de al numer: dov skrimos, niv numras ko AT, komo CA 1234 5678 9 AT.'], kind: ['第一个字母只能是 C、R、L 或 V。', 'Al skrimo primik de al numer devu esta C, R, L o V.'], check: ['单号的最后一位数字对不上。请再核对一遍。', 'Al numra supra posta de al numer ni esta verdik. Miri re al numer, len.'] };
 // 示例单号：每天换一组，分别是已送达、运输中和刚受理
 function samples() {
-  const out = [], want = [(j) => j.age >= 3 && j.age < 9, (j) => j.age === 1, (j) => j.age === 0];
-  for (let s = (now.day * 7919) % 99000000, k = 0; out.length < 3 && k < 40000; k++, s = (s + 104729) % 100000000) {
-    const d = String(s).padStart(8, '0'), kind = 'CRLC'[out.length], n = kind + 'ABCDEFGHJKLMNP'[s % 14] + d + chk(d) + 'AT', j = journey(n, kind);
-    if (want[out.length](j) && j.ev.some((e) => e.x <= now.day + now.hour / 28)) out.push(n);
-  }
+  const T = now.hour, out = [];
+  [['C', 5], ['R', 1], ['L', 0]].forEach(([kind, age], k) => {
+    const h = hash('ps' + now.day + k), o = DSL.indexOf(DT[h % DT.length]), d = (h >>> 9) % DSL.length, w = kind === 'C' ? h % 3 : 0;
+    const s0 = encode(P, kind, o, d, now.day - age, w).slice(2, 10);
+    const ok = [...'ABCDEFGHJKLMNPQRSTUVWYZ'].map((b) => encode(P, kind, o, d, now.day - age, w, b)).filter((n) => age > 0 || hourOf(n) + 1 < T);
+    if (ok.length && s0) out.push(ok[h % ok.length]);
+  });
   return out;
 }
+const mine = () => { try { return JSON.parse(store.get('ps-mine') || '[]'); } catch { return []; } };
 function track() {
-  const raw = Q.get('n') ?? store.get('ps-n') ?? '', q = raw ? tparse(raw) : null, sm = samples();
+  const raw = Q.get('n') ?? store.get('ps-n') ?? '', q = raw ? tparse(raw) : null, sm = samples(), my = mine();
   let res = '';
   if (q && !q.ok) res = `<p class="nb">${t(...TWHY[q.why])}</p>`;
   else if (q) {
-    const j = journey(q.n, q.kind), T = now.day + now.hour / 28, ev = j.ev.filter((e) => e.x <= T).sort((a, b) => b.x - a.x);
-    if (j.age > KEEP) res = `<p class="nb">${t(`这个单号的记录已超过 ${KEEP} 天，不再在网上显示。请拨打客服电话 108 查询。`, `Al arkiva de ta numer esta mora velkarik pra ${KEEP} kanas; vira ni skrida olu su ta mela. Klamo 108, len.`)}</p>`;
-    else if (!ev.length) res = `<p class="nb">${t('查不到这个单号。邮件交寄以后，记录会在当天出现。', 'Vira ni viski ta numer. Al arkiva venra en al kana kepa ena dovo al skrimo.')}</p>`;
+    const rec = MAIL.find((r) => r.n === q.n), j = journey(q, rec), T = now.day + now.hour / 28, ev = j.ev.filter((e) => e.x <= T).sort((a, b) => b.x - a.x);
+    if (!rec && j.age > KEEP) res = `<p class="nb">${t(`这个单号的记录已超过 ${KEEP} 天，不再在网上显示。请拨打客服电话 108 查询。`, `Al arkiva de ta numer esta mora velkarik pra ${KEEP} kanas; vira ni skrida olu su ta mela. Klamo 108, len.`)}</p>`;
+    else if (!ev.length) res = `<p class="nb">${t('还没有这个单号的记录。邮件在邮局受理以后，记录就会出现。', 'Vira ni viski ta numer takana. Ven al servomela de Skrimos aksepa al skrimo, al arkiva kiru venra.')}${j.age <= 0 ? ` ${t('受理时间', 'Kara de aksepa')}：${dA(Math.floor(j.ev[0].x))} ${hmR(j.ev[0].x)}` : ''}</p>`;
     else {
-      const top = ev[0], held = top.s === 2 && (j.D.wild || /保管/.test(top.zh)), st = top.s, k = KIND[q.kind];
+      const top = ev[0], held = top.s === 2 && (j.D.wild || /保管/.test(top.zh)), st = top.s;
       const head = held ? t('在邮局待领', 'Al skrimo perma en al servomela') : t(...HEAD[st]);
-      const rows = [[t('种类', 'Forma'), t(...k)], [t('寄自', 'De'), `${cn(j.oi)} <small>${j.O.out}</small>`], [t('寄往', 'Vi'), `${cn(j.di)} <small>${j.D.out}</small>`], [t('交寄', 'Kara de dovo'), `${dA(Math.floor(j.ev[0].x))} ${hmR(j.ev[0].x)}`], ...(st < 3 && !held ? [[t('预计送达', 'Premira: olu venra'), dA(j.dd)]] : [])];
+      const rows = [[t('种类', 'Forma'), t(...KINDS[q.kind])], ...(q.kind === 'C' ? [[t('重量', 'Gravanta'), t(WCLASS[q.w][1], WCLASS[q.w][2])]] : []), [t('寄自', 'De'), `${cn(j.oi)} <small>${j.O.out}</small>`], [t('寄往', 'Vi'), `${cn(j.di)} <small>${j.D.out}</small>`], [t('交寄', 'Kara de dovo'), `${dA(Math.floor(j.ev[0].x))} ${hmR(j.ev[0].x)}`], ...(st < 3 && !held && !rec?.only ? [[t('预计送达', 'Premira: olu venra'), dA(j.dd)]] : [])];
       res = `<div class="res trk ${st === 3 ? 'ok' : held ? 'p' : 'go'}"><p class="pl">${fmtN(q.n)}</p><h2>${head}</h2><p>${t(top.zh, top.a)}</p>
 <ol class="stp">${STAGE.map((x, k) => `<li class="${k < st || (k === st && st === 3) ? 'dn' : k === st ? 'on' : ''}"><span>${t(...x)}</span></li>`).join('')}</ol>
 <dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
@@ -152,8 +151,45 @@ function track() {
     }
   }
   return shell(`<section class="hero tk"><div class="w"><div class="hl"><h1>${t('查件追踪', 'Viski un skrimo')}</h1><p class="lead">${t('输入单号，看邮件现在到了哪里。单号印在回执上，由两个字母、九位数字和 AT 组成。', 'Skrida al numer de skrimo por miri kvepa al skrimo esta takana. Al numer esta su al torma ke vira kavo dovo vi ena: dov skrimos, niv numras ko AT.')}</p>
-<form class="ask"><label for="n">${t('单号', 'Numer de skrimo')}</label><div class="fld"><input id="n" name="n" value="${esc(q?.ok ? fmtN(q.n) : raw)}" placeholder="CA 1234 5678 9 AT" autocomplete="off" spellcheck="false"><button>${t('查件', 'Viski')}</button></div><p class="hint">${t('例如', 'Komo')} ${sm.map((n) => `<a href="track.html?n=${n}">${fmtN(n)}</a>`).join(' ')}</p></form>
+<form class="ask"><label for="n">${t('单号', 'Numer de skrimo')}</label><div class="fld"><input id="n" name="n" value="${esc(q?.ok ? fmtN(q.n) : raw)}" placeholder="CA 1234 5678 9 AT" autocomplete="off" spellcheck="false"><button>${t('查件', 'Viski')}</button></div><p class="hint">${t('例如', 'Komo')} ${sm.map((n) => `<a href="track.html?n=${n}">${fmtN(n)}</a>`).join(' ')}</p>
+${my.length ? `<p class="hint">${t('我寄出的邮件', 'Al skrimos ke ena kavo dovo')}：${my.slice(0, 6).map((n) => `<a href="track.html?n=${n}">${fmtN(n)}</a>`).join(' ')}</p>` : ''}</form>
 ${res}</div></div></section>`);
+}
+
+/* ---------- 寄件 ---------- */
+// 在网上开单号：单号里装着寄出、寄达投递区和交寄日，所以以后谁查都是同一条路线
+let sent = null, sk = 'R', sv = {};
+const cost = (k, w) => k === 'C' ? WCLASS[w][3] : k === 'V' ? 8 : 4.2;
+function openAt(oi) {
+  // 柜台 08:00 开门，最晚收寄比邮筒早半小时；停送日顺延
+  let d = now.day, h = Math.max(9, Math.ceil(now.hour + .5));
+  if (h > last(oi) - 1.5) { d++; h = 0; }
+  while (STOPd(d)) { d++; h = 0; }
+  return [d, h];
+}
+function mkSend(f) {
+  const k = f.get('k'), A = parse(P, f.get('from')), Bq = k === 'V' ? A : parse(P, f.get('to')), w = k === 'C' ? +f.get('w') : 0;
+  const bad = (q, who) => !q.ok ? t(`${who[0]}：${WHY[q.why][0]}`, `${who[1]}: ${WHY[q.why][1]}`) : !q.full ? t(`${who[0]}：请填写完整的邮编，例如 SY12 4KR。`, `${who[1]}: skrida al soma postkoda, komo SY12 4KR, len.`) : '';
+  const e = bad(A, ['寄件人邮编', 'Postkoda de al kina ke dovo olu']) || (k !== 'V' && bad(Bq, ['收件人邮编', 'Postkoda de al kina ke prena olu']));
+  if (e) return { err: e };
+  const o = DSL.indexOf(A.d), d = DSL.indexOf(Bq.d), oi = A.d.town;
+  let [day, h] = openAt(oi), s0 = encode(P, k, o, d, day, w).slice(2, 10), b = letterFor(k, s0, h);
+  if (!b) { day++; while (STOPd(day)) day++; b = letterFor(k, encode(P, k, o, d, day, w).slice(2, 10), 0); }
+  const n = encode(P, k, o, d, day, w, b);
+  store.set('ps-mine', JSON.stringify([n, ...mine().filter((x) => x !== n)].slice(0, 12)));
+  return { n, k, A, B: Bq, w, oi, at: day + hourOf(n) / 28 };
+}
+function send() {
+  const r = sent?.n ? sent : null, K = ['R', 'C', 'V'];
+  const rec = r ? `<div class="res ok"><p class="pl">${t('回执', 'Al torma de tev skrimo')}</p><h2 class="num">${fmtN(r.n)}</h2><dl>${[[t('种类', 'Forma'), t(...KINDS[r.k])], ...(r.k === 'C' ? [[t('重量', 'Gravanta'), t(WCLASS[r.w][1], WCLASS[r.w][2])]] : []), [t('寄自', 'De'), `${r.A.full} <small>${cn(r.A.d.town)}</small>`], ...(r.k === 'V' ? [] : [[t('寄往', 'Vi'), `${r.B.full} <small>${cn(r.B.d.town)}</small>`]]), [t('邮资', 'Kosta'), L(cost(r.k, r.w))], [t('受理时间', 'Kara de aksepa'), `${dA(Math.floor(r.at))} ${hmR(r.at)}`]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+<p class="mt2">${t(`请在受理时间以前，把邮件交到${B.c[r.oi][0]}邮局柜台并付邮资。单号已经保存在这台设备上，查件页可以找到。`, `Dovo al skrimo en al servomela de Skrimos de ${B.c[r.oi][1]} ante al kara de aksepa, ko paga al kosta, len. Vira kavo perma ta numer su ta mekana; ena povu viski olu su al torma de viski.`)}</p><p class="mt2"><a class="btn" href="track.html?n=${r.n}">${t('查件', 'Viski')}</a></p></div>` : sent?.err ? `<p class="nb">${sent.err}</p>` : '';
+  return shell(`<section class="hero tk"><div class="w"><div class="hl"><h1>${t('寄件', 'Dovo un skrimo')}</h1><p class="lead">${t('在网上开好单号和回执，再把邮件交到邮局柜台。邮件按单号上的路线投递，随时可以查件。', 'Skrida tev skrimo su ta mela, ko vira dovo vi ena un numer ko un torma. Posti, dovo al skrimo en al servomela de Skrimos. Al skrimo trava komo al numer parlo, ko ena povu miri olu en al soma kara.')}</p>
+<form class="sf" data-k="${sk}"><fieldset><legend>${t('种类', 'Forma')}</legend><div class="seg">${K.map((k) => `<label><input type="radio" name="k" value="${k}"${k === sk ? ' checked' : ''}><span>${t(...KINDS[k])}<small>${t('邮资', 'Kosta')} ${k === 'C' ? t('8 镑起', 'de 8 pagals') : L(cost(k, 0))}</small></span></label>`).join('')}</div></fieldset>
+<label>${t('寄件人邮编', 'Postkoda de al kina ke dovo olu')}<input name="from" required placeholder="SY12 4KR" autocomplete="off" value="${esc(sv.from ?? store.get('ps-from') ?? '')}"></label>
+<label class="to">${t('收件人邮编', 'Postkoda de al kina ke prena olu')}<input name="to" placeholder="EL3 2AB" autocomplete="off" value="${esc(sv.to ?? '')}"></label>
+<label class="wt">${t('重量', 'Gravanta')}<select name="w">${WCLASS.map((x, k) => `<option value="${k}"${+sv.w === k ? ' selected' : ''}>${t(x[1], x[2])}，${L(x[3])}</option>`).join('')}</select></label>
+<button>${t('开单号', 'Prena un numer')}</button><p class="hint">${t('法定专递由政府机关寄出，不在网上办理。', 'Al ofras de goverkorpa dovo al leksskrimos; vira ni aksepa olu su ta mela.')}</p></form>
+${rec}</div></div></section>`);
 }
 
 /* ---------- 邮编与投递（首页） ---------- */
@@ -165,7 +201,7 @@ function result(q, i) {
     ...(q?.ok ? [[t('邮编', 'Postkoda'), `<b>${q.full || q.out}</b>${q.full ? '' : ` <small>${t('只填了前半段，结果覆盖整个投递区。', 'Ena kavo skrida sola al parta primik; ta resulta esta por al soma kantra de dovo.')}</small>`}`]] : [[t('邮编', 'Postkoda'), `${t('例如', 'Komo')} <b>${sample(P.D.get(P.T.get(i)?.[0]) || DS[0])}</b>`]]),
     [t('邮区', 'Kantra de skrimos'), d ? area(d.a) : pv(prov(i))],
     [t('投递', 'Dovo'), wild ? t(`荒野投递区，邮件留在${B.c[i][0]}邮局待领。`, `Vildra: al skrimos perma en al servomela de Skrimos de ${B.c[i][1]}, ko al kina ke prena olu venra por prena olu.`) : t('每个工作日投递一次，中午以前送到。', 'Vira dovo una en al soma kana de obra; al skrimos venra ante 12:00.')],
-    [t('最晚收寄', 'Kara supra posta por dovo'), wild ? '—' : t(`邮筒 ${last(i)}:00，邮局柜台 ${last(i) - 1}:30`, `Al skrimfendala: ${last(i)}:00. Al servomela de Skrimos: ${last(i) - 1}:30.`)],
+    [t('最晚收寄', 'Kara supra posta por dovo'), wild ? '—' : t(`邮筒 ${last(i)}:00，邮局柜台 ${last(i) - 1}:30`, `Al skrimkofra: ${last(i)}:00. Al servomela de Skrimos: ${last(i) - 1}:30.`)],
     [t('最近的邮局', 'Al servomela de Skrimos supra proksim'), t(`${B.c[i][0]}邮局`, `Servomela de Skrimos de ${B.c[i][1]}`)],
     ...(q?.pt ? [[t('投递点', 'Mela de dovo'), t(...q.pt.n)]] : []),
     ...up.map(([k, x]) => [dn(k), `<em class="${SC[x.s]}">${t(...SN[x.s])}</em> ${x.why}`]),
@@ -177,12 +213,12 @@ function home() {
   if (raw && tparse(raw).why !== 'format') { location.replace('track.html?n=' + encodeURIComponent(norm(raw))); return ''; }
   const pc = parse(P, raw), i = pc.ok ? pc.d.town : town(raw), bad = raw && i < 0;
   const all = B.c.map((c, k) => state(k, 0)), late = all.filter((x) => x.s === 1).length, stop = all.filter((x) => x.s === 2).length;
-  const svc = [['track.html', t('查件追踪', 'Viski un skrimo'), t('输入回执上的单号，看邮件到了哪里', 'Skrida al numer su al torma ke vira kavo dovo vi ena, ko miri kvepa al skrimo esta'), ''], ['rates.html#letter', t('寄信', 'Dovo un skrimo'), t('全国统一邮资，不论远近', 'Al kosta esta egal en al soma Ataliar, anke kve dista ena dovo olu'), L(1.2)], ['rates.html#parcel', t('寄包裹', 'Dovo un skrimkargra'), t('按重量计费，全国统一', 'Al kosta esta komo al gravanta, ko egal en al soma Ataliar'), L(8)], ['rates.html#legal', t('法定专递', 'Leksskrimo'), t('政府公文、证件和司法文书只能由本公司投递', 'Sola vira povu dovo al tormas de goverkorpa, al siviltormas ko al skrimos de tribunal'), t('寄件机关付费', 'Al ofra ke dovo olu paga')], ['rates.html#return', t('回寄挂号', 'Skrimo ke retrava'), t('寄出后原样寄回，邮戳作为时间凭证', 'Ena dovo olu, ko olu retrava vi ena komo ante; al signmo de kara esta pruva de al kara'), L(8)]];
+  const svc = [['track.html', t('查件追踪', 'Viski un skrimo'), t('输入回执上的单号，看邮件到了哪里', 'Skrida al numer su al torma ke vira kavo dovo vi ena, ko miri kvepa al skrimo esta'), ''], ['send.html', t('网上寄件', 'Dovo un skrimo su ta mela'), t('先开单号和回执，再把邮件交到邮局柜台', 'Prena un numer ko un torma, posti dovo al skrimo en al servomela de Skrimos'), ''], ['rates.html#letter', t('寄信', 'Dovo un skrimo'), t('全国统一邮资，不论远近', 'Al kosta esta egal en al soma Ataliar, anke kve dista ena dovo olu'), L(1.2)], ['rates.html#parcel', t('寄包裹', 'Dovo un skrimkargra'), t('按重量计费，全国统一', 'Al kosta esta komo al gravanta, ko egal en al soma Ataliar'), L(8)], ['rates.html#legal', t('法定专递', 'Leksskrimo'), t('政府公文、证件和司法文书只能由本公司投递', 'Sola vira povu dovo al tormas de goverkorpa, al siviltormas ko al skrimos de tribunal'), t('寄件机关付费', 'Al ofra ke dovo olu paga')], ['rates.html#return', t('回寄挂号', 'Skrimo ke retrava'), t('寄出后原样寄回，邮戳作为时间凭证', 'Ena dovo olu, ko olu retrava vi ena komo ante; al signmo de kara esta pruva de al kara'), L(8)]];
   return shell(`<section class="hero"><div class="w hg"><div class="hl"><h1>${t('您的邮件到哪了？', 'Kvepa esta tev skrimo?')}</h1><p class="lead">${t('输入单号查件。输入邮编或城镇名，看今天能不能送到、最晚几点寄。', 'Skrida al numer de skrimo por miri kvepa olu esta. Skrida un postkoda o un urba por sable si vira dovo takana, ko kveka ena devu dovo tev skrimo.')}</p><form class="ask"><label for="c">${t('单号、邮编或城镇', 'Numer de skrimo, postkoda o urba')}</label><div class="fld"><input id="c" name="q" value="${esc(raw)}" placeholder="${t('单号、邮编或城镇', 'Numer de skrimo, postkoda o urba')}" autocomplete="off" spellcheck="false"><button>${t('查询', 'Viski')}</button></div><p class="hint">${t('例如', 'Komo')} SY12 4KR ${t('或', 'o')} <a href="track.html">${t('一个单号', 'un numer de skrimo')}</a></p></form>
 ${bad ? `<p class="nb">${t(...(WHY[pc.why] || WHY.format))}</p>` : i >= 0 ? result(pc.ok ? pc : null, i) : ''}</div>
 <svg class="route" viewBox="0 0 400 520" aria-hidden="true"><path class="ln" d="M330 60 H150 A95 95 0 0 0 150 250 H250 A95 95 0 0 1 250 440 H70"/><circle class="st0" cx="330" cy="60" r="34"/><circle class="st1" cx="70" cy="440" r="26"/></svg></div></section>
 <section class="band"><div class="w sx"><div class="sh"><h2>${t('今天的全国投递', 'Al dovo en al soma Ataliar takana')}</h2><a href="status.html">${t('投递动态', 'Al dovo takara')}</a></div><div class="nums"><a href="status.html"><b>${B.c.length - late - stop}</b>${t('座城镇正常投递', 'urbas kepa vira dovo sina tardal')}</a><a class="${late ? 'p' : ''}" href="status.html"><b>${late}</b>${t('座城镇可能延误', 'urbas kepa al dovo porva avra tardal')}</a><a class="${stop ? 'x' : ''}" href="status.html"><b>${stop}</b>${t('座城镇暂停投递', 'urbas kepa al dovo merka')}</a></div></div></section>
-<section class="w sx"><div class="sh"><h2>${t('常用服务', 'Servos generik')}</h2><a href="rates.html">${t('邮资与寄件', 'Kosta ko dovo')}</a></div><div class="svc">${svc.map(([h, a, b, c]) => `<a href="${h}"><b>${a}</b><span>${b}</span><i>${c}</i></a>`).join('')}</div></section>`);
+<section class="w sx"><div class="sh"><h2>${t('常用服务', 'Servos generik')}</h2><a href="rates.html">${t('邮资', 'Kosta')}</a></div><div class="svc">${svc.map(([h, a, b, c]) => `<a href="${h}"><b>${a}</b><span>${b}</span><i>${c}</i></a>`).join('')}</div></section>`);
 }
 
 /* ---------- 邮资与寄件 ---------- */
@@ -192,7 +228,7 @@ function L(n) { return t(`${n.toFixed(2)} 镑`, `${n.toFixed(2)} pagals`); }
 const G = (n, u) => t(`${n} ${u === 'g' ? '克' : '千克'}以内`, `ni mora pra ${n} ${u}`);
 function rates() {
   const ix = [['letter', t('信件', 'Skrimos')], ['parcel', t('包裹', 'Skrimkargras')], ['reg', t('挂号与保价', 'Registral ko korda de kosta')], ['legal', t('法定专递', 'Leksskrimo')], ['return', t('回寄挂号', 'Skrimo ke retrava')], ['intl', t('国际邮件', 'Skrimos vi al taras altrik')], ['tele', t('电报', 'Telegra')], ['no', t('不能寄的物品', 'Kve ena ni povu dovo')]], N = Object.fromEntries(ix);
-  return shell(`<div class="w doc"><nav class="idx" aria-label="${t('邮资与寄件', 'Kosta ko dovo')}">${ix.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('')}</nav><div class="tx"><h1>${t('邮资与寄件', 'Kosta ko dovo')}</h1><p class="lead">${t('国内邮件全国统一邮资，不论寄往哪里。所有住址都在本公司的投递范围内，这是法律规定的普遍服务义务。', 'Por al skrimos en Ataliar, al kosta esta egal, anke kvepa ena dovo olu. Vira dovo vi al soma melas de Ataliar: ta esta al deval de servo por al soma, ke al leksmo dovo vi vira.')}</p>
+  return shell(`<div class="w doc"><nav class="idx" aria-label="${t('邮资', 'Kosta')}">${ix.map(([k, n]) => `<a href="#${k}">${n}</a>`).join('')}</nav><div class="tx"><h1>${t('邮资', 'Kosta')}</h1><p class="lead">${t('国内邮件全国统一邮资，不论寄往哪里。所有住址都在本公司的投递范围内，这是法律规定的普遍服务义务。', 'Por al skrimos en Ataliar, al kosta esta egal, anke kvepa ena dovo olu. Vira dovo vi al soma melas de Ataliar: ta esta al deval de servo por al soma, ke al leksmo dovo vi vira.')}</p>
 ${sec('letter', N.letter, tb([t('种类', 'Forma'), t('重量', 'Gravanta'), t('邮资', 'Kosta')], [[t('标准信件', 'Skrimo de gral'), G(20, 'g'), L(1.2)], [t('标准信件', 'Skrimo de gral'), G(100, 'g'), L(2)], [t('大型信件', 'Skrimo de gral mora'), G(500, 'g'), L(3.5)], [t('文件袋', 'Skrimo de tormas'), G(1, 'kg'), L(5)], [t('贺卡', 'Skrimo de festa'), G(20, 'g'), L(1)]]) + `<p class="mu">${t('贺卡价在 12 月 1 日至 12 月 15 日寄出时适用。', 'Ta kosta valga por al skrimos de festa ke ena dovo de 1 vi 15 de Dedovkama.')}</p>`)}
 ${sec('parcel', N.parcel, tb([t('重量', 'Gravanta'), t('送达', 'Kveka olu venra'), t('邮资', 'Kosta')], [[G(2, 'kg'), t('2 至 3 个工作日', '2 vi 3 kanas de obra'), L(8)], [G(10, 'kg'), t('2 至 4 个工作日', '2 vi 4 kanas de obra'), L(15)], [G(20, 'kg'), t('3 至 5 个工作日', '3 vi 5 kanas de obra'), L(24)]]) + `<p class="mu">${t('寄往荒野投递区的包裹留在最近的邮局，收件人凭通知单领取，保管 26 日。', 'Si ena dovo un skrimkargra vi al vildra, olu perma en al servomela de Skrimos supra proksim. Al kina ke prena olu venra ko al klamal ke vira dovo, ko vira korda olu por 26 kanas.')}</p>`)}
 ${sec('reg', N.reg, ul([t('挂号：每件加收 3 镑。收件人签收，寄件人可凭回执查询。', 'Registral: ena paga 3 pagals mora por al soma skrimo. Al kina ke prena olu skrida sev signmo, ko al kina ke dovo olu povu kverido vira ko al torma ke vira dovo vi olu.'), t('保价：按申报价值的 1% 加收，最低 2 镑。丢失或损坏的，按申报价值赔偿。', 'Korda de kosta: ena paga 1% de al kosta ke ena skrida, ni meno pra 2 pagals. Si al skrimo esta perdit o brisit, vira paga al kosta ke ena skrida.')]))}
@@ -217,13 +253,14 @@ ${stop ? `<div class="res x"><h2>${t('全国停送', 'Al dovo merka en al soma A
 }
 
 /* ---------- 运行 ---------- */
-function render() { const y = scrollY; document.body.classList.toggle('only-at', at); app.innerHTML = { home, track, rates, status }[page](); clock(); scrollTo(0, y); }
+function render() { const y = scrollY; document.body.classList.toggle('only-at', at); app.innerHTML = { home, track, send, rates, status }[page](); clock(); scrollTo(0, y); }
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b) return; const { a, v } = b.dataset;
   if (a === 'lang') { at = !at; store.set('met-lang', at ? 'at' : 'zh'); render(); }
   if (a === 'sd') { sd = +v; render(); }
 });
-app.addEventListener('submit', (e) => { const f = e.target.closest('.ask'); if (!f) return; const i = f.querySelector('input'), v = i.value.trim(); if (v) store.set(i.name === 'n' ? 'ps-n' : 'ps-q', v); });
+app.addEventListener('change', (e) => { if (e.target.name === 'k') { sk = e.target.value; e.target.closest('.sf').dataset.k = sk; } });
+app.addEventListener('submit', (e) => { if (e.target.closest('.sf')) { e.preventDefault(); const f = new FormData(e.target); sk = f.get('k'); sv = { from: f.get('from'), to: f.get('to'), w: f.get('w') }; sent = mkSend(f); if (sent.n) store.set('ps-from', sent.A.full); render(); $('.res, .nb', app)?.scrollIntoView({ block: 'center' }); return; } const f = e.target.closest('.ask'); if (!f) return; const i = f.querySelector('input'), v = i.value.trim(); if (v) store.set(i.name === 'n' ? 'ps-n' : 'ps-q', v); });
 render();
 if (location.hash) $(location.hash)?.scrollIntoView();
 setInterval(clock, 5000);

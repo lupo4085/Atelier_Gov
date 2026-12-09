@@ -147,6 +147,27 @@ footer{background:var(--mint);margin-top:40px;overflow:hidden}
 .evs>p{margin-top:8px;font-size:14px}
 @media(max-width:640px){.tk .w{padding-top:44px;padding-bottom:48px}.evs li{grid-template-columns:minmax(0,1fr);gap:2px}.evs time{text-align:left;padding-left:28px;display:flex;gap:8px;align-items:baseline}.evs time b{display:inline}.evs li div:after{bottom:-60px}.stp li{font-size:13px}}
 
+/* 寄件 */
+.sf{margin-top:36px;display:grid;gap:20px;max-width:640px}
+.sf fieldset{border:0;margin:0;padding:0}.sf legend,.sf label{font-weight:600;font-size:16px}
+.sf label{display:grid;gap:8px}
+.sf input:not([type=radio]),.sf select{height:56px;border:1.5px solid #C9D3CD;border-radius:14px;padding:0 18px;background:#fff;font-size:19px}
+.sf input:not([type=radio]){font-family:'Archivo',sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.sf input:focus,.sf select:focus{outline:0;border-color:var(--g)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.seg label{display:block;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:block;border:1.5px solid #C9D3CD;border-radius:14px;padding:14px 16px;font-weight:600;height:100%}
+.seg small{display:block;font-weight:400;color:var(--mu);font-size:14px;margin-top:2px}
+.seg input:checked+span{border-color:var(--g);background:var(--mint);box-shadow:inset 0 0 0 1px var(--g)}
+.seg input:focus-visible+span{outline:3px solid var(--g2);outline-offset:3px}
+.sf[data-k=V] .to,.sf:not([data-k=C]) .wt{display:none}
+.sf button{justify-self:start;border:0;border-radius:999px;background:var(--g);color:#fff;font-weight:700;font-size:17px;padding:0 36px;height:56px}.sf button:hover{background:#0B5536}
+.sf .hint{padding-left:0;margin-top:-6px}
+.res h2.num{font-family:'Archivo',sans-serif;font-size:36px;letter-spacing:.02em}.res h2.num:before{display:none}
+.mt2{margin-top:16px}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 28px}
+@media(max-width:640px){.seg{grid-template-columns:minmax(0,1fr)}.res h2.num{font-size:26px}}
+
 .only-at .tb small:empty{display:none}
 
 @media(max-width:960px){

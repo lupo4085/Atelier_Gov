@@ -3136,24 +3136,37 @@
    "zh": "包裹",
    "layer": "新层",
    "form": "skrim-（skrimo 邮件）+ kargra（货物）：交邮寄送的货物",
-   "status": "待审",
-   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
+   "status": "正典",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）",
+   "reviewed": "2026-12-09"
   },
   {
    "w": "gravanta",
    "zh": "重量",
    "layer": "新层",
    "form": "grav-（grava/gravunda 的「重」）+ -anta（可测量的物理量，同 termanta、forsanta）",
-   "status": "待审",
-   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
+   "status": "正典",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）",
+   "reviewed": "2026-12-09"
   },
   {
    "w": "skrimfendala",
    "zh": "邮筒（投信口）",
    "layer": "新层",
    "form": "skrim-（邮件）+ fendala（缝、空隙）：投信的缝口",
-   "status": "待审",
-   "source": "GOV.AT 邮政子站（2026-12-09 会话）"
+   "status": "弃用",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）",
+   "use": "skrimkofra",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "skrimkofra",
+   "zh": "邮筒（邮箱）",
+   "layer": "新层",
+   "form": "skrim-（邮件）+ kofra（箱，新词根，作者在会话中选定）",
+   "status": "正典",
+   "source": "GOV.AT 邮政子站（2026-12-09 会话）",
+   "reviewed": "2026-12-09"
   }
  ],
  "names": [
@@ -3445,6 +3458,7 @@
   "json",
   "kd",
   "keys",
+  "kg",
   "km",
   "kr",
   "lang",
