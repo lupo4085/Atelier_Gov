@@ -26,6 +26,11 @@ export default {
         [['在国外遇到危险', 'Si ena avra un trumbal en lo tara'], [
           ['p', ['联系最近的阿特利尔使领馆。没有使领馆的，拨打本部电话 01 2092 0000，全天有人接听。', 'Parlo ko al ofra de Ataliar supra proksim. Si ni un ofra esta, klamo ta ofra: 01 2092 0000. Un kina respo en ankana ko nokra.']],
           ['a', ['使领馆能为你做什么', 'Kve al ofras de Ataliar povu fara por ena'], 'foreign-affairs.html?s=help']]],
+        [['旅行保险', 'Al korda de travla'], [
+          ['p', ['国民保健署不承担在国外看病的费用。出国前请购买包括医疗和紧急送返在内的旅行保险，并确认保险覆盖你打算做的事，例如登山或进入荒野。', 'Medikalofra ni paga al medikal en lo taras. Ante ena sorta, prena un korda de travla ke paga al medikal ko al retrava urgent vi Ataliar, ko miri ke olu esta anke por kve ena volenu fara, komo trava en al gorkas o en vildra.']],
+          ['w', ['在国外住院的费用可能非常高。没有保险的，费用由你自己承担，使领馆不能代付。', 'Al medikmela en lo tara porva kosta forte mora. Si ena ni avra un korda de travla, ena paga sola; al ofra de Ataliar ni povu paga por ena.']]]],
+        [['建议是怎么定的', 'Kve vira dekra al parlals'], [
+          ['p', ['本部根据使领馆的报告、当地政府发布的信息和其他国家的通报，判断每个国家的安全状况。情况变化时，建议会当天更新，并在本页的更新记录里写明。', 'Ta ofra dekra al parlals komo al ofras de Ataliar en lo taras parlo, komo al goverkorpa de ta tara publiko, ko komo altrik taras parlo. Si kve venra en un tara kamba, vira re-skrida al parlal en ta kana, ko skrida olu en al re-skridas de ta mela.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充四级建议的含义和出发前的准备。', 'Ta torma kavo re-skrida. Vira kavo dovo kve al kesta formas de parlal parlo, ko kve ena prepara ante ena sorta.']]] },
     help: { n: ['领事协助', 'Salvakorda en lo tara'], x: ['被捕、伤病、证件遗失', 'Si ena avra dormav o perda'],
@@ -41,6 +46,11 @@ export default {
         [['被捕之后', 'Si al kordors de lo tara prena ena'], [
           ['p', ['你有权要求当地警方通知阿特利尔使领馆。使领馆会尽快探视，确认你得到公正对待、必要的医疗和翻译。', 'Ena povu prevalo ke al kordors de ta tara parlo vi al ofra de Ataliar. Al ofra kiru miri ena ante olu povu, por ke al kordors fara egal ko ena, ko ena prena medikal ko un transparlor si ena devu.']],
           ['p', ['在与阿特利尔没有外交关系的国家，例如拉尔斯，使领馆无法提供这些协助。', 'En un tara ke ni avra keltal ko Ataliar, komo Lars, vira ni povu dovo ta salvakorda.']]]],
+        [['在国外去世', 'Si un kina morka en lo tara'], [
+          ['p', ['阿特利尔公民在国外去世的，使领馆会通知家属，协助办理当地的死亡登记，并说明把遗体或骨灰运回阿特利尔的办法。运送费用由家属承担。', 'Si un sivilon de Ataliar morka en lo tara, al ofra de Ataliar parlo vi sev dorva, dovo salvakorda por al registral de morkal de ta tara, ko parlo kve al dorva povu retrava al korpo vi Ataliar. Al dorva paga al kostas de al travla.']],
+          ['p', ['在国外办理的死亡登记，回国后还要到住所地市议会登记处补登。', 'Posta, al dorva devu anke registra al morkal en al Registralofra de al konsil de urba.']]]],
+        [['联系本部', 'Parlo ko ta ofra'], [
+          ['c', [['**外事与外交部领事处**', '**Ofra de salvakorda en lo taras, Eksalofra**'], ['电话：01 2092 0000（全天）', 'Distaparlo: 01 2092 0000 (en ankana ko nokra)'], ['地址：叙拉古，枫叶路', 'Foliastrada, Syrakuse'], ['在国外请先联系当地的阿特利尔使领馆。', 'Si ena esta en lo tara, parlo primik ko al ofra de Ataliar en ta tara.']]]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充撤离、被捕后的权利和无外交关系国家的说明。', 'Ta torma kavo re-skrida. Vira kavo dovo al salvakorda en un torva, kve ena povu prevalo si al kordors prena ena, ko al taras sina keltal.']]] },
     auth: { n: ['文书认证', 'Verdal de torma'], x: ['供在国外使用的文件', 'Verdamo de tormas por lo taras'],
@@ -52,7 +62,10 @@ export default {
           ['o', [['先确认对方国家是否要求认证。有些国家不要求。', 'Primik, kverido si al tara kepa ena kiru servo ko al torma volenu un verdamo. Uns taras ni volenu.'], ['把文书原件和身份证件带到认证处，或者用法定专递寄来。', 'Trava ko al torma ko tev torma de kinal vi al ofra de verdamo, o dovo olu tra al Skrimos.'], ['缴费后领取收据。', 'Paga, ko prena al torma de pagal.'], ['办好后当面领取，或者由邮政寄回。', 'Posta, prena al torma en al ofra, o vira dovo olu retra tra al Skrimos.']]]]],
         [['不能认证的文书', 'Al tormas ke vira ni povu verda'], [
           ['l', [['兰德政府时期签发、已被宣布无效的文书；', 'Al tormas ke al nalgov kavo dovo, ko ke al tribunal kavo dekra nalvalgiv;'], ['签名无法核实的文书。', 'Al tormas kev signmo vira ni povu miri.']]]]],
+        [['翻译', 'Al transparlor'], [
+          ['p', ['对方国家要求译文的，请自行找有资格的翻译。本部只认证阿特利尔文书，不认证译文。', 'Si al tara altrik volenu al torma en sev parlal, viski sola un transparlor. Ta ofra verda sola al tormas de Ataliar, ni kve al transparlor skrida.']]]],
         [['关于邮戳', 'Al signmo de al Skrimos'], [
+          ['i', ['认证只证明印章和签名是真的，不证明文书的内容正确，也不代表本部同意文书里写的事。', 'Al verdamo parlo sola ke al signmo esta verdik. Olu ni parlo ke kve al torma parlo esta verdik, ko ni parlo ke ta ofra aksepa kve esta skridit.']],
           ['p', ['阿特利尔邮政的邮戳在国际上常被用作时间凭证，但不能代替本项认证。', 'En lo taras, al signmo de al Skrimos de Ataliar ver servo komo un verdamo de kara; mi olu ni povu esta ta verdamo.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充办理步骤和不能认证的文书。', 'Ta torma kavo re-skrida. Vira kavo dovo al vera de al prevalal, ko al tormas ke vira ni povu verda.']]] },
@@ -63,10 +76,14 @@ export default {
         [['怎么申请', 'Kve ena prevalo'], [
           ['k', { who: ['拟进入阿特利尔的外国公民。拉尔斯公民的申请暂停受理', 'Al kinas de lo taras ke volenu entra en Ataliar. Al prevalals de al sivilons de Lars ni ver aksepa en ta kara'], doc: ['护照、行程；进入荒野的，附路线和通讯设备说明', 'Pasatorma ko al vera de tev travla; si ena entra en vildra, skrida al rutra ko al parlomeks ke ena prena'], fee: ['60 镑，旅游税另计', '60 pagals, ko al pagal de travla'], time: ['26 日', '26 kanas'], at: ['阿特利尔使领馆', 'Al ofras de Ataliar en lo taras'] }],
           ['a', ['填写签证申请', 'Skrida al prevalal de entratorma'], 'visa-application.html']]],
+        [['签证种类', 'Al formas de entratorma'], [
+          ['l', [['**旅行签证**：旅游、探亲，每次停留不超过 78 日。', '**Entratorma de travla**: por travla o por miri al dorva; ena povu perma ni mora pra 78 kanas.'], ['**工作签证**：须有阿特利尔用人单位的书面聘用合同。', '**Entratorma de obra**: ena devu avra un kontorma skridit de un obrakorpa de Ataliar.'], ['**学习与研究签证**：须有大学或研究机构的录取或邀请函。', '**Entratorma de skolra ko reskal**: ena devu avra al respal o al klamal de un universal o de un ofra de reskal.'], ['**过境签证**：在阿特利尔转机且需要离开机场的。', '**Entratorma de travla posta**: si ena trava tra al aerodral de Ataliar vi un altrik tara, ko devu sorta de al aerodral.']]],
+          ['p', ['工作、学习与研究签证的办理时间可能超过 26 日，请提早申请。', 'Por al entratormas de obra, de skolra ko de reskal, vira porva devu mora pra 26 kanas; prevalo ante.']]]],
         [['打算进入荒野', 'Si ena volenu entra en vildra'], [
           ['p', ['阿特利尔的大片土地是无人荒野，城镇之间可能相隔三百公里以上。申请时请写明路线、预计日期和携带的通讯设备。', 'Al gorka parta de Ataliar esta vildra sina kinas, ko al urbas porva esta dista 300 km o mora un de un altrik. En al prevalal, skrida al rutra, al kanas, ko al parlomeks ke ena prena.']],
           ['p', ['荒野救援的费用由旅游税承担，但这不代表救援一定能及时赶到。', 'Al pagal de travla servo al salvakorda en vildra; mi ta ni parlo ke al salvakorda kiru venra en al kara ke ena devu olu.']]]],
         [['入境时', 'Ven ena entra'], [
+          ['w', ['签证不保证入境。入境检查时，边境警察可以拒绝不符合条件的人入境。', 'Un entratorma ni parlo ke ena kiru povu entra. Al kordors de limra povu dekra ke un kina ke ni avra kve olu devu ni entra.']],
           ['p', ['入境检查细致，可能需要较长时间。请准备好签证、回程或续程的票，以及住处的地址。', 'Al miral ven ena entra esta pleniv, ko ena porva devu perma por mora karas. Prepara tev entratorma, tev bileta de retrava o de travla posta, ko al mela kepa ena kiru dorma.']],
           ['p', ['旅游税在入境时缴纳，不予退还。', 'Ena dovo al pagal de travla ven ena entra. Vira ni re-dovo olu.']]]],
       ],
@@ -80,6 +97,9 @@ export default {
         [['怎么缴', 'Kve ena paga'], [
           ['p', ['在入境口岸缴纳。税额在签证批准时一并告知。', 'Ena paga en al mela kepa ena entra. Ven vira dovo al entratorma, vira parlo vi ena al pagal ke ena devu dovo.']],
           ['p', ['旅游税不予退还，提前离境也一样。', 'Vira ni re-dovo al pagal de travla, anke si ena sorta ante.']]]],
+        [['税额', 'Al pagal ke ena dovo'], [
+          ['p', ['旅游税按停留天数计算，每日 20 镑；未满 13 岁的儿童每日 10 镑。签证上写明的停留天数就是计税天数。', 'Al pagal de travla esta 20 pagals por al soma kana ke ena perma; por al avikas meno pra 13 kavoras, 10 pagals. Al kanas ke al entratorma parlo esta al kanas por al pagal.']],
+          ['i', ['例如，持 13 日旅行签证入境的成人，旅游税为 260 镑。', 'Komo: si un kina alkiv entra ko un entratorma de travla de 13 kanas, olu paga 260 pagals.']]]],
         [['钱用在哪里', 'Kve vira fara ko al pagal'], [
           ['l', [['荒野救援，包括求救桩和搜救队；', 'Al salvakorda en vildra: al klameks ko al kinas de salvakorda;'], ['步道、营地和荒野环境的维护；', 'Al korda de al veras de vildra, de al melas por dorma en vildra ko de al tara;'], ['小城市接待旅客的公共支出。', 'Al pagal de al urbas lev ke aksepa al travlors.']]]]],
         [['关于旅游推广', 'Al klamal de travlors'], [

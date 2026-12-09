@@ -21,9 +21,13 @@ export default {
         [['红色预警', 'Preklamal ruda'], [
           ['p', ['中小学和托儿所自动停课，不需要另行通知。', 'Al skolras ko al skolras de nolkas merka sina un dekral; vira ni dovo un parlal altrik.']],
           ['p', ['停课期间，学校应当为无人照看的学生留一间有供暖的教室。', 'Ven al skolra merka, olu sevu perma un kamra ko termoservo por al avikas ke ni un kina korda en mela.']]]],
+        [['孩子已经在学校时', 'Si al avika kasova esta en al skolra'], [
+          ['p', ['上课时间内升为红色预警的，学校不会让学生自己回家。家长可以来接；接不到的孩子留在学校，由老师照看到预警解除或家长到达。', 'Si al preklamal devra ruda ven al avikas esta en al skolra, al skolra ni dovo ke al avikas trava sola vi mela. Al manas ko al paras povu venra por olu; al avikas ke ni un kina prena perma en al skolra, ko al enstrors korda olu.']],
+          ['w', ['红色预警时不要冒险开车去学校。孩子在学校是安全的。', 'En un preklamal ruda, nova trava en motral vi al skolra si al vera esta trumbal. Al avika esta sekurik en al skolra.']]]],
         [['橙色预警', 'Preklamal orva'], [
           ['p', ['推迟两小时到校，校车停运。是否停课由校长决定，学校会直接通知家长。', 'Al avikas venra dov kaoras posta, ko al motrals de skolra merka. Al rektor de al skolra dekra si al skolra merka; al skolra parlo vi al manas ko al paras.']]]],
         [['假期', 'Al festas'], [
+          ['p', ['停课的日子不补课，也不推迟学期。', 'Vira ni re-enstro al kanas ke al skolra kavo merka, ko al karima de skolra ni kamba.']],
           ['p', ['12 月 18 日至次年 1 月 5 日，全国学校放假。', 'De 18 de Dedovkama vi 5 de Unkama de al kavora posta, al skolras avra festa.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
@@ -36,6 +40,11 @@ export default {
         [['怎么入学', 'Kve al avika entra'], [
           ['k', { who: ['适龄儿童，不论国籍', 'Al avikas de al kavoras de skolra, anke kve sivilte olu avra'], doc: ['出生证明、住址证明', 'Torma de naksal ko de mela'], fee: ['免费', 'Sina kosta'], time: ['入学前一学期登记', 'Registra un karima de skolra ante al avika entra'], at: ['市议会教育处', 'Al konsil de urba'] }],
           ['p', ['没有出生证明的，市议会会先让孩子入学，再协助补办证件。', 'Si al avika ni avra un torma de naksal, al konsil de urba fara ke olu entra primik, ko posta dovo salvakorda por al torma.']]]],
+        [['入学年龄', 'Kveka al avika entra'], [
+          ['l', [['托儿所：自出生后满一年起，自愿。', 'Skolra de nolkas: posta al nolka avra un kavora; al dorva dekra.'], ['小学：满 6 岁的那个学年入学。', 'Skolra primik: en al kavora de skolra ke al avika avra 6 kavoras.'], ['中学：小学读满 6 年后升入。', 'Skolra dovima: posta 6 kavoras en al skolra primik.'], ['义务教育到中学毕业为止。', 'Al avikas devu entra al skolra vi al fina de al skolra dovima.']]],
+          ['i', ['狼族儿童的成长期与人类相近，约 20 岁成年。中学通常在 18 岁前后毕业。', 'Al avikas de al ulvas devra alkiv proksim 20 kavoras. Al avikas finala al skolra dovima proksim 18 kavoras.']]]],
+        [['转学', 'Kamba al skolra'], [
+          ['p', ['搬家的，向新住所地市议会教育处申请转学，原学校会把学生记录寄过去。转学不收费。', 'Si al dorva kamba sev mela, prevalo vi al konsil de urba de al mela rezik; al skolra velkarik dovo al tormas de al avika vi al skolra rezik. Ta esta sina kosta.']]]],
         [['上大学', 'Al universal'], [
           ['a', ['申请大学', 'Vi universal'], 'education.html?s=uni']]],
       ],
@@ -62,6 +71,12 @@ export default {
           ['p', ['可以同时申请几所大学。每所大学的申请截止日期和面谈时间由大学公布。', 'Ena povu prevalo vi mora pra un universal. Al soma universal publiko al kana ke ena devu prevalo ante, ko kveka al parlal esta.']]]],
         [['费用', 'Al pagal'], [
           ['p', ['申请和面谈不收费。', 'Al prevalal ko al parlal esta sina kosta.']]]],
+        [['面谈是什么样的', 'Kve esta al parlal'], [
+          ['p', ['面谈由两到三名教师进行，一般一小时左右。没有标准答案。教师想知道你怎样思考，而不是你记住了多少。', 'Dov o trel enstrors parlo ko ena, proksim un kaora. Ni un respal esta al soma verdik. Al enstrors volenu sable kve ena pense, ni kvemo ena kavo korda.']],
+          ['p', ['面谈会要求你说明自己不知道什么。承认不知道不会扣分；假装知道会。', 'En al parlal, olu kiru kverido kve ena ni sable. Si ena parlo ke ena ni sable, al enstrors ni pense meno de ena; si ena parlo komo ena sable, mi ena ni sable, olu pense meno de ena.']]]],
+        [['学费与生活费', 'Al pagal de universal'], [
+          ['p', ['公立大学对阿特利尔居民免收学费。住宿和生活费用由基本生活保障配额承担，超出的部分自理。', 'Al universals publikal ni prena pagal de al melasidons de Ataliar. Al mela ko al gara venra de al vivral; kve ena devu mora pra ta, ena paga sola.']],
+          ['a', ['基本生活保障', 'Vivral'], 'economy.html?s=base']]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充同时申请和费用。', 'Ta torma kavo re-skrida. Vira kavo dovo al prevalal vi mora pra un universal, ko al pagal.']]] },
     eth: { n: ['科研伦理审查', 'Nordal de reskal'], x: ['涉及人体的研究', 'Reskal su al korpo de kinas'],
@@ -70,9 +85,12 @@ export default {
       ch: [
         [['怎么申请', 'Kve ena prevalo'], [
           ['k', { who: ['涉及人体、人体组织或个人数据的研究', 'Al reskrors ke reskal su al korpo de kinas, su partas de korpo o su al numras de un kina'], doc: ['研究方案、受试者知情同意书', 'Al plana de reskal, ko al torma de konvole de al kinas ke ver reskal'], fee: ['免费', 'Sina kosta'], time: ['52 日', '52 kanas'], at: ['所在大学伦理委员会初审，本部复核', 'Al Konsil de nordal de al universal reviza primik; posta, ta ofra re-reviza'] }]]],
+        [['受试者的权利', 'Al kinas ke ver reskal'], [
+          ['l', [['在任何时候退出研究，不需要说明理由，也不会因此受到不利对待。', 'Ena povu sorta de al reskal en kve kara, sina parlo kvelo; ta ni kamba kve vira fara ko ena.'], ['知道研究的目的、风险和自己的数据会怎样使用。', 'Ena povu sable kvelo al reskal esta, kve trumbals avra, ko kve vira fara ko tev numras.'], ['要求删除自己的数据。', 'Ena povu prevalo ke vira trumba tev numras.']]]]],
         [['旧政权的研究许可', 'Al permitals de al nalgov'], [
           ['p', ['旧政权颁发的研究许可全部作废，继续使用其数据的，须重新审查。', 'Al soma permital de reskal ke al nalgov kavo dovo esta nalvalgiv. Si un reskror volenu servo ko al numras de ta reskal, olu devu prevalo por un reviza rezik.']]]],
         [['永久禁止的研究', 'Al reskal proibit'], [
+          ['w', ['违反本规定开展研究的，依法追究刑事责任，研究数据一律销毁。', 'Si un kina fara ta reskal, al tribunal dekra al punital komo al leksmo, ko vira trumba al soma numras de al reskal.']],
           ['p', ['强制性神经改造和生物武器研究永久禁止，不接受申请。', 'Al remolda de nerva ko forsa, ko al reskal de bioarmikas, esta proibit por al soma kara. Vira ni aksepa prevalals.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
@@ -82,6 +100,9 @@ export default {
       ch: [
         [['怎么报告', 'Kve ena parlo'], [
           ['k', { who: ['被要求修改数据、压制发表或因研究受到报复的人', 'Al kinas ke un kina kavo nordaro por kamba al numras o por merka un publikal, o ke ver ataka por sev reskal'], doc: ['经过说明；有书面证据的附上', 'Skrida kve kavo esta; si ena avra pruvas en torma, dovo olu ko'], fee: ['免费', 'Sina kosta'], time: ['5 日内受理', '5 kanas'], at: ['国家监察委员会。涉及本部官员的，同样由其受理', 'Inspektkonsil. Si al servons de ta ofra esta en al parlal, Inspektkonsil aksepa olu anke'] }]]],
+        [['之后会发生什么', 'Kve venra posta'], [
+          ['p', ['国家监察委员会受理后，会通知你案件编号和负责人。调查期间，你的身份对被举报的一方保密。', 'Posta Inspektkonsil aksepa tev parlal, olu dovo vi ena al numra de al prevalal ko al namro de al kina ke miri olu. Ven olu miri, al kinas de ke ena parlo ni sable tev namro.']],
+          ['p', ['因为举报而受到降职、解聘或者其他报复的，同样可以报告，委员会会一并调查。', 'Si ena perda tev obra o ver ataka por ke ena kavo parlo, parlo anke ta; Inspektkonsil kiru miri olu kon.']]]],
         [['为什么不由本部受理', 'Kvelo ta ofra ni aksepa olu'], [
           ['p', ['大学与研究机构依法自治，本部不干预其学术事务。干预学术的也可能是本部的人，所以由独立的国家监察委员会受理。', 'Al universals ko al ofras de reskal regna sev obra sola, ko ta ofra ni nordaro sev reskal. Al kina ke nordaro porva esta de ta ofra; dan Inspektkonsil, ke esta sola, aksepa al parlals.']]]],
       ],

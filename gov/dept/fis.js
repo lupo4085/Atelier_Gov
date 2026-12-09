@@ -21,6 +21,13 @@ export default {
           ['o', [['1 月由税务所寄出预填申报表。', 'En Unkama, al ofra de fiskal dovo vi ena un tabra ke vira kavo skrida pre.'], ['核对并更正，签名后寄回。', 'Lerda, skrida tev namro, ko re-dovo.'], ['税务所在 52 日内寄出核定通知。', 'Ante 52 kanas, al ofra de fiskal dovo vi ena al dekral de tev fiskal.'], ['对核定不服的，可以在 26 日内申请复核。', 'Si ena ni aksepa al dekral, ena povu prevalo un re-reviza ante 26 kanas.']]]]],
         [['没有收到申报表', 'Si ena ni prena al tabra'], [
           ['p', ['2 月 1 日前仍未收到的，请联系所在省的税务所，或者写信索取。', 'Si ena ni kavo prena al tabra ante 1 de Dovkama, parlo ko al ofra de fiskal de tev kantra, o skrida vi olu por prevalo olu.']]]],
+        [['税率', 'Al gral de fiskal'], [
+          ['p', ['个人所得税按年收入分段计算。每一段只按该段的税率缴税，收入增加不会让已有部分的税率变高。', 'Vira dekra al Fiskalkolval de obra en partas de al pagal de al kavora. Al soma parta paga sola sev gral; si ena prena mora, al gral de al partas ante ni kamba.']],
+          ['l', [['年收入 12000 镑以内：不缴税。', 'Ante 12000 pagals: ni un fiskal.'], ['12001 至 50000 镑的部分：20%。', 'De 12001 vi 50000 pagals: 20%.'], ['50001 至 150000 镑的部分：35%。', 'De 50001 vi 150000 pagals: 35%.'], ['超过 150000 镑的部分：45%。', 'Supra 150000 pagals: 45%.']]],
+          ['i', ['基本生活保障配额不是收入，不计税。', 'Al vivral ni esta pagal de obra; vira ni prena fiskal de olu.']]]],
+        [['逾期和更正', 'Si ena skrida posta al limta'], [
+          ['p', ['逾期申报的，每日加收应缴税款的千分之一。确有困难的，可以在截止日期前写信申请延期，最长 52 日。', 'Si ena skrida posta al limta, ena paga mora: un de mil partas de al fiskal en al soma kana. Si ena avra un kvelo verdik, skrida ante al limta por prevalo mora kara, ni mora pra 52 kanas.']],
+          ['p', ['寄回后发现填错的，可以在收到核定通知前再寄一份更正。', 'Si ena viski kve esta ni verdik posta ena dovo al tabra, ena povu dovo un tabra re-skridit ante ena prena al dekral.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充没有收到申报表时的办法。', 'Ta torma kavo re-skrida. Vira kavo dovo kve ena fara si ena ni prena al tabra.']]] },
     where: { n: ['税款的用途', 'Al vera de pagal'], x: ['法定公开事项', 'Kve al leksmo devu fara transpal'],
@@ -32,6 +39,8 @@ export default {
         [['财政收支透明度报告', 'Al Torma de Transpal de Fiskal'], [
           ['p', ['国家统计办公室每年公布《财政收支透明度报告》，列明各项税收的数额与去向。公布该报告是法定义务。', 'En al soma kavora, al Numerofra publiko al Torma de Transpal de Fiskal, kepa olu skrida al numra de al soma Fiskalkolval ko kvepa olu ira. Al leksmo devu ke olu publiko ta torma.']],
           ['p', ['首份报告将于 AG 2094 年公布。', 'Al torma primik kiru ver publiko en 2094.']]]],
+        [['联邦预算由谁决定', 'Kvera dekra al plana de fiskal'], [
+          ['o', [['本部每年 9 月提出下一年度的预算草案。', 'En Nivkama, ta ofra skrida al plana de fiskal de al kavora posta.'], ['行政院七名委员讨论通过后提交国家议会。', 'Al nor goverons de al Goverkonsil parlo de olu ko vokro; posta olu dovo olu vi Parlamkamra.'], ['民议院和参议院分别审议，两院都通过后生效。', 'Al Vokalkamra ko al Keltkamra miri olu; si al dov kamras vokro por olu, olu valga.'], ['预算执行情况由国家审计署每年审计，审计报告公开。', 'Al Auditofra miri en al soma kavora kve vira kavo fara ko al pagal, ko publiko sev torma.']]]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
     base: { n: ['基本生活保障', 'Vivral'], x: ['能源、食物与住所的配额', 'Al porsas de elektro, de gara ko de mela'],
@@ -40,11 +49,16 @@ export default {
       ch: [
         [['怎么领取', 'Kve ena prena olu'], [
           ['k', { who: ['阿特利尔的全体居民，不论是否工作', 'Al soma melasidons de Ataliar, anke si olu obra o ni'], doc: ['无须申请，凭社会保险账号自动发放', 'Ena ni devu prevalo; vira dovo olu tra tev kordnumra'], fee: ['免费', 'Sina kosta'], time: ['每月第一日', 'En 1 de al kamas'], at: ['对发放有异议的，向市议会提出', 'Si ena ni aksepa kve vira dovo, parlo vi al konsil de urba'] }]]],
+        [['配额包括什么', 'Kve esta en al porsa'], [
+          ['l', [['**能源**：满足一户冬季取暖、照明和做饭的电与热。', '**Forsa**: al elektro ko al termoservo ke un mela devu por krasa, por lumva ko por fara gara en froma.'], ['**食物**：每人每月的基本食物，可在任何食品店使用。', '**Gara**: al gara primik por un kina en un kama; ena povu prena olu en kve merkatal de gara.'], ['**住所**：一处有供暖的住所。没有住所的，由市议会安排。', '**Mela**: un mela ko termoservo. Si ena ni avra un mela, al konsil de urba dovo un vi ena.']]],
+          ['i', ['配额的具体数量每年由国家统计办公室核定，并在联邦公报上公布。', 'Numerofra dekra al numras de al porsas en al soma kavora, ko ver publiko en Folia Leksik.']]]],
         [['工作收入不影响保障', 'Al pagal de obra ni kamba al vivral'], [
           ['p', ['保障不因工作收入而减少。', 'Si ena avra pagal de obra, al vivral ni devra meno.']]]],
         [['任何理由都不能削减', 'Ni un kina povu prena de al vivral'], [
           ['p', ['基本生活保障不得以任何政治、信仰或行为理由削减。兰德政府曾以切断配额压制异见，此类行为现为犯罪。', 'Ni un goverkorpa povu prena de al vivral de un kina por kve olu pense, por sev anoda o por kve olu fara. Al nalgov kavo skinda al porsas de al kinas ke pense altrik, por fara olu silve; takara, ta esta nalnordal.']],
           ['p', ['如果有人以这类理由削减你的配额，可以写信给国家监察委员会。', 'Si un kina prena de tev porsas por ta kvelos, ena povu skrida vi Inspektkonsil.']]]],
+        [['搬家或者家里添人', 'Si ena kamba tev mela o tev dorva devra gorka'], [
+          ['p', ['搬家、结婚或者孩子出生，在市议会登记处登记后，配额会从下个月起自动调整，不需要另外申请。', 'Si ena kamba tev mela, mevra, o un avika naksa, registra olu en al Registralofra de al konsil de urba; de al kama posta, al porsas kamba sola. Ena ni devu prevalo altrik.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式，补充被削减时的举报途径。', 'Ta torma kavo re-skrida. Vira kavo dovo kvepa ena parlo si un kina prena de tev porsas.']]] },
     work: { n: ['劳动权利', 'Nordal de obra'], x: ['合同、休假与争议', 'Kontorma, reposa ko parlal de obra'],
@@ -53,6 +67,11 @@ export default {
       ch: [
         [['你的权利', 'Tev nordals'], [
           ['l', [['用人单位应当订立书面合同。', 'Al obrakorpa sevu skrida un kontorma en torma.'], ['公共假期工作的，支付双倍工资或另行补休。', 'Si ena obra en un festa publikal, al obrakorpa paga dov pagals de obra, o dovo un kana de reposa altrik.'], ['气象厅发布红色预警期间，雇员有权拒绝前往工作场所，不得因此扣减工资。', 'Ven al Meteorofra dovo un preklamal ruda, al kinas ke obra avra al nordal de ni ira vi al mela de obra; al obrakorpa ni povu prena de sev pagal por ta.'], ['高原、荒漠户外岗位应当按雇员的毛量和体质提供防护。', 'En altara ko en dunas, si al obra esta eks al mela, al obrakorpa sevu korda al kina ke obra, komo sev pelva ko sev korpo devu.']]]]],
+        [['工作时间和休假', 'Al kara de obra ko al reposa'], [
+          ['l', [['每周（13 日）工作不超过 8 日，每日不超过 8 小时。', 'En un semana de 13 kanas, ena obra ni mora pra 8 kanas, ko ni mora pra 8 kaoras en un kana.'], ['加班须本人同意，并按 1.5 倍支付工资。', 'Si ena obra mora, ena devu volenu olu, ko al obrakorpa paga 1.5 pagals por un.'], ['每年带薪年假不少于 26 日。', 'En al soma kavora, ena avra ni meno pra 26 kanas de reposa ko pagal.']]]]],
+        [['解雇', 'Si al obrakorpa skinda al kontorma'], [
+          ['p', ['用人单位解除合同，应当提前书面通知，并说明理由。工作满一年的，提前 26 日；满五年的，提前 52 日。', 'Si al obrakorpa skinda al kontorma, olu devu skrida vi ena ante, ko parlo kvelo. Si ena kavo obra un kavora o mora, 26 kanas ante; si 5 kavoras o mora, 52 kanas ante.']],
+          ['w', ['因为加入工会、怀孕、请病假或者在红色预警时不去上班而被解雇的，解雇无效。', 'Si al obrakorpa skinda al kontorma por ke ena entra un konsil de al kinas ke obra, ena avra un avika en sev korpo, ena esta malte, o ena ni kavo venra en un preklamal ruda, al skinda esta nalvalgiv.']]]],
         [['发生争议', 'Si ena ni aksepa'], [
           ['o', [['先向用人单位书面提出。', 'Skrida primik vi al obrakorpa.'], ['13 日内未获答复的，可以向本部劳动争议处申请调解，调解免费。', 'Si olu ni respo ante 13 kanas, ena povu prevalo vi al Ofra de parlal de obra por fara kalmal; ta esta sina kosta.'], ['也可以不经调解，直接起诉。', 'Ena povu anke parlo sola vi al tribunal, sina al kalmal.']]]]],
       ],
@@ -65,6 +84,11 @@ export default {
           ['k', { who: ['拟在阿特利尔从事经营活动的个人与法人', 'Al kinas ko al merkorpas ke volenu fondra un merkatal en Ataliar'], doc: ['章程、负责人身份证件、营业场所证明', 'Al torma de fondra, al siviltorma de al rektor, ko un verdamo de al mela de merkatal'], fee: ['50 镑', '50 pagals'], time: ['5 日', '5 kanas'], at: ['所在省企业登记处', 'Al Registralofra de merkorpas de tev kantra'] }]]],
         [['变更与注销', 'Si al merkorpa kamba o merka'], [
           ['p', ['名称、负责人或者营业场所变更的，应当在 26 日内到原登记处办理。停止经营的，办理注销登记。', 'Si al namro, al rektor o al mela de merkatal kamba, registra kve kavo kamba ante 26 kanas en al soma Registralofra. Si ena merka al merkatal, registra al fina.']]]],
+        [['税务登记', 'Al registral de fiskal'], [
+          ['p', ['企业登记完成后，登记处会把信息转给所在省税务所，不需要另外办理税务登记。企业所得税在每个财政年度结束后申报。', 'Posta ena registra al merkorpa, al Registralofra dovo tev tormas vi al ofra de fiskal de tev kantra; ena ni devu registra altrik. Al merkorpa skrida sev Fiskalkolval posta al fina de al kavora de fiskal.']]]],
+        [['雇人', 'Si ena volenu kinas ke obra por ena'], [
+          ['p', ['雇用员工的，应当订立书面劳动合同，并遵守劳动权利的各项规定。', 'Si ena volenu kinas ke obra por ena, skrida un kontorma ko al soma kina, ko korda al nordova de al nordal de obra.']],
+          ['a', ['劳动权利', 'Nordal de obra'], 'economy.html?s=work']]],
         [['经营食品', 'Si ena forga o dovo gara'], [
           ['p', ['经营食品的，开业后随时接受不预先通知的检查，规则见卫生、农业与环境部。', 'Si ena forga o dovo gara, posta ena fondra, al inspektors povu venra en kve kara sina klamal. Lerda al nordova de Salvagriktarelofra.']]]],
       ],
@@ -74,8 +98,10 @@ export default {
       meta: [[['文件编号', 'Numra'], ['FIS/G-06', 'FIS/G-06']], [['主管', 'Ofra responsiv'], ['财政、劳动与经济部；各银行', 'Fiskobramerkatofra; al trezoras']]],
       ch: [
         [['怎么兑换', 'Kve ena kamba'], [
+          ['p', ['兑换比率为 1 镑军用票兑 1 镑阿特利尔镑，不收手续费。破损的军用票，能辨认面额和编号的，照常兑换。', 'Un pagal de armada kamba en un pagal de Ataliar, ko ena ni paga altrik. Si al pagal de armada esta brisit, mi vira povu lerda sev numra, vira kamba olu anke.']],
           ['k', { who: ['持有兰德政府军用票的个人', 'Al kinas ke avra pagals de armada de al nalgov'], doc: ['身份证件；超过 1000 镑的，说明来源', 'Tev siviltorma; si ena avra mora pra 1000 pagals, parlo kvepa olu venra'], fee: ['免费', 'Sina kosta'], time: ['AG 2094 年 6 月 26 日截止', 'Ante 26 de Sekkama, 2094'], at: ['各银行营业所', 'Al trezoras en al soma kantra'] }]]],
         [['截止之后', 'Posta al limta'], [
+          ['p', ['请不要等到最后几天。截止前一个月，银行营业所通常会排长队。', 'Nova perma vi al kanas supra posta. En al kama ante al limta, al kinas ante al trezoras esta forte mora.']],
           ['p', ['截止日期以后，军用票不再兑换。', 'Posta al limta, vira ni kamba al pagals de armada.']]]],
         [['阿特利尔镑', 'Al pagals de Ataliar'], [
           ['p', ['共和国时期发行的阿特利尔镑继续流通，无须兑换。', 'Al pagals de Ataliar ke al Republal kavo dovo perma en servo; ena ni devu kamba olu.']]]],
