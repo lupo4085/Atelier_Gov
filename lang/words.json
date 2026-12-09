@@ -367,6 +367,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "bioarmika",
+   "zh": "生物武器",
+   "layer": "新层",
+   "form": "bio- + armika",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "brisamo",
    "zh": "故障",
    "layer": "新层",
@@ -620,6 +628,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "esiramek",
+   "zh": "卫星（人造）",
+   "layer": "新层",
+   "form": "esira（星）+ -mek",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "faltra",
    "zh": "断层",
    "layer": "新层",
@@ -782,6 +798,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "fungala",
+   "zh": "菌、菌类",
+   "layer": "新层",
+   "form": "新词根 fung- + -ala",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "geljara",
@@ -999,6 +1023,14 @@
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "同上",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "keltorma",
+   "zh": "条约",
+   "layer": "新层",
+   "form": "kelta（结盟）+ torma",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "kervo",
@@ -1693,6 +1725,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "nordlogor",
+   "zh": "法学家、律师",
+   "layer": "新层",
+   "form": "Nordlogi + -or（手册：学者＝学科名 + -or）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "norkorta",
    "zh": "东北",
    "layer": "新层",
@@ -1729,6 +1769,14 @@
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "新词根 nukle-",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nuklik",
+   "zh": "核的（核武器 armikas nuklik）",
+   "layer": "新层",
+   "form": "nukle- + -ik",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "nulgakarta",
@@ -1845,6 +1893,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "parlomek",
+   "zh": "通讯设备",
+   "layer": "新层",
+   "form": "parlo + -mek",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "parlotral",
    "zh": "国家电信公司",
    "layer": "新层",
@@ -1890,6 +1946,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "permant",
+   "zh": "常设的、常驻的",
+   "layer": "新层",
+   "form": "perma + -ant",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "petro",
@@ -2194,6 +2258,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "remolda",
+   "zh": "改造、重塑",
+   "layer": "新层",
+   "form": "re- + molda（塑造）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "reposa",
    "zh": "休假",
    "layer": "新层",
@@ -2232,6 +2304,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "resulta",
+   "zh": "结果",
+   "layer": "新层",
+   "form": "新词根",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "revera",
    "zh": "铲后恢复（道路）",
    "layer": "新层",
@@ -2248,6 +2328,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "Revoltal",
+   "zh": "革命（八月革命 Revoltal de Oldkama）",
+   "layer": "新层",
+   "form": "新词根 revolt- + -al",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "rezik",
@@ -2493,6 +2581,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "spiral",
+   "zh": "呼吸（名词）、呼出的气",
+   "layer": "新层",
+   "form": "spira + -al",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "stasraplanka",
    "zh": "站台",
    "layer": "新层",
@@ -2628,6 +2724,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "transparlor",
+   "zh": "翻译（人）",
+   "layer": "新层",
+   "form": "trans- + parlo + -or",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "travofra",
    "zh": "联邦交通局",
    "layer": "新层",
@@ -2735,6 +2839,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "velkarik",
+   "zh": "旧的、陈旧的",
+   "layer": "新层",
+   "form": "vel-（先）+ kara（时间）+ -ik",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "verdatorma",
