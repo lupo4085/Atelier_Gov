@@ -175,3 +175,4 @@ ol.dot{list-style:decimal}.go{display:inline-block;background:var(--d);color:#ff
 @page{size:A4;margin:0}
 @media print{.desk{background:none;padding:0}.desk .bar{display:none}.sheet{box-shadow:none;margin:0;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet:last-child{break-after:auto}.dept{padding:18mm}}
 .run+.pr2+.pb{padding-top:18px}.only-at .long .pm>div b{letter-spacing:0;font-size:23px}.ps img{left:190px}.long .ps img{left:150px}
+.more{margin-top:38px;font-size:15px}.more h2{font-size:17px}
