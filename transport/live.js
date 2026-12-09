@@ -1,6 +1,6 @@
 // 交通局的实时情况。按沃尔时间推算，所有人看到同样的事故、施工和除雪车。
 const tri = (x) => { x = ((x % 2) + 2) % 2; return x < 1 ? x : 2 - x; };
-const K1 = { 打滑: ['车辆打滑，占用一条车道', 'Un motral kavo trava su grima'], 侧翻: ['货车被风吹翻，正在吊离', 'Al verna kavo fara un motral falda'], 追尾: ['雾中追尾，缓慢通行', 'Trumbal en nebra. Trava lev'], 抛锚: ['车辆抛锚，停在路肩', 'Un motral brisit'], 动物: ['鹿群正在过路，请停车等待', 'Kervos kasta trava tra al vera. Merka'], 走神: ['司机看风景走神，驶出路面', 'Al motron kavo miri al gorkas, ni al vera'], 散落: ['货物散落，正在清理', 'Kargra kavo falda su al vera'], 极光: ['有人停在路边看极光，请减速', 'Kinas kasta miri al lumva de norka. Trava lev'] };
+const K1 = { 打滑: ['车辆打滑，占用一条车道', 'Un motral kavo trava su grima'], 侧翻: ['货车被风吹翻，正在吊离', 'Al verna kavo fara un motral falda'], 追尾: ['雾中追尾，缓慢通行', 'Trumbal en nebra. Trava lev'], 抛锚: ['车辆抛锚，停在路肩', 'Un motral brisit kasta merka eks al vera'], 动物: ['鹿群正在过路，请停车等待', 'Kervos kasta trava tra al vera. Merka'], 走神: ['司机看风景走神，驶出路面', 'Al motron kavo miri al gorkas, ni al vera'], 散落: ['货物散落，正在清理', 'Kargra kavo falda su al vera'], 极光: ['有人停在路边看极光，请减速', 'Kinas kasta miri al lumva de norka. Trava lev'] };
 export const CRASH = { 打滑: 2, 侧翻: 3, 追尾: 2, 抛锚: 1, 动物: 1, 走神: 2, 散落: 2, 极光: 1 };
 export function incidents(E, N, B, t, lv, kp, magLat, dark) { // 正在发生的
   const o = [];
@@ -29,7 +29,7 @@ export function relay(E, N, B, t) {
   const a = E.dayToDate(Math.floor(t)), s = E.dateToDay(a.y, 11, 13), z = E.dateToDay(a.y, 12, 17), f = (t - s) / (z - s);
   if (f < 0 || f > 1) return [];
   const we = B.c.findIndex((c) => c[0] === '温尔斯特'), o = [];
-  for (const r of N.RN) if (r.n[0] === 'M' && r.n.length === 2 && (r.o[0] === we || r.o[r.o.length - 1] === we)) { const rev = r.o[0] !== we, ks = rev ? [...r.k].reverse() : r.k; let cur = we, left = f * r.km; for (const k of ks) { const e = N.ED[k], nx = e[0] === cur ? e[1] : e[0]; if (left <= e[4]) { const v = left / e[4], u = e[0] === cur ? v : 1 - v, q = N.at(k, u); o.push({ id: 'r' + r.n, type: 'relay', k, u, x: q[0], y: q[1], l: 0, a: cur, b: nx, text: ['圣火传递队伍在路上，请慢行，保持距离', 'Al fogra ankora kasta trava. Trava lev'] }); break; } left -= e[4]; cur = nx; } }
+  for (const r of N.RN) if (r.n[0] === 'M' && r.n.length === 2 && (r.o[0] === we || r.o[r.o.length - 1] === we)) { const rev = r.o[0] !== we, ks = rev ? [...r.k].reverse() : r.k; let cur = we, left = f * r.km; for (const k of ks) { const e = N.ED[k], nx = e[0] === cur ? e[1] : e[0]; if (left <= e[4]) { const v = left / e[4], u = e[0] === cur ? v : 1 - v, q = N.at(k, u); o.push({ id: 'r' + r.n, type: 'relay', k, u, x: q[0], y: q[1], l: 0, a: cur, b: nx, text: ['圣火传递队伍在路上，请慢行，保持距离', 'Al kinas ke trava ko al fogra ankora esta su al vera; trava lev ko perma dista, doru'] }); break; } left -= e[4]; cur = nx; } }
   return o;
 }
 // 除雪车的名字由全国小学生投票选出

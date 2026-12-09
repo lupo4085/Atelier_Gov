@@ -254,7 +254,7 @@ function paint() {
 function nowcast() {
   bars = FR.map((k) => { const o = E.now(E.moment(B, R.t0 + k / 28, { issue: R.t0, script }), q0[st.c]); return { n: band(o.f), sn: o.T < .8 }; });
   const a = bars[6].n > 0, e = bars.findIndex((b, j) => j > 6 && (b.n > 0) !== a), when = e < 0 ? null : rtime(FR[e]), cn = cname(st.c), w = bars[a || e < 0 ? 6 : e].sn ? ['雪', 'nevora'] : ['雨', 'lavra'];
-  $('#rl').innerHTML = bi(a ? [`${cn[0]}：现在有${w[0]}，${when ? when[0] + ' 前后停' : '会一直下'}`, `${cn[1]}: ${w[1]} takara${when ? ', vi ' + when[1] : ''}`] : [`${cn[0]}：${when ? `${when[0]} 前后开始下${w[0]}` : '未来一天没有雨雪'}`, `${cn[1]}: ${when ? `${w[1]} en ${when[1]}` : 'ni lavra, ni nevora'}`]);
+  $('#rl').innerHTML = bi(a ? [`${cn[0]}：现在有${w[0]}，${when ? when[0] + ' 前后停' : '会一直下'}`, `${cn[1]}: ${w[1]} kasta falda takara${when ? ', ko kiru merka proksim ' + when[1] : ', ko kiru perma'}`] : [`${cn[0]}：${when ? `${when[0]} 前后开始下${w[0]}` : '未来一天没有雨雪'}`, `${cn[1]}: ${when ? `${w[1]} kiru falda proksim ${when[1]}` : 'en al kana posta, ni lavra ko ni nevora kiru falda'}`]);
 }
 function startRadar() {
   if (!R.gen) {

@@ -4,6 +4,30 @@
 
 ---
 
+## v0.26.0 — 2026-12-09 | 检修 mekkorda；被压缩的阿特利尔语逐句重译
+
+### 修改内容
+
+- 「检修」从 kordal（绳）改为 mekkorda（mek- + korda），作者选定；`power/app.js` 20 处
+- 被压缩成大意的阿特利尔语逐句重译，按 `lang/README.md`「逐句对应中文」：
+  - 铁路：报站广播 announce()、车票与乘车说明（`rail/app.js`）
+  - 七部与恢复公民身份指南：`gov/dept/def.js`、`eks.js`、`ens.js`、`fis.js`、`for.js`、`sal.js`、`siv.js`、`siv-back.js`
+  - 法规、供暖通告、联邦公报模板与存档：`gov/laws.js`、`gov/data/heat.js`、`gov/tools/gazette.mjs`、`gov/data/gazette.json`
+  - 首页、机构名录、跳转页：`gov/gov.js`、`gov/orgs.js`、`gov/go.js`
+  - 气象厅：`weather/i18n.js`、`app.js`（含雷达一句）、`fields.js`、`quake.js`
+  - 交通局与电力公司：`transport/app.js`、`transport/live.js`、`power/app.js`（海底电缆、优先供电住户登记）
+- 压缩句从约 625 处降到 100 处；剩下的是专名、地名表、部长头衔、人名、程序代号（`desk.js` 字段类型、`script.json` 类型），按规则不改
+- `lang/words.json`：重译用到的新词 37 个登记为「待审」（arktal、bioarmika、dentira、dovit、esiramek、fendala、fumral、fungala、interna、intra、keltorma、komunik、konmolda、korpomek、lumpikra、mekana、melavivanta、nalforsa、nordlogor、nuklik、numramek、pagaltorma、parlomek、permant、pikramek、prepara、remolda、resulta、Revoltal、sekurik、sivil、skridit、spiral、stasraplanka、transparlor、ulvanta、velkarik）；mekkorda 定为正典
+- 顺手修正：`porta`（门）误作「携带」，改为 trava ko
+
+### 未完成
+
+- 37 个待审新词等作者审定；其中 intra、sivil、dovit 是两音节，可能需要按新层规则加长
+- mekkorda 尚未写进 `lang/manual.md`，下次手册更新时补
+- 检查脚本跳过含中文的嵌套模板字符串，报站一句的新词是手工登记的
+
+---
+
 ## v0.25.1 — 2026-12-09 | 「政府」gover 改为 Goverkorpa
 
 ### 修改内容
