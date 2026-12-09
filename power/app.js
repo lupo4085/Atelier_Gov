@@ -1,16 +1,16 @@
 // 阿特利尔国家电力公司：停电查询、停电与检修、用电服务。
 // 电网沿铁路走廊铺设：干线走廊是超导骨干网，区域线走廊是区域高压网，只通公路的城镇由配电线接入。
-import * as E from '../weather/engine.js?v=tps0dt';
-import { MON } from '../weather/i18n.js?v=tps0dt';
-import { TRUNK, REGIONAL, ROAD_ONLY, wx } from '../rail/net.js?v=tps0dt';
-import { build, parse, sample } from '../gov/postcode.js?v=tps0dt';
-import { mapbox, bindZoom } from '../transport/zoom.js?v=tps0dt';
+import * as E from '../weather/engine.js?v=tps0ln';
+import { MON } from '../weather/i18n.js?v=tps0ln';
+import { TRUNK, REGIONAL, ROAD_ONLY, wx } from '../rail/net.js?v=tps0ln';
+import { build, parse, sample } from '../gov/postcode.js?v=tps0ln';
+import { mapbox, bindZoom } from '../transport/zoom.js?v=tps0ln';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
 let at = !['zh', 'both'].includes(store.get('met-lang'));
 const t = (zh, a) => at ? a : zh, J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
-const [FC, B, MP, RD, script, PX] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0dt'), J('../weather/data/map.json?v=tps0dt'), J('../weather/data/roads.json?v=tps0dt'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {})]);
+const [FC, B, MP, RD, script, PX] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0ln'), J('../weather/data/map.json?v=tps0ln'), J('../weather/data/roads.json?v=tps0ln'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {})]);
 E.prepare(B);
 const P = build(B, PX);
 let now = E.volNow(Date.now());
@@ -76,10 +76,10 @@ const nav = () => [['home', 'index.html', t('查询停电', 'Elektromerkal en al
 function shell(body) {
   const off = ALL(0).filter((e) => e.k === 'f' && live(e, 0));
   document.title = `${{ home: '', out: t('停电与检修', 'Elektromerkal ko kordal') + ' - ', help: t('用电服务', 'Servo de elektro') + ' - ' }[page]}${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}`; document.documentElement.lang = at ? 'art-x-ataliar' : 'zh-CN';
-  return `<a class="skip" href="#main">${t('跳到正文', 'Vi al torma')}</a><header><div class="w hd"><a class="br" href="index.html"><img src="logo.svg?v=tps0dt" alt=""><span><b>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}</b>${at ? '' : '<i>Elektral de Ataliar</i>'}</span></a><div class="hr"><span id="clk"></span><button class="lg" data-a="lang">${at ? '中文' : 'Ataliar'}</button></div></div><nav aria-label="${t('主导航', 'Al veras')}"><div class="w">${nav().map(([k, h, n]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></nav></header>
+  return `<a class="skip" href="#main">${t('跳到正文', 'Vi al torma')}</a><header><div class="w hd"><a class="br" href="index.html"><img src="logo.svg?v=tps0ln" alt=""><span><b>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}</b>${at ? '' : '<i>Elektral de Ataliar</i>'}</span></a><div class="hr"><span id="clk"></span><button class="lg" data-a="lang">${at ? '中文' : 'Ataliar'}</button></div></div><nav aria-label="${t('主导航', 'Al veras')}"><div class="w">${nav().map(([k, h, n]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></nav></header>
 ${red ? `<a class="al r" href="outages.html"><span class="w">${t('国家气象厅发布红色预警，全国电网进入应急值守。请准备照明和收音机。', 'Al Meteorofra kavo dovo preklamal ruda. Al elektral de Ataliar kesta perma en korda urgent. Ena sevu prena un lumva ko un radio.')}<b>${t('查看', 'Miri')}</b></span></a>` : off.length >= 6 && page !== 'out' ? `<a class="al" href="outages.html"><span class="w">${t(`全国有 ${off.length} 处正在停电`, `Takara ${off.length} urbas ni avra elektro`)}<b>${t('查看', 'Miri')}</b></span></a>` : ''}
 <main id="main">${body}</main>
-<footer><div class="w ft"><div><img src="logo-white.svg?v=tps0dt" alt=""><p>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}<br>${t('公营法定公司，归能源、工业与基础设施部监督', 'Un merkorpa publikal de leksmo. Al Forsafondralofra inspekta vira.')}</p></div><ul>${nav().map(([, h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul><ul><li><a href="../infrastructure.html">${t('能源、工业与基础设施部', 'Forsafondralofra')}</a></li><li><a href="../weather/index.html">${t('国家气象厅', 'Meteorofra de Ataliar')}</a></li><li><a href="../rail/index.html">${t('阿特利尔国家铁路', 'Fernikvera de Ataliar')}</a></li></ul><p class="fi">${t('阿特利尔与沃尔均为虚构。停电专线 105，生命危险请拨打 999。', 'Ataliar ko Vol esta un narva. Por elektromerkal, klamo 105. Si un kina porva morka, klamo 999.')}</p></div></footer>`;
+<footer><div class="w ft"><div><img src="logo-white.svg?v=tps0ln" alt=""><p>${t('阿特利尔国家电力公司', 'Elektral de Ataliar')}<br>${t('公营法定公司，归能源、工业与基础设施部监督', 'Un merkorpa publikal de leksmo. Al Forsafondralofra inspekta vira.')}</p></div><ul>${nav().map(([, h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul><ul><li><a href="../infrastructure.html">${t('能源、工业与基础设施部', 'Forsafondralofra')}</a></li><li><a href="../weather/index.html">${t('国家气象厅', 'Meteorofra de Ataliar')}</a></li><li><a href="../rail/index.html">${t('阿特利尔国家铁路', 'Fernikvera de Ataliar')}</a></li></ul><p class="fi">${t('阿特利尔与沃尔均为虚构。停电专线 105，生命危险请拨打 999。', 'Ataliar ko Vol esta un narva. Por elektromerkal, klamo 105. Si un kina porva morka, klamo 999.')}</p></div></footer>`;
 }
 function clock() { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; const el = $('#clk'); if (el) el.textContent = t(`${n.m} 月 ${n.d} 日 ${hm(Math.floor(n.hour * 60) / 60)}`, `${n.d} de ${MON[n.m - 1]}, ${hm(Math.floor(n.hour * 60) / 60)}`); }
 
