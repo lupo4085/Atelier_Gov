@@ -229,7 +229,7 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 
 | 词根 | 含义 | 派生示例 |
 | --- | --- | --- |
-| gover- | 治理/执政 | goveron（委员），Goveral（行政法） |
+| gover- | 治理/执政 | goveron（委员），Goveral（行政法），Goverkorpa（政府） |
 | konstit- | 宪制/根本法 | Konstital（基本法），Konstittribunal（宪法法庭） |
 | parlam- | 议事/立法 | parlamon（议员），Parlamkamra（议会） |
 | fiskal- | 财政 | Fiskalkolval（税收） |
@@ -243,6 +243,7 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 
 | 中文 | 阿特利尔语 | 构词 |
 | --- | --- | --- |
+| 联邦政府 | Goverkorpa de Ataliar | gover- + korpo（v8.2 新增，2026-12-09） |
 | 联邦行政院 | Goverkonsil | gover- + -konsil |
 | 联邦主席 | Presidon | presid- + -on |
 | 国家议会 | Parlamkamra | parlam- + -kamra |

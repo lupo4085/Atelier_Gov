@@ -4,6 +4,18 @@
 
 ---
 
+## v0.25.1 — 2026-12-09 | 「政府」gover 改为 Goverkorpa
+
+### 修改内容
+
+- 「政府」单用的 gover（手册里 gover- 只作词根）改为 Goverkorpa（gover- + korpo，仿 merkorpa、obrakorpa），作者选定
+  - 页头、网页标题、跳转页：Gover de Ataliar → Goverkorpa de Ataliar
+  - 其余 20 处：al ofras de goverkorpa、al goverkorpas de kantra（省政府）等，涉及 `gov/go.js`、`gov/gov.js`、`gov/orgs.js`、`gov/data/heat.js`、`gov/data/gazette.json`、`gov/dept/eks.js`、`fis.js`、`for.js`、`siv.js`、`weather/i18n.js`
+  - 代码里的机构代号 org: 'gover'、ORG、PRE 等不是阿特利尔语，不改
+- `lang/manual.md` §2.5.2、§2.5.3 补入 Goverkorpa；`lang/words.json` 登记 Goverkorpa 为正典，gover 弃用
+
+---
+
 ## v0.25.0 — 2026-12-09 | 同形词拆分，新词上线
 
 ### 修改内容

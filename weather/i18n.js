@@ -1,6 +1,6 @@
 // 中文与通用阿特利尔语对照。[中文, 阿特利尔语]
 export const D = {
-  org: ['阿特利尔国家气象厅', 'Meteorofra de Ataliar'], forecast: ['预报', 'Premiral'], warnings: ['预警', 'Preklamal'], radar: ['雷达', 'Radarmek'], map: ['天气图', 'Seirakarta'], history: ['历史天气', 'Karonseiral'], gov: ['政府首页', 'Al gover'],
+  org: ['阿特利尔国家气象厅', 'Meteorofra de Ataliar'], forecast: ['预报', 'Premiral'], warnings: ['预警', 'Preklamal'], radar: ['雷达', 'Radarmek'], map: ['天气图', 'Seirakarta'], history: ['历史天气', 'Karonseiral'], gov: ['政府首页', 'Al goverkorpa'],
   find: ['查天气', 'Viski al seiral'], city: ['输入城市', 'Namro al urba'], today: ['今天', 'Takana'], tomorrow: ['明天', 'Postkana'], tonight: ['今夜', 'Ta nokra'], now: ['现在', 'Takara'], past: ['过去', 'Kavo'], pred: ['预测', 'Premiral'],
   time: ['时间', 'Kara'], weather: ['天气', 'Seiral'], temp: ['气温', 'Termanta'], pop: ['降水概率', 'Porvanta de lavra'], wind: ['风', 'Verna'], rainT: ['降水', 'Lavra'], windT: ['风力', 'Verna'], lv: ['级', 'gral'], rise: ['日出', 'Darva'], set: ['日落', 'Kremba'],
   hw: ['天气预警', 'Preklamal de seiral'], none: ['这一天没有预警', 'Ta kana avra ni preklamal'], noneT: ['无预警', 'Ni preklamal'], max: ['最高', 'Supra'], cnt: ['种天气预警生效，最高为', 'preklamals. Al supra:'], todo: ['该做什么', 'Kve ena devu fara'], allday: ['全天', 'al kana'], to: ['至', 'vi'],

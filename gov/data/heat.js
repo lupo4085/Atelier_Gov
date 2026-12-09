@@ -1,7 +1,7 @@
 // 通告：冬季供暖。由 tools/gazette.mjs 编入公报
 export default (y) => ({ key: 'heat' + y, kind: 'notice', org: 'for',
   t: [`关于 AG ${y} 至 ${y + 1} 年度冬季供暖事项的通告`, `Publikal de termoservo, ${y}–${y + 1}`],
-  to: ['各联邦省政府，叙拉古特别行政区政府，各市议会，各供热经营单位', 'Vi al govers de kantra, al konsils de urba ko al obrakorpas de termoservo'],
+  to: ['各联邦省政府，叙拉古特别行政区政府，各市议会，各供热经营单位', 'Vi al goverkorpas de kantra, al konsils de urba ko al obrakorpas de termoservo'],
   pre: ['为保障居民冬季基本生活，依照公用能源管理的有关规定，现将本年度冬季供暖事项通告如下：', 'Por korda al vivral de melasidons en froma, vira publiko:'],
   b: [
     ['c', ['一、供暖期与标准', '1. Kara ko gral']],
@@ -11,7 +11,7 @@ export default (y) => ({ key: 'heat' + y, kind: 'notice', org: 'for',
     ['c', ['二、供热经营单位', '2. Al obrakorpas de termoservo']],
     ['供热经营单位应当昼夜值班，每日 8 时前向市议会报告前一日的供热负荷。本部每日公布主要城市的负荷。', 'Al viglors devu obra en ankana ko nokra. Ante 08:00, olu parlo al kargranta vi al konsil de urba.'],
     ['负荷达到设计能力的 85% 时，应当立即报告市议会，并停止向浴场、景观和商业展示等非必要用户供热。', 'Supra 85%, olu devu parlo vi al konsil, ko demerka al termoservo de lavrals ko merkatals.'],
-    ['负荷达到设计能力时，按下列次序保障：（一）医院、托儿所和养老院；（二）避难所；（三）居民住宅；（四）学校；（五）生产经营场所；（六）国家机关办公楼。', 'Ven al forsa ni esta pleniv, al ranka esta: (1) medikmelas, nolkas ko velders; (2) asilmelas; (3) melas; (4) skolras; (5) fabridas; (6) al ofras de gover.'],
+    ['负荷达到设计能力时，按下列次序保障：（一）医院、托儿所和养老院；（二）避难所；（三）居民住宅；（四）学校；（五）生产经营场所；（六）国家机关办公楼。', 'Ven al forsa ni esta pleniv, al ranka esta: (1) medikmelas, nolkas ko velders; (2) asilmelas; (3) melas; (4) skolras; (5) fabridas; (6) al ofras de goverkorpa.'],
     ['备用锅炉应当每月试运行一次，每次不少于四小时，燃料储备不少于三日。试运行记录保存两年，供检查员查阅。', 'Al krasamek adik devu obra al meno kes kaoras en al kama, ko avra sulfa por trel kanas. Al inspektors lerda al arkiva.'],
     ['c', ['三、市议会', '3. Al konsils de urba']],
     ['各市议会应当在 12 月 17 日前公布避难所名单，载明地址、容量和开放条件，并在公共交通车站张贴。', 'Ante 17 de Dedovkama, al konsils devu publiko al asilmelas: kvepa, kvemo mora, ko kveka.'],

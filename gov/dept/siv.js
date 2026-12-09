@@ -2,7 +2,7 @@
 const REG = ['住所地市议会登记处', 'Al konsil de urba'], FREE = ['免费', 'Sina kosta'];
 export default {
   id: 'siv', href: 'home-affairs.html', color: '#1d5f9e', dark: '#003078',
-  lead: ['本部主管户籍与公民身份、边境、治安、消防、狩猎管理及政府的法律事务。法院不隶属本部。', 'Ta ofra servo al kinas, al limras, al sekurte ko al nordal de gover. Al tribunals ni esta de ta ofra.'],
+  lead: ['本部主管户籍与公民身份、边境、治安、消防、狩猎管理及政府的法律事务。法院不隶属本部。', 'Ta ofra servo al kinas, al limras, al sekurte ko al nordal de goverkorpa. Al tribunals ni esta de ta ofra.'],
   motto: ['法高于人。', 'Nordal supra kina.'],
   ops: { n: ['重点工作', 'Obra primik'], l: [
     [['恢复公民身份', 'Re-dovo kinal'], ['为兰德政府时期被剥夺或注销身份的人恢复户籍。', 'Al kinas ke al nalgov kavo skinda povu re-prena sev namro.']],
@@ -14,7 +14,7 @@ export default {
     civil: { n: ['出生、死亡与婚姻登记', 'Naksal, morkal ko mevra'], x: ['办理登记及领取证明', 'Torma de kinal'], b: [
       ['k', { who: ['在阿特利尔境内出生、死亡或结婚的人，不论国籍', 'Al kinas ke naksa, morka o mevra en Ataliar'], doc: ['出生、死亡：医院或医师出具的证明。婚姻：双方身份证件，由双方本人到场', 'Torma de medikor. Por mevra, al dov kinas devu venra'], fee: ['登记免费，证明副本每份 2 镑', 'Sina kosta. Un torma nova: 2 pagals'], time: ['出生 26 日内，死亡 5 日内申报；登记当日完成', 'Naksal: ante 26 kanas. Morkal: ante 5 kanas'], at: REG }],
       ['h', ['办理程序', 'Kvemo']], ['o', [['携带所需材料到市议会登记处申报。', 'Venra ko al tormas.'], ['核对登记内容并签名。', 'Lerda ko skrida tev namro.'], ['正式证明由阿特利尔邮政寄达登记地址。', 'Al skrimos kiru dovo al torma vi mela.']]],
-      ['p', ['契礼、冠礼、视礼属于宗教仪式，不产生民事效力，本部不予登记。', 'Avanara, doranara ko alkanara esta de talona, ni de gover.']]] },
+      ['p', ['契礼、冠礼、视礼属于宗教仪式，不产生民事效力，本部不予登记。', 'Avanara, doranara ko alkanara esta de talona, ni de goverkorpa.']]] },
     pass: { n: ['护照', 'Pasatorma'], x: ['申请、换发与挂失', 'Pasatorma rezik'], b: [
       ['k', { who: ['阿特利尔公民', 'Al kinas de Ataliar'], doc: ['身份证件、两张近照；换发须交回旧护照', 'Tev torma de kinal ko dov pikras'], fee: ['40 镑；未行冠礼年龄者 20 镑', '40 pagals. Avika: 20'], time: ['普通 26 日，加急 5 日', '26 kanas. Urgent: 5 kanas'], at: ['各市议会登记处；在国外的，向阿特利尔使领馆申请', 'Al konsil de urba'] }],
       ['p', ['依照法定专递规定，护照只由阿特利尔邮政投递。以其他方式送达的护照无效。', 'Sola al skrimos de Ataliar povu dovo un pasatorma.']],

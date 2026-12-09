@@ -5,7 +5,7 @@
   var t = function (p) { return lang === 'zh' ? p[0] : lang === 'both' ? p[0] + '<i>' + p[1] + '</i>' : p[1]; };
   var one = function (p) { return lang === 'zh' || lang === 'both' ? p[0] : p[1]; };
   var S = {
-    gov: ['阿特利尔联邦政府', 'Gover de Ataliar'], weather: ['国家气象厅', 'Meteorofra de Ataliar'], transport: ['联邦交通局', 'Travofra de Ataliar'], rail: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], power: ['阿特利尔国家电力公司', 'Elektral de Ataliar'],
+    gov: ['阿特利尔联邦政府', 'Goverkorpa de Ataliar'], weather: ['国家气象厅', 'Meteorofra de Ataliar'], transport: ['联邦交通局', 'Travofra de Ataliar'], rail: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], power: ['阿特利尔国家电力公司', 'Elektral de Ataliar'],
   }, P = {
     'gazette.html': ['联邦公报', 'Folia Leksik'], 'defence.html': ['国防部', 'Defralofra'], 'home-affairs.html': ['内政与司法部', 'Sivilanordofra'], 'foreign-affairs.html': ['外事与外交部', 'Eksalofra'], 'economy.html': ['财政、劳动与经济部', 'Fiskobramerkatofra'], 'infrastructure.html': ['能源、工业与基础设施部', 'Forsafondralofra'], 'education.html': ['教育与科学部', 'Enstrareskofra'], 'health.html': ['卫生、农业与环境部', 'Salvagriktarelofra'],
   };
@@ -47,7 +47,7 @@
     o += '<path d="M0 640C260 560 420 610 620 560S980 520 1200 590V690C960 600 800 640 620 660S240 660 0 740Z" fill="#33445a" opacity=".55"/><path d="M0 700C300 640 560 700 800 650S1100 640 1200 660V800H0Z" fill="#26344a" opacity=".85"/>';
     return o + '</svg>';
   }
-  var LOAD = ['正在加载', 'Al torma kasta venra'], INDEP = { rail: ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de gover'], power: ['公营法定公司，不是政府网站', 'Un merkorpa publikal, ni un ofra de gover'] };
+  var LOAD = ['正在加载', 'Al torma kasta venra'], INDEP = { rail: ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de goverkorpa'], power: ['公营法定公司，不是政府网站', 'Un merkorpa publikal, ni un ofra de goverkorpa'] };
   // 国家标识：加载、迁移、政府机构之间。独立公司不得使用国旗
   function card(state, name, indep, small, wait) {
     return '<div class="gogo k' + (wait ? ' wait' : '') + '" role="status"><div class="id">' + (indep ? '<h1>' + t(S[indep]) + '</h1><p class="mo" style="font:inherit">' + t(INDEP[indep]) + '</p>'
@@ -56,7 +56,7 @@
   }
   // 离开政府网站：须由访问者确认
   function leave(u, from) {
-    return '<div class="gogo k lv" role="dialog" aria-modal="true" aria-labelledby="goh"><div class="hd"><img src="' + root + 'gov/emblem.png" alt="">' + one(S.gov) + '</div><div class="bd"><h1 id="goh" tabindex="-1">' + t(['您即将离开政府网站', 'Al servo de gover fina ta mela']) + '</h1><p>' + t(['您要前往的网站由独立公司运营，不代表阿特利尔联邦政府。', 'Vira kasta trava vi un merkorpa librik, ni un ofra de gover.']) + '</p><dl><div><dt>' + t(['当前网站', 'Ta mela']) + '</dt><dd>' + t(S[from]) + '</dd></div><div><dt>' + t(['目的网站', 'Trava vi']) + '</dt><dd>' + t(S.rail) + '</dd></div></dl><div class="ac"><a class="y" href="' + u.replace(/"/g, '%22') + '">' + one(['继续前往', 'Trava']) + '</a><button type="button">' + one(['返回', 'Retrava']) + '</button></div></div></div>';
+    return '<div class="gogo k lv" role="dialog" aria-modal="true" aria-labelledby="goh"><div class="hd"><img src="' + root + 'gov/emblem.png" alt="">' + one(S.gov) + '</div><div class="bd"><h1 id="goh" tabindex="-1">' + t(['您即将离开政府网站', 'Al servo de goverkorpa fina ta mela']) + '</h1><p>' + t(['您要前往的网站由独立公司运营，不代表阿特利尔联邦政府。', 'Vira kasta trava vi un merkorpa librik, ni un ofra de goverkorpa.']) + '</p><dl><div><dt>' + t(['当前网站', 'Ta mela']) + '</dt><dd>' + t(S[from]) + '</dd></div><div><dt>' + t(['目的网站', 'Trava vi']) + '</dt><dd>' + t(S.rail) + '</dd></div></dl><div class="ac"><a class="y" href="' + u.replace(/"/g, '%22') + '">' + one(['继续前往', 'Trava']) + '</a><button type="button">' + one(['返回', 'Retrava']) + '</button></div></div></div>';
   }
   function ask(u, from, back) {
     var was = document.activeElement; show(leave(u, from));

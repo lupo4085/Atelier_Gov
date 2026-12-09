@@ -802,6 +802,25 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "gover",
+   "zh": "政府（旧用法）",
+   "layer": "新层",
+   "form": "手册里 gover- 只作词根",
+   "status": "弃用",
+   "use": "Goverkorpa",
+   "source": "GOV.AT 网站",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "Goverkorpa",
+   "zh": "政府（联邦政府、省政府）",
+   "layer": "新层",
+   "form": "gover- + korpo（体），仿 merkorpa、obrakorpa",
+   "status": "正典",
+   "source": "作者选定（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "gral",
    "zh": "标准、等级、指数",
    "layer": "新层",
