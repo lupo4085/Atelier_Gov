@@ -29,7 +29,7 @@ export default {
   ],
   services: {
     bomb: { n: ['发现未爆弹药', 'Si ena viski un bomra'], x: ['工地、地下室和旧隧道里仍然可能有', 'Olu porva perma en al kantras de forga, en al keldras ko en al veras velkarik infra tara'],
-      sum: ['八月革命期间，叙拉古和其他几座城市的巷战留下了未爆的炮弹、手榴弹和成箱的弹药。发现可疑物体时，不要碰它，退开，拨 999。宪兵排爆队免费处理。', 'En al Revoltal de Oldkama, al belgal en al stradas de Syrakuse ko de altrik urbas kavo dovo bomras ke ni kavo krasa, granadas ko kastas de fulma. Si ena viski un kosa ke porva esta un bomra, nova palmi olu, retra, ko klamo 999. Al stormkorp prena al bomra sina kosta.'],
+      sum: ['八月革命期间，叙拉古和其他几座城市的巷战留下了未爆的炮弹、手榴弹和成箱的弹药。发现可疑物体时，不要碰它，退开，拨 999。宪兵排爆队免费处理。', 'En al Revoltal de Oldkama, al belgal en al stradas de Syrakuse ko de altrik urbas kavo dovo bomras ke ni kavo krasa, granadas ko kastas de fulma. Si ena viski un materla ke porva esta un bomra, nova palmi olu, retra, ko klamo 999. Al stormkorp prena al bomra sina kosta.'],
       meta: [[['文件编号', 'Numra'], ['DEF/G-01', 'DEF/G-01']], [['主管', 'Ofra responsiv'], ['国防部；宪兵排爆队', 'Defralofra; al stormkorp']], [['适用日期', 'Valgiv'], ['自 AG 2093 年 12 月 9 日起', 'De 9 de Dedovkama, 2093']]],
       ch: [
         [['哪里可能有', 'Kepa olu porva esta'], [
@@ -37,13 +37,20 @@ export default {
           ['l', [['建筑工地和道路施工的沟槽；', 'al kantras de forga ko al fendalas ke al forgons trega por al veras;'], ['老建筑的地下室和防空洞；', 'al keldras de al domras velkarik;'], ['排水管、旧隧道和地下管网；', 'al akvadras, al veras velkarik infra tara ko al klodras;'], ['河床和港口的淤泥。', 'al fondra de al rivas ko de al portras.']]],
           ['p', ['未爆弹药通常锈得很厉害，可能是圆柱形、球形或带尾翼的金属物体，也可能是一只装满子弹的木箱。认不出来的金属物体，都当作弹药处理。', 'Al bomras esta kovrit de ruska. Olu porva esta longa, rotra o avra alas, o olu porva esta un kasta de borka ke esta pleniv de fulma. Si ena ni sable kve un materla de ferga esta, fara komo si olu esta un bomra.']]]],
         [['怎么做', 'Kve ena devu fara'], [
+          ['w', ['不要碰它，不要试图搬走或者拆开。每年都有人因为想把弹药「挪到安全的地方」而受伤。', 'Nova palmi olu, ko nova prena o brisa olu. En al soma kavora, kinas avra vunda por ke olu volenu trava ko al bomra vi un mela sekurik.']],
           ['o', [['不要碰，不要搬动。', 'Nova palmi olu, ko nova prena olu.'], ['不要凑近闻。陈旧的火药会掉粉，吸进去会中毒，呼出的热气也可能引爆。', 'Nova proksra por fleri, doru. Al fulma velkarik falda en dorma; si ena spira olu, ena kiru devra malte. Anke al spiral krasant de ena porva fara olu krasa ko brisa.'], ['沿来路退开至少 200 米，叫附近的人也退开。', 'Retra ni meno pra 200 m en al vera kem ena kasova trava, ko parlo vi al kinas proksim ke olu anke retra.'], ['记下位置，但不要回去。', 'Korda kvepa al bomra esta, mi nova retrava vi olu.'], ['拨 999。', 'Klamo 999.']]]]],
         [['打电话时说什么', 'Kve ena parlo ven ena klamo'], [
+          ['p', ['拨打 999，说你发现了可能是弹药的东西。接线员会问你下面几件事。如果不知道答案，照实说不知道。', 'Klamo 999, ko parlo ke ena kavo viski un materla ke porva esta un bomra. Al kina ke respo kiru kverido tas. Si ena ni sable, parlo ke ena ni sable.']],
           ['l', [['在哪里：门牌、路口，或者最近的车站；', 'Kvepa: al numra de al domra, al vera, o al stasra supra proksim;'], ['是什么样子：大小、形状、有几个；', 'Kve forma: kve gorkik olu esta, sev forma, ko sev numra;'], ['周围有什么：住宅、学校、供暖管道或者铁路；', 'Kve esta proksim: domras, skolras, klodras de termoservo o al trelvas;'], ['你的名字和电话。', 'Tev namro ko tev distaparlo.']]]]],
         [['之后会发生什么', 'Kve venra posta'], [
           ['p', ['宪兵排爆队会赶到现场，拉起警戒线，决定周围需要疏散的范围。在叙拉古城内，排爆队在一小时内到达。', 'Al stormkorp venra, klosa al mela, ko dekra al dista ke al kinas devu sorta. En Syrakuse, olu venra ante un kaora.']],
           ['p', ['疏散期间，请听从宪兵和警察的安排。排爆队会把弹药运走销毁，或者在原地引爆。', 'Ven al kinas sorta, fara komo al stormkorp ko al kordors de urba parlo. Al stormkorp trava ko al bomra vi un mela dista ko trumba olu, o fara olu krasa en al mela kepa olu esta.']],
           ['p', ['处理不收费，也不追究你为什么在那里。', 'Ena ni devu pagal, ko ni un kina kiru kverido kvelo ena esta en lo mela.']]]],
+        [['如果你在家里发现', 'Si ena viski olu en tev mela'], [
+          ['p', ['老房子的地下室、阁楼和院子里，有时会翻出战时留下的手榴弹或子弹。处理方法相同：不要碰，全家离开房子，到外面拨 999。', 'En al keldras ko al domras velkarik, ena porva viski bomras lev o fulma de al belgal. Fara al soma: nova palmi olu, al soma dorva sorta de al domra, ko klamo 999 eks al domra.']],
+          ['p', ['不要把弹药交到警察局、军营或者市议会。带着弹药走路比把它留在原地危险得多。', 'Nova trava ko al bomra vi al kordors, vi al kaserna o vi al konsil de urba. Si ena trava ko olu, al trumbal esta forte mora gorkik pra si olu perma kepa olu esta.']]]],
+        [['收藏和买卖', 'Kolva ko merkatal'], [
+          ['p', ['私人不得收藏、买卖或者运输战时弹药。家里有旧弹药的，可以拨 999 请排爆队上门收走，不追究责任。', 'Ni un kina povu korda, dovo por pagal o trava ko al bomras de al belgal. Si ena avra bomras velkarik en tev mela, klamo 999; al stormkorp venra ko prena olu, ko vira ni dovo un punital vi ena.']]]],
         [['施工单位须知', 'Por al obrakorpas de forga'], [
           ['p', ['在施工中挖出弹药的，施工单位应当立即停工并报告，排爆队确认现场安全后才能复工。停工期间的损失，不因报告而由施工单位独自承担。', 'Si al forgons trega un bomra, al obrakorpa devu merka al forga takara ko klamo 999. Al forga povu re-naksa sola posta ke al stormkorp parlo ke al mela esta sekurik. Al obrakorpa ni devu pagal sola al perda de ta kanas.']],
           ['p', ['在八月革命的巷战街区开挖前，施工单位可以申请宪兵先行探测，不收费。', 'Ante al forgons trega en al stradas kepa al belgal kavo esta, al obrakorpa povu prevalo ke al stormkorp miri al tara primik, sina kosta.']]]],
@@ -62,6 +69,8 @@ export default {
           ['p', ['按钮会把桩的位置发给边境警察。离得最近的边境警察、边境搜救队或民间搜救队会前往现场。', 'Al klamek dovo sev mela vi al kordors de limra. Al kordors de limra, al soldiks de salvakorda de limra o al kinas de salvakorda ke ni esta soldiks, ke esta supra proksim, trava vi ena.']],
           ['p', ['救援到达的时间取决于距离和天气。沙暴和暴风雪时可能要等很久，请不要离开。', 'Kveka olu venra esta komo al dista ko al seira. En un torva de dunas o de nevora, ena porva devu perma por mora karas. Nova sorta, doru.']],
           ['p', ['救出的人首先接受医疗，并获得食物、水和住处。', 'Al kinas ke prena salvakorda prena medikal primik, ko gara, akva ko un mela por dorma.']]]],
+        [['如果求救桩坏了', 'Si al klamek ni servo'], [
+          ['p', ['按钮按下后，桩顶的灯会亮起。灯不亮的，说明这根桩可能坏了。桩上写着下一根桩的方向和距离；只有在天气允许、距离不远时才去找它，否则留在原地。', 'Posta ena palmi al palmal, al lumva su al klamek lumva. Si al lumva ni lumva, al klamek porva esta brisit. Su al klamek esta skridit kepa al klamek posta esta, ko al dista. Trava vi olu sola si al seira esta klara ko al dista ni esta gorka; altrik, perma.']]]],
         [['关于庇护', 'Asilkorda'], [
           ['p', ['按下按钮不会影响您的庇护申请权利。', 'Si ena palmi al palmal, ena kiru povu prevalo asilkorda en Ataliar.']],
           ['p', ['获救后，您可以向边境警察提出庇护申请。是否申请由您决定，救援不以此为条件。', 'Posta ena prena salvakorda, ena povu prevalo asilkorda vi al kordors de limra. Ena dekra si ena prevalo; vira dovo salvakorda vi ena anke si ena ni prevalo.']]]],
@@ -69,6 +78,7 @@ export default {
           ['p', ['旧地图上，荒野的名字和城市写得一样大，废弃的道路也还画在上面。有人照着地图走进了西南沙漠和北部的无人区，再也没有出来。', 'En al kartas velkarik, al namros de al vildra kavo esta egal gorkik komo al namros de al urbas, ko al veras ke ni esta servo kavo perma su al karta. Kinas kavo kruve al karta en al dunas de suda-vesta ko en al vildra de norka, ko ni kavo retrava.']],
           ['p', ['新地图已经改用不同的字体标注荒野，并写明「无城镇」。求救桩是同一次改革的一部分。', 'En al kartas rezik, al namros de al vildra avra un forma de skrimo altrik, ko al karta parlo: "Ni un urba." Al klameks esta un parta de ta re-forgal.']]]],
         [['请爱护求救桩', 'Korda al klameks'], [
+          ['w', ['损坏或者拆走求救桩是犯罪。', 'Si un kina brisa o prena un klamek, ta esta nalnordal.']],
           ['p', ['求救桩不是路标。没有危险时请不要按。损坏或者拆走求救桩，会让下一个迷路的人得不到救援。', 'Al klamek ni esta un torma de vera. Si ena ni avra un trumbal, nova palmi olu. Si un kina brisa o prena un klamek, al kina posta ke perda al vera ni kiru povu klamo.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式；写明救援由边境警察和搜救队负责，补充等待救援的做法。', 'Ta torma kavo re-skrida. Vira kavo dovo kvera dovo salvakorda vi ena, ko kve ena devu fara ven ena perma.']]] },
@@ -90,6 +100,7 @@ export default {
         [['误入了怎么办', 'Si ena kavo entra sina sable'], [
           ['o', [['停下，不要继续往里走。', 'Merka. Nova trava ante.'], ['沿来路退出。', 'Retra en al vera kem ena kasova trava.'], ['听到枪声又不知道方向时，就地趴下，等枪声停了再走。', 'Si ena audi al riflas ko ni sable kepa olu esta, perma su al tara, ko trava sola posta ke al riflas silve.'], ['拨 999，说明你大概在哪里。训练会立即停止。', 'Klamo 999, ko parlo kvepa ena esta. Al enstral kiru merka takara.']]]]],
         [['损失赔偿', 'Al re-pagal'], [
+          ['p', ['赔偿申请寄到国防部，信封上注明「训练损失」。本部在 26 日内派人核实，并书面告知结果。', 'Dovo al prevalal vi Defralofra, ko skrida su al skrimo: "Perda de enstral". Ante 26 kanas, vira dovo un kina por miri, ko skrida vi ena al dekral.']],
           ['p', ['训练造成财产损失的，可以在 26 日内向国防部提出赔偿申请，写明时间、地点和损失情况。', 'Si al enstral brisa tev domra o tev materlas, ena povu prevalo un re-pagal vi Defralofra ante 26 kanas. Skrida kveka, kvepa, ko kve kavo brisa.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，补充禁入范围、误入时的做法和赔偿。', 'Ta torma kavo re-skrida. Vira kavo dovo al dista kepa ena ni povu entra, kve ena devu fara si ena entra, ko al re-pagal.']]] },
@@ -137,10 +148,12 @@ export default {
         [['基因比对', 'Al genoverdamo'], [
           ['p', ['失踪者的父母、子女和兄弟姐妹，可以提供基因样本，与无名遗骸比对。比对免费，样本只用于比对，完成后即行销毁。', 'Al mana, al para, al filmas ko al frelnas de al kina perdit povu dovo sangra por un verdamo ko al morkit ke ni avra namro. Al verdamo esta sina kosta. Vira servo ko al sangra sola por al verdamo, ko trumba olu posta.']]]],
         [['之后会发生什么', 'Kve venra posta'], [
+          ['i', ['核对一个名字可能需要很长时间。档案在八月革命中有大量损毁，部分记录要从其他国家的档案和战俘名单里找回。', 'Al re-lerda de un namro porva perma por mora karas. Uns arkivas kavo ver brisit en al Revoltal de Oldkama, ko vira devu viski uns registrals en al arkivas de altrik taras.']],
           ['p', ['档案处收到信后，会在 26 日内回信确认，并告诉你案件的编号。之后每有新的消息，我们都会写信告诉你。', 'Ante 26 kanas posta vira prena tev skrimo, vira respo, ko dovo vi ena al numra de tev prevalal. Si vira sable mora, vira skrida vi ena.']],
           ['p', ['如果找到了遗骸，家人可以决定安葬的地方。安葬费用由国防部承担。', 'Si vira viski al korpo, al dorva dekra kvepa olu kiru dorma. Defralofra pagal al soma kosta.']]]],
-        [['地址', 'Mela'], [
-          ['p', ['叙拉古，枫叶路 03 号，国防部档案处', 'Ofra de arkivas de Defralofra, Foliastrada 03, Syrakuse']]]],
+        [['联系档案处', 'Parlo ko al ofra de arkivas'], [
+          ['c', [['**国防部档案处**', '**Ofra de arkivas de Defralofra**'], ['叙拉古，枫叶路 03 号', 'Foliastrada 03, Syrakuse'], ['办公时间：工作日 09:00 至 18:00', 'Al ofra esta klara en al kanas de obra, de 09:00 vi 18:00'], ['来访请先写信预约，档案处会回信告诉你时间。', 'Si ena volenu venra, skrida primik; vira kiru respo ko al kana ke ena povu venra.']]],
+          ['p', ['电话不受理寻人申请，因为每一份申请都需要留下书面记录。', 'Vira ni aksepa al prevalals tra al distaparlo; al soma prevalal devu avra un torma skridit.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，写明适用范围、回信期限和安葬费用。', 'Ta torma kavo re-skrida. Vira kavo dovo por kvera ta torma esta, kveka vira respo, ko kvera pagal al kostas.']]] },
     four: { n: ['四军', 'Al kesta armadas'], x: ['陆军、海军、空军、宪兵', 'Tara, maro, seira, stormkorp'],
@@ -168,6 +181,7 @@ export default {
           ['o', [['已投降的人受军人保护，不论他做过什么。', 'Al rendika ver korda de al soldiks, anke kve olu kavo fara.'], ['已投降的人应当得到食物、水和医疗。', 'Al rendika prena gara, akva ko medikal.'], ['过度杀戮是犯罪，有命令也一样。执行这种命令的人同样要负责。', 'Grimorda esta nalnordal, anke un komandor nordaro. Al kina ke fara komo ta nordaral anke esta responsiv.'], ['审判他的是法院，不是俘虏他的人。', 'Al tribunal dekra olu, ni al kina ke kavo prena olu.']]]]],
         [['举报', 'Si un soldik brisa al nordova'], [
           ['p', ['军人违反了这些规则，任何人都可以写信给国家监察委员会，也可以不署名。', 'Si un soldik brisa ta nordova, al soma kina povu skrida vi Inspektkonsil. Ena ni devu skrida tev namro.']],
+          ['p', ['信里尽量写清时间、地点、部队番号和你看到的经过。国家监察委员会独立于国防部，调查结果向国家议会报告。', 'En al skrimo, skrida kveka, kvepa, al legiona ko kve ena kavo miri. Inspektkonsil ni esta de Defralofra; olu dovo kve olu viski vi Parlamkamra.']],
           ['p', ['军人举报违法命令，不因举报受到处分。', 'Si un soldik parlo vi Inspektkonsil de un nordaral ke brisa al leksmo, vira ni dovo un punital vi olu por ta.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，补充投降的方式、对投降者的照顾和举报。', 'Ta torma kavo re-skrida. Vira kavo dovo kve un kina renda, kve al rendika prena, ko kve ena parlo vi Inspektkonsil.']]] },
