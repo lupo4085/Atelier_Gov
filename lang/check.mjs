@@ -37,6 +37,7 @@ for (const w of words.classical.words) add(w, '古典语');
 for (const w of words.names) add(w, '专名');
 for (const w of words.ignore) add(w, '忽略');
 const deprecated = new Map(words.words.filter((e) => e.status === '弃用').map((e) => [e.w.toLowerCase(), e.use || '']));
+for (const w of deprecated.keys()) known.delete(w);
 const pending = new Set(words.words.filter((e) => e.status === '待审').map((e) => e.w.toLowerCase()));
 const toFix = new Map(words.words.filter((e) => e.status === '要改' || e.status === '再议').map((e) => [e.w.toLowerCase(), e.status]));
 const classicalPhrases = words.classical.phrases;

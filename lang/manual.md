@@ -1,10 +1,10 @@
-# 通用阿特利尔语完整参考手册 v8.1
+# 通用阿特利尔语完整参考手册 v8.2
 
 Parlal de Ataliar Komunik · Torma Pleniv de Konsultal
 Parlal-Skrimal Konsil de Ataliar Federik Republal（阿特利尔联邦共和国阿特利尔语委员会），2093
 
 > 本文件是手册在仓库里的底稿，词库 `lexicon.json` 的「手册」层由它生成。
-> v8.1 = 项目里的 v8 + 找回的三节（§3.9 引语与转述、§3.10 话语标记、§4.2 时间表达）。这三节在 2026-08-21 的会话里写入过 v8 的 docx，但项目里那份 docx 没有它们；本次按当时写文档的脚本原文还原。
+> v8.2 = v8.1 + 2026-12-09 审定的同形词拆分与七部机构名。v8.1 = 项目里的 v8 + 找回的三节（§3.9 引语与转述、§3.10 话语标记、§4.2 时间表达）。这三节在 2026-08-21 的会话里写入过 v8 的 docx，但项目里那份 docx 没有它们；本次按当时写文档的脚本原文还原。
 > 改手册时直接改这里；`node lang/check.mjs` 每次运行都会重新读取它。
 
 ## 版权页
@@ -85,9 +85,9 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | 日常礼貌 | len | 句末，软化请求 |
 | 正式礼貌 | doru | 句末，庄重请求 |
 | 最高恭敬 | grante | 句末，对长老/司辰 |
-| 恭敬动词 | desira | 希望（替代 volu） |
-| 恭敬动词 | sollika | 请教（替代 kvera） |
-| 恭敬动词 | preva | 恳请（替代 norva） |
+| 恭敬动词 | desira | 希望（替代 volenu） |
+| 恭敬动词 | sollika | 请教（替代 kverido） |
+| 恭敬动词 | preva | 恳请（替代 nordaro） |
 
 ### 1.8 限定词系统
 
@@ -237,7 +237,7 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | inspekt- | 监察 | Inspekt-konsil（监察委员会） |
 | audit- | 审计 | Auditofra（审计署） |
 | presid- | 主持 | Presidon（联邦主席） |
-| urgent- | 紧迫 | Urgental（紧急状态法），Urgentnorval（临时命令） |
+| urgent- | 紧迫 | Urgental（紧急状态法），Urgentnordaral（临时命令） |
 
 #### 2.5.3 设定中的政府机构名称表
 
@@ -252,11 +252,18 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | 国家监察委员会 | Inspektkonsil | inspekt- + -konsil |
 | 国家审计署 | Auditofra | audit- + -ofra |
 | 国防部 | Defralofra | defra + -al + -ofra |
-| 卫生部 | Salvalofra | salve + -al + -ofra |
 | 国民保健署 | Medikalofra | medikal + -ofra |
 | 联邦环境署 | Tarelofra | tara + -el + -ofra |
+| 外事与外交部 | Eksalofra | eks- + -al + -ofra |
+| 内政与司法部 | Sivilanordofra | sivil- + nordal + -ofra |
+| 财政、劳动与经济部 | Fiskobramerkatofra | fiskal + obra + merkatal + -ofra |
+| 卫生、农业与环境部 | Salvagriktarelofra | salve + agriko + tarel + -ofra |
+| 教育与科学部 | Enstrareskofra | enstro + reskal + -ofra |
+| 能源、工业与基础设施部 | Forsafondralofra | forsa + fondra + -al + -ofra |
+| 民议院 | Vokalkamra | vokal- + -kamra |
+| 参议院 | Keltkamra | kelta + -kamra |
 
-> 待更新：七部合并后的部名与两院名见 `lexicon.json` 的「网站」层，审定后补入此表。
+> v8.2 更新：行政院七部合并后，原「卫生部 Salvalofra」并入卫生、农业与环境部，联邦环境署 Tarelofra 归该部管辖；国家议会 Parlamkamra 由民议院与参议院两院组成。（审定 2026-12-09）
 
 ### 2.6 科学术语构词规则
 
@@ -317,12 +324,12 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | （零） | 现在/一般 | Vira gara zuko |
 | kavo | 过去 | Vira kavo gara |
 | kiru | 将来 | Vira kiru gara |
-| kesta | 进行 | Vira kesta gara |
+| kasta | 进行 | Vira kasta gara |
 | kasova | 完成 | Vira kasova gara |
-| kavo kesta | 过去进行 | Vira kavo kesta gara |
+| kavo kasta | 过去进行 | Vira kavo kasta gara |
 | kiru kasova | 将来完成 | Vira kiru kasova gara |
 
-> 待定（丙）：kesta 与数词「四」同形，且不符合本节「以 ka- 起始」的规则。拟改为 ka- 起首的新形式，见 `lexicon.json` 的 `conflicts`。
+> v8.2 更改：进行体标记原为 kesta，与数词「四」同形，且不以 ka- 起始，改为 kasta。kesta 只作数词「四」。（审定 2026-12-09）
 
 ### 3.2 否定·被动·使役
 
@@ -345,6 +352,8 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | kvepa | 哪里 |
 | kveka | 何时 |
 | kvemo | 如何 |
+
+> v8.2 更改：kvera 只作疑问词「谁」；动词「问」改为 kverido（第六章）。（审定 2026-12-09）
 
 ### 3.4 比较级与最高级
 
@@ -388,7 +397,7 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | --- | --- |
 | povu | 能/可以 |
 | devu | 必须 |
-| volu | 想要 |
+| volenu | 想要 |
 | sevu | 应当 |
 | porva | 也许（副词） |
 
@@ -437,9 +446,9 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | --- | --- | --- | --- |
 | 直接引语 | 主语 + 言说动词 + :"……" | Olu kavo parlo: "Vira kiru venra." | 他说："我们会来。" |
 | 间接引语 | 主语 + 言说动词 + ke + 从句 | Olu kavo parlo ke kinas kiru venra. | 他说他们会来。 |
-| 间接疑问（是否） | 主语 + kvera + si + 从句 | Olu kavo kvera si vira kiru venra. | 他问我们是否会来。 |
-| 间接疑问（特指） | 主语 + kvera + 疑问词 + 从句 | Olu kavo kvera kveka vira kiru venra. | 他问我们何时会来。 |
-| 间接命令 | 主语 + norva + ke + 从句 | Olu kavo norva ke kinas trava. | 他命令他们走。 |
+| 间接疑问（是否） | 主语 + kverido + si + 从句 | Olu kavo kverido si vira kiru venra. | 他问我们是否会来。 |
+| 间接疑问（特指） | 主语 + kverido + 疑问词 + 从句 | Olu kavo kverido kveka vira kiru venra. | 他问我们何时会来。 |
+| 间接命令 | 主语 + nordaro + ke + 从句 | Olu kavo nordaro ke kinas trava. | 他命令他们走。 |
 | 间接请求 | 主语 + preva + por + 动词 | Olu kavo preva por servo. | 他恳请侍奉。 |
 
 补充：ke 在言说动词与从句相邻且无歧义时可省略。
@@ -467,7 +476,7 @@ Ataliar Federik Republal, Parlal-Skrimal Konsil
 | en korta | 简言之 | en + korta（短） |
 | ta esti | 即/也就是说 | ta（这）+ esti（是，缩略） |
 | en altra parla | 换言之 | en + altra（另一）+ parla（话语） |
-| en vera | 确实/的确 | en + vera（真实） |
+| en verda | 确实/的确 | en + verda（真） |
 | parenti | 显然/看来 | parent-（显现）+ -i |
 | serti | 当然 | sert-（确定）+ -i |
 
@@ -475,7 +484,7 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 
 示例：Tameni, al problema ni esta simpla. = 然而，问题并不简单。Porki, vira devu re-pense al plana. = 因此，我们必须重新思考方案。En soma, al sistema kavo ver forga por al stabilansa de volta. = 总而言之，这个体系是为世界的稳定而建造的。
 
-> 已知冲突：en vera 的 vera 作「真实」，与 §5.15 的 vera（道路）同形。见 `lexicon.json` 的 `conflicts`。
+> v8.2 更改：原作 en vera，vera 与 §5.15「道路」同形，改用 verda- 词根。（审定 2026-12-09）
 
 ## 第四章 数词与时间
 
@@ -507,6 +516,8 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | ko | 生命体量词 | 量词 |
 | to | 薄片状量词 | 量词 |
 | ro | 长条状量词 | 量词 |
+
+> v8.2：数词与同形实词分开。原与数词同形的「雪」（nivra）、「切」（seka）、「命令」（norva）分别改为 nevora、sekra、nordaro；数词不变。
 
 11–19 融合前缀 de-：deun, dedov, detrel……；整十：dovka（二十）、trelka（三十）……。序数后缀 -ima。
 
@@ -650,7 +661,7 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | lavra | 雨 |
 | grima | 冰 |
 | torva | 风暴 |
-| nivra | 雪 |
+| nevora | 雪 |
 
 ### 5.4 颜色·材质
 
@@ -751,7 +762,8 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | servon | 公务员 |
 | enstror | 教师 |
 | forgon | 工匠 |
-| medikal | 医师 |
+| medikor | 医师 |
+| medikal | 医疗（名词）；医疗的 |
 | reskror | 研究者 |
 
 ### 5.7 情感·心理
@@ -844,7 +856,7 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | sekra | 切割 |
 | akva | 水（饮用水） |
 | brava | 麦酒/啤酒 |
-| vinka | 葡萄酒 |
+| vinelda | 葡萄酒 |
 | destla | 烈酒 |
 | tisna | 草药茶 |
 | agriko | 农业 |
@@ -936,7 +948,7 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | bomra | 炸弹 | 新层 |
 | armika | 武器（总称） | 跨层 |
 | armada | 军队 | 中层 |
-| legra | 军团 | 中层 |
+| legiona | 军团 | 中层 |
 | kompra | 连/中型单位 | 中层 |
 | skadra | 小队 | 中层 |
 | flotva | 舰队 | 中层 |
@@ -1110,7 +1122,9 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | palmi | 触 | 感知 |
 | gusti | 尝 | 感知 |
 | parlo | 说 | 沟通 |
-| kvera | 问 | 沟通 |
+| kverido | 问 | 沟通 |
+| nordaro | 命令 | 沟通 |
+| prevalo | 申请 | 沟通 |
 | respo | 答 | 沟通 |
 | klamo | 喊 | 沟通 |
 | skrida | 写 | 沟通 |
@@ -1137,7 +1151,7 @@ dan（所以）、porva（也许）也可置于句首作话语标记。
 | krasa | 燃烧/烤 | 创造 |
 | molda | 塑造 | 创造 |
 | trumba | 毁灭 | 创造 |
-| seka | 切 | 创造 |
+| sekra | 切 | 创造 |
 | pleva | 编织 | 创造 |
 | esta | 是 | 存在 |
 | avra | 有 | 存在 |
@@ -1209,7 +1223,7 @@ Anka 暗流效应：涉及神之本质的词汇包含 /ka/ 或 /an/ 回声；涉
 - Nova oblide ta nakova da! = 不要忘记这个誓言！
 - Xanyin esta mantik ko gardor ko tervon de Lupo. Olu ni esta sporna, mi komra. = 寒陨是鲁珀的机械师、监护人和搭档。他不是配偶，而是伴侣。
 - En frokala, al velders kavo sekra zuko su tavla, ko kavo balansmo por al kinas. = 在霜喉节，长老们在食台上分切猎肉，以天平分肉原则分配给族人。
-- Al stormkorp kavo ataka al fortal de nalgov en nokra. Al komandor stormik kavo norva ke al soldiks devu defra al rendika. = 城市突击队在夜间进攻了非法政府的堡垒。总指挥下令士兵必须保护已投降者。
+- Al stormkorp kavo ataka al fortal de nalgov en nokra. Al komandor stormik kavo nordaro ke al soldiks devu defra al rendika. = 城市突击队在夜间进攻了非法政府的堡垒。总指挥下令士兵必须保护已投降者。
 - Ven al kina renda, al belga devu merka. Ta esta al rendal. = 当一个人投降时，战斗必须停止。这就是投降权。
 - Al akvadras de orta esta al mora ankel formo en volta. = 东部的引水渠是世界上最伟大的工程。
 - Posta al belgal de 2083, vira kavo devu re-forga al urbas brisit. Un-mega soldiks kavo devra forgons. = 2083 年战争之后，我们必须重建那些破碎的城市。百万士兵转变为工匠。

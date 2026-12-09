@@ -4,6 +4,31 @@
 
 ---
 
+## v0.25.0 — 2026-12-09 | 同形词拆分，新词上线
+
+### 修改内容
+
+- 按审定表「新词候选」换词，全站 24 个文件：
+  - 问 kvera → kverido（kvera 只作「谁」）；考试 → provanta；申请 petro/kvera → prevalo（申请人 prevalor，申请书 prevalal）
+  - 进行体 kesta → kasta（36 处）；雪 nivra → nevora（连带 nevoratorva、nevoramek、nevorakada、nevoragaror）
+  - 命令 norva → nordaro，norval → nordaral，Urgentnorval → Urgentnordaral；想要 volu → volenu（volu 只作敬称「他」）
+  - 救援 salvakorda、庇护 asilkorda（取代 skudal、asila）；治安 sekurte；skudal 误作「绳」的两处改回手册的 kordal
+  - 联合沃尔 Konkeltal de Vol；野生动物 vildavivanta；应急广播 Urgentradio；追究 punital；用人单位 obrakorpa；居民 melasidon
+  - 药品统一 medikmo，「医疗」用 medikal；求救桩统一 klamek，klamal 只作「呼叫、通知」
+  - 另修五处同形误用：外交部 Norva、停电页「检查邻居」、首页「申请公开文件」、电力公司「正在检修/停电」、气象厅「原因」（Kvera → Kvelo）
+- `lang/manual.md` 升为 v8.2：§3.1 kasta、§3.3 说明、第六章 kverido/nordaro/prevalo/sekra、§3.7 volenu、§5.3 nevora、§5.6 medikor/medikal、§5.10 vinelda、§5.13 legiona、§3.10 en verda、§2.5.2 Urgentnordaral、§2.5.3 补七部与两院
+- `lang/words.json`：新词 26 个登记为正典，旧词 21 个弃用并写明替代词；paga（支付）、leksmo（法律）/leksal（法令）定为正典
+- `lang/check.mjs`：弃用词不再算作已知词
+
+### 未完成
+
+- 邮编 postkoda 等邮政名定下后再改
+- korda（守护/心脏）作者决定不处理
+- 电力公司把 kordal（绳）用作「检修」，需另起新词
+- 检查脚本分不出同形词的误用（kvera、kesta、nivra、norva、seka、volu），写到这几个词要人工复核
+
+---
+
 ## v0.24.1 — 2026-12-09 | 按审定表更新词库
 
 ### 修改内容

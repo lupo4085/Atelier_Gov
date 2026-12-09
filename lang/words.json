@@ -31,8 +31,9 @@
    ],
    "issue": "数词「四」与进行体标记同形；进行体不以 ka- 起首，违反 §3.1",
    "plan": "数词不动，进行体改为 ka- 起首的新形式",
-   "status": "已审定，待拟新词",
-   "decision": "改手册"
+   "status": "已解决",
+   "decision": "改手册",
+   "result": "进行体改 kasta"
   },
   {
    "words": [
@@ -40,8 +41,9 @@
    ],
    "issue": "数词「九」与「雪」同形",
    "plan": "数词不动，「雪」另起较长的词；连带 nivratorva、nivramek",
-   "status": "已审定，待拟新词",
-   "decision": "改手册"
+   "status": "已解决",
+   "decision": "改手册",
+   "result": "雪改 nevora"
   },
   {
    "words": [
@@ -49,8 +51,9 @@
    ],
    "issue": "数词「七」与「命令」同形",
    "plan": "数词不动，「命令」改长（参照 preva）",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改"
+   "status": "已解决",
+   "decision": "两边都改",
+   "result": "命令改 nordaro"
   },
   {
    "words": [
@@ -58,8 +61,9 @@
    ],
    "issue": "数词「六」与「切」同形",
    "plan": "数词不动，「切」改长（手册已有 sekra 切割，可并入）",
-   "status": "已审定，待拟新词",
-   "decision": "改手册"
+   "status": "已解决",
+   "decision": "改手册",
+   "result": "切改 sekra"
   },
   {
    "words": [
@@ -67,8 +71,9 @@
    ],
    "issue": "「胜」与「葡萄酒」同形",
    "plan": "改用量较少的一义",
-   "status": "已审定，待拟新词",
-   "decision": "改手册"
+   "status": "已解决",
+   "decision": "改手册",
+   "result": "葡萄酒改 vinelda"
   },
   {
    "words": [
@@ -76,8 +81,9 @@
    ],
    "issue": "「传说」与「军团」同形",
    "plan": "改用量较少的一义",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改"
+   "status": "已解决",
+   "decision": "两边都改",
+   "result": "军团改 legiona"
   },
   {
    "words": [
@@ -85,8 +91,9 @@
    ],
    "issue": "「守护」与「心脏」同形",
    "plan": "「守护」网站大量使用，改「心脏」",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改"
+   "status": "不处理",
+   "decision": "两边都改",
+   "result": "不处理（审定表选「都不要」）"
   },
   {
    "words": [
@@ -94,8 +101,9 @@
    ],
    "issue": "情态动词「想要」与敬称「他」同形",
    "plan": "待定",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改"
+   "status": "已解决",
+   "decision": "两边都改",
+   "result": "想要改 volenu，volu 只作敬称「他」"
   },
   {
    "words": [
@@ -103,8 +111,9 @@
    ],
    "issue": "「道路」（§5.15）与 en vera「确实」里的「真实」（§3.10）同形",
    "plan": "「真实」本有 verda- 词根，en vera 可改 en verda",
-   "status": "待定",
-   "decision": "待定"
+   "status": "已解决",
+   "decision": "待定",
+   "result": "en vera 改 en verda"
   },
   {
    "words": [
@@ -112,8 +121,9 @@
    ],
    "issue": "「谁」（§3.3）与「问」（第六章）同形",
    "plan": "作者决定暂不处理（2026-12-09）",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改（审定表 2026-12-09；此前口头说暂不动，以审定表为准待确认）"
+   "status": "已解决",
+   "decision": "两边都改（审定表 2026-12-09；此前口头说暂不动，以审定表为准待确认）",
+   "result": "问改 kverido，kvera 只作「谁」"
   },
   {
    "words": [
@@ -122,8 +132,9 @@
    ],
    "issue": "两个词都表示「医师」；medikal 又是 Medikalofra 的词根",
    "plan": "待定",
-   "status": "已审定，待拟新词",
-   "decision": "两边都改"
+   "status": "已解决",
+   "decision": "两边都改",
+   "result": "医师统一 medikor，medikal 只作「医疗的」"
   },
   {
    "words": [
@@ -132,7 +143,16 @@
    "issue": "手册 1.6：-dor 只用于 -i 结尾的感知动词；网站 obrador 用在 obra 上",
    "plan": "待定",
    "decision": "两边都改",
-   "status": "已审定，待拟新词"
+   "status": "已解决",
+   "result": "obrador 改 obrakorpa"
+  },
+  {
+   "words": [
+    "kordal"
+   ],
+   "issue": "手册 §5.4 kordal＝绳/索；电力公司网站把它当「检修」用（Kordal pre-arktit、Kasta kordal）",
+   "plan": "「检修」另起新词",
+   "status": "待定"
   }
  ],
  "words": [
@@ -276,9 +296,19 @@
    "zh": "庇护",
    "layer": "新层",
    "form": "新根",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 skudal（庇护）重复",
+   "reviewed": "2026-12-09",
+   "use": "asilkorda"
+  },
+  {
+   "w": "asilkorda",
+   "zh": "庇护",
+   "layer": "新层",
+   "form": "asil- + korda",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -885,6 +915,15 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "kasta",
+   "zh": "进行体标记",
+   "layer": "新层",
+   "form": "ka- 起首，取代 kesta",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "kavokana",
    "zh": "昨天",
    "layer": "新层",
@@ -909,10 +948,11 @@
    "zh": "联邦的（Keltik）/ 联合的（Vol Keltik）",
    "layer": "新层",
    "form": "kelta 结盟 + -ik",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "国名用 Keltik，手册用 Federik，需二选一",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "Konkeltal"
   },
   {
    "w": "keltkamra",
@@ -947,23 +987,25 @@
    "zh": "应急广播",
    "layer": "新层",
    "form": "klamo 喊 + -a",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 klamal（求救桩）、klamek（求救装置）太近，易混",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "Urgentradio"
   },
   {
    "w": "klamal",
-   "zh": "求救桩",
+   "zh": "呼叫、通知",
    "layer": "新层",
    "form": "klamo + -al",
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "note": "求救桩统一用 klamek 后，klamal 只作「呼叫、通知」"
   },
   {
    "w": "klamek",
-   "zh": "求救装置",
+   "zh": "求救桩（统一用词）",
    "layer": "新层",
    "form": "klamo + -mek",
    "status": "正典",
@@ -975,7 +1017,7 @@
    "zh": "求救桩（复数）",
    "layer": "新层",
    "form": "klamo + -mek",
-   "status": "要改",
+   "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 klamal 同指求救桩",
    "reviewed": "2026-12-09"
@@ -1014,6 +1056,15 @@
    "form": "kompre + -al",
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "Konkeltal",
+   "zh": "联合（联合沃尔 Konkeltal de Vol）",
+   "layer": "新层",
+   "form": "kon- + keltal",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1108,6 +1159,15 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "kverido",
+   "zh": "问（动词）",
+   "layer": "新层",
+   "form": "kve- 疑问词族 + -o 交流动词",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "lavratorva",
    "zh": "风雨",
    "layer": "新层",
@@ -1117,8 +1177,17 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "legiona",
+   "zh": "军团",
+   "layer": "新层",
+   "form": "取代与「传说」同形的 legra",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "leksal",
-   "zh": "法令、命令",
+   "zh": "法令（行政院令等）",
    "layer": "新层",
    "form": "leksa + -al",
    "status": "正典",
@@ -1136,10 +1205,10 @@
   },
   {
    "w": "leksmo",
-   "zh": "法（具体法律）",
+   "zh": "一部具体的法律",
    "layer": "新层",
    "form": "leksa + -mo",
-   "status": "再议",
+   "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 leksal（法令）分工待定",
    "reviewed": "2026-12-09"
@@ -1295,9 +1364,19 @@
    "zh": "药品（送药）",
    "layer": "新层",
    "form": "medike + -te",
-   "status": "再议",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 medikmo（药品）重复",
+   "reviewed": "2026-12-09",
+   "use": "medikmo（药品）/ medikal（医疗）"
+  },
+  {
+   "w": "melasidon",
+   "zh": "居民",
+   "layer": "新层",
+   "form": "mela + sida + -on",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1457,40 +1536,107 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "nevora",
+   "zh": "雪",
+   "layer": "新层",
+   "form": "新词根，取代与数词「九」同形的 nivra",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nevoragaror",
+   "zh": "雪糕终结者（除雪车绰号）",
+   "layer": "新层",
+   "form": "nevora + gara + -or",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nevorakada",
+   "zh": "雪崩",
+   "layer": "新层",
+   "form": "nevora + kada",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nevoramek",
+   "zh": "除雪车",
+   "layer": "新层",
+   "form": "nevora + -mek",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nevoratorva",
+   "zh": "风雪、暴风雪",
+   "layer": "新层",
+   "form": "nevora + torva",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "nivragaror",
    "zh": "雪糕终结者（除雪车绰号）",
    "layer": "新层",
    "form": "nivra + gara + -or",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "nevoragaror"
   },
   {
    "w": "nivrakada",
    "zh": "雪崩",
    "layer": "新层",
    "form": "nivra + kada",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "nevorakada"
   },
   {
    "w": "nivramek",
    "zh": "除雪车",
    "layer": "新层",
    "form": "nivra 雪 + -mek",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "nivra 在手册里同时是\"雪\"和\"九\"，月份 Nivkama 也用它",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "nevoramek"
   },
   {
    "w": "nivratorva",
    "zh": "风雪",
    "layer": "新层",
    "form": "nivra + torva",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "reviewed": "2026-12-09",
+   "use": "nevoratorva"
+  },
+  {
+   "w": "nordaral",
+   "zh": "命令、处置权（名词）",
+   "layer": "新层",
+   "form": "nordaro + -al",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "nordaro",
+   "zh": "命令（动词）",
+   "layer": "新层",
+   "form": "nord-（戒律）+ -aro",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1516,9 +1662,10 @@
    "zh": "命令、处置权",
    "layer": "新层",
    "form": "norva + -al",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "nordaral"
   },
   {
    "w": "nuklemela",
@@ -1591,17 +1738,27 @@
    "zh": "用人单位 / 经营单位",
    "layer": "新层",
    "form": "obra + -dor",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "手册 -dor 只用于 -i 结尾感知动词",
+   "reviewed": "2026-12-09",
+   "use": "obrakorpa"
+  },
+  {
+   "w": "obrakorpa",
+   "zh": "用人单位、经营单位",
+   "layer": "新层",
+   "form": "obra + korpo，仿 merkorpa",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
    "w": "paga",
-   "zh": "费用（同句另有 pagal）",
+   "zh": "支付（动词）；pagal 为其名词",
    "layer": "新层",
    "form": "pagal 的变体",
-   "status": "要改",
+   "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 pagal 重复，建议统一为 pagal",
    "reviewed": "2026-12-09"
@@ -1666,10 +1823,11 @@
    "zh": "追究、处罚",
    "layer": "新层",
    "form": "新根",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "与 pense（想）只差一音，且无 -al 名词后缀",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "punital"
   },
   {
    "w": "perdit",
@@ -1685,19 +1843,21 @@
    "zh": "申请",
    "layer": "新层",
    "form": "新根",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "已有 petro，kvera 作\"申请\"可统一改为 petro",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "prevalo"
   },
   {
    "w": "petror",
    "zh": "申请人",
    "layer": "新层",
    "form": "petro + -or",
-   "status": "正典",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "prevalor"
   },
   {
    "w": "pila",
@@ -1751,7 +1911,7 @@
    "form": "posta + koda",
    "status": "要改",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
-   "note": "posta 在手册里是\"之后\"，作邮政易混",
+   "note": "等邮政的阿特利尔语名定下后再改（审定 2026-12-09：都不要）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1782,6 +1942,33 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "prevalal",
+   "zh": "申请（名词）、申请书",
+   "layer": "新层",
+   "form": "prevalo + -al",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "prevalo",
+   "zh": "申请",
+   "layer": "新层",
+   "form": "手册 preva（恳请）派生，-o 交流动词",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "prevalor",
+   "zh": "申请人",
+   "layer": "新层",
+   "form": "prevalo + -or",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "primkana",
    "zh": "新年",
    "layer": "新层",
@@ -1806,6 +1993,15 @@
    "form": "proksra 反推",
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "provanta",
+   "zh": "考试",
+   "layer": "新层",
+   "form": "新词根 prov-（试）+ -anta",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1853,6 +2049,15 @@
    "form": "新根",
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "punital",
+   "zh": "追究、处罚",
+   "layer": "新层",
+   "form": "新词根 punit- + -al",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -1941,10 +2146,11 @@
    "zh": "居民",
    "layer": "新层",
    "form": "re- + sida + -on",
-   "status": "再议",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "\"re-\"在手册里是\"再次\"，这里不合",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "melasidon"
   },
   {
    "w": "reskal",
@@ -2013,6 +2219,15 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "salvakorda",
+   "zh": "救援",
+   "layer": "新层",
+   "form": "salve + korda",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "sangral",
    "zh": "亲缘位点",
    "layer": "新层",
@@ -2044,14 +2259,15 @@
    "zh": "（电网）分区",
    "layer": "新层",
    "form": "新根",
-   "status": "再议",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "扫描未见实例，可能已删",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "elektrokantra"
   },
   {
    "w": "sekurte",
-   "zh": "安全",
+   "zh": "安全；治安",
    "layer": "新层",
    "form": "新根",
    "status": "正典",
@@ -2181,10 +2397,11 @@
    "zh": "保护、救援；庇护",
    "layer": "新层",
    "form": "skuda 盾 + -al",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "\"救援\"与\"庇护\"同一个词",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "salvakorda（救援）/ asilkorda（庇护）/ sekurte（治安）/ kordal（绳）"
   },
   {
    "w": "sola",
@@ -2406,6 +2623,24 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "Urgentnordaral",
+   "zh": "临时命令",
+   "layer": "新层",
+   "form": "urgent- + nordaral",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "Urgentradio",
+   "zh": "应急广播",
+   "layer": "新层",
+   "form": "urgent- + radio",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "valga",
    "zh": "生效、有效",
    "layer": "新层",
@@ -2461,6 +2696,15 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "vildavivanta",
+   "zh": "野生动物",
+   "layer": "新层",
+   "form": "vildra + vivra + -anta",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "vildra",
    "zh": "荒野",
    "layer": "新层",
@@ -2468,6 +2712,15 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "出现 33 次",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "vinelda",
+   "zh": "葡萄酒",
+   "layer": "新层",
+   "form": "新词，取代与「胜」同形的 vinka",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -2484,10 +2737,11 @@
    "zh": "野生动物",
    "layer": "新层",
    "form": "vivra + -or",
-   "status": "要改",
+   "status": "弃用",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "note": "-or 是施事者，指\"生物\"有点勉强",
-   "reviewed": "2026-12-09"
+   "reviewed": "2026-12-09",
+   "use": "vildavivanta"
   },
   {
    "w": "vivral",
@@ -2525,6 +2779,15 @@
    "form": "volu + -al",
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
+   "reviewed": "2026-12-09"
+  },
+  {
+   "w": "volenu",
+   "zh": "想要（情态动词）",
+   "layer": "新层",
+   "form": "vol- + -enu，-u 情态动词；volu 只作敬称「他」",
+   "status": "正典",
+   "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
   },
   {
@@ -2890,5 +3153,6 @@
  "manual_todo": [
   "2.5.3 机构名称表补入七部新名与两院名（改手册）",
   "§3.6 例句 parla→parlo（已在 v8.1 改）"
- ]
+ ],
+ "homograph_note": "kvera、kesta、nivra、norva、seka、volu 仍是手册词（谁、四、九、七、六、敬称他），检查脚本认得它们，但分不出是不是被误用作「问、进行体、雪、命令、切、想要」。写到这几个词时要人工看一眼。"
 }

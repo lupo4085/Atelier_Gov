@@ -78,7 +78,7 @@ const X = (x) => ((x - 150) / 23.6).toFixed(2) + '%', Yp = (y) => ((y + 50) / 13
 const cities = (col) => B.c.map((c) => `<div class="cy ${E.KEYC.includes(c[0]) ? '' : c[7] || c[2] === c[0] + '省' ? 'l2' : 'l3'}" style="left:${X(c[4])};top:${Yp(c[5])}${col ? ';color:' + col : ''}">${plain([c[0], c[1]])}</div>`).join('');
 
 const TITLE0 = document.title;
-const wy = (x) => ({ 积雪: 'nivra', 横风: 'vernatorva', 沙尘: 'dunatorva', 大雾: 'nebra', 严寒: 'froma', 暴雨: 'lavra', 结冰: 'grima', 吹雪: 'nivratorva', 清雪: 'nivra' })[x] || '';
+const wy = (x) => ({ 积雪: 'nevora', 横风: 'vernatorva', 沙尘: 'dunatorva', 大雾: 'nebra', 严寒: 'froma', 暴雨: 'lavra', 结冰: 'grima', 吹雪: 'nevoratorva', 清雪: 'nevora' })[x] || '';
 /* ---------- 外框 ---------- */
 function shell(body) {
   const nav = [['forecast', [['home', 'index.html', 'forecast']]], ['warnings', [['warnings', 'warnings.html', 'warnings']]], ['gmap', [['radar', 'radar.html', 'radar'], ['satellite', 'satellite.html', 'satN'], ['chart', 'pressure.html', 'chartN']]], ['gobs', [['observations', 'observations.html', 'obsN'], ['history', 'history.html', 'history']]], ['gtrip', [['roads', 'roads.html', 'roadN'], ['marine', 'marine.html', 'seaN'], ['mountain', 'mountain.html', 'hillN']]], ['gearth', [['quakes', 'earthquakes.html', 'quakeN'], ['aurora', 'aurora.html', 'auN'], ['tides', 'tides.html', 'tiN']]], ['long', [['long', 'long-range.html', 'long']]]], grp = nav.find((g) => g[1].some((z) => z[0] === page)), tw = top(0), n = new Set(act(0).map((w) => w.h)).size;
@@ -108,13 +108,13 @@ function regionText(r, d) {
 }
 function bulletins() {
   const p = now.m + now.d / 26, y = E.jetYear(now.m < 4 ? now.y - 1 : now.y), s = y > 1.05 ? ['偏强', 'forte'] : y < .95 ? ['偏弱', 'lev'] : ['正常', 'egal'];
-  const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kesta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kesta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kesta venra. Al karima de nivra kesta venra.'];
+  const saw = p < 3 || p >= 11 ? [`急流在西海岸上空，强度${s[0]}。西北洋面的气旋会继续向西部移动。`, `Al verna esta ${s[1]} su vespa.`] : p < 5 ? ['急流正在向北退去，气旋越来越少，天气慢慢放晴。', 'Al verna kasta trava vi norka.'] : p < 8.5 ? ['急流停在北方高纬，西海岸进入平静的季节。', 'Al verna drema en norka.'] : p < 9.7 ? ['高空的风开始转向，急流准备南下。', 'Al verna kasta kamba.'] : ['急流已经南下，西海岸风力增大，气温下降。冬天要来了。', 'Al verna kasta venra. Al karima de nevora kasta venra.'];
   return [['saw', saw], ['aur', auroraText()], ['tide', tideText()], ['quake', quakeText()], ['wild', ['出城之后没有路灯，也没有信号灯。出发前请查看沿途天气，遇险时找到求救桩，按下按钮，留在原地。', 'En vildra avra ni lumva. Miri al seiral ante trava.']]];
 }
 function waveStrip() {
   const w = E.waveStage(script, q0[st.c], now.t);
   if (!w || q0[st.c].lat < 30) return '';
-  const mild = !w.e.tail && q0[st.c].lon < -133, steps = mild ? ST.map((x, i) => i === 1 ? [x[0], ['风转向西北，气温下降。', 'Al verna kamba vi norka.']] : i === 2 ? [['风雨', 'Lavratorva'], ['沿海以雨为主，山里和内陆是暴雪。', 'Lavra en maro, nivra en gorka.']] : i === 3 ? [['放晴', 'Seira klara'], ['雨停风小，夜里会结冰。', 'Al seira esta klara.']] : x) : ST;
+  const mild = !w.e.tail && q0[st.c].lon < -133, steps = mild ? ST.map((x, i) => i === 1 ? [x[0], ['风转向西北，气温下降。', 'Al verna kamba vi norka.']] : i === 2 ? [['风雨', 'Lavratorva'], ['沿海以雨为主，山里和内陆是暴雪。', 'Lavra en maro, nevora en gorka.']] : i === 3 ? [['放晴', 'Seira klara'], ['雨停风小，夜里会结冰。', 'Al seira esta klara.']] : x) : ST;
   const big = w.e.tail, n = (x) => { const d = Math.floor(x), a = E.dayToDate(d), h = pad(Math.floor((x - d) * 28)); return bi([`${a.m} 月 ${a.d} 日 ${h} 时`, `${a.d} de ${MON[a.m - 1]}`]); };
   return `<section class="wrap sec col"><h2>${t('wave')}</h2><div class="mu inl">${bi([`${B.c[st.c][0]}，${w.e.name}`, B.c[st.c][1]])}</div><ol class="wv">${steps.map(([a, b], i) => `<li class="${i === w.stage ? 'on' : i < w.stage ? 'past' : ''}"${i === w.stage ? ' aria-current="step"' : ''}><b>${bi(a)}</b><small>${n(w.at[i])}</small>${i === w.stage ? `<p>${bi(i === 4 && big ? ['冷空气仍然盘踞，气温回升得很慢，还看不到往年的暖意。', 'Al froma perma.'] : b)}</p>` : ''}</li>`).join('')}</ol></section>`;
 }
@@ -176,7 +176,7 @@ const baseMap = (inner) => `<svg viewBox="150 -50 2360 1372" preserveAspectRatio
 const pd = (r) => 'M' + r.map((z) => z.join(',')).join(' ') + 'Z';
 function wBody(w) {
   const a = dshort(w.sp[0]), z = dshort(w.sp[1]), span = w.sp[0] === w.sp[1] ? [a[0] + '全天', a[1]] : [`${a[0]}至 ${z[0]}`, `${a[1]} vi ${z[1]}`], ci = w.ci.map((i) => B.c[i][0]).join('、');
-  const num = { cold: [`最低气温 ${m(w.lo)}°C。`, `Termanta ${m(w.lo)}°C.`], heat: [`最高气温 ${m(w.hi)}°C。`, `Termanta ${m(w.hi)}°C.`], wind: [`最大风力 ${w.lv} 级。`, `Verna ${w.lv} gral.`], rain: [`一天约 ${w.mm} 毫米。`, `Lavra ${w.mm} mm.`], snow: [`积雪约 ${w.cm} 厘米。`, `Nivra ${w.cm} cm.`] }[w.h] || ['', ''];
+  const num = { cold: [`最低气温 ${m(w.lo)}°C。`, `Termanta ${m(w.lo)}°C.`], heat: [`最高气温 ${m(w.hi)}°C。`, `Termanta ${m(w.hi)}°C.`], wind: [`最大风力 ${w.lv} 级。`, `Verna ${w.lv} gral.`], rain: [`一天约 ${w.mm} 毫米。`, `Lavra ${w.mm} mm.`], snow: [`积雪约 ${w.cm} 厘米。`, `Nevora ${w.cm} cm.`] }[w.h] || ['', ''];
   return `<div><b>${bi(span)}</b><span>${bi([`${w.pr.join('、')}。城市有${ci}${w.nc > w.ci.length ? `等 ${w.nc} 座。` : '。'}`, w.ci.map((i) => B.c[i][1]).join(', ')])}</span><span>${bi([num[0] + FX[w.h][w.im], num[1]])}</span><span class="mu">${bi([`影响${IMP[w.im][0]}，可能性${LIK[w.lk][0]}`, `${D.imp[1]} ${IMP[w.im][1]}, porvanta ${LIK[w.lk][1]}`])}</span><div><b>${t('todo')}</b></div><span>${bi(DO[w.l])}</span></div>`;
 }
 const place = (w) => w.pr.length === 1 ? plain(pname(w.pr[0])) : w.pr.length === 2 ? w.pr.map((p) => plain(pname(p))).join(plain(['、', ', '])) : plain(D[['west', 'high', 'east'][w.r]]);
@@ -253,8 +253,8 @@ function paint() {
 }
 function nowcast() {
   bars = FR.map((k) => { const o = E.now(E.moment(B, R.t0 + k / 28, { issue: R.t0, script }), q0[st.c]); return { n: band(o.f), sn: o.T < .8 }; });
-  const a = bars[6].n > 0, e = bars.findIndex((b, j) => j > 6 && (b.n > 0) !== a), when = e < 0 ? null : rtime(FR[e]), cn = cname(st.c), w = bars[a || e < 0 ? 6 : e].sn ? ['雪', 'nivra'] : ['雨', 'lavra'];
-  $('#rl').innerHTML = bi(a ? [`${cn[0]}：现在有${w[0]}，${when ? when[0] + ' 前后停' : '会一直下'}`, `${cn[1]}: ${w[1]} takara${when ? ', vi ' + when[1] : ''}`] : [`${cn[0]}：${when ? `${when[0]} 前后开始下${w[0]}` : '未来一天没有雨雪'}`, `${cn[1]}: ${when ? `${w[1]} en ${when[1]}` : 'ni lavra, ni nivra'}`]);
+  const a = bars[6].n > 0, e = bars.findIndex((b, j) => j > 6 && (b.n > 0) !== a), when = e < 0 ? null : rtime(FR[e]), cn = cname(st.c), w = bars[a || e < 0 ? 6 : e].sn ? ['雪', 'nevora'] : ['雨', 'lavra'];
+  $('#rl').innerHTML = bi(a ? [`${cn[0]}：现在有${w[0]}，${when ? when[0] + ' 前后停' : '会一直下'}`, `${cn[1]}: ${w[1]} takara${when ? ', vi ' + when[1] : ''}`] : [`${cn[0]}：${when ? `${when[0]} 前后开始下${w[0]}` : '未来一天没有雨雪'}`, `${cn[1]}: ${when ? `${w[1]} en ${when[1]}` : 'ni lavra, ni nevora'}`]);
 }
 function startRadar() {
   if (!R.gen) {
@@ -271,7 +271,7 @@ let LR = null;
 const CF = [['低', 'meno', '#C9D6E1', '#12283B'], ['中', 'egal', '#7DB2D6', '#0D2C45'], ['高', 'mora', '#0D2C45', '#fff']], confOf = (o) => { const a = (Math.max(...o.t) * 1.4 + Math.max(...o.p)) / 2.4; return a >= .72 ? 2 : a >= .54 ? 1 : 0; };
 const cbadge = (k) => `<span class="cf inl" style="background:${CF[k][2]};color:${CF[k][3]}">${bi([`信心${CF[k][0]}`, `${D.conf[1]} ${CF[k][1]}`])}</span>`;
 function longText(o, r, k) {
-  const ti = o.t.indexOf(Math.max(...o.t)), pi = o.p.indexOf(Math.max(...o.p)), word = k === 2 ? '很可能' : k === 1 ? '可能' : '略倾向于', cold = o.snow > o.mm * .5, wz = cold ? '雪' : '雨', wa = cold ? 'Nivra' : 'Lavra', an = Math.abs(Math.round(o.an));
+  const ti = o.t.indexOf(Math.max(...o.t)), pi = o.p.indexOf(Math.max(...o.p)), word = k === 2 ? '很可能' : k === 1 ? '可能' : '略倾向于', cold = o.snow > o.mm * .5, wz = cold ? '雪' : '雨', wa = cold ? 'Nevora' : 'Lavra', an = Math.abs(Math.round(o.an));
   const t1 = [`气温${word}${['低于往年', '接近往年', '高于往年'][ti]}${ti !== 1 && an >= 2 ? `约 ${an} 度` : ''}，最冷的地方约 ${m(o.lo)}°C。`, `Termanta ${['meno pra', 'komo', 'mora pra'][ti]} al karimal, ${m(o.lo)}°C.`], p1 = Math.max(...o.p) < .45 ? [`${wz}的多少还说不准。`, `${wa}: vira ni sable.`] : [`${wz}${['比往年少', '与往年差不多', '比往年多'][pi]}${o.snow > 6 ? `，累计约 ${Math.round(o.snow / 5) * 5} 厘米` : ''}。`, `${wa} ${['meno', 'egal', 'mora'][pi]}.`];
   const g = o.gale > .65 ? ['有 8 级以上大风。', 'Vernatorva.'] : o.gale > .3 ? ['可能有 8 级以上大风。', 'Porva vernatorva.'] : ['', ''];
   const alt = o.t.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0])[1], al = k < 2 && alt[0] >= .25 ? [`也有 ${Math.round(alt[0] * 100)}% 的可能${['偏冷', '接近往年', '偏暖'][alt[1]]}。`, `Porva ${Math.round(alt[0] * 100)}%: ${['froma', 'egal', 'krasal'][alt[1]]}.`] : ['', ''];
@@ -579,7 +579,7 @@ function chartText() {
   if (L0) { const p = loc(L0[0], L0[1]); zh.push(`最深的低压在${p[0]}，中心 ${Math.round(L0[2])} 百帕，风绕着它逆时针吹。`); a2.push(`Barra infra: ${Math.round(L0[2])}, ${p[1]}.`); }
   if (H0) { const p = loc(H0[0], H0[1]); zh.push(`高压在${p[0]}，中心 ${Math.round(H0[2])} 百帕，那里天气平稳。`); a2.push(`Barra supra: ${Math.round(H0[2])}, ${p[1]}.`); }
   const w = E.waveStage(script, q0[st.c], now.t);
-  if (w && w.stage >= -1 && w.stage < 3) { zh.push(`${w.e.name}的冷锋${w.stage < 1 ? '正从北方压下来' : '已经越过北方'}。`); a2.push('Al froma kesta venra.'); }
+  if (w && w.stage >= -1 && w.stage < 3) { zh.push(`${w.e.name}的冷锋${w.stage < 1 ? '正从北方压下来' : '已经越过北方'}。`); a2.push('Al froma kasta venra.'); }
   zh.push('等压线越密的地方，风越大。'); return [zh.join(''), a2.join(' ')];
 }
 function stormList() {
@@ -653,7 +653,7 @@ ${mapbox('mo', `${baseMap('')}${rows.map((r) => { const c = B.c[r.i], q = L ? nu
 
 /* ---------- 城际道路 ---------- */
 const ROADS = RDJ.e, RN = RDJ.r, shield = (n) => `<span class="sh ${n[0] === 'M' ? 'm' : n.length === 3 ? 'p' : ''}">${n}</span>`, RD = { a: -1, b: -1, d: 0, n: '', st: true, lv: new Map() }, RL = [[D.rd0, '#7F97AC', '#fff'], [D.rd1, '#F5CB45', '#14202B'], [D.rd2, '#F28C38', '#14202B'], [D.rd3, '#D2333A', '#fff']];
-const WHYR = { 积雪: 'Nivra', 横风: 'Vernatorva', 沙尘: 'Dunatorva', 大雾: 'Nebra', 严寒: 'Froma', 暴雨: 'Lavra', 结冰: 'Geljara', 吹雪: 'Nivratorva', 清雪: 'Nivra' };
+const WHYR = { 积雪: 'Nevora', 横风: 'Vernatorva', 沙尘: 'Dunatorva', 大雾: 'Nebra', 严寒: 'Froma', 暴雨: 'Lavra', 结冰: 'Geljara', 吹雪: 'Nevoratorva', 清雪: 'Nevora' };
 // 最坏的天气封路。小路没有人手清雪，坏一级就封；雪封的路，第二天只要还有雪就继续封
 function roadDay(d) {
   if (RD.lv.has(d)) return RD.lv.get(d);

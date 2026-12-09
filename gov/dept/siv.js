@@ -2,14 +2,14 @@
 const REG = ['住所地市议会登记处', 'Al konsil de urba'], FREE = ['免费', 'Sina kosta'];
 export default {
   id: 'siv', href: 'home-affairs.html', color: '#1d5f9e', dark: '#003078',
-  lead: ['本部主管户籍与公民身份、边境、治安、消防、狩猎管理及政府的法律事务。法院不隶属本部。', 'Ta ofra servo al kinas, al limras, al skudal ko al nordal de gover. Al tribunals ni esta de ta ofra.'],
+  lead: ['本部主管户籍与公民身份、边境、治安、消防、狩猎管理及政府的法律事务。法院不隶属本部。', 'Ta ofra servo al kinas, al limras, al sekurte ko al nordal de gover. Al tribunals ni esta de ta ofra.'],
   motto: ['法高于人。', 'Nordal supra kina.'],
   ops: { n: ['重点工作', 'Obra primik'], l: [
     [['恢复公民身份', 'Re-dovo kinal'], ['为兰德政府时期被剥夺或注销身份的人恢复户籍。', 'Al kinas ke al nalgov kavo skinda povu re-prena sev namro.']],
-    [['边境求救设施', 'Klamals de limra'], ['边境警察与国防部共同维护北部、西南部无人区的求救桩。', 'Al kordors de limra servo al klamals en vildra.']],
+    [['边境求救设施', 'Klamals de limra'], ['边境警察与国防部共同维护北部、西南部无人区的求救桩。', 'Al kordors de limra servo al klameks en vildra.']],
     [['节日消防', 'Fogra en festa'], ['圣安卡洛斯日闭堂期间，各市加强门廊灯与供暖设备的防火检查。', 'En Ankaloskana, al konsils miri al lumvas ko al termoservo.']] ] },
   box: { n: ['紧急求助', 'Urgental'], x: ['警察、消防、急救统一拨打 999。', 'Kordors, fogra ko medikor: klamo 999.'], s: 'prep' },
-  groups: [[['身份与户籍', 'Kinal'], ['civil', 'pass', 'back']], [['安全', 'Skudal'], ['prep', 'hunt']], [['法律', 'Nordal'], ['border', 'comp']]],
+  groups: [[['身份与户籍', 'Kinal'], ['civil', 'pass', 'back']], [['安全', 'Sekurte'], ['prep', 'hunt']], [['法律', 'Nordal'], ['border', 'comp']]],
   services: {
     civil: { n: ['出生、死亡与婚姻登记', 'Naksal, morkal ko mevra'], x: ['办理登记及领取证明', 'Torma de kinal'], b: [
       ['k', { who: ['在阿特利尔境内出生、死亡或结婚的人，不论国籍', 'Al kinas ke naksa, morka o mevra en Ataliar'], doc: ['出生、死亡：医院或医师出具的证明。婚姻：双方身份证件，由双方本人到场', 'Torma de medikor. Por mevra, al dov kinas devu venra'], fee: ['登记免费，证明副本每份 2 镑', 'Sina kosta. Un torma nova: 2 pagals'], time: ['出生 26 日内，死亡 5 日内申报；登记当日完成', 'Naksal: ante 26 kanas. Morkal: ante 5 kanas'], at: REG }],
@@ -22,19 +22,19 @@ export default {
     back: { n: ['恢复公民身份', 'Re-prena tev kinal'], x: ['2083 年至 2092 年间失去身份的人', 'De 2083 vi 2092'], b: [
       ['k', { who: ['因政治原因被剥夺公民身份、被注销户籍或被迫流亡的人，以及其子女', 'Al kinas ke al nalgov kavo skinda, ko sev filmas'], doc: ['任何可以证明原有身份的文件；没有文件的，由两名成年公民作证', 'Un torma, o dov kinas ke sable ena'], fee: FREE, time: ['26 日内作出决定；不服的，可以向法院起诉', '26 kanas. Posta, al tribunal povu dekra'], at: ['本部公民身份处，或任一使领馆', 'Ta ofra'] }],
       ['p', ['非法政府作出的剥夺公民身份的决定自始无效。本项申请只为更正登记，申请人无须证明自己当时没有过错。', 'Al dekrals de nalgov kavo esta ni un dekral. Ena ni devu parlo kvelo.']],
-      ['p', ['恢复身份后，原有的国民保健账号和基本生活保障一并恢复。', 'Ena kiru re-prena al medikte ko al vivral.']]] },
+      ['p', ['恢复身份后，原有的国民保健账号和基本生活保障一并恢复。', 'Ena kiru re-prena al medikmo ko al vivral.']]] },
     prep: { n: ['家庭应急准备', 'Al mela en torva'], x: ['停电、停暖与道路中断', 'Ante un torva grava'], b: [
       ['p', ['冬季每户应当储备至少三日的用品。居住在荒野或高原的，应当储备七日。', 'En froma, un mela devu avra por trel kanas. En vildra ko en altara, por nor.']],
-      ['l', [['饮用水，每人每日 2 升。', 'Akva: 2 litras por un kina en un kana.'], ['不需加热的食物。', 'Gara sina termoservo.'], ['收音机、手电和电池。', 'Un radio ko un lumva.'], ['常用药品和身份证件副本。', 'Medikte ko tormas.'], ['短毛者和幼儿另备厚毯。', 'Teksla por avikas.']]],
+      ['l', [['饮用水，每人每日 2 升。', 'Akva: 2 litras por un kina en un kana.'], ['不需加热的食物。', 'Gara sina termoservo.'], ['收音机、手电和电池。', 'Un radio ko un lumva.'], ['常用药品和身份证件副本。', 'Medikmos ko tormas.'], ['短毛者和幼儿另备厚毯。', 'Teksla por avikas.']]],
       ['h', ['收到红色预警后', 'En preklamal ruda']], ['o', [['留在室内，打开收音机。', 'Perma en mela. Audi al radio.'], ['室温持续下降的，全家集中到一个房间。', 'Jurma en un kamra.'], ['不要在室内燃烧炭火取暖。', 'Nova krasa en mela.'], ['无法维持安全温度的，前往市议会开放的公共建筑。', 'Si al froma esta grava, trava vi al mela de konsil.']]]] },
     hunt: { n: ['狩猎许可', 'Torma de voltra'], x: ['申请条件与规定', 'Vi voltra'], b: [
       ['k', { who: ['通过狩猎考核的成年公民', 'Al alkivs ke sable voltra'], doc: ['身份证件、考核证书、猎区所在市议会的同意书', 'Torma de kinal ko de konsil'], fee: ['每季 30 镑', '30 pagals por un karima'], time: ['13 日', '13 kanas'], at: ['猎区所在市议会', 'Al konsil de urba'] }],
       ['l', [['许可证载明猎区、种类和数量，不得超出。', 'Nova voltra mora pra al torma.'], ['不得猎取幼兽和哺乳期母兽。', 'Nova voltra avikas ko manas.'], ['不得在实弹训练时段进入训练区，时间见国防部公布。', 'Lerda al kara de rifla.'], ['允许携带猎获物自用，不得出售。', 'Gara. Nova dovo por pagal.']]]] },
-    border: { n: ['入境、庇护与口岸', 'Entra en Ataliar'], x: ['口岸状态与庇护申请', 'Limras ko skudal'], live: (c) => `<div class="sc"><table><thead><tr><th scope="col">${c.plain(['口岸', 'Limra'])}</th><th scope="col">${c.plain(['状态', 'Takara'])}</th></tr></thead><tbody>${[[['叙拉古国际机场', 'Aerodral de Syrakuse'], ['开放', 'Klara']], [['西部与东部海港', 'Portras'], ['开放', 'Klara']], [['通往拉尔斯的陆路口岸', 'Vi Lars'], ['关闭', 'Klosa']]].map(([a, b]) => `<tr><th scope="row">${c.plain(a)}</th><td>${c.plain(b)}</td></tr>`).join('')}</tbody></table></div>`, b: [
+    border: { n: ['入境、庇护与口岸', 'Entra en Ataliar'], x: ['口岸状态与庇护申请', 'Limras ko asilkorda'], live: (c) => `<div class="sc"><table><thead><tr><th scope="col">${c.plain(['口岸', 'Limra'])}</th><th scope="col">${c.plain(['状态', 'Takara'])}</th></tr></thead><tbody>${[[['叙拉古国际机场', 'Aerodral de Syrakuse'], ['开放', 'Klara']], [['西部与东部海港', 'Portras'], ['开放', 'Klara']], [['通往拉尔斯的陆路口岸', 'Vi Lars'], ['关闭', 'Klosa']]].map(([a, b]) => `<tr><th scope="row">${c.plain(a)}</th><td>${c.plain(b)}</td></tr>`).join('')}</tbody></table></div>`, b: [
       ['h', ['入境', 'Entra']], ['p', ['外国人入境应当持有效护照和签证，并缴纳旅游税。旅游税不予退还。', 'Al travlor devu avra pasatorma, entratorma ko pagal de travla.']],
-      ['h', ['庇护', 'Kvera skudal']], ['p', ['任何人到达阿特利尔后，均可向边境警察提出庇护申请。是否经口岸入境、是否使用求救桩，不影响申请。', 'Al kinas povu kvera skudal en Ataliar, anke olu ni kavo entra tra un porta.']]] },
+      ['h', ['庇护', 'Asilkorda']], ['p', ['任何人到达阿特利尔后，均可向边境警察提出庇护申请。是否经口岸入境、是否使用求救桩，不影响申请。', 'Al kinas povu prevalo asilkorda en Ataliar, anke olu ni kavo entra tra un porta.']]] },
     comp: { n: ['投诉警察', 'Parlo su un kordor'], x: ['对执法行为不服', 'Si un kordor brisa al nordal'], b: [
-      ['k', { who: ['认为警察违法或失职的人', 'Al kinas ke volu parlo'], doc: ['时间、地点、经过；有警号的写明警号', 'Kveka, kvepa ko kve'], fee: FREE, time: ['5 日内受理，52 日内书面答复', 'Vira kiru respo ante 52 kanas'], at: ['国家监察委员会。不由警察机关自行调查', 'Inspektkonsil'] }],
+      ['k', { who: ['认为警察违法或失职的人', 'Al kinas ke volenu parlo'], doc: ['时间、地点、经过；有警号的写明警号', 'Kveka, kvepa ko kve'], fee: FREE, time: ['5 日内受理，52 日内书面答复', 'Vira kiru respo ante 52 kanas'], at: ['国家监察委员会。不由警察机关自行调查', 'Inspektkonsil'] }],
       ['p', ['投诉人可以要求对警察机关保密身份。', 'Vira povu ni parlo tev namro.']]] },
   },
   live: () => [[['普通护照', 'Pasatorma'], ['26 日', '26 kanas'], 'pass'], [['通往拉尔斯的口岸', 'Limra de Lars'], ['关闭', 'Klosa'], 'border']],

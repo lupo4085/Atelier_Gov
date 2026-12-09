@@ -47,7 +47,7 @@
     o += '<path d="M0 640C260 560 420 610 620 560S980 520 1200 590V690C960 600 800 640 620 660S240 660 0 740Z" fill="#33445a" opacity=".55"/><path d="M0 700C300 640 560 700 800 650S1100 640 1200 660V800H0Z" fill="#26344a" opacity=".85"/>';
     return o + '</svg>';
   }
-  var LOAD = ['正在加载', 'Al torma kesta venra'], INDEP = { rail: ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de gover'], power: ['公营法定公司，不是政府网站', 'Un merkorpa publikal, ni un ofra de gover'] };
+  var LOAD = ['正在加载', 'Al torma kasta venra'], INDEP = { rail: ['独立运营的公司，不是政府网站', 'Un merkorpa librik, ni un ofra de gover'], power: ['公营法定公司，不是政府网站', 'Un merkorpa publikal, ni un ofra de gover'] };
   // 国家标识：加载、迁移、政府机构之间。独立公司不得使用国旗
   function card(state, name, indep, small, wait) {
     return '<div class="gogo k' + (wait ? ' wait' : '') + '" role="status"><div class="id">' + (indep ? '<h1>' + t(S[indep]) + '</h1><p class="mo" style="font:inherit">' + t(INDEP[indep]) + '</p>'
@@ -56,7 +56,7 @@
   }
   // 离开政府网站：须由访问者确认
   function leave(u, from) {
-    return '<div class="gogo k lv" role="dialog" aria-modal="true" aria-labelledby="goh"><div class="hd"><img src="' + root + 'gov/emblem.png" alt="">' + one(S.gov) + '</div><div class="bd"><h1 id="goh" tabindex="-1">' + t(['您即将离开政府网站', 'Al servo de gover fina ta mela']) + '</h1><p>' + t(['您要前往的网站由独立公司运营，不代表阿特利尔联邦政府。', 'Vira kesta trava vi un merkorpa librik, ni un ofra de gover.']) + '</p><dl><div><dt>' + t(['当前网站', 'Ta mela']) + '</dt><dd>' + t(S[from]) + '</dd></div><div><dt>' + t(['目的网站', 'Trava vi']) + '</dt><dd>' + t(S.rail) + '</dd></div></dl><div class="ac"><a class="y" href="' + u.replace(/"/g, '%22') + '">' + one(['继续前往', 'Trava']) + '</a><button type="button">' + one(['返回', 'Retrava']) + '</button></div></div></div>';
+    return '<div class="gogo k lv" role="dialog" aria-modal="true" aria-labelledby="goh"><div class="hd"><img src="' + root + 'gov/emblem.png" alt="">' + one(S.gov) + '</div><div class="bd"><h1 id="goh" tabindex="-1">' + t(['您即将离开政府网站', 'Al servo de gover fina ta mela']) + '</h1><p>' + t(['您要前往的网站由独立公司运营，不代表阿特利尔联邦政府。', 'Vira kasta trava vi un merkorpa librik, ni un ofra de gover.']) + '</p><dl><div><dt>' + t(['当前网站', 'Ta mela']) + '</dt><dd>' + t(S[from]) + '</dd></div><div><dt>' + t(['目的网站', 'Trava vi']) + '</dt><dd>' + t(S.rail) + '</dd></div></dl><div class="ac"><a class="y" href="' + u.replace(/"/g, '%22') + '">' + one(['继续前往', 'Trava']) + '</a><button type="button">' + one(['返回', 'Retrava']) + '</button></div></div></div>';
   }
   function ask(u, from, back) {
     var was = document.activeElement; show(leave(u, from));
@@ -79,7 +79,7 @@
   if (me.hasAttribute('data-404')) {
     document.title = one(['找不到页面 - GOV.AT', 'Ni un torma - GOV.AT']);
     var L = [['首页', 'Mela', 'index.html'], ['政府机构', 'Al ofras', 'departments.html'], ['联邦公报', 'Folia Leksik', 'gazette.html'], ['国家气象厅', 'Meteorofra', 'weather/index.html'], ['联邦交通局', 'Travofra', 'transport/index.html']];
-    document.body.innerHTML = '<main class="gogo">' + scene() + '<div class="nf"><div><div><p class="no">404</p><h1>' + t(['找不到这个页面', 'Ni un torma en ta mela']) + '</h1><p>' + t(['您访问的网址不存在，或者页面已经撤除。请核对网址，或按下求救桩上的按钮返回首页。', 'Ta torma ni esta, o kavo ver desvalga. Palmi al klamal por retrava vi mela.']) + '</p><code></code><form action="' + root + 'index.html"><input name="q" type="search" aria-label="' + one(['搜索', 'Viski']) + '" placeholder="' + one(['搜索服务、机构和公报', 'Viski un servo, un ofra, un folia']) + '"><button>' + one(['搜索', 'Viski']) + '</button></form><div class="ls2">' + L.map(function (x) { return '<a href="' + root + x[2] + '">' + one(x) + '</a>'; }).join('') + '</div></div>'
+    document.body.innerHTML = '<main class="gogo">' + scene() + '<div class="nf"><div><div><p class="no">404</p><h1>' + t(['找不到这个页面', 'Ni un torma en ta mela']) + '</h1><p>' + t(['您访问的网址不存在，或者页面已经撤除。请核对网址，或按下求救桩上的按钮返回首页。', 'Ta torma ni esta, o kavo ver desvalga. Palmi al palmal de al klamek por retrava vi mela.']) + '</p><code></code><form action="' + root + 'index.html"><input name="q" type="search" aria-label="' + one(['搜索', 'Viski']) + '" placeholder="' + one(['搜索服务、机构和公报', 'Viski un servo, un ofra, un folia']) + '"><button>' + one(['搜索', 'Viski']) + '</button></form><div class="ls2">' + L.map(function (x) { return '<a href="' + root + x[2] + '">' + one(x) + '</a>'; }).join('') + '</div></div>'
       + '<a class="bk" href="' + root + 'index.html" aria-label="' + one(['返回首页', 'Retrava vi mela']) + '"><svg viewBox="0 0 220 440"><path d="M28 34 150 8 168 44 46 70Z" fill="#1c4e80" stroke="#9fb3c4" stroke-width="3"/><path d="M68 25 86 61M109 17 127 53M37 52 159 26" stroke="#9fb3c4" stroke-width="1.5"/><circle class="lp" cx="110" cy="92" r="46" fill="#f47738" opacity=".28"/><rect x="96" y="76" width="28" height="28" rx="14" fill="#ffb37f"/><rect x="100" y="60" width="20" height="18" fill="#6a757d"/><rect x="62" y="104" width="96" height="316" rx="8" fill="#f47738"/><rect x="62" y="104" width="22" height="316" rx="8" fill="#d95f22"/><rect x="76" y="122" width="68" height="92" rx="4" fill="#fff"/><path d="M110 134v34M96 152l14 18 14-18" fill="none" stroke="#0b0c15" stroke-width="6"/><text x="110" y="202" text-anchor="middle" font-size="22" font-weight="700" fill="#0b0c15" font-family="Arial">999</text><circle cx="110" cy="278" r="42" fill="#0b0c15"/><circle class="bt" cx="110" cy="278" r="33" fill="#ffd9c2"/><path d="M92 282l18-16 18 16M97 280v16h26v-16" fill="none" stroke="#0b0c15" stroke-width="5" stroke-linejoin="round"/><ellipse cx="110" cy="424" rx="104" ry="15" fill="#33445a"/></svg></a></div></div></main>';
     document.querySelector('.nf code').textContent = decodeURIComponent(location.pathname);
     return;
@@ -111,7 +111,7 @@
     e.preventDefault();
     if (s === 'rail') return ask(u.href, here);
     try { sessionStorage.setItem('go-t', Date.now() + 500); } catch (x) { /* 无痕模式 */ }
-    show(INDEP[s] ? card(['正在前往', 'Vira kesta trava'], null, s) : card(['正在前往', 'Vira kesta trava'], S[s]));
+    show(INDEP[s] ? card(['正在前往', 'Vira kasta trava'], null, s) : card(['正在前往', 'Vira kasta trava'], S[s]));
     setTimeout(function () { location.href = u.href; }, 600);
   });
   addEventListener('pageshow', function (e) { if (!e.persisted) return; document.documentElement.classList.remove('going'); var g = document.getElementById('goo'); if (g) g.remove(); });

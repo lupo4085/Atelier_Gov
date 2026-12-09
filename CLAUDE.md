@@ -143,7 +143,7 @@ GITHUB_PAGES_BASE = 'https://lupo4085.github.io/Atelier_Gov'
 
 网站上的阿特利尔语只能用 `lang/` 词库里的词。规则见 `lang/README.md`，要点：
 
-- 写阿特利尔语之前，先查 `lang/manual.md`（手册 v8.1）和 `lang/words.json`（手册以外的词）。
+- 写阿特利尔语之前，先查 `lang/manual.md`（手册 v8.2）和 `lang/words.json`（手册以外的词）。
 - 新造的词登记进 `lang/words.json`，状态 `待审`；新层词至少三个音节，不新造两音节裸词根。
 - 阿特利尔语逐句对应中文，不压缩成大意。
 - 古典语（国家格言 *Whir nol kron. Whir hald na kron.*、最高法院等）不按通用语改动。
