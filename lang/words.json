@@ -152,7 +152,8 @@
    ],
    "issue": "手册 §5.4 kordal＝绳/索；电力公司网站把它当「检修」用（Kordal pre-arktit、Kasta kordal）",
    "plan": "「检修」另起新词",
-   "status": "待定"
+   "status": "已解决",
+   "result": "检修改为 mekkorda，kordal 只作「绳」"
   }
  ],
  "words": [
@@ -628,6 +629,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "fendala",
+   "zh": "空隙、缝",
+   "layer": "新层",
+   "form": "新词根 fend- + -ala",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "fina",
    "zh": "附则；剩下的",
    "layer": "新层",
@@ -875,6 +884,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "intra",
+   "zh": "在……之间（介词）",
+   "layer": "新层",
+   "form": "新介词；语法词，按惯例可短",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "kabinetofra",
@@ -1390,6 +1407,15 @@
    "use": "medikmo（药品）/ medikal（医疗）"
   },
   {
+   "w": "mekkorda",
+   "zh": "检修（设备、电网等）",
+   "layer": "新层",
+   "form": "-mek + korda（守护）",
+   "status": "正典",
+   "source": "作者选定（2026-12-09）",
+   "reviewed": "2026-12-09"
+  },
+  {
    "w": "melasidon",
    "zh": "居民",
    "layer": "新层",
@@ -1397,6 +1423,14 @@
    "status": "正典",
    "source": "审定表「新词候选」（2026-12-09）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "melavivanta",
+   "zh": "家养动物、宠物",
+   "layer": "新层",
+   "form": "mela + vivra + -anta，仿 vildavivanta",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "melregistral",
@@ -1961,6 +1995,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "prepara",
+   "zh": "准备、做好准备",
+   "layer": "新层",
+   "form": "pre-（预先）+ -para，-a 外向动作动词",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "prevalal",
    "zh": "申请（名词）、申请书",
    "layer": "新层",
@@ -2451,6 +2493,14 @@
    "reviewed": "2026-12-09"
   },
   {
+   "w": "stasraplanka",
+   "zh": "站台",
+   "layer": "新层",
+   "form": "stasra + planka（地板）",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
+  },
+  {
    "w": "sudorta",
    "zh": "东南",
    "layer": "新层",
@@ -2640,6 +2690,14 @@
    "status": "正典",
    "source": "GOV.AT 网站（2026-12 之前各次会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "ulvanta",
+   "zh": "狼（动物）",
+   "layer": "新层",
+   "form": "ulva（嚎叫）+ -anta",
+   "status": "待审",
+   "source": "重译（2026-12-09）"
   },
   {
    "w": "Urgentnordaral",
