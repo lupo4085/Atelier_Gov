@@ -61,7 +61,7 @@ export const NOTES = [
   { v: 20, c: '#8B5CC8', cn: ['紫色', 'Purna'], f: ['拱门、灯与守门的狼', 'Un porta ko arkva, un lumva ko un ulvanta ke korda al porta'], b: ['工业时代的铁路石桥', 'Un ponta de kroda de al karona de al fabridas'] },
   { v: 50, c: '#3E8A5A', cn: ['绿色', 'Verda'], f: ['窗中的天平与蛇杖，象征正义与医学', 'Un fenra ko al formas de nordal ko de medikal'], b: ['古典时期的石拱桥', 'Un ponta de kroda velkarik'] },
 ];
-export const NOTE100 = { v: 100, c: '#B8862B', cn: ['金色', 'Golda'], f: ['凯旋门与持旗者', 'Un porta de vinka ko un kina ke prena un lansa'], b: ['城邦时代的石拱桥', 'Un ponta de kroda de al karona de al urbas'] };
+export const NOTE100 = { v: 100, c: '#B8862B', cn: ['金色', 'Golda'], f: ['鲁珀·安卡洛斯的画像，手持立宪联盟的旗帜', 'Lupo Ancarlos, ke prena al signmo de al Konstitkeltal'], b: ['城邦时代的石拱桥', 'Un ponta de kroda de al karona de al urbas'] };
 
 // 本行职责（「主题」）
 export const DUTIES = [
