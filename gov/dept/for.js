@@ -84,6 +84,9 @@ export default {
       ch: [
         [['法定专递', 'Skrimo de nordal'], [
           ['p', ['政府公文、身份证件、护照、司法通知、支票、银行卡、汇款、国家考试试卷和存储介质，只能由阿特利尔邮政投递。以其他方式送达的，不发生法律效力。', 'Al tormas de goverkorpa, al siviltormas, al pasatormas, al klamals de tribunal, al pagaltormas, al tormas de trezora, al pagal ke ver dovo tra al Skrimos, al tormas de provanta de Ataliar ko al numramek, sola al Skrimos de Ataliar povu dovo. Si olu venra tra un vera altrik, olu esta nalvalgiv.']]]],
+        [['邮编、邮资与投递', 'Postkoda, pagal ko dovo'], [
+          ['p', ['查邮编、邮资和每天的投递情况，请到阿特利尔邮政的网站。', 'Por al postkodas, al pagal de skrimo ko al dovo de takana, miri al mela de al Skrimos de Ataliar.']],
+          ['a', ['阿特利尔邮政', 'Skrimos de Ataliar'], 'post/index.html']]],
         [['停送日期', 'Al skrimos silve'], [
           ['l', [['12 月 16 日，建国纪念日。', '16 de Dedovkama, al kana de al fondra de Ataliar.'], ['12 月 18 日至 21 日，圣安卡洛斯日。', 'De 18 vi 21 de Dedovkama, Ankaloskana.'], ['1 月 1 日至 3 日，新年。', 'De 1 vi 3 de Unkama, Primkana.']]],
           ['p', ['停送期间电报照常收发。', 'En al kanas ke al Skrimos ni dovo, al telegra perma en servo.']]]],
@@ -114,6 +117,6 @@ export default {
   },
   live: (c) => { const h = heat(c), m = [...h].sort((a, b) => b.p - a.p)[0], s = h[0]; return [[['叙拉古供热负荷', 'Termoservo, Syrakuse'], [`${s.p}%，${ST[s.s][0]}`, `${s.p}%, ${ST[s.s][1]}`], 'load'], [['负荷最高', 'Al supra'], [`${m.n[0]}，${m.p}%`, `${m.n[1]}, ${m.p}%`], 'load'], [['邮件投递', 'Skrimos'], mail(c.E.dayToDate(c.now.day)) ? ['今日停送', 'Silve'] : ['正常', 'Klara'], 'post']]; },
   people: [[['能源、工业与基础设施部长', 'Goveron de Forsafondral']], [['常任秘书', 'Servon supra']], [['副常任秘书', 'Servon dovima']]],
-  bodies: [['联邦交通局', 'Travofra', 'transport/index.html'], ['国家能源监管委员会', 'Konsil de Inspekta de Forsa de Ataliar'], ['阿特利尔邮政公司', 'Skrimos de Ataliar'], ['国家电信公司', 'Parlotral de Ataliar']],
+  bodies: [['联邦交通局', 'Travofra', 'transport/index.html'], ['国家能源监管委员会', 'Konsil de Inspekta de Forsa de Ataliar'], ['阿特利尔邮政', 'Skrimos de Ataliar', 'post/index.html'], ['国家电信公司', 'Parlotral de Ataliar']],
   addr: [['叙拉古，枫叶路', 'Foliastrada, Syrakuse'], ['生命危险 999', 'Klamo 999']],
 };

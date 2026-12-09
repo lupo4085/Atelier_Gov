@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
-const SCAN = /^(gov|power|rail|weather|transport)\/.*\.(js|mjs|json|html)$/;
+const SCAN = /^(gov|power|post|rail|weather|transport)\/.*\.(js|mjs|json|html)$/;
 const LAT = /[A-Za-z][A-Za-z\-]*/g;
 const HAN = /[一-鿿]/;
 

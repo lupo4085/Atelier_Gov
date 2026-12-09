@@ -28,6 +28,7 @@ export const FREE = [
 ];
 export const FIRM = [
   { n: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], x: ['独立运营的铁路公司。', 'Un merkorpa de fernikvera librik.'], h: 'rail/index.html' },
+  { n: ['阿特利尔邮政', 'Skrimos de Ataliar'], x: ['信件、包裹与法定专递。公营法定公司。', 'Skrimos, kastas ko al skrimos de nordal. Un merkorpa publikal de leksmo.'], h: 'post/index.html' },
   { n: ['国家电力公司', 'Elektral de Ataliar'], x: ['发电、输电与配电。公营法定公司。', 'Olu forga al elektro, fara olu trava tra al elektral, ko dovo olu vi al melas. Un merkorpa publikal de leksmo.'], h: 'power/index.html' },
   { n: ['叙拉古市议会', 'Konsil de Syrakuse'], x: ['首都的地方政府。', 'Al goverkorpa de al urba primik de Ataliar.'], h: 'local_gov/localgov.html' },
 ];
