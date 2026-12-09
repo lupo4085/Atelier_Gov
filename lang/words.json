@@ -4,18 +4,30 @@
  "classical": {
   "note": "古典（文言）阿特利尔语，不按通用语规则检查，也不许批量替换。",
   "phrases": [
-   "Whir nol kron. Whir hald na kron."
+   "Whir nol kron. Whir hald na kron.",
+   "Ataliar Sen-Tral Val-Kred"
   ],
   "words": [
    "whir",
    "nol",
    "kron",
    "hald",
-   "na"
+   "na",
+   "sen",
+   "tral",
+   "val",
+   "kred",
+   "fyv",
+   "ten",
+   "tventi",
+   "fifti",
+   "fownd",
+   "fown"
   ],
   "where": [
    "国家格言（GOV.AT 页头页脚、跳转页、气象厅页脚）",
-   "最高法院门面（第四批，未做）"
+   "最高法院门面（第四批，未做）",
+   "国家银行的古典名称（纸币票面、银行子站页眉与「关于本行」）；纸币面额 Fyv/Ten/Tventi/Fifti Ataliar Fownd 也是古典语"
   ]
  },
  "national_name": {
@@ -3167,6 +3179,70 @@
    "status": "正典",
    "source": "GOV.AT 邮政子站（2026-12-09 会话）",
    "reviewed": "2026-12-09"
+  },
+  {
+   "w": "pagalanta",
+   "zh": "利率",
+   "layer": "新层",
+   "form": "pagal（钱）+ -anta（可测量的量，同 termanta）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "kostamonta",
+   "zh": "通货膨胀（物价上涨）",
+   "layer": "新层",
+   "form": "kosta（价格）+ monta（上升）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "pagalperma",
+   "zh": "存款",
+   "layer": "新层",
+   "form": "pagal（钱）+ perma（留存）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "pagalprena",
+   "zh": "贷款",
+   "layer": "新层",
+   "form": "pagal（钱）+ prena（拿）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "pagalfolia",
+   "zh": "纸币",
+   "layer": "新层",
+   "form": "pagal（钱）+ folia（叶、页）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "Pagalkonsil",
+   "zh": "货币政策委员会",
+   "layer": "新层",
+   "form": "pagal（钱）+ -konsil（委员会后缀，同 Gover-konsil）",
+   "status": "待审",
+   "source": "GOV.AT 国家银行子站（2026-12-09 会话）"
+  },
+  {
+   "w": "stabilansa",
+   "zh": "稳定",
+   "layer": "新层",
+   "form": "手册 §3.10 例句「al sistema kavo ver forga por al stabilansa de volta」中已用",
+   "status": "正典",
+   "source": "手册 v8.2 §3.10 例句（GOV.AT 国家银行子站首次上网站）"
+  },
+  {
+   "w": "sistema",
+   "zh": "系统",
+   "layer": "新层",
+   "form": "手册 §3.10 例句「al sistema kavo ver forga por al stabilansa de volta」中已用",
+   "status": "正典",
+   "source": "手册 v8.2 §3.10 例句（GOV.AT 国家银行子站首次上网站）"
   }
  ],
  "names": [
@@ -3408,7 +3484,8 @@
   "zorkov",
   "zorlok",
   "zorvarn",
-  "zoryeth"
+  "zoryeth",
+  "Lande"
  ],
  "ignore": [
   "abdefghjklnpqrstuwxyz",

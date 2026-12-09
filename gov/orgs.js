@@ -24,11 +24,11 @@ export const FREE = [
   { n: ['透明政府办公室', 'Transpalofra'], x: ['监督政府公开信息。', 'Transpal de goverkorpa.'], h: C + 'transparency-ethics.html' },
   { n: ['国家监察委员会', 'Inspektkonsil'], x: ['监督公务员。', 'Al inspektor de servons.'] },
   { n: ['国家审计署', 'Auditofra'], x: ['审查公共资金。', 'Al inspektor de fiskal.'] },
-  { n: ['中央银行', 'Trezora de Ataliar'], x: ['发行阿特利尔镑。', 'Al pagal de Ataliar.'], h: 'Bank_of_Atelier/bank-of-atelier.html' },
+  { n: ['阿特利尔国家银行', 'Trezora de Ataliar'], x: ['中央银行，发行阿特利尔镑，依法独立于联邦政府。', 'Al trezora supra de Ataliar; olu publiko al pagalfolias, ko olu esta librik de al Goverkorpa.'], h: 'bank/index.html' },
 ];
 export const FIRM = [
   { n: ['阿特利尔国家铁路', 'Fernikvera de Ataliar'], x: ['独立运营的铁路公司。', 'Un merkorpa de fernikvera librik.'], h: 'rail/index.html' },
-  { n: ['阿特利尔邮政', 'Skrimos de Ataliar'], x: ['信件、包裹与法定专递。公营法定公司。', 'Skrimos, kastas ko al skrimos de nordal. Un merkorpa publikal de leksmo.'], h: 'post/index.html' },
+  { n: ['阿特利尔邮政', 'Skrimos de Ataliar'], x: ['信件、包裹与法定专递。公营法定公司。', 'Skrimos, skrimkargras ko al leksskrimos. Un merkorpa publikal de leksmo.'], h: 'post/index.html' },
   { n: ['国家电力公司', 'Elektral de Ataliar'], x: ['发电、输电与配电。公营法定公司。', 'Olu forga al elektro, fara olu trava tra al elektral, ko dovo olu vi al melas. Un merkorpa publikal de leksmo.'], h: 'power/index.html' },
   { n: ['叙拉古市议会', 'Konsil de Syrakuse'], x: ['首都的地方政府。', 'Al goverkorpa de al urba primik de Ataliar.'], h: 'local_gov/localgov.html' },
 ];
