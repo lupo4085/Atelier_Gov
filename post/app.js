@@ -4,13 +4,13 @@
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
 import { AREA, build, parse, sample, norm } from '../gov/postcode.js?v=tps0ln';
-import { KINDS, WCLASS, KEEP, fmt as fmtN, hash, hourOf, encode, decode, letterFor, districts } from './mail.js?v=ps4';
+import { KINDS, WCLASS, KEEP, fmt as fmtN, hash, hourOf, encode, decode, letterFor, districts } from './mail.js?v=ps5';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
 let at = !['zh', 'both'].includes(store.get('met-lang'));
 const t = (zh, a) => at ? a : zh, J = async (f, d) => { try { const r = await fetch(f, { cache: 'no-cache' }); return r.ok ? await r.json() : d; } catch { return d; } };
-const [FC, B, script, PX, MAIL] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0ln'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {}), J('data/mail.json', [])]);
+const [FC, B, script, PX, MAIL, DTAB] = await Promise.all([J('../weather/data/forecast.json', {}), J('../weather/data/base.json?v=tps0ln'), J('../weather/data/script.json', []), J('../gov/data/postcodes.json', {}), J('data/mail.json', []), J('data/districts.json', { d: [] })]);
 E.prepare(B);
 const P = build(B, PX);
 let now = E.volNow(Date.now());
@@ -71,8 +71,8 @@ function clock() { const n = E.volNow(Date.now()); if (n.day !== now.day) { loca
 
 /* ---------- 查件追踪 ---------- */
 // 单号的格式与编码见 mail.js。值班台开的单号另外写在 data/mail.json。
-const DSL = districts(P), DT = DSL.filter((d) => !d.wild);
-const tparse = (r) => decode(P, r);
+const DSL = districts(P, DTAB), DT = DSL.filter((d) => d && !d.wild), DOK = DSL.filter(Boolean);
+const tparse = (r) => decode(r);
 const dayOf = (a) => E.dateToDay(a[0], a[1], a[2]) + ((a[3] || 0) + (a[4] || 0) / 60) / 28;
 const tidx = (zh) => { const k = B.c.findIndex((c) => c[0] === zh); return k < 0 ? null : k; };
 const hub = (d) => P.D.get(P.byArea[d.a][0]).town; // 每个邮区里排在最前的城镇设邮件处理中心
@@ -119,14 +119,14 @@ function journey(q, rec) {
 }
 const STAGE = [['已受理', 'Aksepa'], ['运输中', 'En vera'], ['派送中', 'Dovo'], ['已送达', 'Dovit']];
 const HEAD = [['已受理', 'Vira kavo aksepa al skrimo'], ['运输中', 'Al skrimo esta en vera'], ['派送中', 'Vira kasta dovo al skrimo'], ['已送达', 'Al skrimo kavo venra']];
-const TWHY = { format: ['单号的格式是两个字母、九位数字和 AT，例如 CA 1234 5678 9 AT。', 'Al forma de al numer: dov skrimos, niv numras ko AT, komo CA 1234 5678 9 AT.'], kind: ['第一个字母只能是 C、R、L 或 V。', 'Al skrimo primik de al numer devu esta C, R, L o V.'], check: ['单号的最后一位数字对不上。请再核对一遍。', 'Al numra supra posta de al numer ni esta verdik. Miri re al numer, len.'] };
+const TWHY = { format: ['单号的格式是两个字母、九位数字和 AT，例如 CA 1234 5678 9 AT。', 'Al forma de al numer: dov skrimos, niv numras ko AT, komo CA 1234 5678 9 AT.'], kind: ['第一个字母只能是 C、R、L 或 V。', 'Al skrimo primik de al numer devu esta C, R, L o V.'], check: ['单号的最后一位数字对不上。请再核对一遍。', 'Al numra supra posta de al numer ni esta verdik. Miri re al numer, len.'], none: ['查不到这个单号。请核对一遍，或拨打客服电话 108。', 'Vira ni viski ta numer. Miri re al numer, o klamo 108, len.'] };
 // 示例单号：每天换一组，分别是已送达、运输中和刚受理
 function samples() {
   const T = now.hour, out = [];
   [['C', 5], ['R', 1], ['L', 0]].forEach(([kind, age], k) => {
-    const h = hash('ps' + now.day + k), o = DSL.indexOf(DT[h % DT.length]), d = (h >>> 9) % DSL.length, w = kind === 'C' ? h % 3 : 0;
-    const s0 = encode(P, kind, o, d, now.day - age, w).slice(2, 10);
-    const ok = [...'ABCDEFGHJKLMNPQRSTUVWYZ'].map((b) => encode(P, kind, o, d, now.day - age, w, b)).filter((n) => age > 0 || hourOf(n) + 1 < T);
+    const h = hash('ps' + now.day + k), o = DSL.indexOf(DT[h % DT.length]), d = DSL.indexOf(DOK[(h >>> 9) % DOK.length]), w = kind === 'C' ? h % 3 : 0;
+    const s0 = encode(kind, o, d, now.day - age, w).slice(2, 10);
+    const ok = [...'ABCDEFGHJKLMNPQRSTUVWYZ'].map((b) => encode(kind, o, d, now.day - age, w, b)).filter((n) => age > 0 || hourOf(n) + 1 < T);
     if (ok.length && s0) out.push(ok[h % ok.length]);
   });
   return out;
@@ -135,9 +135,11 @@ const mine = () => { try { return JSON.parse(store.get('ps-mine') || '[]'); } ca
 function track() {
   const raw = Q.get('n') ?? store.get('ps-n') ?? '', q = raw ? tparse(raw) : null, sm = samples(), my = mine();
   let res = '';
-  if (q && !q.ok) res = `<p class="nb">${t(...TWHY[q.why])}</p>`;
+  const rec0 = q?.ok ? MAIL.find((r) => r.n === q.n) : null;
+  if (q && q.ok && !rec0 && (!DSL[q.o] || !DSL[q.d])) res = `<p class="nb">${t(...TWHY.none)}</p>`;
+  else if (q && !q.ok) res = `<p class="nb">${t(...TWHY[q.why])}</p>`;
   else if (q) {
-    const rec = MAIL.find((r) => r.n === q.n), j = journey(q, rec), T = now.day + now.hour / 28, ev = j.ev.filter((e) => e.x <= T).sort((a, b) => b.x - a.x);
+    const rec = rec0, j = journey(q, rec), T = now.day + now.hour / 28, ev = j.ev.filter((e) => e.x <= T).sort((a, b) => b.x - a.x);
     if (!rec && j.age > KEEP) res = `<p class="nb">${t(`这个单号的记录已超过 ${KEEP} 天，不再在网上显示。请拨打客服电话 108 查询。`, `Al arkiva de ta numer esta mora velkarik pra ${KEEP} kanas; vira ni skrida olu su ta mela. Klamo 108, len.`)}</p>`;
     else if (!ev.length) res = `<p class="nb">${t('还没有这个单号的记录。邮件在邮局受理以后，记录就会出现。', 'Vira ni viski ta numer takana. Ven al servomela de Skrimos aksepa al skrimo, al arkiva kiru venra.')}${j.age <= 0 ? ` ${t('受理时间', 'Kara de aksepa')}：${dA(Math.floor(j.ev[0].x))} ${hmR(j.ev[0].x)}` : ''}</p>`;
     else {
@@ -173,9 +175,10 @@ function mkSend(f) {
   const e = bad(A, ['寄件人邮编', 'Postkoda de al kina ke dovo olu']) || (k !== 'V' && bad(Bq, ['收件人邮编', 'Postkoda de al kina ke prena olu']));
   if (e) return { err: e };
   const o = DSL.indexOf(A.d), d = DSL.indexOf(Bq.d), oi = A.d.town;
-  let [day, h] = openAt(oi), s0 = encode(P, k, o, d, day, w).slice(2, 10), b = letterFor(k, s0, h);
-  if (!b) { day++; while (STOPd(day)) day++; b = letterFor(k, encode(P, k, o, d, day, w).slice(2, 10), 0); }
-  const n = encode(P, k, o, d, day, w, b);
+  if (o < 0 || d < 0) return { err: t('这个投递区还没有编号，暂时不能在网上寄件。请到邮局柜台办理。', 'Ta kantra de dovo ni avra un numer takana; vira ni povu aksepa al skrimo su ta mela. Venra en al servomela de Skrimos, len.') };
+  let [day, h] = openAt(oi), s0 = encode(k, o, d, day, w).slice(2, 10), b = letterFor(k, s0, h);
+  if (!b) { day++; while (STOPd(day)) day++; b = letterFor(k, encode(k, o, d, day, w).slice(2, 10), 0); }
+  const n = encode(k, o, d, day, w, b);
   store.set('ps-mine', JSON.stringify([n, ...mine().filter((x) => x !== n)].slice(0, 12)));
   return { n, k, A, B: Bq, w, oi, at: day + hourOf(n) / 28 };
 }

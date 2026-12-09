@@ -2,7 +2,7 @@
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
 import { AREA, build, parse, sample } from './postcode.js?v=tps0ln';
-import { KINDS, WCLASS, encode, fmt, districts } from '../post/mail.js?v=ps4';
+import { KINDS, WCLASS, encode, fmt, districts } from '../post/mail.js?v=ps5';
 import { dateToDay } from '../weather/engine.js?v=tps0ln';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
@@ -11,6 +11,7 @@ const dec = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/
 const enc = (s) => { let x = ''; for (const b of new TextEncoder().encode(s)) x += String.fromCharCode(b); return btoa(x); };
 const token = () => window.getGitHubToken?.();
 const B = await (await fetch('../weather/data/base.json')).json();
+const DTAB = await fetch(`../post/data/districts.json?t=${Date.now()}`).then((r) => r.json()).catch(() => ({ d: [] }));
 const GZ = await fetch(`data/gazette.json?t=${Date.now()}`).then((r) => r.json()).catch(() => []);
 const printed = new Set(GZ.flatMap((g) => g.items.map((i) => i.key)));
 const town = (s) => B.c.find((c) => c[0] === s), lonOf = (c) => c[4] * .06783361 - 164.18852782;
@@ -161,7 +162,9 @@ function readMl(f, old) {
     if (!p[2] || !p[3]) throw new Error(`第 ${k + 1} 行：中文和阿特利尔语都要写。`);
     const o = { at: a, town: p[1], zh: p[2], a: p[3] }; if (p[4] !== undefined && p[4] !== '') { o.st = Math.max(0, Math.min(3, +p[4] | 0)); } return o;
   });
-  const DSL = districts(P), n = encode(P, kind, DSL.indexOf(A.d), DSL.indexOf(Bq.d), dateToDay(at[0], at[1], at[2]), w, 'X');
+  const DSL = districts(P, DTAB), o = DSL.indexOf(A.d), d = DSL.indexOf(Bq.d);
+  if (o < 0 || d < 0) throw new Error('这个投递区还不在编号表里。请在仓库里运行 node post/tools/districts.mjs 补上。');
+  const n = encode(kind, o, d, dateToDay(at[0], at[1], at[2]), w, 'X');
   if (F.ml.data.some((x) => x.n === n && x !== old)) throw new Error('同一天、同一路线、同一种类已经有一个单号了。请改一下交寄日或邮编。');
   return { n, kind, from: A.full, to: Bq.full, at, ...(kind === 'C' ? { w } : {}), ...(f.get('only') ? { only: 1 } : {}), ev };
 }
