@@ -2,6 +2,107 @@
  {
   "y": 2093,
   "m": 12,
+  "d": 10,
+  "day": 607,
+  "h": 5.816666666666666,
+  "no": 52,
+  "items": [
+   {
+    "key": "red607",
+    "kind": "urgent",
+    "org": "pres",
+    "fm": {
+     "day": 607,
+     "hz": [
+      "snow"
+     ],
+     "pr": [
+      "伊斯克莫省",
+      "特雷尔汗省",
+      "斯隆达克省",
+      "维尔斯克省",
+      "赫尔弗恩省"
+     ]
+    },
+    "t": [
+     "关于认定暴雪为天灾的临时命令",
+     "Urgentnordaral de torva grava: Nevoratorva"
+    ],
+    "b": [
+     [
+      "国家气象厅于 AG 2093 年 12 月 10 日发布红色预警。依据《阿特利尔国家基本法》关于紧急状态下临时处置权的规定，现认定伊斯克莫省、特雷尔汗省、斯隆达克省、维尔斯克省、赫尔弗恩省发生天灾。红色预警扩大到其他地区的，本命令同样适用。",
+      "Al Meteorofra kavo dovo un preklamal ruda en 10 de Dedovkama de 2093. Komo al Konstital de Ataliar parlo de al nordaral en al kara urgent, al Presidon dekra ke un torva grava esta en Iskmor, Trelhan, Throndak, Vilsk, Helvurn. Si al preklamal ruda trava vi altrik kantras, ta nordaral valga anke en olu."
+     ],
+     [
+      "铁路、航空和渡轮的经营者因天灾取消班次的，应当向旅客全额退款，或免费改签其他合理路线。",
+      "Si al merkorpas de al fernikvera, de al aeravas o de al navas merka un travla por al torva grava, olu sevu re-dovo al soma pagal vi al travlors, o dovo vi olu sina kosta un altrik vera rezik."
+     ],
+     [
+      "联邦交通警察可以封闭受影响的公路。相关市议会应当开放公共建筑，为无法返回住所的人提供临时住处。",
+      "Al Kordors Federik de Transra povu klosa al veras ke al torva brisa. Al konsils de urba sevu klosa ni al formos publikal, ko dovo un mela por un kara vi al kinas ke ni povu retrava vi sev mela."
+     ],
+     [
+      "国防部应当根据市议会的请求派出救援部队。",
+      "Al Defralofra sevu dovo al soldiks de salvakorda, si al konsil de urba prevalo olu."
+     ],
+     [
+      "本命令自公布之时起生效，有效期四十八小时。行政院应当在此期限内表决追认；未获追认的，本命令失效。",
+      "Ta nordaral valga de al kara ke olu ver publiko, por 48 kaoras. Ante ta limta, al Goverkonsil sevu vokro si olu aksepa olu; si al Goverkonsil ni aksepa olu, ta nordaral ni valga mora."
+     ]
+    ],
+    "dn": 115,
+    "doc": "PRE 2093/115"
+   },
+   {
+    "key": "duty2093",
+    "kind": "notice",
+    "org": "def",
+    "t": [
+     "关于圣安卡洛斯日期间军队勤务安排的通告",
+     "Publikal por al servo de al armada en Ankaloskana"
+    ],
+    "to": [
+     "各军种部队，各军事院校",
+     "Vi al soma parta de al armada ko al skolras de armada"
+    ],
+    "pre": [
+     "圣安卡洛斯日公共假期为 12 月 18 日至 12 月 21 日。现将假期期间的军队勤务安排通告如下：",
+     "Al festa publikal de Ankaloskana esta de 18 vi 21 de Dedovkama. Vira publiko al servo de al armada en ta kara:"
+    ],
+    "b": [
+     [
+      "12 月 18 日至 12 月 21 日，各训练场停止实弹射击训练和夜间演习。",
+      "De 18 vi 21 de Dedovkama, al soma kantra de enstral merka al enstral de rifla ko al enstral en nokra."
+     ],
+     [
+      "救援部队、边境部队和宪兵照常执勤。执勤人员的补休，由所在部队在次年 1 月内安排。",
+      "Al soldiks de salvakorda, al soldiks de limra ko al stormkorp servo komo en al kanas altrik. Sev legiona dovo vi olu sev kanas de reposa en Unkama de al kavora posta."
+     ],
+     [
+      "不执勤的官兵可以离营回家，离营时间不早于 12 月 15 日，归营时间不晚于 12 月 22 日 24 时。路途较远的，可以申请提前离营。",
+      "Al soldiks ke ni servo povu retrava vi mela. Olu povu sorta de al kaserna ni ante 15 de Dedovkama, ko sevu retrava ante al fina de 22 de Dedovkama. Si al mela esta dista, olu povu prevalo sorta ante."
+     ],
+     [
+      "离营官兵应当随身携带军人证件，保持通讯畅通；接到归队命令的，应当立即归队。",
+      "Al soldiks ke kavo sorta sevu trava ko sev torma de soldik, ko vira sevu povu parlo vi olu. Si olu prena un nordaral de retrava, olu sevu retrava takara."
+     ]
+    ],
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "note": [
+     "联系单位：国防部值班室",
+     "Ofra: al viglors de Defralofra"
+    ],
+    "dn": 116,
+    "doc": "DEF 2093/116"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
   "d": 8,
   "day": 605,
   "h": 26.716666666666665,
