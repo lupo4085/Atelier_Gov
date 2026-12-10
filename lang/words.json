@@ -1,6 +1,6 @@
 {
  "about": "阿特利尔语词库（手册以外的部分）。手册词在 lang/manual.md；两者合起来就是全部词库。规则见 lang/README.md。",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "classical": {
   "note": "古典（文言）阿特利尔语，不按通用语规则检查，也不许批量替换。",
   "phrases": [
@@ -3251,6 +3251,22 @@
    "form": "konstit-（宪制，手册 §2.5.2）+ keltal（结盟、外交关系）",
    "status": "待审",
    "source": "GOV.AT 国家银行子站，100 镑纸币说明（2026-12-09 会话）"
+  },
+  {
+   "w": "navroka",
+   "zh": "节（航速单位，每小时一海里）",
+   "layer": "新层",
+   "form": "nav-（船，nava）+ roka（跑）：船跑的速度；复数 navrokas",
+   "status": "待审",
+   "source": "气象厅文字版海区预报（2026-12-10 会话）"
+  },
+  {
+   "w": "marodista",
+   "zh": "海里（距离单位）",
+   "layer": "新层",
+   "form": "maro（海）+ dista（远、距离）；复数 marodistas",
+   "status": "待审",
+   "source": "气象厅文字版海区预报（2026-12-10 会话）"
   }
  ],
  "names": [
