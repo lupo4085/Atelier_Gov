@@ -2,6 +2,37 @@
  {
   "y": 2093,
   "m": 12,
+  "d": 11,
+  "day": 608,
+  "h": 2.45,
+  "no": 53,
+  "items": [
+   {
+    "key": "ratred607",
+    "kind": "decree",
+    "org": "gover",
+    "t": [
+     "关于追认天灾临时命令的决定",
+     "Dekral de aksepa de al Urgentnordaral por al torva grava"
+    ],
+    "b": [
+     [
+      "行政院依法表决，追认联邦主席发布的 PRE 2093/115 号临时命令。",
+      "Komo al leksmo parlo, al Goverkonsil kavo vokro, ko aksepa al Urgentnordaral PRE 2093/115 ke al Presidon kavo dovo."
+     ],
+     [
+      "该命令的效力延续至红色预警解除之时。",
+      "Lo nordaral servo vi al fina de al preklamal ruda."
+     ]
+    ],
+    "dn": 117,
+    "doc": "GOV 2093/117"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
   "d": 10,
   "day": 607,
   "h": 5.816666666666666,
