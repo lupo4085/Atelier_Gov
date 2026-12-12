@@ -1,4 +1,4 @@
-// 值班台：GOV.AT 的统一后台。六栏：全国事件、联邦公报、邮政编码、邮件单号、个案、法院案件。
+// 值班台：GOV.AT 的统一后台。七栏：全国事件、联邦公报、邮政编码、邮件单号、个案、法院案件、议会法案。
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
 import { AREA, build, parse, sample } from './postcode.js?v=tpugyn';
@@ -27,6 +27,7 @@ const F = {
   ml: { path: 'post/data/mail.json', n: '邮件单号', data: [], sha: null, dirty: false },
   cs: { path: 'gov/data/cases.json', n: '个案', data: [], sha: null, dirty: false },
   ct: { path: 'courts/data/cases.json', n: '法院案件', data: [], sha: null, dirty: false },
+  pl: { path: 'parliament/data/bills.json', n: '议会法案', data: [], sha: null, dirty: false },
 };
 let csForm = 'visa', csPrev = '';
 let tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev', msg = '', busy = false, edit = null, P, area = 'SY', kind = 'wave';
@@ -44,7 +45,7 @@ async function save() {
     const body = JSON.stringify(f.data, null, tab === 'gz' ? 1 : 2) + '\n';
     const r = await window.githubApiRequest(`/contents/${f.path}`, 'PUT', { message: `值班台：更新${f.n}`, content: enc(body), branch: 'main', ...(f.sha ? { sha: f.sha } : {}) });
     f.sha = r.content.sha; f.dirty = false;
-    msg = `${f.n}已发布。${tab === 'pc' || tab === 'ml' || tab === 'ct' || tab === 'cs' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
+    msg = `${f.n}已发布。${tab === 'pc' || tab === 'ml' || tab === 'ct' || tab === 'cs' || tab === 'pl' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
   } catch (e) { msg = /sha|match/i.test(e.message) ? '发布失败：文件已被别处修改（多半是自动程序刚运行过）。请点「重新读取」后再改。' : `发布失败：${esc(e.message)}`; }
   busy = false; render();
 }
@@ -265,6 +266,41 @@ function readCt(f, old) {
   return o;
 }
 
+/* ---------- 议会法案 ---------- */
+// 国家议会网站的法案。每个阶段写一行，日期一到才在网站上出现；年度预算法由程序自动生成，不用写在这里。
+const PLT = { fis: '财政立法（只经民议院）', ord: '普通立法', fed: '联邦立法（两院都须同意）', con: '修宪' };
+const PLS = { intro: '提出', v1: '民议院一读', cm: '民议院委员会审查', v2: '民议院二读', v3: '民议院三读并表决', k: '参议院审议', km: '参议院提出修正', back: '民议院书面说明理由', k2: '参议院再次审议', cool: '冷却期', over: '民议院以三分之二多数通过', pass: '两院通过', ref: '全民公决', pub: '联邦主席签署公布', fail: '未获通过' };
+const plLine = (x) => `${x.d.join('-')} | ${x.s}${x.n ? ` | ${x.n[0]} | ${x.n[1]}` : ''}`;
+function plNext() { const a = WE.dayToDate(WE.volNow(Date.now()).day), pre = `PB ${a.y}/`, n = Math.max(0, ...F.pl.data.filter((x) => x.id.startsWith(pre)).map((x) => +x.id.slice(pre.length) || 0)) + 1; return pre + n; }
+function plTab() {
+  const e = edit != null ? F.pl.data[edit] : null, two = (n, v) => `<label>${n}（中文）<input name="${n}0" value="${esc(v?.[0] || '')}"></label><label>${n}（阿特利尔语）<input name="${n}1" value="${esc(v?.[1] || '')}"></label>`;
+  return `<section class="card"><h2>议会法案</h2><p class="mu">国家议会网站的法案。每个阶段写一行，日期一到才在网站上出现，所以可以先把后面的阶段排好。年度预算法由程序自动生成，不用写在这里。<b>这份文件是公开的</b>，还没发生的剧情先不要写。</p>
+<div class="tw"><table><thead><tr><th>编号</th><th>类别</th><th>法案</th><th>阶段</th><th></th></tr></thead><tbody>${F.pl.data.map((x, i) => `<tr${i === edit ? ' class="w"' : ''}><td class="nw"><b>${esc(x.id)}</b></td><td>${PLT[x.tier] || x.tier}</td><td>${esc(x.t?.[0] || '')}</td><td>${(x.st || []).map((y) => PLS[y.s] || y.s).join(' → ')}</td><td class="nw"><a href="../parliament/bill.html?n=${x.id.replace(/\s+/g, '-').replace(/\//g, '-')}" target="_blank" rel="noopener">查看</a> <button class="sm sec" data-ed="${i}">改</button> <button class="sm del" data-rm="${i}">删</button></td></tr>`).join('') || '<tr><td colspan="5" class="mu">还没有法案。</td></tr>'}</tbody></table></div></section>
+<section class="card" id="form"><h2>${e ? `修改法案：${esc(e.id)}` : '新法案'}</h2><form id="plf" class="grid">
+<label>编号<input name="no" value="${esc(e?.id || plNext())}"${e ? ' readonly' : ''}></label>
+<label>类别<select name="tier">${Object.entries(PLT).map(([k, v]) => `<option value="${k}"${(e?.tier || 'ord') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label><span class="wide"></span>
+${two('标题', e?.t)}${two('提出者', e?.by)}${two('摘要', e?.sum)}
+<label class="wide" style="grid-column:1/-1">阶段（每行一个：年-月-日 | 代码 | 中文说明 | 阿特利尔语说明，说明可空）<textarea name="st" rows="8" placeholder="2093-12-14 | intro | 行政院提出。 | Al Goverkonsil dovo al plana.">${esc((e?.st || []).map(plLine).join('\n'))}</textarea></label>
+<div class="wide row"><button>${e ? '保存修改（尚未发布）' : '加入法案（尚未发布）'}</button>${e ? '<button type="button" class="sec" id="cx">取消</button>' : ''}</div></form>
+<p class="mu">代码：${Object.entries(PLS).map(([k, v]) => `<b>${k}</b> ${v}`).join('，')}。网站按类别显示还没走到的阶段。历法：每月 26 天。</p></section>`;
+}
+function readPl(f, old) {
+  const g = (n) => String(f.get(n) ?? '').trim(), id = (old ? old.id : g('no')).replace(/\s+/g, ' ');
+  if (!/^PB \d{4}\/\d+$/.test(id)) throw new Error('编号格式：PB 2093/1。');
+  if (F.pl.data.some((x) => x.id === id && x !== old)) throw new Error('这个编号已经有了。');
+  const two = (n) => g(n + '0') || g(n + '1') ? [g(n + '0'), g(n + '1')] : null, t = two('标题');
+  if (!t || !t[0] || !t[1]) throw new Error('标题的中文和阿特利尔语都要写。');
+  const st = g('st').split('\n').map((l) => l.trim()).filter(Boolean).map((l, k) => {
+    const p = l.split('|').map((x) => x.trim()), m = (p[0] || '').match(/^(\d+)-(\d+)-(\d+)$/);
+    if (!m || !PLS[p[1]]) throw new Error(`阶段第 ${k + 1} 行要写成：年-月-日 | 代码 | 中文 | 阿特利尔语（代码见表下）`);
+    const d = m.slice(1).map(Number); if (d[1] < 1 || d[1] > 12 || d[2] < 1 || d[2] > 26) throw new Error(`阶段第 ${k + 1} 行的日期不对（每月 26 天）。`);
+    const o = { s: p[1], d }; if (p[2] || p[3]) { if (!p[2] || !p[3]) throw new Error(`阶段第 ${k + 1} 行的说明要中文和阿特利尔语都写，或都不写。`); o.n = [p[2], p[3]]; } return o;
+  });
+  if (!st.length) throw new Error('至少写一个阶段（提出）。');
+  const o = { id, tier: g('tier'), t, st }, by = two('提出者'), sum = two('摘要'); if (by) o.by = by; if (sum) o.sum = sum;
+  return o;
+}
+
 /* ---------- 外壳 ---------- */
 function render() {
   const f = F[tab], other = Object.values(F).filter((x) => x.dirty && x !== f);
@@ -272,7 +308,7 @@ function render() {
 <nav>${Object.entries(F).map(([k, x]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}>${x.n}${x.dirty ? ' ●' : ''}</a>`).join('')}</nav><main>
 ${msg ? `<p class="msg">${msg}</p>` : ''}${token() ? '' : `<section class="card"><h2>登录</h2><p>值班台只给项目作者使用。输入 GitHub 访问令牌（需要本仓库的 Contents 写入权限）。令牌只保存在这个标签页，关闭即清除。不登录可以浏览和试填，但不能发布。</p><form id="lg" class="row"><input type="password" name="t" autocomplete="off" placeholder="github_pat_…" required><button>登录</button></form></section>`}
 <section class="card bar"><span>${f.n}：${f.dirty ? '有未发布的改动' : '与网站一致'}${other.length ? `（${other.map((x) => x.n).join('、')}也有未发布的改动）` : ''}</span><span class="row"><button class="sec" id="rl">重新读取</button><button id="sv"${f.dirty && token() && !busy ? '' : ' disabled'}>${busy ? '发布中…' : '发布'}</button></span></section>
-${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab, cs: csTab, ct: ctTab }[tab]()}</main>`;
+${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab, cs: csTab, ct: ctTab, pl: plTab }[tab]()}</main>`;
 }
 
 addEventListener('hashchange', () => { tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev'; edit = null; msg = ''; render(); });
@@ -285,6 +321,7 @@ app.addEventListener('submit', (e) => {
     if (id === 'gzf') { const o = readGz(f, edit != null ? F.gz.data[edit] : null); if (edit != null) F.gz.data[edit] = o; else F.gz.data.push(o); F.gz.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.t[0])}」，点「发布」才会生效。`; edit = null; }
     if (id === 'csf') { const o = readCs(f, edit != null ? F.cs.data[edit] : null); if (edit != null) F.cs.data[edit] = o; else F.cs.data.push(o); F.cs.dirty = true; csPrev = preview(o); msg = `已${edit != null ? '修改' : '加入'}个案 ${FORMS[o.f].fmt(o.r)}，点「发布」才会生效。`; edit = null; }
     if (id === 'ctf') { const o = readCt(f, edit != null ? F.ct.data[edit] : null); if (edit != null) F.ct.data[edit] = o; else F.ct.data.push(o); F.ct.dirty = true; msg = `已${edit != null ? '修改' : '加入'}案件 ${esc(o.id)}，点「发布」才会生效。`; edit = null; }
+    if (id === 'plf') { const o = readPl(f, edit != null ? F.pl.data[edit] : null); if (edit != null) F.pl.data[edit] = o; else F.pl.data.push(o); F.pl.dirty = true; msg = `已${edit != null ? '修改' : '加入'}法案 ${esc(o.id)}，点「发布」才会生效。`; edit = null; }
     if (id === 'mlf') { const o = readMl(f, edit != null ? F.ml.data[edit] : null); if (edit != null) F.ml.data[edit] = o; else F.ml.data.push(o); F.ml.dirty = true; msg = `已${edit != null ? '修改' : '开出'}单号 ${fmt(o.n)}，点「发布」才会生效。`; edit = null; }
     if (id === 'pcf') {
       const out = f.get('out'), sec = +f.get('sec'), d = P.D.get(out), used = new Set((d.points || []).map((p) => p.in)), L = 'ABDEFGHJKLNPQRSTUWXYZ';

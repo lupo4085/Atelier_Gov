@@ -1,0 +1,72 @@
+/* 国家议会（Parlamkamra）：民议院与参议院共用一个站。
+   配色：深蓝（议会）、浅蓝灰底；民议院用实心深蓝标记，参议院用描边。
+   字体：标题用衬线（Noto Serif SC），正文和数据用无衬线（Noto Sans SC / Inter），和两院法院的全衬线区分开。
+   首页开头是两院「今天」的开会状态，这是议会网站最常被看的东西。 */
+:root{--blue:#0b2e59;--blue2:#1d4f8f;--sky:#e8eef6;--ink:#1a1d21;--mu:#56606b;--line:#d5dbe3;--ok:#1d6b3a;--warn:#9a5b00;--w:1140px;
+  font-family:"Noto Sans SC","Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.7}
+*{box-sizing:border-box}body{margin:0;background:#fff;font-size:17px}
+a{color:var(--blue2);text-underline-offset:3px}a:hover{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.w{max-width:var(--w);margin:0 auto;padding:0 24px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#f2c94c;color:#000;padding:6px 10px;z-index:9}
+h1,h2,h3{font-family:"Noto Serif SC","Source Serif Pro",Georgia,serif;font-weight:600;color:var(--blue);line-height:1.35}
+html:lang(art-x-ataliar) h1,html:lang(art-x-ataliar) h2,html:lang(art-x-ataliar) h3{font-family:"EB Garamond",Georgia,serif}
+
+/* 页头 */
+header.hd{background:var(--blue);color:#fff}.hd .w{display:flex;align-items:center;gap:16px;min-height:84px;flex-wrap:wrap}
+.br{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}.br img{width:50px;height:50px}
+.br b{display:block;font-family:"Noto Serif SC",Georgia,serif;font-size:24px;font-weight:600;letter-spacing:.06em;line-height:1.2}.br i{font-style:normal;font-size:14px;color:#c6d3e6}
+.lg{margin-left:auto;font:inherit;font-size:14px;color:#fff;background:none;border:1px solid rgba(255,255,255,.4);padding:4px 12px;cursor:pointer}
+nav.nv{background:#fff;border-bottom:1px solid var(--line)}nav.nv .w{display:flex;flex-wrap:wrap;gap:0 4px}
+nav.nv a{color:var(--ink);text-decoration:none;padding:12px 14px 10px;border-bottom:3px solid transparent;font-weight:500}nav.nv a:hover{color:var(--blue2)}nav.nv a[aria-current]{border-color:var(--blue);color:var(--blue)}
+nav.nv .sep{width:1px;background:var(--line);margin:10px 8px}
+
+/* 两院今天 */
+.today{background:var(--sky);border-bottom:1px solid var(--line)}.today .w{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ch{padding:26px 28px 24px 0}.ch+.ch{padding-left:28px;border-left:1px solid var(--line)}
+.ch .tag{display:inline-block;font-size:14px;font-weight:600;padding:1px 10px;margin-bottom:10px}
+.tag.v{background:var(--blue);color:#fff}.tag.k{border:1.5px solid var(--blue);color:var(--blue)}
+.ch .now{font-family:"Noto Serif SC",Georgia,serif;font-size:30px;color:var(--blue);margin:0 0 4px;line-height:1.3}
+html:lang(art-x-ataliar) .ch .now{font-family:"EB Garamond",Georgia,serif}
+.ch p{margin:0 0 4px}.ch .mu{font-size:15px}
+.mu{color:var(--mu)}.sm{font-size:15px}
+
+main{padding:6px 0 40px}section{margin:36px 0}h2{font-size:24px;margin:0 0 14px}h3{font-size:19px;margin:22px 0 6px}
+.crumb{font-size:15px;color:var(--mu);padding:16px 0 0}.crumb a{color:var(--mu)}
+.ph{padding:22px 0 6px;max-width:46em}.ph h1{font-size:32px;margin:0 0 8px}.ph p{margin:0;font-size:18px;color:#333}
+.prose{max-width:44em}.prose p{margin:0 0 14px}
+.today+.w{margin-top:30px}.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.side{background:var(--sky);padding:18px 20px}.side h2{font-size:19px;margin-bottom:8px}.side section{margin:0 0 22px}.side section:last-child{margin:0}.side p{margin:0 0 6px;font-size:16px}
+.big{font-size:40px;font-weight:600;color:var(--blue);line-height:1.1;font-variant-numeric:tabular-nums}
+
+/* 法案列表 */
+.bl{list-style:none;margin:0;padding:0;border-top:2px solid var(--blue)}
+.bl li{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.bl a{font-weight:600;font-size:18px;text-decoration:none;color:var(--ink)}.bl a:hover{color:var(--blue2);text-decoration:underline}
+.bl small{display:block;color:var(--mu);font-size:14px;margin-top:2px}.bl .st{font-size:15px;text-align:right}.bl .st b{display:block;color:var(--blue)}
+.tier{display:inline-block;font-size:13px;padding:0 7px;margin-right:6px;background:#fff;border:1px solid var(--line);color:var(--mu)}
+.empty{border-top:2px solid var(--blue);border-bottom:1px solid var(--line);padding:16px 0;color:var(--mu)}
+
+/* 法案进度：确实是一个顺序 */
+.track{list-style:none;margin:20px 0 0;padding:0;counter-reset:st}
+.track li{position:relative;padding:0 0 20px 46px;counter-increment:st}
+.track li::before{content:counter(st);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.track li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--blue)}
+.track li:last-child::after{display:none}
+.track li.todo::before{background:#fff;color:var(--mu);border:2px solid var(--line)}.track li.todo::after{background:var(--line)}.track li.todo{color:var(--mu)}
+.track b{display:block}.track time{font-size:14px;color:var(--mu)}
+.box{border-left:4px solid var(--blue);background:var(--sky);padding:12px 16px;margin:18px 0}.box p{margin:0}
+
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{border-bottom:2px solid var(--blue);font-size:15px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}tr.past td{color:var(--mu)}tr.next td{background:#fffbe6}
+.tw{overflow-x:auto}
+.cm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--blue)}
+.cm div{padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}.cm b{display:block;color:var(--blue)}.cm span{font-size:14px;color:var(--mu)}
+.seats{display:flex;gap:40px;flex-wrap:wrap;margin:8px 0 10px}.seats div span{display:block;font-size:15px;color:var(--mu)}.seats div .big{font-size:40px;color:var(--blue)}
+
+footer{margin-top:56px;background:var(--blue);color:#c6d3e6;font-size:15px}footer a{color:#fff}
+.ft{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;padding:30px 24px 22px}.ft b{display:block;color:#fff;margin-bottom:6px}.ft a{display:block}.ft p{margin:0}
+.fl{border-top:1px solid rgba(255,255,255,.2);padding-top:12px;padding-bottom:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.fl i{font-style:italic}
+
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:28px}.today .w{grid-template-columns:1fr}.ch{padding:20px 0}.ch+.ch{padding-left:0;border-left:0;border-top:1px solid var(--line)}.ft{grid-template-columns:1fr 1fr}.cm{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.bl li{grid-template-columns:1fr}.bl .st{text-align:left}.ft,.cm{grid-template-columns:1fr}.ph h1{font-size:27px}.ch .now{font-size:25px}nav.nv .sep{display:none}}
+@media print{header.hd,nav.nv,footer,.lg{display:none}}

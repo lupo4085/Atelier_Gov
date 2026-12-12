@@ -180,6 +180,54 @@
  ],
  "words": [
   {
+   "w": "vokrala",
+   "zh": "选举",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：vokro（投票）+ -ala"
+  },
+  {
+   "w": "parlamkara",
+   "zh": "（议会的）会议、会期",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：parlam-（议事）+ kara"
+  },
+  {
+   "w": "parlamon",
+   "zh": "议员",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：parlam- + -on"
+  },
+  {
+   "w": "parlamkonsil",
+   "zh": "议会的委员会",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：parlam- + -konsil"
+  },
+  {
+   "w": "korektal",
+   "zh": "修正、修正案",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：korekt- + -al"
+  },
+  {
+   "w": "mestrakorpa",
+   "zh": "专业协会",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "国家议会网站（2026-12-12）：mestra（有经验的人）+ korpa"
+  },
+  {
    "w": "audiral",
    "zh": "审理、庭审（法庭听审）",
    "layer": "新层",
@@ -3392,6 +3440,7 @@
   }
  ],
  "names": [
+  "vorsmonta",
   "abemit",
   "alma",
   "alvdal",

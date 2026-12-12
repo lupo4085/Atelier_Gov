@@ -17,6 +17,7 @@
 ├── bank/                     # 阿特利尔国家银行子站（Bank_of_Atelier/ 只剩跳转）
 ├── stats/                    # 国家统计办公室子站（全站统计数字的唯一来源：stats/series.js）
 ├── supreme/ const/            # 最高法院、宪法法庭（独立子站；共用 courts/ 的程序、样式、侧像和案件数据）
+├── parliament/               # 国家议会（民议院与参议院一个站；法案、预算、开会日、选举日历）
 ├── Centeral_Gov_service/     # 联邦部委（21 个页面，文件名用连字符）
 ├── Outside_Gov_service/      # 外部机构（电力公司、大学招生、铁路）
 ├── gov_Notice/               # 公告与旅行警告
@@ -78,6 +79,11 @@
 - 两院是独立司法机关，子站 `supreme/`、`const/`，不用 GOV.AT 外观；共用 `courts/app.js`、`courts/style.css`，同一套配色（深海军蓝、酒红、侧像金）
 - 人工案件写在 `courts/data/cases.json`（值班台「法院案件」栏）；宪法法庭的临时命令备案从 `gov/data/gazette.json` 自动生成
 - 格言是古典语，取自设计稿，不改
+
+### 国家议会
+
+- 子站 `parliament/`，民议院与参议院一个站；开会日、会期、选举日历、年度预算法都由 `parliament/app.js` 按阿特利尔历推算
+- 财政立法只经民议院；其他法案由值班台「议会法案」栏写 `parliament/data/bills.json`，每个阶段日期一到才显示
 
 ### 关键配置常量（github-api.js）
 
