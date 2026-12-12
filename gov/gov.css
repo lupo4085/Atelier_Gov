@@ -266,3 +266,4 @@ ol.dot{list-style:decimal}.go{display:inline-block;background:var(--d);color:#ff
 .evisa footer{background:none;color:var(--mu);padding:16px 0 0;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media print{header,.phase,.crumb,footer:not(.evisa footer),.np{display:none!important}.fw{padding:0}}
 @media(max-width:640px){.fh{font-size:32px}.fsum div,.fchk div{grid-template-columns:minmax(0,1fr);gap:2px}.fchk .ch{text-align:left}.ftl li{grid-template-columns:minmax(0,1fr);gap:2px}.fdate{gap:12px}.fstp li{font-size:13px}}
+.fdep{font-size:22px;margin:34px 0 4px;padding-top:14px;border-top:1px solid #b1b4b6}

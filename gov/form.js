@@ -2,15 +2,39 @@
 // 仿英国政府网站的表单写法。演示服务：回答只存在当前标签页（sessionStorage），提交后只在本机留下参考编号；
 // 不发送、不保存到任何服务器。进度由参考编号本身推算，所有人查同一个编号看到的都一样，并按阿特利尔历往前走。
 // 一张表单是一份数据（gov/forms/*.js）：问题、校验、能不能申请、参考编号的编码，以及进度的推算。
-import VISA from './forms/visa.js?v=fm1';
+import VISA from './forms/visa.js?v=fm2';
+import FIS from './forms/fis.js?v=fm2';
 
-const FORMS = { visa: VISA };
+// 按部排列；网上办事首页按这个顺序分组
+const DEPTS = [
+  ['siv', ['内政与司法部', 'Sivilanordofra']], ['eks', ['外事与外交部', 'Eksalofra']], ['def', ['国防部', 'Defralofra']],
+  ['fis', ['财政、劳动与经济部', 'Fiskobramerkatofra']], ['ens', ['教育与科学部', 'Enstrareskofra']], ['sal', ['卫生、农业与环境部', 'Salvagriktarelofra']],
+];
+VISA.dept = 'eks';
+const FORMS = Object.fromEntries([VISA, ...FIS].map((f) => [f.id, f]));
+// 值班台的个案：人工改动优先于自动进度（gov/data/cases.json）
+let CASES = null;
+const loadCases = (cb) => fetch(`gov/data/cases.json?t=${Date.now()}`).then((r) => r.ok ? r.json() : []).catch(() => []).then((d) => { CASES = Array.isArray(d) ? d : []; cb(); });
+const caseOf = (ref) => (CASES || []).find((k) => k.r === ref);
+export function applyCase(k, J, E) {
+  if (!k) return J;
+  const X = (a) => E.dateToDay(a[0], a[1], a[2]) + ((a[3] || 0) + (a[4] || 0) / 60) / 28;
+  const man = (k.ev || []).map((e) => ({ x: X(e.at), zh: e.zh, a: e.a, s: e.s ?? 1, o: e.o || null, man: 1 }));
+  const fin = man.filter((e) => e.s >= 3).sort((a, b) => a.x - b.x)[0], cut = k.cut ? X(k.cut) : fin ? fin.x : null;
+  let ev = k.only ? J.ev.slice(0, 1) : J.ev;
+  if (cut !== null) ev = ev.filter((e, i) => i === 0 || e.x < cut);
+  const out = { ...J, ev: [...ev, ...man], held: cut !== null && !fin };
+  if (fin) { out.dec = Math.floor(fin.x); out.ok = fin.s === 3; } else if (cut !== null) { out.dec = Infinity; out.ok = false; }
+  if (!out.ok) out.doc = null; else if (fin && !J.ok) out.doc = J.doc || null;
+  return out;
+}
+export { FORMS, DEPTS };
 const byPrefix = (r) => Object.values(FORMS).find((f) => r.toUpperCase().replace(/[^A-Z0-9]/g, '').startsWith(f.prefix));
 const ss = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* 无痕 */ } }, del: (k) => { try { sessionStorage.removeItem(k); } catch { /* 无痕 */ } } };
 const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 无痕 */ } } };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-import { holiday, workdays, chk, hash } from './formlib.js?v=fm1';
+import { holiday, workdays, chk, hash } from './formlib.js?v=fm2';
 
 export function render(c) {
   const { shell, bi, plain, Q, E, now, full } = c;
@@ -19,7 +43,7 @@ export function render(c) {
   const hmx = (x) => { const m = Math.round((x % 1) * 28 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
   const crumb = (x) => `<a href="apply.html">${P(['网上办事', 'Servos su ta mela'])}</a>${x ? ` › ${x}` : ''}`;
   const demo = `<div class="fdemo">${L(['演示服务：您填写的内容只留在这个浏览器标签页里，不会发送或保存。请不要填写真实的个人信息。', 'Ta servo esta un modra. Kve ena skrida perma sola en ta mela de tev navra; vira ni prena o perma olu. Ni skrida tev namra verdik o tev numras verdik.'])}</div>`;
-  const ctx = { E, now, bi, plain, T, hmx, holiday: (d) => holiday(E, d), workdays: (d, n) => workdays(E, d, n), hash, chk };
+  const ctx = { E, now, bi, plain, T, hmx, esc, holiday: (d) => holiday(E, d), workdays: (d, n) => workdays(E, d, n), hash, chk };
 
   /* ---- 查询进度 ---- */
   const r = Q.get('r');
@@ -28,13 +52,15 @@ export function render(c) {
     const F = byPrefix(r);
     const q = F ? F.decode(r, ctx) : { ok: 0, why: ['参考编号的格式不对。', 'Al forma de al numer ni esta verdik.'] };
     if (!q.ok) return shell(`<div class="w fw">${lookup(r)}<p class="ferr">${L(q.why)}</p></div>`, crumb(P(['查询进度', 'Miri al prevalal'])));
-    const mine = (ls.get('fm-mine') || []).find((x) => x.r === q.ref), J = F.timeline(q, ctx), T0 = now.day + now.hour / 28;
-    const ev = J.ev.filter((e) => e.x <= T0).sort((a, b) => b.x - a.x), top = ev[0];
+    if (CASES === null) { loadCases(c.rerender); return shell(`<div class="w fw"><p class="mu">${L(['正在查询…', 'Vira kasta viski…'])}</p></div>`, crumb(P(['查询进度', 'Miri al prevalal']))); }
+    const K = caseOf(q.ref); if (K?.at) q.day0 = E.dateToDay(K.at[0], K.at[1], K.at[2]);
+    const mine = (ls.get('fm-mine') || []).find((x) => x.r === q.ref) || (K?.name ? { name: K.name, a: { name: K.name } } : undefined), J = applyCase(K, F.timeline(q, ctx), E), T0 = now.day + now.hour / 28;
+    const ev = J.ev.filter((e) => e.x <= T0).sort((a, b) => b.x - a.x), last = ev[0], top = ev.find((e) => e.s >= 3) || last;
     if (Q.get('print') !== null && J.doc && top?.s === 3) return shell(`<div class="w fw">${F.print(q, J, ctx, mine)}<p class="np"><button class="fbtn" onclick="print()">${L(['打印', 'Fara un torma'])}</button> <a href="apply.html?r=${q.ref}">${L(['返回', 'Retrava'])}</a></p></div>`, crumb(P(F.n)));
     const st = top ? top.s : -1, STG = F.stages, sg = top ? (F.stageOf ? F.stageOf(st) : st) : -1;
-    const head = !top ? ['还没有受理', 'Vira ni kavo aksepa olu takana'] : (J.head && J.head(top)) || STG[Math.min(sg, STG.length - 1)];
+    const head = !top ? ['还没有受理', 'Vira ni kavo aksepa olu takana'] : (F.head && F.head(top)) || (J.head && J.head(top)) || STG[Math.min(sg, STG.length - 1)];
     const fresh = Q.get('new') !== null ? `<div class="fok"><h1>${L(['申请已提交', 'Ena kavo dovo al prevalal'])}</h1><p>${L(['您的参考编号', 'Al numer de tev prevalal'])}</p><b>${F.fmt(q.ref)}</b><p class="mu">${L(['参考编号已经保存在这台设备上。用它随时查询进度。', 'Vira kavo perma al numer su ta mekana. Prena olu por miri al prevalal en al soma kara.'])}</p></div>` : '';
-    return shell(`<div class="w fw">${fresh}<p class="fcap">${L(F.n)}</p><h1 class="fh">${L(head)}</h1>${top ? `<p class="flead">${L([top.zh, top.a])}</p>` : `<p class="flead">${L(['受理时间', 'Kara de aksepa'])}：${L(T(J.ev[0].x))} ${hmx(J.ev[0].x)}</p>`}
+    return shell(`<div class="w fw">${fresh}<p class="fcap">${L(F.n)}</p><h1 class="fh">${L(head)}</h1>${top ? `<p class="flead">${L([last.zh, last.a])}</p>` : `<p class="flead">${L(['受理时间', 'Kara de aksepa'])}：${L(T(J.ev[0].x))} ${hmx(J.ev[0].x)}</p>`}
 <ol class="fstp">${STG.map((x, k) => `<li class="${k < sg || (k === sg && k === STG.length - 1) ? (st === 4 && k === sg ? 'dn bad' : 'dn') : k === sg ? 'on' : ''}">${L(x)}</li>`).join('')}</ol>
 <dl class="fsum">${F.facts(q, J, ctx, mine).map(([a, b]) => `<div><dt>${L(a)}</dt><dd>${b}</dd></div>`).join('')}</dl>
 ${J.doc && st === 3 ? `<p><a class="fbtn" href="apply.html?r=${q.ref}&print">${L(J.doc)}</a></p>` : ''}
@@ -47,7 +73,7 @@ ${J.doc && st === 3 ? `<p><a class="fbtn" href="apply.html?r=${q.ref}&print">${L
   if (!F) {
     const my = ls.get('fm-mine') || [];
     return shell(`<div class="w fw"><h1 class="fh">${L(['网上办事', 'Servos su ta mela'])}</h1><p class="flead">${L(['在网上提交申请，然后用参考编号查询进度。', 'Dovo tev prevalal su ta mela; posti, miri sev vera ko al numer de prevalal.'])}</p>
-<ul class="flist">${Object.entries(FORMS).map(([k, x]) => `<li><a href="apply.html?f=${k}">${L(x.n)}</a><span>${L(x.x)}</span><small>${L(x.org)}</small></li>`).join('')}</ul>
+${DEPTS.map(([d, dn]) => { const l = Object.values(FORMS).filter((x) => x.dept === d && !x.hide); return l.length ? `<h2 class="fdep">${L(dn)}</h2><ul class="flist">${l.map((x) => `<li><a href="apply.html?f=${x.id}">${L(x.n)}</a><span>${L(x.x)}</span></li>`).join('')}</ul>` : ''; }).join('')}
 ${my.length ? `<h2>${L(['我提交的申请', 'Al prevalals ke ena kavo dovo'])}</h2><ul class="flist">${my.slice(0, 8).map((m) => { const G = byPrefix(m.r); return `<li><a href="apply.html?r=${m.r}">${G ? G.fmt(m.r) : m.r}</a><span>${G ? L(G.n) : ''}</span></li>`; }).join('')}</ul>` : ''}${lookup('')}</div>`, crumb(''));
   }
 
@@ -116,14 +142,14 @@ export function onSubmit(e, c) {
   e.preventDefault();
   const { Q, E, now } = c, f = Q.get('f'), F = FORMS[f]; if (!F) return true;
   const KEY = 'fm:' + f, S = ss.get(KEY) || { a: {} }, A = S.a, back = Q.get('back');
-  const ctx = { E, now, holiday: (d) => holiday(E, d), workdays: (d, n) => workdays(E, d, n), hash, chk };
+  const ctx = { E, now, bi: c.bi, plain: c.plain, esc, holiday: (d) => holiday(E, d), workdays: (d, n) => workdays(E, d, n), hash, chk };
   const go = (x) => { location.href = `apply.html?f=${f}${x ? '&p=' + x : ''}`; };
   if (fm.dataset.act === 'submit') {
     const vis = F.q.filter((x) => !x.when || x.when(A, ctx));
     if (F.stop && F.stop(A, ctx)) { go('stop'); return true; }
     if (vis.some((x) => A[x.id] === undefined && !x.optional)) { go('check'); return true; }
     const ref = F.encode(A, ctx), mine = ls.get('fm-mine') || [];
-    ls.set('fm-mine', [{ r: ref, name: F.keepName ? A[F.keepName] : undefined }, ...mine.filter((m) => m.r !== ref)].slice(0, 12));
+    ls.set('fm-mine', [{ r: ref, name: F.keepName ? A[F.keepName] : undefined, a: A }, ...mine.filter((m) => m.r !== ref)].slice(0, 24));
     ss.del(KEY);
     location.href = `apply.html?r=${ref}&new`;
     return true;

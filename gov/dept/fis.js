@@ -16,7 +16,11 @@ export default {
       meta: [[['文件编号', 'Numra'], ['FIS/G-01', 'FIS/G-01']], [['主管', 'Ofra responsiv'], ['财政、劳动与经济部；各省税务所', 'Fiskobramerkatofra; al ofras de fiskal de al kantras']], [['依据', 'Remal'], ['《税收法》', 'Leksmo de Fiskal'], 'laws.html?l=tax']],
       ch: [
         [['谁要申报', 'Kvera devu skrida'], [
-          ['k', { who: ['年度内有应税收入的居民。只领取基本生活保障的，无须申报', 'Al melasidons ke avra pagal de obra en al kavora. Si ena prena sola al vivral, ena ni devu skrida'], doc: ['社会保险账号、收入凭证', 'Tev numra ko al tormas de pagal'], fee: ['申报免费；逾期每日加收税款的千分之一', 'Al skrida esta sina kosta; posta al limta, ena paga un de mil partas de al fiskal en al soma kana'], time: ['财政年度与历年一致，共 312 日。截止日期为次年 4 月 5 日', 'Al kavora de fiskal esta egal ko al kavora, 312 kanas. Al limta esta 5 de Keskama de al kavora posta'], at: ['各省税务所，或邮寄', 'Al ofras de fiskal de al kantras, o tra al Skrimos'] }]]],
+          ['k', { who: ['年度内有应税收入的居民。只领取基本生活保障的，无须申报', 'Al melasidons ke avra pagal de obra en al kavora. Si ena prena sola al vivral, ena ni devu skrida'], doc: ['社会保险账号、收入凭证', 'Tev numra ko al tormas de pagal'], fee: ['申报免费；逾期每日加收税款的千分之一', 'Al skrida esta sina kosta; posta al limta, ena paga un de mil partas de al fiskal en al soma kana'], time: ['财政年度与历年一致，共 312 日。截止日期为次年 4 月 5 日', 'Al kavora de fiskal esta egal ko al kavora, 312 kanas. Al limta esta 5 de Keskama de al kavora posta'], at: ['各省税务所，或邮寄', 'Al ofras de fiskal de al kantras, o tra al Skrimos'] }],
+          ['a', ['网上申报个人所得税', 'Skrida tev Fiskalkolval de obra su ta mela'], 'apply.html?f=income-tax'],
+          ['a', ['申请延期申报', 'Prevalo mora kara por skrida'], 'apply.html?f=tax-extension'],
+          ['a', ['申请分期缴纳税款', 'Prevalo ke ena paga al fiskal en partas'], 'apply.html?f=tax-instalments'],
+          ['a', ['申请复核税款核定', 'Prevalo un re-reviza de tev fiskal'], 'apply.html?f=tax-review']]],
         [['怎么申报', 'Kve ena skrida'], [
           ['o', [['1 月由税务所寄出预填申报表。', 'En Unkama, al ofra de fiskal dovo vi ena un tabra ke vira kavo skrida pre.'], ['核对并更正，签名后寄回。', 'Lerda, skrida tev namro, ko re-dovo.'], ['税务所在 52 日内寄出核定通知。', 'Ante 52 kanas, al ofra de fiskal dovo vi ena al dekral de tev fiskal.'], ['对核定不服的，可以在 26 日内申请复核。', 'Si ena ni aksepa al dekral, ena povu prevalo un re-reviza ante 26 kanas.']]]]],
         [['没有收到申报表', 'Si ena ni prena al tabra'], [
@@ -48,7 +52,9 @@ export default {
       meta: [[['文件编号', 'Numra'], ['FIS/G-03', 'FIS/G-03']], [['主管', 'Ofra responsiv'], ['财政、劳动与经济部；各市议会', 'Fiskobramerkatofra; al konsils de urba']], [['依据', 'Remal'], ['《基本生活保障法》', 'Leksmo de Vivralte'], 'laws.html?l=life']],
       ch: [
         [['怎么领取', 'Kve ena prena olu'], [
-          ['k', { who: ['阿特利尔的全体居民，不论是否工作', 'Al soma melasidons de Ataliar, anke si olu obra o ni'], doc: ['无须申请，凭社会保险账号自动发放', 'Ena ni devu prevalo; vira dovo olu tra tev kordnumra'], fee: ['免费', 'Sina kosta'], time: ['每月第一日', 'En 1 de al kamas'], at: ['对发放有异议的，向市议会提出', 'Si ena ni aksepa kve vira dovo, parlo vi al konsil de urba'] }]]],
+          ['k', { who: ['阿特利尔的全体居民，不论是否工作', 'Al soma melasidons de Ataliar, anke si olu obra o ni'], doc: ['无须申请，凭社会保险账号自动发放', 'Ena ni devu prevalo; vira dovo olu tra tev kordnumra'], fee: ['免费', 'Sina kosta'], time: ['每月第一日', 'En 1 de al kamas'], at: ['对发放有异议的，向市议会提出', 'Si ena ni aksepa kve vira dovo, parlo vi al konsil de urba'] }],
+          ['a', ['对发放提出异议', 'Si al vivral ni esta verdik'], 'apply.html?f=support-objection'],
+          ['a', ['申请社会保险账号', 'Prevalo un kordnumra'], 'apply.html?f=insurance-number']]],
         [['配额包括什么', 'Kve esta en al porsa'], [
           ['l', [['**能源**：满足一户冬季取暖、照明和做饭的电与热。', '**Forsa**: al elektro ko al termoservo ke un mela devu por krasa, por lumva ko por fara gara en froma.'], ['**食物**：每人每月的基本食物，可在任何食品店使用。', '**Gara**: al gara primik por un kina en un kama; ena povu prena olu en kve merkatal de gara.'], ['**住所**：一处有供暖的住所。没有住所的，由市议会安排。', '**Mela**: un mela ko termoservo. Si ena ni avra un mela, al konsil de urba dovo un vi ena.']]],
           ['i', ['配额的具体数量每年由国家统计办公室核定，并在联邦公报上公布。', 'Numerofra dekra al numras de al porsas en al soma kavora, ko ver publiko en Folia Leksik.']]]],
@@ -73,7 +79,8 @@ export default {
           ['p', ['用人单位解除合同，应当提前书面通知，并说明理由。工作满一年的，提前 26 日；满五年的，提前 52 日。', 'Si al obrakorpa skinda al kontorma, olu devu skrida vi ena ante, ko parlo kvelo. Si ena kavo obra un kavora o mora, 26 kanas ante; si 5 kavoras o mora, 52 kanas ante.']],
           ['w', ['因为加入工会、怀孕、请病假或者在红色预警时不去上班而被解雇的，解雇无效。', 'Si al obrakorpa skinda al kontorma por ke ena entra un konsil de al kinas ke obra, ena avra un avika en sev korpo, ena esta malte, o ena ni kavo venra en un preklamal ruda, al skinda esta nalvalgiv.']]]],
         [['发生争议', 'Si ena ni aksepa'], [
-          ['o', [['先向用人单位书面提出。', 'Skrida primik vi al obrakorpa.'], ['13 日内未获答复的，可以向本部劳动争议处申请调解，调解免费。', 'Si olu ni respo ante 13 kanas, ena povu prevalo vi al Ofra de parlal de obra por fara kalmal; ta esta sina kosta.'], ['也可以不经调解，直接起诉。', 'Ena povu anke parlo sola vi al tribunal, sina al kalmal.']]]]],
+          ['o', [['先向用人单位书面提出。', 'Skrida primik vi al obrakorpa.'], ['13 日内未获答复的，可以向本部劳动争议处申请调解，调解免费。', 'Si olu ni respo ante 13 kanas, ena povu prevalo vi al Ofra de parlal de obra por fara kalmal; ta esta sina kosta.'], ['也可以不经调解，直接起诉。', 'Ena povu anke parlo sola vi al tribunal, sina al kalmal.']]],
+          ['a', ['申请劳动争议调解', 'Prevalo ke al Ofra de obra parlo intra ena ko al obrakorpa'], 'apply.html?f=labour-mediation']]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
     firm: { n: ['企业登记', 'Merkorpa rezik'], x: ['设立、变更与注销', 'Fondra un merkorpa'],
@@ -81,7 +88,10 @@ export default {
       meta: [[['文件编号', 'Numra'], ['FIS/G-05', 'FIS/G-05']], [['主管', 'Ofra responsiv'], ['各省企业登记处', 'Al Registralofras de merkorpas de al kantras']]],
       ch: [
         [['怎么登记', 'Kve ena registra'], [
-          ['k', { who: ['拟在阿特利尔从事经营活动的个人与法人', 'Al kinas ko al merkorpas ke volenu fondra un merkatal en Ataliar'], doc: ['章程、负责人身份证件、营业场所证明', 'Al torma de fondra, al siviltorma de al rektor, ko un verdamo de al mela de merkatal'], fee: ['50 镑', '50 pagals'], time: ['5 日', '5 kanas'], at: ['所在省企业登记处', 'Al Registralofra de merkorpas de tev kantra'] }]]],
+          ['k', { who: ['拟在阿特利尔从事经营活动的个人与法人', 'Al kinas ko al merkorpas ke volenu fondra un merkatal en Ataliar'], doc: ['章程、负责人身份证件、营业场所证明', 'Al torma de fondra, al siviltorma de al rektor, ko un verdamo de al mela de merkatal'], fee: ['50 镑', '50 pagals'], time: ['5 日', '5 kanas'], at: ['所在省企业登记处', 'Al Registralofra de merkorpas de tev kantra'] }],
+          ['a', ['网上办理企业登记', 'Registra tev merkorpa su ta mela'], 'apply.html?f=business-register'],
+          ['a', ['企业所得税申报', 'Skrida al fiskal de tev merkorpa'], 'apply.html?f=company-tax'],
+          ['a', ['用人单位年度工资报告', 'Al tormas de pagal de al obrakorpa'], 'apply.html?f=payroll-report']]],
         [['变更与注销', 'Si al merkorpa kamba o merka'], [
           ['p', ['名称、负责人或者营业场所变更的，应当在 26 日内到原登记处办理。停止经营的，办理注销登记。', 'Si al namro, al rektor o al mela de merkatal kamba, registra kve kavo kamba ante 26 kanas en al soma Registralofra. Si ena merka al merkatal, registra al fina.']]]],
         [['税务登记', 'Al registral de fiskal'], [

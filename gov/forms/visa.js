@@ -3,7 +3,7 @@
 // 进入荒野须写明路线和通讯设备；拉尔斯公民暂停受理；安比米特公民的申请转内政与司法部做安全审查。
 // 参考编号：EV + 十位数字 + 一位校验数字。十位数字装着：
 //   ((((((交寄日 mod 64) × 4 + 种类) × 12 + 国籍) × 312 + 停留天数 − 1) × 3 + 荒野) × 2 + 儿童) × 256 + 入境日距提交日的天数
-import { chk, hash } from '../formlib.js?v=fm1';
+import { chk, hash } from '../formlib.js?v=fm2';
 
 const NAT = [['拉尔斯', 'Lars'], ['安比米特', 'Abemit'], ['阿苏帕迪亚', 'Assurpadia'], ['阿维斯', 'Aves'], ['基呼利亚', 'Kihulia'], ['加洛', 'Galo'], ['莱尼亚', 'Lenia'], ['利亚瑟', 'Liaser'], ['罗斯拉夫利亚', 'Roslavlia'], ['米洛斯通', 'Milestone'], ['塞勒比亚', 'Cellebia'], ['瓦里多斯', 'Varidos']];
 const LARS = 0, ABEMIT = 1;
@@ -60,6 +60,9 @@ export default {
     const s = String(n).padStart(10, '0');
     return 'EV' + s + chk(s);
   },
+  // 值班台新建个案用：按这几项直接生成编号
+  code: [{ id: 'type', lab: ['签证种类', 'Entratorma'], labs: TYPE.map((t) => t[1]) }, { id: 'nat', lab: ['国籍', 'Tara'], labs: NAT }, { id: 'days', lab: ['停留天数', 'Kanas'], max: 312, base: 1 }, { id: 'wild', lab: ['进入荒野', 'Vildra'], labs: [['不进入', 'Ni'], ['进入，带通讯设备', 'Si, ko un parlomek'], ['进入，不带通讯设备', 'Si, sina parlomek']] }, { id: 'child', lab: ['未满 13 岁', 'Avika'], labs: [['否', 'Ni'], ['是', 'Si']] }, { id: 'off', lab: ['入境日距提交日', 'Kanas vi al entra'], max: 256 }],
+  mk: (v, day) => { const n = (((((((day % 64) + 64) % 64 * 4 + v[0]) * 12 + v[1]) * 312 + Math.max(0, v[2] - 1)) * 3 + v[3]) * 2 + v[4]) * 256 + v[5]; const s = String(n).padStart(10, '0'); return 'EV' + s + chk(s); },
   fmt: (r) => `${r.slice(0, 2)} ${r.slice(2, 6)} ${r.slice(6, 9)} ${r.slice(9, 12)} ${r.slice(12)}`,
   decode: (raw, c) => {
     const x = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, ''), m = x.match(/^EV(\d{10})(\d)$/);
@@ -112,7 +115,7 @@ export default {
       [['进入荒野', 'Vildra'], c.bi(q.wild ? ['会', 'Si'] : ['不会', 'Ni'])],
       [['签证费', 'Kosta'], c.bi([`${FEE} 镑`, `${FEE} pagals`])],
       [['旅游税', 'Pagal de travla'], c.bi(taxed(q.type) ? [`${tax} 镑，入境时缴纳`, `${tax} pagals; ena paga ven ena entra`] : ['不缴', 'Ni paga'])],
-      ...(decided ? (J.ok ? [[['电子签证号', 'Numer de entratorma'], `<b>${J.vn}</b>`], [['入境有效期', 'Ena povu entra'], c.bi([`${c.T(J.from)[0]} 至 ${c.T(J.from + 26)[0]}`, `De ${c.T(J.from)[1]} vi ${c.T(J.from + 26)[1]}`])]] : []) : [[['预计决定', 'Premira: vira dekra'], c.bi([`${c.T(J.dec)[0]} 前后`, `Preste ${c.T(J.dec)[1]}`])]]),
+      ...(!isFinite(J.dec) ? [[['预计决定', 'Premira: vira dekra'], c.bi(['暂时无法估计', 'Vira ni povu parlo takana'])]] : decided ? (J.ok ? [[['电子签证号', 'Numer de entratorma'], `<b>${J.vn}</b>`], [['入境有效期', 'Ena povu entra'], c.bi([`${c.T(J.from)[0]} 至 ${c.T(J.from + 26)[0]}`, `De ${c.T(J.from)[1]} vi ${c.T(J.from + 26)[1]}`])]] : []) : [[['预计决定', 'Premira: vira dekra'], c.bi([`${c.T(J.dec)[0]} 前后`, `Preste ${c.T(J.dec)[1]}`])]]),
     ];
   },
   print: (q, J, c, mine) => {

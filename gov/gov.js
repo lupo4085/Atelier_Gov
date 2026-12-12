@@ -8,13 +8,13 @@ import DEF from './dept/def.js?v=tpugyn';
 import BACK from './dept/siv-back.js?v=tpugyn';
 import SIV from './dept/siv.js?v=tpugyn';
 import EKS from './dept/eks.js?v=tpugyn';
-import FIS from './dept/fis.js?v=tpugyn';
+import FIS from './dept/fis.js?v=fm3';
 import FOR from './dept/for.js?v=tpugyn';
 import ENS from './dept/ens.js?v=tpugyn';
 import SAL from './dept/sal.js?v=tpugyn';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
-import * as FORM from './form.js?v=fm1';
+import * as FORM from './form.js?v=fm2';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -146,7 +146,7 @@ function laws() {
 }
 
 /* ---------- 运行 ---------- */
-const fctx = () => ({ shell, bi, plain, Q, E, now, full });
+const fctx = () => ({ shell, bi, plain, Q, E, now, full, rerender: render });
 const TT = { form: ['网上办事 - GOV.AT', 'Servos su ta mela - GOV.AT'], home: ['阿特利尔联邦政府 - GOV.AT', 'Goverkorpa de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'], laws: ['法规 - GOV.AT', 'Al leksmos - GOV.AT'] };
 if (page === 'dept') { const D = DEPT[document.body.dataset.org], n = (D.services[Q.get('s')] || ORG.get(D.id)).n; TT.dept = [`${n[0]} - GOV.AT`, `${n[1]} - GOV.AT`]; }
 function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette, dept, laws, form: () => FORM.render(fctx()) }[page](); clock(); if (page === 'form') app.querySelector('.fes')?.focus(); if (page === 'gazette') lay(); scrollTo({ top: y, behavior: 'instant' }); }

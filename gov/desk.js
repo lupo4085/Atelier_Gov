@@ -1,9 +1,12 @@
-// 值班台：GOV.AT 的统一后台。四栏：全国事件、联邦公报、邮政编码、邮件单号。
+// 值班台：GOV.AT 的统一后台。五栏：全国事件、联邦公报、邮政编码、邮件单号、个案。
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
 import { AREA, build, parse, sample } from './postcode.js?v=tpugyn';
 import { KINDS, WCLASS, encode, fmt, districts } from '../post/mail.js?v=tpugyn';
 import { dateToDay } from '../weather/engine.js?v=tpugyn';
+import * as WE from '../weather/engine.js?v=tpugyn';
+import { FORMS, applyCase } from './form.js?v=fm2';
+import { holiday, workdays, hash, chk } from './formlib.js?v=fm2';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -22,7 +25,9 @@ const F = {
   gz: { path: 'gov/data/manual.json', n: '联邦公报', data: [], sha: null, dirty: false },
   pc: { path: 'gov/data/postcodes.json', n: '邮政编码', data: { points: [] }, sha: null, dirty: false },
   ml: { path: 'post/data/mail.json', n: '邮件单号', data: [], sha: null, dirty: false },
+  cs: { path: 'gov/data/cases.json', n: '个案', data: [], sha: null, dirty: false },
 };
+let csForm = 'visa', csPrev = '';
 let tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev', msg = '', busy = false, edit = null, P, area = 'SY', kind = 'wave';
 async function load(k) {
   const f = F[k];
@@ -169,6 +174,55 @@ function readMl(f, old) {
   return { n, kind, from: A.full, to: Bq.full, at, ...(kind === 'C' ? { w } : {}), ...(f.get('only') ? { only: 1 } : {}), ev };
 }
 
+/* ---------- 个案 ---------- */
+// 网上办事的申请进度是按参考编号自动推算的。个案可以改动它：加写记录、在某一刻截停自动进度、只显示加写的记录，
+// 也可以给故事人物新开一份申请（按选项和提交日生成真的参考编号）。网上办事查询页读这份记录，人工优先。
+// 注意：这份文件是公开的，写在这里的姓名和说明任何人都能在仓库里看到。
+const fctx = () => { const t = WE.volNow(Date.now()), T = (n) => { const a = WE.dayToDate(Math.floor(n)); return [`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d}/${a.m}/${a.y}`]; }; return { E: WE, now: { day: t.day, hour: t.hour }, T, bi: (p) => p[0], plain: (p) => p[0], esc, holiday: (d) => holiday(WE, d), workdays: (d, n) => workdays(WE, d, n), hash, chk }; };
+const csLine = (e) => `${e.at[0]}-${e.at[1]}-${e.at[2]} ${e.at[3] ?? 0}:${String(e.at[4] ?? 0).padStart(2, '0')} | ${e.zh} | ${e.a}${e.s !== undefined ? ` | ${e.s}` : ''}`;
+const fName = (id) => FORMS[id] ? FORMS[id].n[0] : id;
+function csTab() {
+  const e = edit != null ? F.cs.data[edit] : null, fid = e?.f || csForm, G = FORMS[fid], code = G?.code || [];
+  const cur = e ? (() => { const q = G.decode(e.r, fctx()); return q.ok ? (q.idx ? code.map((f) => q.idx[f.id] ?? q.v[f.id]) : null) : null; })() : null;
+  return `<section class="card"><h2>个案</h2><p class="mu">网上办事的进度按参考编号自动推算。这里可以改动某一份申请：加写记录（人工优先）、在某一刻截停自动进度、只显示加写的记录；也可以给故事人物新开一份申请。<b>这份文件是公开的</b>，写在这里的姓名和说明任何人都能在仓库里看到，还没发生的剧情先不要写。</p>
+<div class="tw"><table><thead><tr><th>参考编号</th><th>表单</th><th>提交日</th><th>加写</th><th>姓名</th><th></th></tr></thead><tbody>${F.cs.data.map((x, i) => `<tr${i === edit ? ' class="w"' : ''}><td class="nw"><b>${FORMS[x.f] ? FORMS[x.f].fmt(x.r) : x.r}</b></td><td>${esc(fName(x.f))}</td><td class="nw">${dts(x.at)}</td><td>${(x.ev || []).length} 条${x.only ? '（只显示加写）' : ''}${x.cut ? `，截停于 ${dts(x.cut)}` : ''}</td><td>${esc(x.name || '')}</td><td class="nw"><a href="../apply.html?r=${x.r}" target="_blank" rel="noopener">查看</a> <button class="sm sec" data-ed="${i}">改</button> <button class="sm del" data-rm="${i}">删</button></td></tr>`).join('') || '<tr><td colspan="6" class="mu">还没有个案。</td></tr>'}</tbody></table></div></section>
+<section class="card" id="form"><h2>${e ? `修改个案：${G.fmt(e.r)}` : '新建或接管一份申请'}</h2><form id="csf" class="grid">
+<label class="wide">表单<select name="f" id="csform"${e ? ' disabled' : ''}>${Object.values(FORMS).map((x) => `<option value="${x.id}"${x.id === fid ? ' selected' : ''}>${esc(x.n[0])}</option>`).join('')}</select></label>
+<label class="wide">已有的参考编号（接管网上提交的申请时填；新开的空着）<input name="r" value="${esc(e?.r || '')}"${e ? ' readonly' : ''} placeholder="${G ? G.prefix : ''}…"></label>
+${e ? '' : code.map((f, k) => f.max ? `<label>${esc((f.lab || [f.id])[0])}<input name="c${k}" inputmode="numeric" value="${f.base || 0}"></label>` : `<label>${esc((f.lab || [f.id])[0])}<select name="c${k}">${f.labs.map((l, j) => `<option value="${j}"${cur && cur[k] === j ? ' selected' : ''}>${esc(l[0])}</option>`).join('')}</select></label>`).join('')}
+<label class="wide">提交时刻（决定自动进度从哪天算起；可以早于 60 日）${dtIn('at', e?.at)}</label>
+<label class="wide">申请人姓名（公开，可空）<input name="name" value="${esc(e?.name || '')}"></label>
+<label class="wide"><span><input type="checkbox" name="only" style="width:auto;min-height:0"${e?.only ? ' checked' : ''}> 只显示加写的记录（自动记录只留受理一条）</span></label>
+<label class="wide"><span><input type="checkbox" name="cuton" style="width:auto;min-height:0"${e?.cut ? ' checked' : ''}> 在这一刻截停自动进度：</span>${dtIn('cut', e?.cut).replace(/ required/g, '')}</label>
+<label class="wide" style="grid-column:1/-1">加写的记录（每行一条：年-月-日 时:分 | 中文 | 阿特利尔语 | 状态 0–4，可空，默认 1）<textarea name="ev" rows="6" placeholder="2093-12-14 11:00 | 申请已转国防部会签。 | Vira kavo dovo al prevalal vi al Defralofra. | 1">${esc((e?.ev || []).map(csLine).join('\n'))}</textarea></label>
+<div class="wide row"><button>${e ? '保存修改（尚未发布）' : '加入个案（尚未发布）'}</button><button type="button" class="sec" id="csprev">预览进度</button>${e ? '<button type="button" class="sec" id="cx">取消</button>' : ''}</div></form>
+<p class="mu">状态：0 已受理，1 办理中，2 需要补件，3 批准或办结，4 不予批准。写了 3 或 4 的记录，自动进度在那一刻之后的记录都不再显示。历法：每月 26 天，每天 0–27 时。</p>${csPrev}</section>`;
+}
+function readCs(f, old) {
+  const g = (n) => String(f.get(n) ?? '').trim(), fid = old ? old.f : g('f'), G = FORMS[fid];
+  if (!G) throw new Error('请选择表单。');
+  const dt = (n, req) => { const a = [0, 1, 2, 3, 4].map((j) => +g(n + j)); if (a.some(isNaN) || a[1] < 1 || a[1] > 12 || a[2] < 1 || a[2] > 26 || a[3] >= 28 || a[4] >= 60) { if (req) throw new Error('时刻不对：每月 26 天，每天 0–27 时。'); return null; } return a; };
+  const at = dt('at', 1), d0 = dateToDay(at[0], at[1], at[2]);
+  let r = (old ? old.r : g('r')).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!r) { const v = G.code.map((c, k) => { const n = Math.round(+g('c' + k)); if (isNaN(n) || n < 0 || (c.max && n >= c.max + (c.base || 0))) throw new Error(`「${(c.lab || [c.id])[0]}」的数值不对。`); return n; }); r = G.mk(v, d0); }
+  else { const q = G.decode(r, fctx()); if (!q.ok) throw new Error(`参考编号不对：${q.why[0]}`); }
+  if (F.cs.data.some((x) => x.r === r && x !== old)) throw new Error('这个参考编号已经是个案了，请在表里点「改」。');
+  const ev = g('ev').split('\n').map((l) => l.trim()).filter(Boolean).map((l, k) => {
+    const p = l.split('|').map((x) => x.trim()), m = (p[0] || '').match(/^(\d+)-(\d+)-(\d+)\s+(\d+):(\d+)$/);
+    if (!m || p.length < 3 || !p[1] || !p[2]) throw new Error(`第 ${k + 1} 行格式不对：年-月-日 时:分 | 中文 | 阿特利尔语 | 状态`);
+    const a = m.slice(1).map(Number); if (a[1] < 1 || a[1] > 12 || a[2] < 1 || a[2] > 26 || a[3] >= 28 || a[4] >= 60) throw new Error(`第 ${k + 1} 行的时间不对。`);
+    const o = { at: a, zh: p[1], a: p[2] }; if (p[3] !== undefined && p[3] !== '') o.s = Math.max(0, Math.min(4, +p[3] | 0)); return o;
+  });
+  const cut = f.get('cuton') ? dt('cut', 1) : null;
+  return { r, f: fid, at, ...(g('name') ? { name: g('name') } : {}), ...(f.get('only') ? { only: 1 } : {}), ...(cut ? { cut } : {}), ev };
+}
+function preview(k) {
+  const G = FORMS[k.f], c = fctx(), q = G.decode(k.r, c); if (!q.ok) return `<p class="bad">${esc(q.why[0])}</p>`;
+  q.day0 = dateToDay(k.at[0], k.at[1], k.at[2]);
+  const J = applyCase(k, G.timeline(q, c), WE), T0 = c.now.day + c.now.hour / 28;
+  return `<h3>预览：${G.fmt(k.r)}</h3><div class="tw"><table><tbody>${J.ev.slice().sort((a, b) => a.x - b.x).map((e) => `<tr${e.x > T0 ? ' class="mu"' : ''}><td class="nw">${c.T(e.x)[0]} ${String(Math.floor((e.x % 1) * 28)).padStart(2, '0')} 时${e.x > T0 ? '（未到）' : ''}</td><td>${['受理', '办理', '补件', '办结', '不批准'][e.s] || e.s}${e.man ? '（加写）' : ''}</td><td>${esc(e.zh)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 /* ---------- 外壳 ---------- */
 function render() {
   const f = F[tab], other = Object.values(F).filter((x) => x.dirty && x !== f);
@@ -176,7 +230,7 @@ function render() {
 <nav>${Object.entries(F).map(([k, x]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}>${x.n}${x.dirty ? ' ●' : ''}</a>`).join('')}</nav><main>
 ${msg ? `<p class="msg">${msg}</p>` : ''}${token() ? '' : `<section class="card"><h2>登录</h2><p>值班台只给项目作者使用。输入 GitHub 访问令牌（需要本仓库的 Contents 写入权限）。令牌只保存在这个标签页，关闭即清除。不登录可以浏览和试填，但不能发布。</p><form id="lg" class="row"><input type="password" name="t" autocomplete="off" placeholder="github_pat_…" required><button>登录</button></form></section>`}
 <section class="card bar"><span>${f.n}：${f.dirty ? '有未发布的改动' : '与网站一致'}${other.length ? `（${other.map((x) => x.n).join('、')}也有未发布的改动）` : ''}</span><span class="row"><button class="sec" id="rl">重新读取</button><button id="sv"${f.dirty && token() && !busy ? '' : ' disabled'}>${busy ? '发布中…' : '发布'}</button></span></section>
-${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab }[tab]()}</main>`;
+${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab, cs: csTab }[tab]()}</main>`;
 }
 
 addEventListener('hashchange', () => { tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev'; edit = null; msg = ''; render(); });
@@ -187,6 +241,7 @@ app.addEventListener('submit', (e) => {
     if (id === 'ck') { const r = parse(P, f.get('q')); $('#ckr').innerHTML = r.ok ? `<p><b>${r.full || r.out}</b> 有效：${AREA[r.d.a]}，${r.d.wild ? `荒野投递区（靠近${B.c[r.d.town][0]}）` : B.c[r.d.town][0]}${r.pt ? `，${esc(r.pt.n[0])}` : ''}${r.partial ? '（只有外码）' : ''}</p>` : `<p class="bad">无效：${{ format: '格式不对', area: '没有这个邮区', district: '没有这个投递区', sector: '没有这个扇区', unit: '没有这个单元' }[r.why]}</p>`; return; }
     if (id === 'evf') { const o = readEv(f, edit != null ? F.ev.data[edit].kind : kind); if (edit != null) F.ev.data[edit] = o; else F.ev.data.push(o); F.ev.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.name)}」，点「发布」才会生效。`; edit = null; }
     if (id === 'gzf') { const o = readGz(f, edit != null ? F.gz.data[edit] : null); if (edit != null) F.gz.data[edit] = o; else F.gz.data.push(o); F.gz.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.t[0])}」，点「发布」才会生效。`; edit = null; }
+    if (id === 'csf') { const o = readCs(f, edit != null ? F.cs.data[edit] : null); if (edit != null) F.cs.data[edit] = o; else F.cs.data.push(o); F.cs.dirty = true; csPrev = preview(o); msg = `已${edit != null ? '修改' : '加入'}个案 ${FORMS[o.f].fmt(o.r)}，点「发布」才会生效。`; edit = null; }
     if (id === 'mlf') { const o = readMl(f, edit != null ? F.ml.data[edit] : null); if (edit != null) F.ml.data[edit] = o; else F.ml.data.push(o); F.ml.dirty = true; msg = `已${edit != null ? '修改' : '开出'}单号 ${fmt(o.n)}，点「发布」才会生效。`; edit = null; }
     if (id === 'pcf') {
       const out = f.get('out'), sec = +f.get('sec'), d = P.D.get(out), used = new Set((d.points || []).map((p) => p.in)), L = 'ABDEFGHJKLNPQRSTUWXYZ';
@@ -203,11 +258,12 @@ app.addEventListener('click', (e) => {
   if (t.id === 'sv') save();
   if (t.id === 'rl' && (!F[tab].dirty || confirm('放弃未发布的改动，重新读取？'))) { edit = null; load(tab).then(() => { if (tab === 'pc') P = build(B, F.pc.data); msg = '已重新读取。'; render(); }).catch((x) => { msg = esc(x.message); render(); }); }
   if (t.id === 'lo') { window.clearGitHubToken(); Object.values(F).forEach((f) => { f.sha = null; }); loadAll(); }
-  if (t.id === 'cx') { edit = null; render(); }
+  if (t.id === 'cx') { edit = null; csPrev = ''; render(); }
+  if (t.id === 'csprev') { try { csPrev = preview(readCs(new FormData($('#csf')), edit != null ? F.cs.data[edit] : null)); } catch (x) { csPrev = `<p class="bad">${esc(x.message)}</p>`; } render(); $('#form')?.scrollIntoView(); }
   if (t.dataset.ed) { edit = +t.dataset.ed; render(); $('#form')?.scrollIntoView(); }
   if (t.dataset.rm && confirm('删除这一条？')) { F[tab].data.splice(+t.dataset.rm, 1); F[tab].dirty = true; edit = null; render(); }
   if (t.dataset.pdel && confirm(`删除投递点 ${t.dataset.pdel}？`)) { F.pc.data.points = F.pc.data.points.filter((p) => p.out + ' ' + p.in !== t.dataset.pdel); P = build(B, F.pc.data); F.pc.dirty = true; render(); }
 });
-app.addEventListener('change', (e) => { if (e.target.id === 'ar') { area = e.target.value; render(); } if (e.target.id === 'kd') { kind = e.target.value; render(); } });
+app.addEventListener('change', (e) => { if (e.target.id === 'csform') { csForm = e.target.value; csPrev = ''; render(); $('#form')?.scrollIntoView(); } if (e.target.id === 'ar') { area = e.target.value; render(); } if (e.target.id === 'kd') { kind = e.target.value; render(); } });
 addEventListener('beforeunload', (e) => { if (Object.values(F).some((f) => f.dirty)) e.preventDefault(); });
 loadAll();

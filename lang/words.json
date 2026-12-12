@@ -3513,6 +3513,9 @@
   "Wulirsu"
  ],
  "ignore": [
+  "ct",
+  "mk",
+  "atv",
   "abdefghjklnpqrstuwxyz",
   "art",
   "at",
