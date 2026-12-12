@@ -14,6 +14,7 @@ import ENS from './dept/ens.js?v=tpugyn';
 import SAL from './dept/sal.js?v=tpugyn';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
+import * as FORM from './form.js?v=fm1';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -36,7 +37,7 @@ function shell(body, crumb) {
 ${crumb ? `<div class="w crumb"><a href="index.html">${plain(['首页', 'Mela'])}</a> › ${crumb}</div>` : ''}<main id="main">${body}</main>
 <footer><div class="w"><i>Whir nol kron. Whir hald na kron.</i>${bi(['阿特利尔联邦共和国', 'Ataliar Federik Republal'])}<div>${bi(['阿特利尔与沃尔均为虚构，这里不是现实中的政府', 'Ataliar ko Vol esta un narva. Ta goverkorpa ni esta verdik.'])}</div></div></footer>`;
 }
-const clock = () => { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; $('#clk').textContent = plain([`${full(n)[0]} ${hm(n.hour)}`, `${full(n)[1]}, ${hm(n.hour)}`]); };
+const clock = () => { const n = E.volNow(Date.now()); if (n.day !== now.day) { location.reload(); return; } now = n; const k = $('#clk'); if (!k) return; k.textContent = plain([`${full(n)[0]} ${hm(n.hour)}`, `${full(n)[1]}, ${hm(n.hour)}`]); };
 
 /* ---------- 首页 ---------- */
 const SERV = [
@@ -145,13 +146,14 @@ function laws() {
 }
 
 /* ---------- 运行 ---------- */
-const TT = { home: ['阿特利尔联邦政府 - GOV.AT', 'Goverkorpa de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'], laws: ['法规 - GOV.AT', 'Al leksmos - GOV.AT'] };
+const fctx = () => ({ shell, bi, plain, Q, E, now, full });
+const TT = { form: ['网上办事 - GOV.AT', 'Servos su ta mela - GOV.AT'], home: ['阿特利尔联邦政府 - GOV.AT', 'Goverkorpa de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'], laws: ['法规 - GOV.AT', 'Al leksmos - GOV.AT'] };
 if (page === 'dept') { const D = DEPT[document.body.dataset.org], n = (D.services[Q.get('s')] || ORG.get(D.id)).n; TT.dept = [`${n[0]} - GOV.AT`, `${n[1]} - GOV.AT`]; }
-function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette, dept, laws }[page](); clock(); if (page === 'gazette') lay(); scrollTo({ top: y, behavior: 'instant' }); }
+function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette, dept, laws, form: () => FORM.render(fctx()) }[page](); clock(); if (page === 'form') app.querySelector('.fes')?.focus(); if (page === 'gazette') lay(); scrollTo({ top: y, behavior: 'instant' }); }
 function find() { const v = $('#q').value.trim().toLowerCase(), box = $('#res'); if (!v) { box.hidden = true; return; } const seen = new Set(), l = index().filter(([n, h]) => (n[0].toLowerCase().includes(v) || n[1].toLowerCase().includes(v)) && !seen.has(n[0]) && seen.add(n[0])).slice(0, 8); box.hidden = false; box.innerHTML = l.map(([n, h]) => `<a href="${h}">${bi(n)}</a>`).join('') || `<p>${plain(['没有找到', 'Ni kavo viski'])}</p>`; }
 app.addEventListener('click', (e) => { if (e.target.closest('[data-print]')) { print(); return; } const b = e.target.closest('[data-lang]'); if (b) { mode = b.dataset.lang; store.set('met-lang', mode); render(); } else if ($('#res') && !e.target.closest('.search')) $('#res').hidden = true; });
 app.addEventListener('input', (e) => { if (e.target.id === 'q') find(); });
-app.addEventListener('submit', (e) => { e.preventDefault(); find(); const a = $('#res a'); if (a) a.focus(); });
+app.addEventListener('submit', (e) => { if (page === 'form') { FORM.onSubmit(e, fctx()); return; } e.preventDefault(); find(); const a = $('#res a'); if (a) a.focus(); });
 render();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 setInterval(clock, 5000);

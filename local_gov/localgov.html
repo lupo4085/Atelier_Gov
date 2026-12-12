@@ -268,12 +268,7 @@
 
 
     <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-
-    <!-- 项目配置文件 -->
-    <script src="../firebase-config.js"></script>
-    <script src="../auth.js"></script>
+<!-- 项目配置文件 -->
 </head>
 <body>
 
@@ -458,15 +453,5 @@
             </p>
         </div>
     </footer>
-
-
-    <script>
-        // 检查认证状态
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof firebaseAuth !== 'undefined') {
-                checkAuthState();
-            }
-        });
-    </script>
 </body>
 </html>

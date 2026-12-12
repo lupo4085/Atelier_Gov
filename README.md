@@ -31,15 +31,14 @@ The Federal Republic of Atelier is a fictional nation with a complete government
 
 ## 技术特点 / Technical Highlights
 
-- **无传统后端**：数据存储于 GitHub 仓库（JSON 文件），公开内容通过 GitHub Pages 直接读取
-- **Firebase Auth**：仅用于用户认证（登录/注册），不使用 Firestore 或 Storage
-- **GitHub REST API**：管理员通过 PAT 令牌执行写操作（内容发布、签证审批等）
-- **40+ 静态页面**：涵盖 21 个联邦部委、央行、外部机构、地方政府、签证系统
+- **纯静态**：全部页面由 GitHub Pages 提供，没有账号、登录或注册
+- **网上办事表单引擎**：`apply.html` + `gov/form.js`，答案只存在访客自己的浏览器里；受理号把答案编码进去，进度按阿特利尔历自动推进
+- **值班台** `gov/desk.html`：站长一人使用，用 GitHub 访问令牌直接写仓库
+- **40+ 静态页面**：涵盖联邦部委、央行、外部机构、地方政府
 
 ```
-用户浏览器 ──▶ GitHub Pages（公开读取 JSON，无需令牌）
-     ├──▶ Firebase Auth（仅认证）
-     └──▶ GitHub REST API（管理员写入，需要 PAT）
+访客浏览器 ──▶ GitHub Pages（只读，无需令牌）
+值班台     ──▶ GitHub REST API（写入，需要访问令牌）
 ```
 
 ---
@@ -49,13 +48,13 @@ The Federal Republic of Atelier is a fictional nation with a complete government
 | 目录 | 内容 |
 |------|------|
 | `Centeral_Gov_service/` | 21 个联邦部委页面 |
-| `Bank_of_Atelier/` | 阿特利尔中央银行 |
+| `bank/` | 阿特利尔国家银行 |
 | `Outside_Gov_service/` | 外部机构（电力公司、大学招生、国家铁路） |
 | `local_gov/` | 地方政府门户 |
 | `gov_Notice/` | 政府公告与旅行警告 |
 | `atelier-gov-introduction/` | 国家介绍（全屏滚动展示） |
-| `visa-application.html` | 签证申请系统 |
-| `admin-dashboard.html` | 管理仪表板（需登录） |
+| `apply.html` | 网上办事（电子签证等表单） |
+| `gov/desk.html` | 值班台（站长使用） |
 
 ---
 

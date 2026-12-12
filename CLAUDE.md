@@ -6,7 +6,7 @@
 
 阿特利尔联邦政府门户网站（Atelier Federal Government），模拟政府门户的静态网站项目。内容以中文为主，部分英文标题。
 
-**技术架构：Firebase Auth（仅认证）+ GitHub 仓库（数据存储）+ GitHub Pages（公开读取）**
+**技术架构：纯静态 GitHub Pages（公开读取）+ GitHub 仓库（数据存储）。没有账号系统，不用 Firebase；写入只走值班台 + GitHub 访问令牌。**
 
 ## 目录结构
 
@@ -14,7 +14,7 @@
 ├── gov/                       # GOV.AT 公共模块（gov.js、gov.css、机构名录、联邦公报）
 ├── weather/ transport/ rail/  # 国家气象厅、联邦交通局、国家铁路（独立子站）
 ├── atelier-gov-introduction/  # 国家介绍页（全屏滚动）
-├── Bank_of_Atelier/          # 中央银行 (bank-of-atelier.html)
+├── bank/                     # 阿特利尔国家银行子站（Bank_of_Atelier/ 只剩跳转）
 ├── Centeral_Gov_service/     # 联邦部委（21 个页面，文件名用连字符）
 ├── Outside_Gov_service/      # 外部机构（电力公司、大学招生、铁路）
 ├── gov_Notice/               # 公告与旅行警告
@@ -28,20 +28,11 @@
 │   └── submissions/          # 表单提交（签证申请等）
 ├── media/                    # 媒体文件
 │   └── index.json            # 媒体索引
-├── config/                   # 系统配置
-│   ├── users.json            # 用户角色映射（Firebase UID → 角色）
-│   └── workflow-logs.json    # 工作流审核日志
-├── firebase-config.js        # Firebase 配置（仅 Auth）
-├── github-api.js             # GitHub REST API 封装
-├── auth.js                   # 认证 + 角色检查
-├── database.js               # 数据操作封装层（调用 github-api.js）
-├── emailjs-config.js         # EmailJS 配置（签证邮件通知）
-├── email-service.js          # 邮件发送服务
-├── admin-dashboard.html      # 管理仪表板（含签证审批）
-├── admin-panel.html          # 简易管理面板
+├── github-api.js             # 值班台用：令牌 + GitHub REST API
+├── apply.html                # 网上办事（表单引擎入口）
+├── admin-dashboard.html / admin-panel.html # 跳转到 gov/desk.html
 ├── index.html                # 政府主页
-├── visa-application.html     # 签证申请页
-├── login.html / register.html # 登录/注册
+├── visa-application.html     # 跳转到 apply.html?f=visa
 ├── news.html                 # 新闻页（支持动态加载）
 ├── USAGE_GUIDE.md            # 上线部署与使用指南
 └── CHANGELOG.md              # 迭代日志
@@ -56,54 +47,27 @@
 ### 后端架构
 
 ```
-用户浏览器 ──▶ GitHub Pages（公开读取 JSON/媒体，无需令牌）
-     │
-     ├──▶ Firebase Auth（仅登录/注册/认证状态）
-     │
-     └──▶ GitHub REST API（管理员写入，需要 PAT 令牌）
+访客浏览器 ──▶ GitHub Pages（公开读取 JSON/媒体，无需令牌）
+值班台     ──▶ GitHub REST API（站长一人写入，需要访问令牌）
 ```
 
-- **Firebase** 只负责账号密码管理，不使用 Firestore 或 Storage
-- **数据存储** 全部在 GitHub 仓库的 `content/`、`media/`、`config/` 目录中
-- **公开读取** 通过 GitHub Pages URL 直接 fetch JSON 文件
-- **管理写入** 通过 GitHub REST API + Personal Access Token
+- **没有 Firebase、登录、注册或角色系统**（v0.36.0 起全部删除），不要重新加入
+- **数据存储** 全部在 GitHub 仓库的 `content/`、`media/` 等目录中
+- **值班台** `gov/desk.html` 只用 `github-api.js` 的 `getGitHubToken / setGitHubToken / clearGitHubToken / githubApiRequest`
+- 旧的 `admin-dashboard.html`、`admin-panel.html` 是跳转到值班台的空壳
 
-### JavaScript 加载顺序
+### 网上办事表单引擎
 
-**所有页面**必须加载：
-```html
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-<script src="firebase-config.js"></script>
-<script src="auth.js"></script>
-```
-
-**管理页面**额外加载：
-```html
-<script src="github-api.js"></script>
-<script src="database.js"></script>
-```
-
-**禁止加载**（已从项目中移除）：
-- `firebase-firestore-compat.js`
-- `firebase-storage-compat.js`
-
-### 角色系统
-
-层级（高→低）：`super_admin` > `admin` > `editor` > `author` > `reviewer` > `user`
-
-角色判定优先级：
-1. `config/users.json` 中手动分配的角色
-2. 邮箱后缀 `@atelier.gov.at` → 自动 `editor`
-3. 默认 `user`
+- 入口 `apply.html`（`data-page="form"`），引擎 `gov/form.js`，公共函数 `gov/formlib.js`，表单定义放在 `gov/forms/`（目前 `visa.js`）
+- 答案只存在访客浏览器（sessionStorage 填写中，localStorage `fm-mine` 存「我提交的申请」），不提交到任何服务器
+- 受理号编码全部答案 + 校验位，进度由受理号确定性地按阿特利尔历推进（节假日不办公，64 天循环）
+- `visa-application.html`、`contact-form.html`、`research-permit.html` 是跳转到 `apply.html` 的空壳
 
 ### 关键配置常量（github-api.js）
 
 ```javascript
 GITHUB_OWNER = 'lupo4085'
 GITHUB_REPO  = 'Atelier_Gov'
-GITHUB_BRANCH = 'main'
-GITHUB_PAGES_BASE = 'https://lupo4085.github.io/Atelier_Gov'
 ```
 
 ## 前端设计规范
@@ -122,14 +86,11 @@ GITHUB_PAGES_BASE = 'https://lupo4085.github.io/Atelier_Gov'
 ### 添加新部门页面
 在对应子目录创建 `.html` 文件，从现有页面复制结构和 CSS 变量，修改内容和配色。子目录页面的 JS/CSS/图片引用必须使用 `../` 前缀。
 
-### 添加认证功能到页面
-按上述「所有页面」脚本顺序加载，在 header 中添加 `<div class="auth-status"></div>`。
-
 ### 修改数据操作
-扩展 `github-api.js` 中的函数。`database.js` 是兼容层，保持函数签名不变。
+值班台的写入扩展 `github-api.js`（保持上述四个函数签名不变）。
 
-### 修改角色权限
-编辑 `config/users.json`，提交推送到 GitHub。
+### 新增表单
+在 `gov/forms/` 新建定义文件，照 `visa.js` 的结构，并在 `gov/form.js` 的 `FORMS` 里登记。
 
 ## 限制与注意事项
 
@@ -137,7 +98,7 @@ GITHUB_PAGES_BASE = 'https://lupo4085.github.io/Atelier_Gov'
 - GitHub 仓库建议总大小 < 1GB
 - GitHub Pages 部署有 1-3 分钟延迟
 - 并发编辑 `index.json` 可能产生 SHA 冲突（需刷新重试）
-- GitHub PAT 存储在 localStorage，注销时清除
+- GitHub 访问令牌存在 sessionStorage，关闭标签页即清除
 
 ## 阿特利尔语
 

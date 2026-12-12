@@ -4,6 +4,46 @@
 
 ---
 
+## v0.36.0 — 2026-12-12 | 网上办事表单引擎、电子签证；全面移除 Firebase
+
+### 修改内容
+
+- 新增表单引擎 `gov/form.js` + `gov/formlib.js`，入口 `apply.html`（`data-page="form"`）
+  - 一题一页：单选、下拉、阿特利尔历日期（每月 26 天）、文字、数字、确认；错误摘要；核对页可逐项修改
+  - 答案只存在访客浏览器：填写中 sessionStorage `fm:<id>`，「我提交的申请」localStorage `fm-mine`；不提交到任何服务器
+  - 受理号把答案编码进去，带校验位；同一受理号任何人查都看到同一条进度，姓名只在提交的设备上显示
+  - 进度确定性地按阿特利尔历推进（受理 → 审核 → 补件 → 决定），节假日 12/16、12/18–21、1/1–3 不办公
+  - 查询页、我提交的申请、打印页
+- 新增第一张表单 `gov/forms/visa.js`：申请电子签证（外事与外交部）
+  - 旅行、工作、学习、过境；12 个国籍（拉尔斯停办页）；抵达日期、停留天数、口岸、接待单位、荒野地区、路线、通讯设备
+  - 签证费 60 镑；旅游税仅旅行与过境签证收（每天 20 镑，13 岁以下 10 镑）
+  - 安比米特公民转内政与司法部复核，可能被拒（26 天内可复议）；荒野路线缺材料会要求补件，逾期 13 天终止
+  - 批准后发电子签证号 ATV + 7 位，入境有效期 26 天，可打印
+- `gov/gov.js`：接入表单页、标题、提交事件；`clock()` 找不到时钟时直接返回
+- `gov/gov.css`：表单样式（含打印与手机）
+- `gov/dept/eks.js`：签证指南链接改为 `apply.html?f=visa`
+- 移除 Firebase 与账号系统
+  - 删除 `login.html`、`register.html`、`auth.js`、`firebase-config.js`、`database.js`、`email-service.js`、`emailjs-config.js`、`test-system.html`、`config/users.json`、`config/workflow-logs.json`
+  - 75 个页面去掉 Firebase/auth 脚本与 `auth-status`；14 个页面去掉内联 `checkAuthState`；`time-service.html` 去掉登录/注册按钮；`404.html` 不再加载 Firebase
+  - `github-api.js` 精简为值班台所需的令牌与请求函数
+  - `admin-dashboard.html`、`admin-panel.html` 跳转到 `gov/desk.html`；`visa-application.html` 跳转到 `apply.html?f=visa`；`contact-form.html`、`research-permit.html` 跳转到 `apply.html`
+- `CLAUDE.md`、`README.md`、`USAGE_GUIDE.md` 按新架构重写
+- `lang/words.json`：names 加 Wulirsu；ignore 加 txt、marine、fq
+
+### 架构变化
+
+- 网站不再有任何账号、登录或角色；写入只经值班台 + GitHub 访问令牌
+- 表单引擎不需要后端：受理号即数据，进度由受理号和当前阿特利尔时间算出
+
+### 已知问题 / 待办
+
+- 受理号里的日期按 64 天循环，超过约 60 天的申请会被当作新申请重新推进
+- 受理时刻由受理号的哈希决定，不是真实提交时刻
+- 联系部门、居留许可、大气层外科研许可等表单尚未建立（对应旧页面暂时跳到网上办事首页）
+- 值班台还没有「个案」页，故事里的申请不能手动改进度
+
+---
+
 ## v0.35.0 — 2026-12-10 | 气象厅文字版：极简天气页与海区预报
 
 ### 修改内容

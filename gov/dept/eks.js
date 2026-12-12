@@ -75,7 +75,7 @@ export default {
       ch: [
         [['怎么申请', 'Kve ena prevalo'], [
           ['k', { who: ['拟进入阿特利尔的外国公民。拉尔斯公民的申请暂停受理', 'Al kinas de lo taras ke volenu entra en Ataliar. Al prevalals de al sivilons de Lars ni ver aksepa en ta kara'], doc: ['护照、行程；进入荒野的，附路线和通讯设备说明', 'Pasatorma ko al vera de tev travla; si ena entra en vildra, skrida al rutra ko al parlomeks ke ena prena'], fee: ['60 镑，旅游税另计', '60 pagals, ko al pagal de travla'], time: ['26 日', '26 kanas'], at: ['阿特利尔使领馆', 'Al ofras de Ataliar en lo taras'] }],
-          ['a', ['填写签证申请', 'Skrida al prevalal de entratorma'], 'visa-application.html']]],
+          ['a', ['填写签证申请', 'Skrida al prevalal de entratorma'], 'apply.html?f=visa']]],
         [['签证种类', 'Al formas de entratorma'], [
           ['l', [['**旅行签证**：旅游、探亲，每次停留不超过 78 日。', '**Entratorma de travla**: por travla o por miri al dorva; ena povu perma ni mora pra 78 kanas.'], ['**工作签证**：须有阿特利尔用人单位的书面聘用合同。', '**Entratorma de obra**: ena devu avra un kontorma skridit de un obrakorpa de Ataliar.'], ['**学习与研究签证**：须有大学或研究机构的录取或邀请函。', '**Entratorma de skolra ko reskal**: ena devu avra al respal o al klamal de un universal o de un ofra de reskal.'], ['**过境签证**：在阿特利尔转机且需要离开机场的。', '**Entratorma de travla posta**: si ena trava tra al aerodral de Ataliar vi un altrik tara, ko devu sorta de al aerodral.']]],
           ['p', ['工作、学习与研究签证的办理时间可能超过 26 日，请提早申请。', 'Por al entratormas de obra, de skolra ko de reskal, vira porva devu mora pra 26 kanas; prevalo ante.']]]],

@@ -287,12 +287,7 @@
 
 
     <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-
-    <!-- 项目配置文件 -->
-    <script src="../firebase-config.js"></script>
-    <script src="../auth.js"></script>
+<!-- 项目配置文件 -->
 </head>
 <body>
 
@@ -306,7 +301,7 @@
                 <a href="../index.html#services" style="color: #fff; text-decoration: none; font-weight: 700;">服务</a>
                 <a href="../departments.html" style="color: #fff; text-decoration: none; font-weight: 700;">部门</a>
                 <div class="auth-status">
-                    <!-- 认证状态将由 auth.js 动态填充 -->
+                    
                 </div>
             </nav></div>
     </header>
@@ -477,15 +472,5 @@
             </p>
         </div>
     </footer>
-
-
-    <script>
-        // 检查认证状态
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof firebaseAuth !== 'undefined') {
-                checkAuthState();
-            }
-        });
-    </script>
 </body>
 </html>

@@ -230,10 +230,6 @@
         }
     </style>
 
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-    <script src="firebase-config.js"></script>
-    <script src="auth.js"></script>
 </head>
 <body>
 
@@ -247,8 +243,7 @@
                 <a href="index.html">首页</a>
                 <a href="index.html#services">服务</a>
                 <a href="departments.html">部门</a>
-                <div class="auth-status"></div>
-            </nav>
+</nav>
         </div>
     </header>
 
@@ -481,13 +476,5 @@
             </p>
         </div>
     </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof firebaseAuth !== 'undefined') {
-                checkAuthState();
-            }
-        });
-    </script>
 </body>
 </html>
