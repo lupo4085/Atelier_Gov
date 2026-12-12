@@ -1,6 +1,7 @@
 // 每年固定刊登的公文。由 tools/gazette.mjs 按日期编入公报；key 带年份，同一年只刊一次。
 // 字段：t 标题，to 主送，pre 导语，b 正文（'c' 开头是章名），end 结语，note 附注（落款之后），cc 抄送。中文与阿特利尔语逐句对应。
 import heat from './heat.js';
+import { quota } from '../../stats/series.js';
 
 const END = ['特此通告。', 'Vira publiko ta.'];
 
@@ -19,6 +20,25 @@ export default function yearly(y, m, d) {
       ['鬼灵节是相关联邦省的地区性公共假期，由各该联邦省规定，不适用本规定。', 'Al Festa de Sulmas esta un festa publikal de al kantras federik ke avra olu, ko al kantras dekra olu; ta leksal ni parlo de olu.'],
       ['本规定自公布之日起施行。', 'Ta leksal valga de al kana ke olu ver publiko.'],
     ] });
+  // 基本生活保障配额：国家统计办公室 12 月 13 日核定次年的配额，由财政、劳动与经济部刊登
+  if (k === '12-13') { const q = quota(y + 1), p0 = quota(y); o.push({ key: 'quota' + (y + 1), kind: 'notice', org: 'fis',
+    t: [`关于 AG ${y + 1} 年基本生活保障配额的通告`, `Publikal por al porsas de al vivral de ${y + 1}`],
+    to: ['各联邦省政府，各市议会', 'Vi al goverkorpas de al kantras federik ko vi al konsils de urba'],
+    pre: [`依照《基本生活保障法》，国家统计办公室已于 AG ${y} 年 12 月 13 日核定 AG ${y + 1} 年基本生活保障配额。现将核定结果通告如下：`, `Komo al Leksmo de Vivralte, al Numerofra kavo dekra en 13 de Dedovkama, ${y}, al porsas de al vivral de ${y + 1}. Vira publiko al dekral:`],
+    b: [
+      ['c', ['一、食物', '1. Gara']],
+      [`食物配额为每人每月 ${q.food} 镑，未行冠礼年龄者每人每月 ${q.child} 镑，可在任何食品店使用。`, `Al porsa de gara esta ${q.food} pagals por un kina en un kama, ko ${q.child} pagals por un avika. Ena povu servo ko olu en al soma mela ke dovo gara.`],
+      [`比上年的 ${p0.food} 镑增加 ${q.food - p0.food} 镑，依据是 AG ${y} 年 11 月消费物价同比上涨 ${q.idx.toFixed(1)}%。`, `Olu esta ${q.food - p0.food} pagals mora pra al ${p0.food} pagals de ${y}, komo al kostamonta de ${q.idx.toFixed(1)}% en Deunkama, ${y}.`],
+      ['c', ['二、能源', '2. Elektro ko termoservo']],
+      [`用电配额为每户每月 ${q.elec} 千瓦时，另按户内人数每人每月增加 ${q.per} 千瓦时。`, `Al porsa de elektro esta ${q.elec} kWh por un dorva en un kama, ko ${q.per} kWh mora por al soma kina en al dorva.`],
+      [`供暖配额按当地常年月平均气温核定：每户按 ${q.area} 平方米计，当月平均气温每低于 ${q.base}°C 一度，每平方米每日 ${q.k} 千瓦时。各省各月的供暖配额见国家统计办公室公布的配额表。`, `Al porsa de termoservo venra de al termanta egal de al kantra: vira prena ${q.area} m² por un dorva, ko ${q.k} kWh por un m² en un kana por al soma grad meno pra ${q.base}°C. Al tabra de al soma kantra ko al soma kama esta su al mela de al Numerofra.`],
+      ['c', ['三、住所', '3. Mela']],
+      [`住所配额为一人 ${q.room1} 平方米、每增加一人增加 ${q.roomN} 平方米的有供暖住所，冬季室内温度不低于 ${q.temp}°C。没有住所的，由市议会安排。`, `Al porsa de mela esta un domra ko termoservo de ${q.room1} m² por un kina, ko ${q.roomN} m² mora por al soma kina altrik; en al froma, al termanta en al domra ni esta meno pra ${q.temp}°C. Si un kina ni avra un domra, al konsil de urba dovo un vi olu.`],
+      ['c', ['四、执行', '4. Al kara de al porsas']],
+      [`以上配额自 AG ${y + 1} 年 1 月 1 日起执行，至当年 12 月 26 日止，每月第一日自动发放，不用申请。`, `Al porsas valga de 1 de Unkama vi 26 de Dedovkama de ${y + 1}. Vira dovo olus en al kana primik de al soma kama; ena ni devu prevalo.`],
+      ['配额不因工作收入减少，也不得以任何政治、信仰或行为理由削减。', 'Al pagal de obra ni fara al porsas lev, ko ni un kina povu prena olus por sev parlal, sev anoda o sev fara.'],
+    ],
+    end: END, note: ['配额表见国家统计办公室网站「基本生活保障配额」。对发放有异议的，可以在网上办事提出，由所在地市议会处理。', 'Al tabra de al porsas esta su al mela de al Numerofra. Si al vivral ni esta verdik, ena povu parlo su al mela de servos; al konsil de urba fara olu.'] }); }
   if (k === '12-2') o.push({ key: 'end' + y, kind: 'notice', org: 'gover',
     t: ['关于做好年末公文办理和公共假期值班工作的通告', 'Publikal por al finala de al skrimos de kavora ko por al viglors en al festas publikal'],
     to: ['联邦各部，行政院各直属机构', 'Vi al nor ofras ko al ofras de al Goverkonsil'],

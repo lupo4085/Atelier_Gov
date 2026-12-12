@@ -38,6 +38,17 @@ export const earnYoY = (t) => r1((earn(t) / earn(t - 12) - 1) * 100);
 export const POP93 = 131284600;
 export const pop = (y) => y <= 2093 ? POP93 : Math.round(pop(y - 1) * (1 + 0.006 + 0.0015 * noise('pop' + y)) / 100) * 100;
 
+// 基本生活保障配额（《基本生活保障法》：数量每年由本办公室核定，在联邦公报上公布）
+// 食物：每人每月若干镑的额度，任何食品店都能用；每年按上一年 11 月的消费物价涨幅调整，取整到 5 镑；未行冠礼年龄者为成人的六成。
+// 用电：每户每月 240 千瓦时，另按户内人数每人 60 千瓦时。供暖：每户按 70 平方米计，常年月平均气温每低于 18°C 一度，每平方米每日 0.12 千瓦时。
+// 住所：一人 30 平方米，每多一人加 12 平方米，冬季室内不低于 18°C。AG 2093 年的配额是本办公室成立后临时核定的。
+const r5 = (x) => Math.round(x / 5) * 5;
+export const quota = (y) => {
+  const food = y <= 2093 ? 260 : r5(quota(y - 1).food * (1 + cpi(mT(y - 1, 11)) / 100));
+  return { y, food, child: r5(food * 0.6), elec: 240, per: 60, area: 70, k: 0.12, base: 18, room1: 30, roomN: 12, temp: 18, idx: y <= 2093 ? null : cpi(mT(y - 1, 11)) };
+};
+export const heat = (q, tm) => Math.round(q.area * 26 * Math.max(0, q.base - tm) * q.k / 50) * 50;
+
 /* ---------- 发布日 ---------- */
 // 返回 [年, 月, 日]；修订值另算
 const nextM = (y, m, k = 1) => { const t = mT(y, m) + k; return tM(t); };
@@ -49,6 +60,7 @@ export const RULE = {
   climate: (t) => { const [y, m] = tM(t + 1); return [y, m, 3]; },
   energy: (t) => { const [y, m] = tM(t + 1); return [y, m, 9]; },
   pop: (y) => y === 2093 ? [2093, 11, 13] : [y + 1, 6, 13],
+  quota: (y) => y <= 2093 ? [2092, 12, 20] : [y - 1, 12, 13],
 };
 // 指标说明：id、名称、单位、频率、发布规则、最早一期
 export const IND = {
@@ -59,6 +71,7 @@ export const IND = {
   earn: { n: ['平均月薪', 'Al pagal de obra egal'], u: ['镑', 'pagals'], d: ['全职雇员的税前月薪', 'Al pagal de un kama, ante al fiskal, de al kinas ke obra al soma kara'], f: 'm', rule: 'labour', t0: 0, topic: 'work' },
   pop: { n: ['人口', 'Al melasidons'], u: ['人', 'kinas'], d: ['每年 6 月 1 日的常住人口；AG 2093 年为普查数', 'Al melasidons en 1 de Sekkama; 2093 esta al numra de al kinanumral'], f: 'y', rule: 'pop', t0: 2093, topic: 'people' },
   climate: { n: ['气温距平', 'Al termanta ko al karimal'], u: '°C', d: ['全国月平均气温与常年同月相比', 'Al termanta egal de al kama, mora o meno pra al karimal'], f: 'm', rule: 'climate', t0: 11, topic: 'env' },
+  quota: { n: ['基本生活保障配额', 'Al porsas de al vivral'], u: ['镑', 'pagals'], d: ['每年核定的能源、食物与住所配额；这里的数字是每人每月的食物配额', 'Al porsas de elektro, de gara ko de mela de al soma kavora; ta numra esta al porsa de gara de un kina en un kama'], f: 'y', rule: 'quota', t0: 2093, topic: 'life' },
   energy: { n: ['停电与寒潮', 'Al elektromerkals ko al fromatorvas'], u: '', d: ['每月的停电次数、停电时长与寒潮次数', 'Al elektromerkals, sev karas, ko al fromatorvas en al kama'], f: 'm', rule: 'energy', t0: 11, topic: 'env' },
 };
 export const TOPIC = {
@@ -66,6 +79,7 @@ export const TOPIC = {
   work: [['劳动与收入', 'Al obra ko al pagal'], ['emp', 'seek', 'earn']],
   people: [['人口与普查', 'Al melasidons ko al kinanumral'], ['pop']],
   env: [['能源与气候', 'Al elektra ko al seiral'], ['climate', 'energy']],
+  life: [['生活保障', 'Al vivral'], ['quota']],
 };
 
 /* ---------- 兰德政府时期 ---------- */
@@ -86,7 +100,7 @@ export function released(id, E, now) {
   } else if (I.f === 'q') {
     for (let k = I.t0; ; k++) { const r = at(RULE.gdp(k)); if (r > T0) break; const rv = at(RULE.gdpRev(k)) <= T0; out.push({ p: kQ(k), v: rv ? gdp(k) : gdpFirst(k), rel: r, first: !rv, firstV: gdpFirst(k) }); }
   } else if (I.f === 'y') {
-    for (let y = I.t0; ; y++) { const r = at(RULE.pop(y)); if (r > T0) break; out.push({ p: [y], v: pop(y), rel: r }); }
+    for (let y = I.t0; ; y++) { const r = at(RULE[I.rule](y)); if (r > T0) break; out.push({ p: [y], v: id === 'quota' ? quota(y).food : pop(y), rel: r }); }
   }
   return out;
 }
@@ -95,7 +109,7 @@ const VAL = { cpi, emp, seek, earn };
 export function nextRelease(id, E, now) {
   const T0 = now.day + now.hour / 28, I = IND[id], at = (a) => E.dateToDay(a[0], a[1], a[2]) + REL_HOUR / 28;
   if (I.f === 'q') { for (let k = 0; k < 400; k++) { for (const [rr, w] of [[RULE.gdp(k), 0], [RULE.gdpRev(k), 1]]) if (at(rr) > T0) return { d: rr, p: kQ(k), rev: w }; } }
-  if (I.f === 'y') { for (let y = I.t0; y < I.t0 + 200; y++) if (at(RULE.pop(y)) > T0) return { d: RULE.pop(y), p: [y] }; }
+  if (I.f === 'y') { for (let y = I.t0; y < I.t0 + 200; y++) if (at(RULE[I.rule](y)) > T0) return { d: RULE[I.rule](y), p: [y] }; }
   for (let t = I.t0; t < 4000; t++) { const rr = RULE[I.rule](t); if (at(rr) > T0) return { d: rr, p: tM(t) }; }
   return null;
 }
@@ -109,7 +123,7 @@ export function calendar(E, from, to) {
     if (t >= 11) { push('climate', RULE.climate(t), tM(t)); push('energy', RULE.energy(t), tM(t)); }
   }
   for (let k = 0; k < (y0 - 2093 + 3) * 4; k++) { push('gdp', RULE.gdp(k), kQ(k)); push('gdp', RULE.gdpRev(k), kQ(k), { rev: 1 }); }
-  for (let y = 2093; y < y0 + 3; y++) push('pop', RULE.pop(y), [y]);
+  for (let y = 2093; y < y0 + 3; y++) { push('pop', RULE.pop(y), [y]); push('quota', RULE.quota(y), [y]); }
   for (const s of SPECIAL) push(s.id, s.d, null, { t: s.t });
   return out.sort((a, b) => a.n - b.n);
 }
@@ -118,4 +132,4 @@ export const SPECIAL = [
   { id: 'census2', d: [2094, 3, 13], t: ['AG 2093 年普查：第二批结果（各省年龄与家庭结构）', 'Al kinanumral de 2093: al numras de al kantras (kavoras ko dorvas)'] },
   { id: 'fiscal', d: [2094, 6, 13], t: ['首份《财政收支透明度报告》（AG 2093 财政年度）', 'Al torma primik de al pagal de fiskal de al Goverkorpa (al kavora 2093)'] },
 ];
-export const CAL_N = { cpi: ['消费物价', 'Al kostas de vivral'], labour: ['劳动力市场：就业、求职与月薪', 'Al obra: al kinas ke obra, ke viski obra, ko al pagal'], gdp: ['国内生产总值', 'Al pagal soma de al merkatal'], climate: ['气候月报', 'Al seiral de al kama'], energy: ['能源月报：停电与寒潮', 'Al elektromerkals ko al fromatorvas'], pop: ['人口', 'Al melasidons'] };
+export const CAL_N = { cpi: ['消费物价', 'Al kostas de vivral'], labour: ['劳动力市场：就业、求职与月薪', 'Al obra: al kinas ke obra, ke viski obra, ko al pagal'], gdp: ['国内生产总值', 'Al pagal soma de al merkatal'], climate: ['气候月报', 'Al seiral de al kama'], energy: ['能源月报：停电与寒潮', 'Al elektromerkals ko al fromatorvas'], pop: ['人口', 'Al melasidons'], quota: ['基本生活保障配额核定', 'Al porsas de al vivral'] };

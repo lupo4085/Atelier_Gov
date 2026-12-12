@@ -32,6 +32,13 @@ if (!fs.existsSync(path.join(root, censusPath))) {
   fs.writeFileSync(path.join(root, censusPath), JSON.stringify({ ref: [2093, 6, 1], total: POP93, prov: out.sort((a, b) => b.pop - a.pop) }));
 }
 
+/* ---------- 各省常年月平均气温（核定供暖配额用） ---------- */
+if (!fs.existsSync(path.join(root, 'stats/data/normals.json'))) {
+  const by = {};
+  for (const c of B.c) (by[c[2]] ||= []).push(c[8]);
+  fs.writeFileSync(path.join(root, 'stats/data/normals.json'), JSON.stringify(Object.fromEntries(Object.entries(by).map(([p, l]) => [p, l[0].map((_, m) => r1(l.reduce((a, x) => a + x[m], 0) / l.length))]))));
+}
+
 /* ---------- 气候 ---------- */
 const live = rd('stats/data/live.json', { climate: {}, energy: {}, warn: {} });
 const arch = path.join(root, 'weather/data/archive'), months = {};

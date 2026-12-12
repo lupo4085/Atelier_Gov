@@ -3,7 +3,7 @@
 // 发布日一到，新的数就出现；发布前谁也看不到，包括行政院。
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
-import * as S from './series.js?v=st1';
+import * as S from './series.js?v=st2';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -18,6 +18,7 @@ const toA = (n) => { const x = E.dayToDate(Math.floor(n)); return [x.y, x.m, x.d
 const per = (p, f) => f === 'q' ? t(`AG ${p[0]} 年第 ${p[1]} 季度`, `Karima ${p[1]} de ${p[0]}`) : p.length === 1 ? t(`AG ${p[0]} 年`, `${p[0]}`) : t(`AG ${p[0]} 年 ${p[1]} 月`, `${MON[p[1] - 1]} de ${p[0]}`);
 const perS = (p, f) => f === 'q' ? `${p[0]}Q${p[1]}` : p.length === 1 ? `${p[0]}` : t(`${p[1]}月`, MON[p[1] - 1].slice(0, 3));
 const CEN = await fetch('data/census.json').then((r) => r.json());
+const NORM = await fetch('data/normals.json').then((r) => r.json()).catch(() => ({}));
 const LIVE = await fetch(`data/live.json?t=${Math.floor(Date.now() / 6e5)}`).then((r) => r.json()).catch(() => ({ climate: {}, energy: {}, warn: {} }));
 const PROV = { 叙拉古特别行政区: 'Syrakuse', 叙拉古省: 'Syrakuse', 特米尔省: 'Temir', 博落格省: 'Bolokg', 埃尔登省: 'Elton', 格洛博省: 'Globo', 特雷尔汗省: 'Trelhan', 维尔米斯省: 'Velmirs', 科尔斯泰省: 'Korstead', 安瑟尔姆省: 'Anselm', 哈尔沃恩省: 'Halvorn', 诺尔克雷斯特省: 'Nolkrest', 法尔德里斯省: 'Faldris', 奥尔姆斯泰省: 'Olmstead', 温德拉斯省: 'Windrath', 吕斯科恩省: 'Lyskern', 温尔斯特省: 'Wennerster', 维尔斯克省: 'Vilsk', 赫尔弗恩省: 'Helvurn', 斯隆达克省: 'Throndak', 格里姆霍尔德省: 'Grimhold', 卡尔德伦省: 'Kaldren', 伊斯克莫省: 'Iskmor', 斯坦瓦尔德省: 'Stenvald', 杜恩菲尔省: 'Durnfel', 托尔斯克省: 'Torsk', 阿尔弗雷克省: 'Alvrek', 布伦霍尔特省: 'Brenholt', 弗罗斯特韦尔省: 'Frostvell', 赫恩凯斯省: 'Hernskeis', 安可米省: 'Ankomi', 切尔省: 'Chelm', 德拉斯科夫省: 'Draskov', 米尔凯恩斯省: 'Milcairns', 萨尔森省: 'Salthen', 沃克哈尔德省: 'Vorkhald', 雷德斯克省: 'Redsk', 安特洛姆省: 'Antrolm', 克雷沃斯特省: 'Krevost', 图尔梅克省: 'Tulmek', 奥斯特瓦恩省: 'Ostvarn', 穆恩斯科格省: 'Murnskog' };
 const pv = (zh) => at ? (zh === '叙拉古特别行政区' ? 'Syrakuse' : zh === '叙拉古省' ? 'Kantra de Syrakuse' : PROV[zh] || zh) : zh;
@@ -38,8 +39,8 @@ function data(id) {
 // 本月至今的临时数据（气候、能源）
 const prov = (id) => { const p = toA(now.day).slice(0, 2), o = (id === 'climate' ? LIVE.climate : LIVE.energy)[key(p)]; return o ? { p, o } : null; };
 const unit = (id) => { const u = S.IND[id].u; return Array.isArray(u) ? T(u) : u; };
-const val = (id, v) => id === 'gdp' ? sg(v) + '%' : id === 'climate' ? sg(v) + '°C' : id === 'earn' ? num(v) : id === 'pop' ? num(v) : id === 'seek' ? num(v) : id === 'energy' ? String(v.out + v.wave) : v.toFixed(1) + '%';
-const valU = (id, v) => id === 'earn' ? `${num(v)} ${t('镑', 'pagals')}` : id === 'seek' ? `${num(v)} ${unit(id)}` : id === 'pop' ? `${num(v)} ${t('人', 'kinas')}` : val(id, v);
+const val = (id, v) => id === 'quota' ? num(v) : id === 'gdp' ? sg(v) + '%' : id === 'climate' ? sg(v) + '°C' : id === 'earn' ? num(v) : id === 'pop' ? num(v) : id === 'seek' ? num(v) : id === 'energy' ? String(v.out + v.wave) : v.toFixed(1) + '%';
+const valU = (id, v) => id === 'quota' ? `${num(v)} ${t('镑', 'pagals')}` : id === 'earn' ? `${num(v)} ${t('镑', 'pagals')}` : id === 'seek' ? `${num(v)} ${unit(id)}` : id === 'pop' ? `${num(v)} ${t('人', 'kinas')}` : val(id, v);
 const nx = (id) => { const r = S.nextRelease(id === 'labour' ? 'emp' : id, E, now); return r ? `${t('下次发布', 'Publikal posta')}：${dA(r.d)}` : ''; };
 const page2 = (id) => `series.html?s=${id}`;
 
@@ -51,6 +52,7 @@ function summary(id, p, x = {}) {
   if (id === 'gdp') { const k = S.qK(p[0], p[1]), v = x.rev ? S.gdp(k) : S.gdpFirst(k); return [`${per(p, 'q')}国内生产总值环比${v >= 0 ? '增长' : '下降'} ${Math.abs(v).toFixed(1)}%（${x.rev ? '修订值' : '初步估计'}）。`, `En ${per(p, 'q')}, al pagal soma de al merkatal kavo ${v >= 0 ? 'monta' : 'deskra'} ${Math.abs(v).toFixed(1)}% (${x.rev ? 're-skridit' : 'premira'}).`]; }
   if (id === 'climate') { const o = LIVE.climate[key(p)]; return o ? [`${per(p)}全国平均气温 ${o.t.toFixed(1)}°C，比常年同月${o.a >= 0 ? '偏高' : '偏低'} ${Math.abs(o.a).toFixed(1)}°C。`, `En ${per(p)}, al termanta egal de Ataliar esta ${o.t.toFixed(1)}°C, ${Math.abs(o.a).toFixed(1)}°C ${o.a >= 0 ? 'mora' : 'meno'} pra al karimal.`] : [`${per(p)}气候月报。`, `Al seiral de ${per(p)}.`]; }
   if (id === 'energy') { const o = LIVE.energy[key(p)] || { out: 0, hrs: 0, wave: 0, quake: 0, qmax: 0, storm: 0 }; return [`${per(p)}：停电 ${o.out} 次，共 ${o.hrs} 小时；寒潮 ${o.wave} 次；地震 ${o.quake} 次${o.quake ? `（最大 ${o.qmax} 级）` : ''}；磁暴 ${o.storm} 次。`, `${per(p)}: elektromerkals ${o.out} (${o.hrs} kaoras); fromatorvas ${o.wave}; tremtaras ${o.quake}${o.quake ? ` (gral supra ${o.qmax})` : ''}; magtorvas ${o.storm}.`]; }
+  if (id === 'quota') { const q = S.quota(p[0]), mx = Math.max(0, ...Object.values(NORM).flatMap((ts) => ts.map((x) => S.heat(q, x)))); return [`AG ${p[0]} 年基本生活保障配额${p[0] <= 2093 ? '（临时核定）' : ''}：食物每人每月 ${q.food} 镑（未行冠礼年龄者 ${q.child} 镑）${q.idx !== null ? `，按上年 11 月物价涨幅 ${q.idx.toFixed(1)}% 调整` : ''}；用电每户每月 ${q.elec} 千瓦时，每人另加 ${q.per} 千瓦时；供暖按当地气温核定，最冷的省份每月最多 ${num(mx)} 千瓦时；住所一人 ${q.room1} 平方米，每多一人加 ${q.roomN} 平方米。`, `Al porsas de al vivral de ${p[0]}${p[0] <= 2093 ? ' (por ta kara)' : ''}: gara, ${q.food} pagals por un kina en un kama (${q.child} pagals por un avika)${q.idx !== null ? `, komo al kostamonta de ${q.idx.toFixed(1)}% en Deunkama de al kavora ante` : ''}; elektro, ${q.elec} kWh por un dorva en un kama, ko ${q.per} kWh mora por al soma kina; termoservo komo al termanta de al kantra, ko ni mora pra ${num(mx)} kWh en un kama; mela, ${q.room1} m² por un kina, ko ${q.roomN} m² mora por al soma kina altrik.`]; }
   if (id === 'pop') { const v = S.pop(p[0]), d = (v / S.LANDE.pop[0][1] - 1) * 100; return p[0] === 2093 ? [`AG 2093 年普查第一批结果：全国常住人口 ${num(v)} 人，比 AG 2080 年普查减少 ${Math.abs(d).toFixed(1)}%。`, `Al kinanumral de 2093: Ataliar avra ${num(v)} melasidons, ${Math.abs(d).toFixed(1)}% meno pra en 2080.`] : [`AG ${p[0]} 年 6 月 1 日常住人口估计为 ${num(v)} 人。`, `En 1 de Sekkama de ${p[0]}, Ataliar avra preste ${num(v)} melasidons.`]; }
   return x.t || ['', ''];
 }
@@ -95,6 +97,7 @@ function card(id) {
   const prev = rows[rows.length - 2];
   let ch = '';
   if (id === 'gdp') ch = last.first ? t('初步估计', 'Premira') : t('修订值', 'Re-skridit');
+  else if (id === 'quota') ch = t(`每人每月食物配额；AG ${last.p[0]} 年`, `Al porsa de gara; ${last.p[0]}`);
   else if (id === 'pop') { const d = (last.v / S.LANDE.pop[0][1] - 1) * 100; ch = t(`比 AG 2080 年普查 ${sg(d)}%`, `${sg(d)}% de 2080`); }
   else if (id === 'climate') ch = last.v >= 0 ? t('比常年偏高', 'Mora pra al karimal') : t('比常年偏低', 'Meno pra al karimal');
   else if (id === 'earn') { const k = S.mT(...last.p); ch = k >= 12 ? t(`同比 ${sg(S.earnYoY(k))}%`, `${sg(S.earnYoY(k))}% en un kavora`) : prev ? t(`比上月 ${sg((last.v / prev.v - 1) * 100)}%`, `${sg((last.v / prev.v - 1) * 100)}% de al kama ante`) : ''; }
@@ -103,14 +106,21 @@ function card(id) {
 }
 
 /* ---------- 首页 ---------- */
+// 配额：今年执行的，以及已经核定、明年 1 月 1 日起执行的
+const yNow = () => E.dayToDate(now.day).y;
+const qDone = (y) => relAt(S.RULE.quota(y)) <= T0;
+function quotaBanner() {
+  const y = yNow(), nx2 = qDone(y + 1);
+  return `<div class="note"><p><b>${t('基本生活保障配额', 'Al porsas de al vivral')}</b>：${nx2 ? t(`AG ${y + 1} 年配额已于 ${dA(S.RULE.quota(y + 1))} 核定，1 月 1 日起执行，食物每人每月 ${S.quota(y + 1).food} 镑。`, `Vira kavo dekra al porsas de ${y + 1} en ${dA(S.RULE.quota(y + 1))}; olus valga de 1 de Unkama. Gara: ${S.quota(y + 1).food} pagals por un kina en un kama.`) : t(`AG ${y} 年执行中，食物每人每月 ${S.quota(y).food} 镑。AG ${y + 1} 年配额将于 ${dA(S.RULE.quota(y + 1))} 核定。`, `Al porsas de ${y} valga takana; gara: ${S.quota(y).food} pagals por un kina en un kama. Vira kiru dekra al porsas de ${y + 1} en ${dA(S.RULE.quota(y + 1))}.`)} <a href="${page2('quota')}">${t('查看配额表', 'Miri al tabra de al porsas')}</a></p></div>`;
+}
 function released(n = 6) { return S.calendar(E, now.day - 80, now.day).filter((c) => relAt(c.d) <= T0).reverse().slice(0, n); }
 function upcoming(n = 6) { return S.calendar(E, now.day, now.day + 160).filter((c) => relAt(c.d) > T0).slice(0, n); }
 const calN = (c) => c.t ? T(c.t) : `${T(S.CAL_N[c.id])}${c.p ? '：' + per(c.p, c.id === 'gdp' ? 'q' : '') : ''}${c.rev ? t('（修订值）', ' (re-skridit)') : ''}`;
-const calH = (c) => c.id === 'labour' ? page2('emp') : S.IND[c.id] ? page2(c.id) : c.id === 'census2' ? 'regions.html' : 'about.html#fiscal';
+const calH = (c) => c.id === 'quota' ? page2('quota') : c.id === 'labour' ? page2('emp') : S.IND[c.id] ? page2(c.id) : c.id === 'census2' ? 'regions.html' : 'about.html#fiscal';
 function home() {
   return shell(`<section class="hero"><div class="w"><h1>${t('国家统计，国之根本', 'Al numras verdik esta al fondra de al tara')}</h1><p>${t('国家统计办公室独立编制和发布阿特利尔的人口、经济、劳动、能源与气候统计。每一项都有固定的发布日，发布前不给任何人看，包括行政院。', 'Al Numerofra fara ko publiko, librik, al numras de al melasidons, de al merkatal, de al obra, de al elektra ko de al seiral de Ataliar. Al soma numra avra sev kana de publiko; ante ta kana, ni un kina povu miri olu, anke ni al Goverkonsil.')}</p></div></section>
 <div class="w"><section><h2>${t('主要指标', 'Al numras primik')}</h2><div class="kpi">${['cpi', 'gdp', 'emp', 'earn', 'pop', 'climate'].map(card).join('')}</div></section>
-<div class="two"><section><h2>${t('最新发布', 'Al publikals rezik')}</h2><ul class="list">${released().map((c) => `<li><a href="${calH(c)}">${calN(c)}</a><p>${T(summary(c.id, c.p, c))}</p><span class="meta">${t('发布于', 'Publikit en')} ${dA(c.d)} 09:30</span></li>`).join('') || `<li>${t('暂无。', 'Ni un.')}</li>`}</ul></section>
+${quotaBanner()}<div class="two"><section><h2>${t('最新发布', 'Al publikals rezik')}</h2><ul class="list">${released().map((c) => `<li><a href="${calH(c)}">${calN(c)}</a><p>${T(summary(c.id, c.p, c))}</p><span class="meta">${t('发布于', 'Publikit en')} ${dA(c.d)} 09:30</span></li>`).join('') || `<li>${t('暂无。', 'Ni un.')}</li>`}</ul></section>
 <aside class="side"><h2>${t('即将发布', 'Al publikals posta')}</h2><ul>${upcoming().map((c) => `<li><b>${dA(c.d)}</b>${calN(c)}</li>`).join('')}</ul><p><a href="calendar.html">${t('查看发布日历', 'Miri al kanas de publiko')}</a></p></aside></div>
 <section><h2>${t('浏览主题', 'Al partas')}</h2><div class="topics">${Object.entries(S.TOPIC).map(([k, v]) => `<a href="topic.html?t=${k}">${T(v[0])}<span>${v[1].map((i) => T(S.IND[i].n)).join(t('、', ', '))}</span></a>`).join('')}<a href="regions.html">${t('各省数据', 'Al kantras')}<span>${t('按省的普查人口与气候', 'Al melasidons ko al seiral de al soma kantra')}</span></a></div></section>
 <div class="note"><p>${T(S.LANDE.note)} <a href="about.html#lande">${t('了解更多', 'Lerda mora')}</a></p></div></div>`);
@@ -132,6 +142,7 @@ const METHOD = {
   emp: ['基本生活保障让每个居民都能维持生活，不必为生存而工作，所以本办公室不统计「失业率」，而统计就业率和登记求职人数。', 'Al vivral dovo al soma melasidon kve olu devu por vivra; dan vira ni miri kvera ni obra, mi kvera obra ko kvera viski obra.'],
   seek: ['登记求职人数来自各市议会，不含只领取基本生活保障、没有求职的人。', 'Al numra venra de al konsils de urba.'],
   earn: ['全职雇员的税前月薪，来自用人单位向税务所报送的工资记录。', 'Al numra venra de al tormas de pagal ke al obrakorpas dovo vi al ofras de fiskal.'],
+  quota: ['依照《基本生活保障法》，配额的数量每年由本办公室核定，12 月 13 日公布，次年 1 月 1 日起执行，并刊登在联邦公报上。食物配额按上一年 11 月的消费物价涨幅调整；供暖配额按国家气象厅公布的各省常年月平均气温计算。配额不因工作收入减少，也不得以任何理由削减。', 'Komo al Leksmo de Vivralte, vira dekra al porsas en al soma kavora, en 13 de Dedovkama; olus valga de 1 de Unkama de al kavora posta, ko ver publiko en Folia Leksik. Al porsa de gara kamba komo al kostamonta de Deunkama; al porsa de termoservo venra de al termanta egal de al kantras, de al Meteorofra. Ni un kina povu prena al porsas por un kvelo.'],
   pop: ['AG 2093 年普查的标准时点是 6 月 1 日。各省年龄与家庭结构将于 AG 2094 年 3 月 13 日发布。', 'Al kana de al kinanumral de 2093 esta 1 de Sekkama.'],
   climate: ['由国家气象厅的每日观测汇总：各城镇日平均气温取最高与最低的平均，按省平均后再求全国平均。常年值为国家气象厅公布的同月平均。', 'Vira prena al numras de al Meteorofra de al soma kana, ko fara al termanta egal de al kantras ko de Ataliar.'],
   energy: ['停电来自全国事件记录（大停电与局部停电），时长按实际起止计算；寒潮、地震、磁暴同样取自全国事件记录。预警按「省·日」计数。', 'Vira prena al numras de al arkiva de al Goverkorpa de al elektromerkals, al fromatorvas, al tremtaras ko al magtorvas.'],
@@ -141,7 +152,21 @@ function series() {
   const rows = data(id), last = rows[rows.length - 1], tp = S.TOPIC[I.topic], r = S.nextRelease(id, E, now);
   const head = `<div class="w"><p class="crumb"><a href="index.html">${t('首页', 'Mela')}</a> › <a href="topic.html?t=${I.topic}">${T(tp[0])}</a> › ${T(I.n)}</p></div><section class="pg"><div class="w"><h1>${T(I.n)}</h1><p class="lead">${T(I.d)}</p><small>${t('发布机构：国家统计办公室', 'Numerofra')}${r ? ' · ' + nx(id) : ''}</small></div></section>`;
   let body = '';
-  if (id === 'energy') {
+  if (id === 'quota') {
+    const y = yNow(), ys = [y, ...(qDone(y + 1) ? [y + 1] : [])], sel = Math.min(Math.max(+Q.get('y') || ys[ys.length - 1], 2093), ys[ys.length - 1]), q = S.quota(sel);
+    const row = (a, b) => `<tr><th>${a}</th><td>${b}</td></tr>`;
+    body = `<div class="tabs">${rows.slice().reverse().map((x) => `<a href="series.html?s=quota&y=${x.p[0]}"${x.p[0] === sel ? ' aria-current="page"' : ''}>AG ${x.p[0]}${x.p[0] === y ? t('（执行中）', ' (takana)') : x.p[0] > y ? t('（已核定）', ' (dekrit)') : ''}</a>`).join('')}</div>
+<p>${T(summary('quota', [sel]))}</p><p class="meta">${t('核定于', 'Dekrit en')} ${dA(S.RULE.quota(sel))} · ${t(`执行期 AG ${sel} 年 1 月 1 日至 12 月 26 日`, `Valga de 1 de Unkama vi 26 de Dedovkama de ${sel}`)}</p>
+<section><h2>${t('配额', 'Al porsas')}</h2><table><tbody>
+${row(t('食物', 'Gara'), t(`每人每月 ${q.food} 镑；未行冠礼年龄者 ${q.child} 镑。可在任何食品店使用。`, `${q.food} pagals por un kina en un kama; ${q.child} pagals por un avika. Ena povu servo ko olu en al soma mela ke dovo gara.`))}
+${row(t('用电', 'Elektro'), t(`每户每月 ${q.elec} 千瓦时，另按户内人数每人 ${q.per} 千瓦时。`, `${q.elec} kWh por un dorva en un kama, ko ${q.per} kWh mora por al soma kina en al dorva.`))}
+${row(t('供暖', 'Termoservo'), t(`每户按 ${q.area} 平方米计；当月常年平均气温每低于 ${q.base}°C 一度，每平方米每日 ${q.k} 千瓦时。各省各月见下表。`, `Vira prena ${q.area} m² por un dorva. Por al soma grad ke al termanta egal de al kama esta meno pra ${q.base}°C, ${q.k} kWh por un m² en un kana.`))}
+${row(t('住所', 'Mela'), t(`一人 ${q.room1} 平方米，每多一人加 ${q.roomN} 平方米，冬季室内不低于 ${q.temp}°C。没有住所的，由市议会安排。`, `${q.room1} m² por un kina, ko ${q.roomN} m² mora por al soma kina altrik; en al froma, ni meno pra ${q.temp}°C en al domra. Si ena ni avra un domra, al konsil de urba dovo un vi ena.`))}
+</tbody></table></section>
+<section><h2>${t('各省供暖配额（每户每月，千瓦时）', 'Al porsa de termoservo de al kantras (kWh por un dorva en un kama)')}</h2><div class="sc"><table><thead><tr><th>${t('省', 'Kantra')}</th>${MON.map((m, i) => `<th class="r">${t(`${i + 1}月`, m.slice(0, 3))}</th>`).join('')}<th class="r">${t('全年', 'Kavora')}</th></tr></thead><tbody>
+${Object.entries(NORM).map(([p, ts]) => [p, ts.map((x) => S.heat(q, x))]).sort((a, b) => b[1].reduce((u, v) => u + v, 0) - a[1].reduce((u, v) => u + v, 0)).map(([p, hs]) => `<tr><td>${pv(p)}</td>${hs.map((h) => `<td class="r">${h ? num(h) : '—'}</td>`).join('')}<td class="r"><b>${num(hs.reduce((u, v) => u + v, 0))}</b></td></tr>`).join('')}</tbody></table></div></section>
+<section><h2>${t('历年食物配额', 'Al porsa de gara de al kavoras')}</h2><table><thead><tr><th>${t('年份', 'Kavora')}</th><th class="r">${t('成人', 'Alkiv')}</th><th class="r">${t('未行冠礼', 'Avika')}</th><th class="r">${t('调整依据', 'Kvelo')}</th><th>${t('核定日期', 'Kana de dekral')}</th></tr></thead><tbody>${rows.slice().reverse().map((x) => { const qq = S.quota(x.p[0]); return `<tr><td>AG ${x.p[0]}</td><td class="r">${qq.food}</td><td class="r">${qq.child}</td><td class="r">${qq.idx === null ? t('临时核定', 'Por ta kara') : '+' + qq.idx.toFixed(1) + '%'}</td><td>${dA(S.RULE.quota(x.p[0]))}</td></tr>`; }).join('')}</tbody></table></section>`;
+  } else if (id === 'energy') {
     const pr = prov('energy'), wl = LIVE.warn || {};
     body = `<section><h2>${t('各月', 'Al kamas')}</h2><div class="sc"><table><thead><tr><th>${t('月份', 'Kama')}</th><th class="r">${t('停电次数', 'Elektromerkals')}</th><th class="r">${t('停电时长（小时）', 'Kaoras')}</th><th class="r">${t('寒潮', 'Fromatorvas')}</th><th class="r">${t('地震', 'Tremtaras')}</th><th class="r">${t('磁暴', 'Magtorvas')}</th><th class="r">${t('红色预警（省·日）', 'Preklamals ruda')}</th><th class="r">${t('橙色预警（省·日）', 'Preklamals orva')}</th></tr></thead><tbody>
 ${[...rows.map((x) => ({ ...x, pv: 0 })), ...(pr && !rows.some((x) => key(x.p) === key(pr.p)) ? [{ p: pr.p, v: pr.o, pv: 1 }] : [])].reverse().map((x) => { const w = wl[key(x.p)]?.lv || []; return `<tr${x.pv ? ' class="prov"' : ''}><td>${per(x.p)}${x.pv ? t('（本月至今，临时）', ' (ta kama, ni fina)') : ''}</td><td class="r">${x.v.out}</td><td class="r">${x.v.hrs}</td><td class="r">${x.v.wave}</td><td class="r">${x.v.quake}${x.v.quake ? ` (${x.v.qmax})` : ''}</td><td class="r">${x.v.storm}</td><td class="r">${w[4] || 0}</td><td class="r">${w[3] || 0}</td></tr>`; }).join('')}</tbody></table></div></section>`;

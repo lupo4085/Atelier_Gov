@@ -18,7 +18,7 @@ export const DECISIONS = [
 ];
 
 // 消费物价同比涨幅（%）：直接取自国家统计办公室（stats/series.js），从 AG 2093 年 1 月起逐月；次月 6 日发布
-import { cpi, RULE as STAT_RULE, tM } from '../stats/series.js?v=st1';
+import { cpi, RULE as STAT_RULE, tM } from '../stats/series.js?v=st2';
 export const CPI = Array.from({ length: 120 }, (_, i) => cpi(i));
 export const CPI_RELEASE_DAY = 6;
 export const cpiRel = (i) => STAT_RULE.cpi(i);

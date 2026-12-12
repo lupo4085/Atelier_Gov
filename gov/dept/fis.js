@@ -58,7 +58,8 @@ export default {
           ['a', ['申请社会保险账号', 'Prevalo un kordnumra'], 'apply.html?f=insurance-number']]],
         [['配额包括什么', 'Kve esta en al porsa'], [
           ['l', [['**能源**：满足一户冬季取暖、照明和做饭的电与热。', '**Forsa**: al elektro ko al termoservo ke un mela devu por krasa, por lumva ko por fara gara en froma.'], ['**食物**：每人每月的基本食物，可在任何食品店使用。', '**Gara**: al gara primik por un kina en un kama; ena povu prena olu en kve merkatal de gara.'], ['**住所**：一处有供暖的住所。没有住所的，由市议会安排。', '**Mela**: un mela ko termoservo. Si ena ni avra un mela, al konsil de urba dovo un vi ena.']]],
-          ['i', ['配额的具体数量每年由国家统计办公室核定，并在联邦公报上公布。', 'Numerofra dekra al numras de al porsas en al soma kavora, ko ver publiko en Folia Leksik.']]]],
+          ['i', ['配额的具体数量每年由国家统计办公室核定，并在联邦公报上公布。', 'Numerofra dekra al numras de al porsas en al soma kavora, ko ver publiko en Folia Leksik.']],
+          ['a', ['本年度的配额表', 'Al tabra de al porsas de ta kavora'], 'stats/series.html?s=quota']]],
         [['工作收入不影响保障', 'Al pagal de obra ni kamba al vivral'], [
           ['p', ['保障不因工作收入而减少。', 'Si ena avra pagal de obra, al vivral ni devra meno.']]]],
         [['任何理由都不能削减', 'Ni un kina povu prena de al vivral'], [
