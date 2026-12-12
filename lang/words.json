@@ -5,9 +5,19 @@
   "note": "古典（文言）阿特利尔语，不按通用语规则检查，也不许批量替换。",
   "phrases": [
    "Whir nol kron. Whir hald na kron.",
-   "Ataliar Sen-Tral Val-Kred"
+   "Ataliar Sen-Tral Val-Kred",
+   "VALS NA LENK KIN · TIR HALD OD",
+   "VALT TEG KIN OL"
   ],
   "words": [
+   "vals",
+   "lenk",
+   "kin",
+   "tir",
+   "od",
+   "valt",
+   "teg",
+   "ol",
    "whir",
    "nol",
    "kron",
@@ -169,6 +179,94 @@
   }
  ],
  "words": [
+  {
+   "w": "audiral",
+   "zh": "审理、庭审（法庭听审）",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：audi（听）+ -ral"
+  },
+  {
+   "w": "partikon",
+   "zh": "当事人",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：parta（部分）+ -ik + -on"
+  },
+  {
+   "w": "tribunalon",
+   "zh": "法官",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：tribunal（法院）+ -on（从事者）"
+  },
+  {
+   "w": "rezonal",
+   "zh": "理由（裁判文书中的理由段）",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：rezon- + -al"
+  },
+  {
+   "w": "imprima",
+   "zh": "打印、印刷",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：新层动词"
+  },
+  {
+   "w": "fasmora",
+   "zh": "侧像、肖像",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：fas-（面）+ -mo + -ra"
+  },
+  {
+   "w": "valtamurga",
+   "zh": "堤岸",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：古典语 valt（堤）+ murga（墙）"
+  },
+  {
+   "w": "tegrava",
+   "zh": "约束（动词）",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：古典语 teg（约束）+ -rava"
+  },
+  {
+   "w": "balanstra",
+   "zh": "天平",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：balans- + -tra；balansmo 只作「天平分肉」"
+  },
+  {
+   "w": "lenkava",
+   "zh": "倾斜、偏向（动词）",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：古典语 lenk（倾）+ -ava"
+  },
+  {
+   "w": "fondramo",
+   "zh": "根基、立国之本",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "两院网站（2026-12-12）：fondral（基础，见 forsafondral）+ -mo"
+  },
   {
    "w": "kinanumral",
    "zh": "人口普查",
@@ -3537,6 +3635,8 @@
   "Wulirsu"
  ],
  "ignore": [
+  "st",
+  "kt",
   "kwh",
   "df",
   "ct",

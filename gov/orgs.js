@@ -19,8 +19,8 @@ export const AGENCY = [
 // 不归行政院管
 export const FREE = [
   { n: ['国家议会', 'Parlamkamra'], x: ['民议院与参议院。', 'Vokalkamra ko Keltkamra.'], h: C + 'parliament.html' },
-  { n: ['最高法院', 'Supratribunal'], x: ['最高司法机关。', 'Al tribunal supra.'], h: C + 'justice-supreme-court.html' },
-  { n: ['宪法法庭', 'Konstittribunal'], x: ['审查一切违反基本法的行为。', 'Olu reviza al soma kve brisa al Konstital.'], h: C + 'justice-supreme-court.html' },
+  { n: ['最高法院', 'Supratribunal'], x: ['最高司法机关。', 'Al tribunal supra.'], h: 'supreme/index.html' },
+  { n: ['宪法法庭', 'Konstittribunal'], x: ['审查一切违反基本法的行为。', 'Olu reviza al soma kve brisa al Konstital.'], h: 'const/index.html' },
   { n: ['透明政府办公室', 'Transpalofra'], x: ['监督政府公开信息。', 'Transpal de goverkorpa.'], h: C + 'transparency-ethics.html' },
   { n: ['国家监察委员会', 'Inspektkonsil'], x: ['监督公务员。', 'Al inspektor de servons.'] },
   { n: ['国家审计署', 'Auditofra'], x: ['审查公共资金。', 'Al inspektor de fiskal.'] },

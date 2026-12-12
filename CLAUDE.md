@@ -16,6 +16,7 @@
 ├── atelier-gov-introduction/  # 国家介绍页（全屏滚动）
 ├── bank/                     # 阿特利尔国家银行子站（Bank_of_Atelier/ 只剩跳转）
 ├── stats/                    # 国家统计办公室子站（全站统计数字的唯一来源：stats/series.js）
+├── supreme/ const/            # 最高法院、宪法法庭（独立子站；共用 courts/ 的程序、样式、侧像和案件数据）
 ├── Centeral_Gov_service/     # 联邦部委（21 个页面，文件名用连字符）
 ├── Outside_Gov_service/      # 外部机构（电力公司、大学招生、铁路）
 ├── gov_Notice/               # 公告与旅行警告
@@ -71,6 +72,12 @@
 - **所有统计数字只从 `stats/series.js` 取**（物价、增长、就业、月薪、人口、发布日规则）；别的网站（如国家银行的消费物价）要引用，就 import 它，不另写一份
 - `stats/tools/build.mjs` 每小时随天气发布运行：把气象厅存档、预警记录、全国事件表整理成 `stats/data/live.json`（气候、停电、寒潮、地震、磁暴、预警）；`stats/data/census.json` 是 AG 2093 年普查（各省、各城镇）
 - 兰德政府时期（AG 2083–2092）的数据：未经核实的不发布、不估算；核实过的放在 `series.js` 的 `LANDE`
+
+### 最高法院与宪法法庭
+
+- 两院是独立司法机关，子站 `supreme/`、`const/`，不用 GOV.AT 外观；共用 `courts/app.js`、`courts/style.css`，同一套配色（深海军蓝、酒红、侧像金）
+- 人工案件写在 `courts/data/cases.json`（值班台「法院案件」栏）；宪法法庭的临时命令备案从 `gov/data/gazette.json` 自动生成
+- 格言是古典语，取自设计稿，不改
 
 ### 关键配置常量（github-api.js）
 

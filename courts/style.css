@@ -1,0 +1,74 @@
+/* 最高法院与宪法法庭共用的样式。
+   配色：深海军蓝（门楣）、酒红（标记与当前位置）、瓦勒留侧脸的金色只出现在门楣上。
+   字体：中文全部用宋体类衬线（Noto Serif SC）；阿特利尔语正文用 EB Garamond；古典语铭文用 Cinzel，只用于格言。
+   版式：门楣居中，正文单栏、窄行宽；裁判文书带边码。不是商务网站：没有卡片、阴影、圆角和渐变。 */
+:root{--navy:#18253b;--navy2:#24344f;--wine:#6d1f2c;--wine2:#8a2c3b;--gold:#cfb07a;--ink:#1c1c1e;--mu:#5d5b57;--line:#d6d3cc;--band:#eef0f2;--w:1060px;--m:40em;
+  font-family:"Noto Serif SC","EB Garamond","Songti SC","SimSun",serif;color:var(--ink);line-height:1.8}
+html:lang(art-x-ataliar){font-family:"EB Garamond","Noto Serif SC",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#fff;font-size:18px}
+a{color:var(--wine);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--navy)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2c94c;outline-offset:2px}
+.w{max-width:var(--w);margin:0 auto;padding:0 24px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#f2c94c;color:#000;padding:6px 10px;z-index:9}
+
+/* 门楣 */
+.top{background:var(--navy);color:#c9d0dc;font-size:14px}.top .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+.top a{color:#c9d0dc}.lg{font:inherit;font-size:14px;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);padding:3px 12px;cursor:pointer}.lg:hover{border-color:#fff}
+.mast{background:var(--navy);color:#fff;text-align:center;padding:18px 0 26px;border-bottom:3px solid var(--wine)}
+.mast a{color:inherit;text-decoration:none;display:inline-block}
+.mast img{display:block;margin:0 auto 12px;width:78px;height:auto}
+.mast h1{margin:0;font-size:34px;font-weight:600;letter-spacing:.32em;margin-right:-.32em;line-height:1.3}
+html:lang(art-x-ataliar) .mast h1{letter-spacing:.06em;margin-right:0;font-family:"EB Garamond",serif;font-weight:500;font-size:38px}
+.mast .sub{margin:4px 0 0;font-size:15px;color:#c9d0dc;letter-spacing:.08em}
+.motto{font-family:"Cinzel","EB Garamond",serif;font-weight:600;color:var(--gold);letter-spacing:.28em;font-size:13px;margin:14px 0 0}
+nav.nv{border-bottom:1px solid var(--line);background:#fff}nav.nv .w{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 34px}
+nav.nv a{color:var(--ink);text-decoration:none;padding:13px 0 11px;font-size:17px;border-bottom:2px solid transparent}nav.nv a:hover{color:var(--wine)}nav.nv a[aria-current]{border-color:var(--wine);color:var(--wine)}
+
+/* 正文 */
+main{padding:10px 0 40px}.crumb{font-size:15px;color:var(--mu);padding:18px 0 0}.crumb a{color:var(--mu)}
+.ph{padding:26px 0 8px;max-width:var(--m)}.ph h1{font-size:32px;font-weight:600;line-height:1.35;margin:0 0 10px;color:var(--navy)}.ph p{margin:0;color:#333;font-size:19px}
+h2{font-size:23px;font-weight:600;color:var(--navy);margin:0 0 14px;line-height:1.4}h3{font-size:19px;font-weight:600;margin:24px 0 6px;color:var(--navy)}
+section{margin:38px 0}p{margin:0 0 14px}.mu{color:var(--mu)}.sm{font-size:15px}
+.prose{max-width:var(--m)}.prose p{text-align:justify}html:lang(art-x-ataliar) .prose p{text-align:left;hyphens:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.aside{border-top:3px solid var(--navy);padding-top:14px;font-size:16px}.aside h2{font-size:19px;margin-bottom:8px}.aside section{margin:0 0 30px}.aside p{margin:0 0 8px}
+.state{font-size:17px;padding-left:14px;border-left:3px solid var(--wine)}.state b{display:block;color:var(--navy)}
+.lede{font-size:20px;line-height:1.85;max-width:var(--m);margin:30px 0 0;color:#222}
+
+/* 案件列表：像法院的案件登记簿，用细线和等宽数字，不用卡片 */
+.dk{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.dk li{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:6px 22px;padding:14px 0 13px;border-bottom:1px solid var(--line)}
+.dk .no{font-variant-numeric:tabular-nums lining-nums;font-family:"EB Garamond",serif;font-size:17px;color:var(--wine);white-space:nowrap}
+.dk .t a{color:var(--ink);text-decoration:none;font-size:18px}.dk .t a:hover{color:var(--wine);text-decoration:underline}.dk .t small{display:block;color:var(--mu);font-size:15px;margin-top:2px}
+.dk .st{font-size:15px;color:var(--mu);text-align:right}.dk .st b{display:block;color:var(--ink);font-weight:600}
+.st .ok{color:#1f5130}.st .no2{color:var(--wine)}.st .run{color:var(--navy)}
+.empty{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:18px 0;color:var(--mu)}
+.flt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:0 0 18px}.flt label{display:flex;flex-direction:column;font-size:15px;color:var(--mu);gap:3px}
+.flt input,.flt select{font:inherit;font-size:16px;padding:6px 9px;border:1px solid #8f8b84;background:#fff;min-width:12em}.flt button{font:inherit;font-size:16px;background:var(--navy);color:#fff;border:0;padding:7px 18px;cursor:pointer}
+
+/* 裁判状 / 备案记录：一张白纸 */
+.doc{max-width:820px;margin:28px auto 0;border:1px solid var(--line);padding:56px 72px 60px;background:#fff}
+.cover{text-align:center;padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid var(--ink)}
+.cover .rep{font-size:16px;letter-spacing:.5em;margin:0 -.5em 18px 0}html:lang(art-x-ataliar) .cover .rep{letter-spacing:.08em;margin-right:0}
+.cover img{width:92px;display:block;margin:0 auto 18px}
+.cover h1{font-size:30px;font-weight:700;letter-spacing:.4em;margin:0 -.4em 8px 0;color:var(--ink)}html:lang(art-x-ataliar) .cover h1{letter-spacing:.04em;margin-right:0;font-weight:600}
+.cover .cn{font-family:"EB Garamond",serif;font-size:19px;color:var(--wine);font-variant-numeric:lining-nums}
+dl.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 20px;margin:0 0 26px;font-size:17px}dl.kv dt{color:var(--mu)}dl.kv dd{margin:0}
+html:lang(art-x-ataliar) dl.kv{grid-template-columns:10em minmax(0,1fr)}
+.doc h2{font-size:20px;text-align:center;letter-spacing:.3em;margin:34px 0 16px}html:lang(art-x-ataliar) .doc h2{letter-spacing:.04em}
+ol.main{margin:0 0 10px;padding-left:1.6em}ol.main li{margin-bottom:8px}
+.rn{counter-reset:rn;margin:0}.rn p{position:relative;padding-left:3.2em;text-align:justify}html:lang(art-x-ataliar) .rn p{text-align:left}
+.rn p::before{counter-increment:rn;content:counter(rn);position:absolute;left:0;top:.15em;font-family:"EB Garamond",serif;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.sign{margin-top:40px;text-align:right;font-size:17px;line-height:2}
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--navy)}.tl li{position:relative;padding:0 0 18px 22px}.tl li::before{content:"";position:absolute;left:-5px;top:.6em;width:9px;height:9px;background:var(--navy)}
+.tl li.fut::before{background:#fff;border:1px solid var(--navy)}.tl li.fut{color:var(--mu)}.tl time{display:block;font-size:15px;color:var(--mu);font-variant-numeric:tabular-nums}
+.pc{text-align:center;margin-top:18px}.pr{font:inherit;font-size:15px;background:none;border:1px solid var(--navy);color:var(--navy);padding:5px 14px;cursor:pointer}
+.note{border-left:3px solid var(--wine);padding:4px 0 4px 16px;margin:20px 0;color:#333;font-size:16px}
+.ins{font-family:"Cinzel",serif;font-weight:600;letter-spacing:.16em;color:var(--navy);font-size:14px;margin:0 0 4px}
+
+footer{margin-top:60px;background:var(--navy);color:#c9d0dc;font-size:15px;line-height:1.7}footer a{color:#fff}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:34px;padding:34px 24px 26px}.ft b{display:block;color:#fff;font-weight:600;margin-bottom:6px}.ft a{display:block}
+.fl{border-top:1px solid rgba(255,255,255,.18);padding-top:14px;padding-bottom:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.fl i{font-style:normal;font-family:"Cinzel",serif;letter-spacing:.2em;color:var(--gold);font-size:12px}
+
+@media(max-width:860px){.cols{grid-template-columns:1fr;gap:30px}.ft{grid-template-columns:1fr 1fr}.doc{padding:36px 26px}}
+@media(max-width:600px){body{font-size:17px}.mast h1{font-size:26px;letter-spacing:.2em;margin-right:-.2em}.dk li{grid-template-columns:1fr;gap:2px}.dk .st{text-align:left}.ft{grid-template-columns:1fr}.ph h1{font-size:27px}nav.nv .w{gap:0 22px}dl.kv{grid-template-columns:1fr;gap:0 0}dl.kv dd{margin-bottom:8px}.cover h1{font-size:24px;letter-spacing:.2em}}
+@media print{.top,.mast,nav.nv,footer,.crumb,.pr,.skip{display:none}.doc{border:0;padding:0;margin:0;max-width:none}body{font-size:12pt}}

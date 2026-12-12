@@ -4,6 +4,34 @@
 
 ---
 
+## v0.41.0 — 2026-12-12 | 最高法院与宪法法庭子站
+
+### 修改内容
+
+- 新增 `supreme/`（最高法院 Supratribunal）与 `const/`（宪法法庭 Konstittribunal）两个独立子站，各四页：首页、案件、单个案件、本院；共用 `courts/app.js`、`courts/style.css`、`courts/img/valeriu-gold.png`（Claude Design「瓦勒留侧脸 · 衍生设计」里的金色侧像）
+- 设计：两院同一套配色——深海军蓝门楣、酒红标记、金色只用于侧像和古典语格言；中文全用衬线（Noto Serif SC），阿特利尔语正文 EB Garamond，格言 Cinzel；正文单栏窄行，裁判状像一张白纸，理由段带边码；没有卡片、阴影和圆角
+- 格言直接取自设计稿：最高法院 VALS NA LENK KIN · TIR HALD OD（天平不为人倾，正义乃立国之本），宪法法庭 VALT TEG KIN OL（堤岸约束所有人，也约束筑堤的人）
+- 裁判状：封面上方「阿特利尔联邦共和国」、中央金色侧像、下方「最高法院裁判状」，可打印
+- 宪法法庭自动备案：联邦公报里每一道联邦主席临时命令公布时即生成备案（案号 KT 年/N 编号），行政院追认后备案终结，四十八小时内未追认的记为失效；备案记录页链接到公报原文
+- 登记处状态：工作日 09:00–17:00 办公，公共假期不办公
+- 值班台新增「法院案件」栏，写 `courts/data/cases.json`：立案日到了才出现；审理日之前列入审理安排；裁判日 09:30 公布裁判状全文
+- `Centeral_Gov_service/justice-supreme-court.html` 改为跳转到 `supreme/`；`gov/orgs.js` 两院链接改到新子站；`gov/go.js` 登记两个独立机构
+- `lang/words.json`：古典语加 vals、lenk、kin、tir、od、valt、teg、ol 和两句格言；待审新词 audiral（审理）、partikon（当事人）、tribunalon（法官）、rezonal（理由）、imprima（打印）、fasmora（侧像）、valtamurga（堤岸）、tegrava（约束）、balanstra（天平）、lenkava（倾斜）、fondramo（根基）；`lang/check.mjs` 扫描范围加 courts、supreme、const
+
+### 新定的设定（待作者审定）
+
+- 最高法院审理不服下级法院裁判的上诉，裁判为终审；审理违反基本法的问题归宪法法庭
+- 宪法法庭依据《2091 阿特利尔国家基本法》设立；临时命令公布即在宪法法庭备案，备案不是审查结论
+- 登记处办公时间、案号格式（ST / KT）
+
+### 已知问题
+
+- 最高法院院址、两院法官名单未定，页面上只写「叙拉古」；法官名单留到任命后由值班台写入
+- 古典语格言逐词对应未定：VALT TEG KIN OL 只有四个词，中文格言有两个分句
+- 阿特利尔语检查脚本跳过含 `=`、`/`、括号的字符串，模板字符串里的阿特利尔语这次另外逐句抽出检查过
+
+---
+
 ## v0.40.0 — 2026-12-12 | 基本生活保障配额的年度核定
 
 ### 修改内容

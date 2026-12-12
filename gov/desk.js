@@ -1,4 +1,4 @@
-// 值班台：GOV.AT 的统一后台。五栏：全国事件、联邦公报、邮政编码、邮件单号、个案。
+// 值班台：GOV.AT 的统一后台。六栏：全国事件、联邦公报、邮政编码、邮件单号、个案、法院案件。
 // 写入要用仓库令牌（只存在本标签页的 sessionStorage，关闭即清除）。保存全国事件或公报后，
 // 仓库里的自动程序会重新发布天气预报和联邦公报，网站约 2 到 4 分钟后更新。
 import { AREA, build, parse, sample } from './postcode.js?v=tpugyn';
@@ -26,6 +26,7 @@ const F = {
   pc: { path: 'gov/data/postcodes.json', n: '邮政编码', data: { points: [] }, sha: null, dirty: false },
   ml: { path: 'post/data/mail.json', n: '邮件单号', data: [], sha: null, dirty: false },
   cs: { path: 'gov/data/cases.json', n: '个案', data: [], sha: null, dirty: false },
+  ct: { path: 'courts/data/cases.json', n: '法院案件', data: [], sha: null, dirty: false },
 };
 let csForm = 'visa', csPrev = '';
 let tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev', msg = '', busy = false, edit = null, P, area = 'SY', kind = 'wave';
@@ -43,7 +44,7 @@ async function save() {
     const body = JSON.stringify(f.data, null, tab === 'gz' ? 1 : 2) + '\n';
     const r = await window.githubApiRequest(`/contents/${f.path}`, 'PUT', { message: `值班台：更新${f.n}`, content: enc(body), branch: 'main', ...(f.sha ? { sha: f.sha } : {}) });
     f.sha = r.content.sha; f.dirty = false;
-    msg = `${f.n}已发布。${tab === 'pc' || tab === 'ml' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
+    msg = `${f.n}已发布。${tab === 'pc' || tab === 'ml' || tab === 'ct' || tab === 'cs' ? '网站约 1 到 3 分钟后更新。' : '自动程序正在重新发布天气和公报，网站约 2 到 4 分钟后更新。'} <a href="${r.commit.html_url}" target="_blank" rel="noopener">查看提交</a>`;
   } catch (e) { msg = /sha|match/i.test(e.message) ? '发布失败：文件已被别处修改（多半是自动程序刚运行过）。请点「重新读取」后再改。' : `发布失败：${esc(e.message)}`; }
   busy = false; render();
 }
@@ -223,6 +224,47 @@ function preview(k) {
   return `<h3>预览：${G.fmt(k.r)}</h3><div class="tw"><table><tbody>${J.ev.slice().sort((a, b) => a.x - b.x).map((e) => `<tr${e.x > T0 ? ' class="mu"' : ''}><td class="nw">${c.T(e.x)[0]} ${String(Math.floor((e.x % 1) * 28)).padStart(2, '0')} 时${e.x > T0 ? '（未到）' : ''}</td><td>${['受理', '办理', '补件', '办结', '不批准'][e.s] || e.s}${e.man ? '（加写）' : ''}</td><td>${esc(e.zh)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+/* ---------- 法院案件 ---------- */
+// 最高法院与宪法法庭的案件。立案日到了才出现在法院网站上；审理日之前列入审理安排；裁判日一到，裁判状全文公布。
+// 宪法法庭的临时命令备案由联邦公报自动生成，不用写在这里。这份文件同样公开。
+const CTN = { sup: ['最高法院', 'ST'], con: ['宪法法庭', 'KT'] }, CTK = { dek: '判决', ord: '裁定' };
+const pair = (a) => (a || []).map((p) => `${p[0]} | ${p[1]}`).join('\n');
+const ymd = (a) => a ? `${a[0]}-${a[1]}-${a[2]}${a.length > 3 ? ` ${a[3]}:${String(a[4] ?? 0).padStart(2, '0')}` : ''}` : '';
+function ctNext(c) { const y = WE.volNow(Date.now()), a = WE.dayToDate(y.day), pre = `${CTN[c][1]} ${a.y}/`, n = Math.max(0, ...F.ct.data.filter((x) => x.id.startsWith(pre)).map((x) => +x.id.slice(pre.length) || 0)) + 1; return pre + String(n).padStart(4, '0'); }
+let ctCourt = 'sup';
+function ctTab() {
+  const e = edit != null ? F.ct.data[edit] : null, c = e?.c || ctCourt, two = (n, v) => `<label>${n}（中文）<input name="${n}0" value="${esc(v?.[0] || '')}"></label><label>${n}（阿特利尔语）<input name="${n}1" value="${esc(v?.[1] || '')}"></label>`;
+  return `<section class="card"><h2>法院案件</h2><p class="mu">最高法院与宪法法庭的案件。立案日一到出现在法院网站上；审理日之前列入「审理安排」；裁判日一到，裁判状全文公布。宪法法庭的临时命令备案由联邦公报自动生成，不用写在这里。<b>这份文件是公开的</b>，还没发生的剧情先不要写。阿特利尔语只能用词库里的词。</p>
+<div class="tw"><table><thead><tr><th>案号</th><th>法院</th><th>案由</th><th>立案</th><th>审理</th><th>裁判</th><th></th></tr></thead><tbody>${F.ct.data.map((x, i) => `<tr${i === edit ? ' class="w"' : ''}><td class="nw"><b>${esc(x.id)}</b></td><td>${CTN[x.c]?.[0] || x.c}</td><td>${esc(x.t?.[0] || '')}</td><td class="nw">${ymd(x.filed)}</td><td class="nw">${ymd(x.hear)}</td><td class="nw">${ymd(x.dec)}</td><td class="nw"><a href="../${x.c === 'con' ? 'const' : 'supreme'}/case.html?n=${x.id.replace(/\s+/g, '-').replace(/\//g, '-')}" target="_blank" rel="noopener">查看</a> <button class="sm sec" data-ed="${i}">改</button> <button class="sm del" data-rm="${i}">删</button></td></tr>`).join('') || '<tr><td colspan="7" class="mu">还没有法院案件。</td></tr>'}</tbody></table></div></section>
+<section class="card" id="form"><h2>${e ? `修改案件：${esc(e.id)}` : '新立案件'}</h2><form id="ctf" class="grid">
+<label>法院<select name="c" id="ctc"${e ? ' disabled' : ''}>${Object.entries(CTN).map(([k, v]) => `<option value="${k}"${k === c ? ' selected' : ''}>${v[0]}</option>`).join('')}</select></label>
+<label>案号<input name="no" value="${esc(e?.id || ctNext(c))}"${e ? ' readonly' : ''}></label>
+<label>文书<select name="k">${Object.entries(CTK).map(([k, v]) => `<option value="${k}"${(e?.k || 'dek') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></label><span></span>
+${two('案由', e?.t)}${two('当事人', e?.p)}
+<label class="wide">立案日（年-月-日，必填）<input name="filed" value="${esc(ymd(e?.filed))}" placeholder="2093-12-14" required></label>
+<label class="wide">公开审理（年-月-日 时:分，可空）<input name="hear" value="${esc(ymd(e?.hear))}" placeholder="2093-12-22 10:00"></label>
+<label class="wide">裁判日（年-月-日，可空；到这一天 09:30 公布）<input name="dec" value="${esc(ymd(e?.dec))}" placeholder="2094-1-15"></label><span class="wide"></span>
+${two('摘要', e?.sum)}${two('合议庭', e?.bench)}
+<label class="wide" style="grid-column:1/-1">主文（每行一项：中文 | 阿特利尔语）<textarea name="main" rows="4">${esc(pair(e?.main))}</textarea></label>
+<label class="wide" style="grid-column:1/-1">理由（每行一段，网站上自动加边码：中文 | 阿特利尔语）<textarea name="r" rows="8">${esc(pair(e?.r))}</textarea></label>
+<div class="wide row"><button>${e ? '保存修改（尚未发布）' : '加入案件（尚未发布）'}</button>${e ? '<button type="button" class="sec" id="cx">取消</button>' : ''}</div></form>
+<p class="mu">历法：每月 26 天，每天 0–27 时。案号格式：最高法院 ST 年/编号，宪法法庭 KT 年/编号（临时命令备案用 KT 年/N 编号，由程序生成）。</p></section>`;
+}
+function readCt(f, old) {
+  const g = (n) => String(f.get(n) ?? '').trim(), c = old ? old.c : g('c'), id = (old ? old.id : g('no')).replace(/\s+/g, ' ');
+  if (!CTN[c]) throw new Error('请选择法院。');
+  if (!/^(ST|KT) \d{4}\/\d+$/.test(id)) throw new Error('案号格式：ST 2093/0001 或 KT 2093/0001。');
+  if (F.ct.data.some((x) => x.id === id && x !== old)) throw new Error('这个案号已经有了。');
+  const d = (n, req, time) => { const v = g(n); if (!v) { if (req) throw new Error('立案日必填。'); return null; } const m = v.match(time ? /^(\d+)-(\d+)-(\d+)(?:\s+(\d+):(\d+))?$/ : /^(\d+)-(\d+)-(\d+)$/); if (!m) throw new Error(`日期格式不对：${v}`); const a = m.slice(1).filter((x) => x !== undefined).map(Number); if (a[1] < 1 || a[1] > 12 || a[2] < 1 || a[2] > 26 || (a[3] ?? 0) >= 28 || (a[4] ?? 0) >= 60) throw new Error(`日期不对：${v}（每月 26 天，每天 0–27 时）`); return a; };
+  const two = (n) => g(n + '0') || g(n + '1') ? [g(n + '0'), g(n + '1')] : null;
+  const lines = (n) => g(n).split('\n').map((l) => l.trim()).filter(Boolean).map((l, k) => { const p = l.split('|').map((x) => x.trim()); if (p.length < 2 || !p[0] || !p[1]) throw new Error(`「${n === 'r' ? '理由' : '主文'}」第 ${k + 1} 行要写成：中文 | 阿特利尔语`); return [p[0], p.slice(1).join(' | ')]; });
+  const t = two('案由'); if (!t || !t[0] || !t[1]) throw new Error('案由的中文和阿特利尔语都要写。');
+  const o = { c, id, k: g('k') || 'dek', t, filed: d('filed', 1) };
+  const p = two('当事人'), hear = d('hear', 0, 1), dec = d('dec'), sum = two('摘要'), bench = two('合议庭'), main = lines('main'), r = lines('r');
+  if (p) o.p = p; if (hear) o.hear = hear; if (dec) o.dec = dec; if (sum) o.sum = sum; if (bench) o.bench = bench; if (main.length) o.main = main; if (r.length) o.r = r;
+  return o;
+}
+
 /* ---------- 外壳 ---------- */
 function render() {
   const f = F[tab], other = Object.values(F).filter((x) => x.dirty && x !== f);
@@ -230,7 +272,7 @@ function render() {
 <nav>${Object.entries(F).map(([k, x]) => `<a href="#${k}"${k === tab ? ' aria-current="page"' : ''}>${x.n}${x.dirty ? ' ●' : ''}</a>`).join('')}</nav><main>
 ${msg ? `<p class="msg">${msg}</p>` : ''}${token() ? '' : `<section class="card"><h2>登录</h2><p>值班台只给项目作者使用。输入 GitHub 访问令牌（需要本仓库的 Contents 写入权限）。令牌只保存在这个标签页，关闭即清除。不登录可以浏览和试填，但不能发布。</p><form id="lg" class="row"><input type="password" name="t" autocomplete="off" placeholder="github_pat_…" required><button>登录</button></form></section>`}
 <section class="card bar"><span>${f.n}：${f.dirty ? '有未发布的改动' : '与网站一致'}${other.length ? `（${other.map((x) => x.n).join('、')}也有未发布的改动）` : ''}</span><span class="row"><button class="sec" id="rl">重新读取</button><button id="sv"${f.dirty && token() && !busy ? '' : ' disabled'}>${busy ? '发布中…' : '发布'}</button></span></section>
-${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab, cs: csTab }[tab]()}</main>`;
+${{ ev: evTab, gz: gzTab, pc: pcTab, ml: mlTab, cs: csTab, ct: ctTab }[tab]()}</main>`;
 }
 
 addEventListener('hashchange', () => { tab = location.hash.slice(1) in F ? location.hash.slice(1) : 'ev'; edit = null; msg = ''; render(); });
@@ -242,6 +284,7 @@ app.addEventListener('submit', (e) => {
     if (id === 'evf') { const o = readEv(f, edit != null ? F.ev.data[edit].kind : kind); if (edit != null) F.ev.data[edit] = o; else F.ev.data.push(o); F.ev.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.name)}」，点「发布」才会生效。`; edit = null; }
     if (id === 'gzf') { const o = readGz(f, edit != null ? F.gz.data[edit] : null); if (edit != null) F.gz.data[edit] = o; else F.gz.data.push(o); F.gz.dirty = true; msg = `已${edit != null ? '修改' : '加入'}「${esc(o.t[0])}」，点「发布」才会生效。`; edit = null; }
     if (id === 'csf') { const o = readCs(f, edit != null ? F.cs.data[edit] : null); if (edit != null) F.cs.data[edit] = o; else F.cs.data.push(o); F.cs.dirty = true; csPrev = preview(o); msg = `已${edit != null ? '修改' : '加入'}个案 ${FORMS[o.f].fmt(o.r)}，点「发布」才会生效。`; edit = null; }
+    if (id === 'ctf') { const o = readCt(f, edit != null ? F.ct.data[edit] : null); if (edit != null) F.ct.data[edit] = o; else F.ct.data.push(o); F.ct.dirty = true; msg = `已${edit != null ? '修改' : '加入'}案件 ${esc(o.id)}，点「发布」才会生效。`; edit = null; }
     if (id === 'mlf') { const o = readMl(f, edit != null ? F.ml.data[edit] : null); if (edit != null) F.ml.data[edit] = o; else F.ml.data.push(o); F.ml.dirty = true; msg = `已${edit != null ? '修改' : '开出'}单号 ${fmt(o.n)}，点「发布」才会生效。`; edit = null; }
     if (id === 'pcf') {
       const out = f.get('out'), sec = +f.get('sec'), d = P.D.get(out), used = new Set((d.points || []).map((p) => p.in)), L = 'ABDEFGHJKLNPQRSTUWXYZ';
@@ -264,6 +307,6 @@ app.addEventListener('click', (e) => {
   if (t.dataset.rm && confirm('删除这一条？')) { F[tab].data.splice(+t.dataset.rm, 1); F[tab].dirty = true; edit = null; render(); }
   if (t.dataset.pdel && confirm(`删除投递点 ${t.dataset.pdel}？`)) { F.pc.data.points = F.pc.data.points.filter((p) => p.out + ' ' + p.in !== t.dataset.pdel); P = build(B, F.pc.data); F.pc.dirty = true; render(); }
 });
-app.addEventListener('change', (e) => { if (e.target.id === 'csform') { csForm = e.target.value; csPrev = ''; render(); $('#form')?.scrollIntoView(); } if (e.target.id === 'ar') { area = e.target.value; render(); } if (e.target.id === 'kd') { kind = e.target.value; render(); } });
+app.addEventListener('change', (e) => { if (e.target.id === 'ctc') { ctCourt = e.target.value; render(); $('#form')?.scrollIntoView(); } if (e.target.id === 'csform') { csForm = e.target.value; csPrev = ''; render(); $('#form')?.scrollIntoView(); } if (e.target.id === 'ar') { area = e.target.value; render(); } if (e.target.id === 'kd') { kind = e.target.value; render(); } });
 addEventListener('beforeunload', (e) => { if (Object.values(F).some((f) => f.dirty)) e.preventDefault(); });
 loadAll();
