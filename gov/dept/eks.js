@@ -59,6 +59,7 @@ export default {
       ch: [
         [['怎么办理', 'Kve ena prevalo'], [
           ['k', { who: ['需在国外使用阿特利尔文书的个人与法人', 'Al kinas ko al merkorpas ke devu servo ko tormas de Ataliar en lo taras'], doc: ['文书原件、身份证件', 'Al torma ko tev torma de kinal'], fee: ['每份 15 镑', '15 pagals por al soma torma'], time: ['当面办理 5 日；邮寄办理 13 日', '5 kanas; si ena prevalo tra al Skrimos, 13 kanas'], at: ['本部认证处，叙拉古枫叶路', 'Ofra de verdamo de Eksalofra, Foliastrada, Syrakuse'] }],
+          ['a', ['网上申请文书认证', 'Prevalo un verdamo su ta mela'], 'apply.html?f=document-legalisation'],
           ['o', [['先确认对方国家是否要求认证。有些国家不要求。', 'Primik, kverido si al tara kepa ena kiru servo ko al torma volenu un verdamo. Uns taras ni volenu.'], ['把文书原件和身份证件带到认证处，或者用法定专递寄来。', 'Trava ko al torma ko tev torma de kinal vi al ofra de verdamo, o dovo olu tra al Skrimos.'], ['缴费后领取收据。', 'Paga, ko prena al torma de pagal.'], ['办好后当面领取，或者由邮政寄回。', 'Posta, prena al torma en al ofra, o vira dovo olu retra tra al Skrimos.']]]]],
         [['不能认证的文书', 'Al tormas ke vira ni povu verda'], [
           ['l', [['兰德政府时期签发、已被宣布无效的文书；', 'Al tormas ke al nalgov kavo dovo, ko ke al tribunal kavo dekra nalvalgiv;'], ['签名无法核实的文书。', 'Al tormas kev signmo vira ni povu miri.']]]]],

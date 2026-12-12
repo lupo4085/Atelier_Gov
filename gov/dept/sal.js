@@ -89,6 +89,7 @@ export default {
           ['p', ['检查员不接受招待。经营者可以要求查看证件。', 'Al inspektors ni aksepa gara o pagal de al merkatal. Al kina ke dovo al gara povu kverido por miri al torma de al inspektor.']]]],
         [['怎么举报', 'Kve ena parlo'], [
           ['k', { who: ['食用后不适，或发现变质、掺假的人', 'Al kinas ke kavo gara ko posta avra dormav o malte, o ke kavo viski gara brisit o gara ke ni esta kve olu parlo'], doc: ['购买地点与时间；有剩余食物的封存', 'Kvepa ko kveka ena kavo prena al gara; si gara perma, klosa olu ko korda olu'], fee: ['免费', 'Sina kosta'], time: ['1 日内到场检查', 'Al inspektors venra ante 1 kana'], at: ['市议会食品检查处', 'Al Ofra de Inspekta de Gara de al konsil de urba'] }],
+          ['a', ['网上举报', 'Parlo su ta mela'], 'apply.html?f=food-report'],
           ['p', ['病情严重的，先就医或者拨打 999，再举报。', 'Si al malte esta grava, ira primik vi al medikmela o klamo 999; posta, parlo vi al ofra.']]]],
         [['检查之后', 'Posta al inspekta'], [
           ['p', ['检查结果在当地市议会公示，包括没有问题的结果。发现严重问题的，检查员可以当场责令停业；经营者整改并复查合格后才能重新营业。', 'Al konsil de urba publiko kve al inspektors viski, anke si olu ni viski un trumbal. Si al trumbal esta grava, al inspektor povu nordaro ke al merkatal klosa takara; olu povu re-klosa ni sola posta olu re-fara kve devu, ko al inspektors miri olu re.']],
@@ -100,7 +101,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['SAL/G-06', 'SAL/G-06']], [['主管', 'Ofra responsiv'], ['卫生、农业与环境部；自然保护署', 'Salvagriktarelofra; Naturofra']], [['依据', 'Remal'], ['《荒野保护法》（起草中）', 'Leksmo de Vildra (kasta ver skridit)'], 'laws.html?l=wild']],
       ch: [
         [['规定', 'Al nordova'], [
-          ['l', [['采集菌类不得超过自用数量，采摘前轻敲菌盖，使孢子落下。', 'Nova kolva mora fungalas pra ena gara sola. Ante ena prena un fungala, palmi lev sev kapro, por ke sev semlas falda.'], ['开发恢复区内不得驾车、生火或过夜。', 'En al kantra de re-vivral, nova krasa ko nova norma.'], ['携带全部废弃物离开。', 'Nova lanka un mo en vildra.'], ['发现受伤的野生动物，不要移动，通知自然保护署。', 'Si ena viski un vildavivanta ko vunda, nova prena olu, ko parlo vi Naturofra.']]]]],
+          ['l', [['采集菌类不得超过自用数量，采摘前轻敲菌盖，使孢子落下。', 'Nova kolva mora fungalas pra ena gara sola. Ante ena prena un fungala, palmi lev sev kapro, por ke sev semlas falda.'], ['开发恢复区内不得驾车、生火或过夜。', 'En al kantra de re-vivral, nova krasa ko nova norma.'], ['携带全部废弃物离开。', 'Nova lanka un mo en vildra.'], ['发现受伤的野生动物，不要移动，通知自然保护署。', 'Si ena viski un vildavivanta ko vunda, nova prena olu, ko parlo vi Naturofra.']]],
+          ['a', ['登记进入荒野的路线', 'Registra tev rutra en vildra'], 'apply.html?f=wilderness-trip']]],
         [['开发恢复区', 'Al kantras de re-vivral'], [
           ['p', ['开发恢复区是过去被开发、现在正在恢复成荒野的土地。地图上用绿色斜线标出，入口立有界碑。区内可以步行进入，但不得驾车、生火或者过夜。', 'Al kantras de re-vivral esta al tara ke kinas kavo forga ante, ko ke takara retrava vi vildra. Su al kartas, olu esta verda; ante al veras ke entra, esta un kroda ko al skrimo. Ena povu entra en al kantra trava su tev grifas; mi nova trava en motral, nova krasa ko nova norma.']]]],
         [['焚香', 'Al fumral'], [

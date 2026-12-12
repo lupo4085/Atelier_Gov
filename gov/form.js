@@ -4,6 +4,8 @@
 // 一张表单是一份数据（gov/forms/*.js）：问题、校验、能不能申请、参考编号的编码，以及进度的推算。
 import VISA from './forms/visa.js?v=fm2';
 import FIS from './forms/fis.js?v=fm2';
+import SIV from './forms/siv.js?v=fm2';
+import ENS from './forms/ens.js?v=fm2';
 
 // 按部排列；网上办事首页按这个顺序分组
 const DEPTS = [
@@ -11,7 +13,7 @@ const DEPTS = [
   ['fis', ['财政、劳动与经济部', 'Fiskobramerkatofra']], ['ens', ['教育与科学部', 'Enstrareskofra']], ['sal', ['卫生、农业与环境部', 'Salvagriktarelofra']],
 ];
 VISA.dept = 'eks';
-const FORMS = Object.fromEntries([VISA, ...FIS].map((f) => [f.id, f]));
+const FORMS = Object.fromEntries([VISA, ...SIV, ...FIS, ...ENS].map((f) => [f.id, f]));
 // 值班台的个案：人工改动优先于自动进度（gov/data/cases.json）
 let CASES = null;
 const loadCases = (cb) => fetch(`gov/data/cases.json?t=${Date.now()}`).then((r) => r.ok ? r.json() : []).catch(() => []).then((d) => { CASES = Array.isArray(d) ? d : []; cb(); });

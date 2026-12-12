@@ -170,6 +170,22 @@
  ],
  "words": [
   {
+   "w": "astromela",
+   "zh": "大气层外空间、太空",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "GOV.AT 网上办事（2026-12-12）：astro-（星、天文）+ mela（地方）"
+  },
+  {
+   "w": "astromek",
+   "zh": "火箭、航天器",
+   "layer": "新层",
+   "form": "复合",
+   "status": "待审",
+   "source": "GOV.AT 网上办事（2026-12-12）：astro-（星、天文）+ -mek（机械）"
+  },
+  {
    "w": "adik",
    "zh": "备用的",
    "layer": "新层",
@@ -3513,6 +3529,7 @@
   "Wulirsu"
  ],
  "ignore": [
+  "df",
   "ct",
   "mk",
   "atv",

@@ -109,6 +109,7 @@ export default {
           ['l', [['持有相关设备、图纸或数据的，应当向本部申报。', 'Si ena avra korpomeks, arktals o numras de ta reskal, ena sevu parlo vi ta ofra.'], ['发现可疑设施的，拨打 999，不要进入。', 'Si ena viski un formo ke ena dubre, klamo 999, ko nova entra.']]]]],
         [['如果你曾被改造', 'Si al nalgov kavo remolda tev korpo'], [
           ['p', ['在兰德政府时期未经同意被改造的人，可以申请国民保健署的免费治疗和维护。申请不需要说明当时的经过，个人信息保密。', 'Si al nalgov kavo remolda tev korpo sina tev konvole, ena povu prevalo medikal ko mekkorda sina kosta de Medikalofra. Ena ni devu parlo kve kavo esta; vira korda tev namro silvante.']],
+          ['a', ['申请免费治疗与维护', 'Prevalo al medikal sina kosta'], 'apply.html?f=modified-care'],
           ['a', ['国民保健署', 'Medikalofra'], 'health.html']]],
         [['医疗用途的义体', 'Al korpomeks por medikal'], [
           ['p', ['医疗用途的义体由卫生、农业与环境部审批，不受本条限制。', 'Al korpomeks por medikal ver reviza ko aproba de Salvagriktarelofra; ta artila ni esta por olu.']]]],

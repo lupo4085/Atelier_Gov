@@ -53,7 +53,8 @@ export default {
           ['p', ['私人不得收藏、买卖或者运输战时弹药。家里有旧弹药的，可以拨 999 请排爆队上门收走，不追究责任。', 'Ni un kina povu korda, dovo por pagal o trava ko al bomras de al belgal. Si ena avra bomras velkarik en tev mela, klamo 999; al stormkorp venra ko prena olu, ko vira ni dovo un punital vi ena.']]]],
         [['施工单位须知', 'Por al obrakorpas de forga'], [
           ['p', ['在施工中挖出弹药的，施工单位应当立即停工并报告，排爆队确认现场安全后才能复工。停工期间的损失，不因报告而由施工单位独自承担。', 'Si al forgons trega un bomra, al obrakorpa devu merka al forga takara ko klamo 999. Al forga povu re-naksa sola posta ke al stormkorp parlo ke al mela esta sekurik. Al obrakorpa ni devu pagal sola al perda de ta kanas.']],
-          ['p', ['在八月革命的巷战街区开挖前，施工单位可以申请宪兵先行探测，不收费。', 'Ante al forgons trega en al stradas kepa al belgal kavo esta, al obrakorpa povu prevalo ke al stormkorp miri al tara primik, sina kosta.']]]],
+          ['p', ['在八月革命的巷战街区开挖前，施工单位可以申请宪兵先行探测，不收费。', 'Ante al forgons trega en al stradas kepa al belgal kavo esta, al obrakorpa povu prevalo ke al stormkorp miri al tara primik, sina kosta.']],
+          ['a', ['申请施工前探测', 'Prevalo al miral ante al obra'], 'apply.html?f=ordnance-survey']]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，补充识别、报告和施工单位须知。', 'Ta torma kavo re-skrida; vira kavo dovo kve al bomras esta, kve ena parlo ven ena klamo, ko al nordova por al obrakorpas.']]] },
     beacon: { n: ['求救桩', 'Klamek'], x: ['在荒野迷路或遇险', 'Si ena perda al vera o avra un trumbal en vildra'],
@@ -101,7 +102,8 @@ export default {
           ['o', [['停下，不要继续往里走。', 'Merka. Nova trava ante.'], ['沿来路退出。', 'Retra en al vera kem ena kasova trava.'], ['听到枪声又不知道方向时，就地趴下，等枪声停了再走。', 'Si ena audi al riflas ko ni sable kepa olu esta, perma su al tara, ko trava sola posta ke al riflas silve.'], ['拨 999，说明你大概在哪里。训练会立即停止。', 'Klamo 999, ko parlo kvepa ena esta. Al enstral kiru merka takara.']]]]],
         [['损失赔偿', 'Al re-pagal'], [
           ['p', ['赔偿申请寄到国防部，信封上注明「训练损失」。本部在 26 日内派人核实，并书面告知结果。', 'Dovo al prevalal vi Defralofra, ko skrida su al skrimo: "Perda de enstral". Ante 26 kanas, vira dovo un kina por miri, ko skrida vi ena al dekral.']],
-          ['p', ['训练造成财产损失的，可以在 26 日内向国防部提出赔偿申请，写明时间、地点和损失情况。', 'Si al enstral brisa tev domra o tev materlas, ena povu prevalo un re-pagal vi Defralofra ante 26 kanas. Skrida kveka, kvepa, ko kve kavo brisa.']]]],
+          ['p', ['训练造成财产损失的，可以在 26 日内向国防部提出赔偿申请，写明时间、地点和损失情况。', 'Si al enstral brisa tev domra o tev materlas, ena povu prevalo un re-pagal vi Defralofra ante 26 kanas. Skrida kveka, kvepa, ko kve kavo brisa.']],
+          ['a', ['网上申请赔偿', 'Prevalo un re-pagal su ta mela'], 'apply.html?f=training-damage']]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为办事指南格式，补充禁入范围、误入时的做法和赔偿。', 'Ta torma kavo re-skrida. Vira kavo dovo al dista kepa ena ni povu entra, kve ena devu fara si ena entra, ko al re-pagal.']]] },
     storm: { n: ['红色预警时军队做什么', 'Al armada en preklamal ruda'], x: ['除雪、送药、开车进去接人', 'Nevora, medikmo ko salvakorda'],
@@ -143,6 +145,7 @@ export default {
           ['p', ['我们不问失踪者当时在哪一边。', 'Vira ni kverido kvepa al kina perdit kavo esta en ta kara.']]]],
         [['怎么申请', 'Kve ena prevalo'], [
           ['k', { who: ['失踪者的家人、朋友或者战友', 'Al dorva, al amikas o al soldiks ke kavo servo ko al kina perdit'], doc: ['一封信，写明下列情况', 'Un skrimo ke parlo tas'], fee: ['免费', 'Sina kosta'], time: ['没有截止日期', 'Ni avra un limta'], at: ['国防部档案处', 'Ofra de arkivas de Defralofra'] }],
+          ['a', ['网上提交寻人申请', 'Skrida su ta mela'], 'apply.html?f=missing-soldier'],
           ['o', [['失踪者的名字、家族和出生地；', 'Sev namro, sev klanova, ko kvepa olu kavo naksa;'], ['毛色，以及身上的旧伤；', 'Al kolra de sev pelva, ko al vundas velkarik su sev korpo;'], ['所在部队，以及最后一次联系的时间和地点；', 'Al legiona kepa olu kavo servo, ko kveka ko kvepa ena kavo parlo ko olu supra posta;'], ['你的名字、地址，以及你和失踪者的关系。', 'Tev namro, tev mela, ko kve ena esta vi al kina perdit.']]],
           ['p', ['照片、信件和部队的旧证件都有帮助。原件寄来后，档案处登记完毕即寄回。', 'Al lumpikras, al skrimos ko al tormas velkarik de al armada servo. Ena povu dovo olu; posta vira registra olu, vira dovo olu retra vi ena.']]]],
         [['基因比对', 'Al genoverdamo'], [

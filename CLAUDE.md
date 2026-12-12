@@ -58,10 +58,11 @@
 
 ### 网上办事表单引擎
 
-- 入口 `apply.html`（`data-page="form"`），引擎 `gov/form.js`，公共函数 `gov/formlib.js`，表单定义放在 `gov/forms/`（目前 `visa.js`）
+- 入口 `apply.html`（`data-page="form"`），引擎 `gov/form.js`，公共函数 `gov/formlib.js`，表单套件 `gov/forms/kit.js`；表单按部放在 `gov/forms/`（`visa.js`、`siv.js` 内政/外事/国防、`fis.js` 财政劳动经济、`ens.js` 教科/卫生）
 - 答案只存在访客浏览器（sessionStorage 填写中，localStorage `fm-mine` 存「我提交的申请」），不提交到任何服务器
 - 受理号编码全部答案 + 校验位，进度由受理号确定性地按阿特利尔历推进（节假日不办公，64 天循环）
-- `visa-application.html`、`contact-form.html`、`research-permit.html` 是跳转到 `apply.html` 的空壳
+- 值班台「个案」栏写 `gov/data/cases.json`：人工记录优先于自动进度（加写、截停、只显示加写、指定提交日）；这份文件公开
+- `visa-application.html`、`research-permit.html` 跳转到对应表单；`contact-form.html` 跳转到政府机构页（联系各部用邮件）
 
 ### 关键配置常量（github-api.js）
 
@@ -90,7 +91,7 @@ GITHUB_REPO  = 'Atelier_Gov'
 值班台的写入扩展 `github-api.js`（保持上述四个函数签名不变）。
 
 ### 新增表单
-在 `gov/forms/` 新建定义文件，照 `visa.js` 的结构，并在 `gov/form.js` 的 `FORMS` 里登记。
+用 `gov/forms/kit.js` 的 `kit({...})` 写一份说明（问题、code 编进参考编号的回答、flow 进度、cert 打印件），放进对应部的文件并在 `gov/form.js` 的 `FORMS` 里登记；在该部办事指南里加 `['a', [...], 'apply.html?f=…']` 链接。
 
 ## 限制与注意事项
 

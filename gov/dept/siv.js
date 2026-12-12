@@ -16,7 +16,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['SIV/G-01', 'SIV/G-01']], [['主管', 'Ofra responsiv'], ['内政与司法部；各市议会登记处', 'Sivilanordofra; al Registralofras de al konsils de urba']]],
       ch: [
         [['办理要点', 'Kve ena devu sable'], [
-          ['k', { who: ['在阿特利尔境内出生、死亡或结婚的人，不论国籍', 'Al kinas ke naksa, morka o mevra en Ataliar, anke kve sivilte olu avra'], doc: ['出生、死亡：医院或医师出具的证明。婚姻：双方身份证件，由双方本人到场', 'Naksal ko morkal: un verdamo de al medikmela o de al medikor. Mevra: al siviltormas de al dov kinas, ko al dov kinas devu venra sola'], fee: ['登记免费，证明副本每份 2 镑', 'Sina kosta. Un torma nova: 2 pagals'], time: ['出生 26 日内，死亡 5 日内申报；登记当日完成', 'Parlo un naksal ante 26 kanas, ko un morkal ante 5 kanas; al registral kasova en ta kana'], at: REG }]]],
+          ['k', { who: ['在阿特利尔境内出生、死亡或结婚的人，不论国籍', 'Al kinas ke naksa, morka o mevra en Ataliar, anke kve sivilte olu avra'], doc: ['出生、死亡：医院或医师出具的证明。婚姻：双方身份证件，由双方本人到场', 'Naksal ko morkal: un verdamo de al medikmela o de al medikor. Mevra: al siviltormas de al dov kinas, ko al dov kinas devu venra sola'], fee: ['登记免费，证明副本每份 2 镑', 'Sina kosta. Un torma nova: 2 pagals'], time: ['出生 26 日内，死亡 5 日内申报；登记当日完成', 'Parlo un naksal ante 26 kanas, ko un morkal ante 5 kanas; al registral kasova en ta kana'], at: REG }],
+          ['a', ['网上申领证明副本', 'Prevalo un torma re-skridit su ta mela'], 'apply.html?f=certificate-copy']]],
         [['办理步骤', 'Kvemo'], [
           ['o', [['携带所需材料到市议会登记处申报。', 'Venra ko al materla ke ena devu vi al Registralofra de al konsil de urba, ko parlo.'], ['核对登记内容并签名。', 'Lerda ko skrida tev namro.'], ['正式证明由阿特利尔邮政寄达登记地址。', 'Al verdamo venra tra al Skrimos de Ataliar vi al mela ke ena kavo registra.']]]]],
         [['登记出生', 'Registra un naksal'], [
@@ -34,7 +35,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['SIV/G-02', 'SIV/G-02']], [['主管', 'Ofra responsiv'], ['内政与司法部；各市议会登记处', 'Sivilanordofra; al Registralofras de al konsils de urba']], [['依据', 'Remal'], ['《联邦出入境管理法》（起草中）', 'Leksmo Federik de Entra ko Sorta de Ataliar (kasta ver skridit)'], 'laws.html?l=entry']],
       ch: [
         [['申请与换发', 'Prevalo o prena un rezik'], [
-          ['k', { who: ['阿特利尔公民', 'Al kinas de Ataliar'], doc: ['身份证件、两张近照；换发须交回旧护照', 'Tev siviltorma ko dov lumpikras rezik; si ena prena un rezik, dovo al pasatorma velkarik'], fee: ['40 镑；未行冠礼年龄者 20 镑', '40 pagals; por al kinas ke ni kavo avra doranara, 20 pagals'], time: ['普通 26 日，加急 5 日', '26 kanas. Urgent: 5 kanas'], at: ['各市议会登记处；在国外的，向阿特利尔使领馆申请', 'Al Registralofra de al soma konsil de urba; si ena esta en lo taras, prevalo en al ofras de Ataliar en lo taras'] }]]],
+          ['k', { who: ['阿特利尔公民', 'Al kinas de Ataliar'], doc: ['身份证件、两张近照；换发须交回旧护照', 'Tev siviltorma ko dov lumpikras rezik; si ena prena un rezik, dovo al pasatorma velkarik'], fee: ['40 镑；未行冠礼年龄者 20 镑', '40 pagals; por al kinas ke ni kavo avra doranara, 20 pagals'], time: ['普通 26 日，加急 5 日', '26 kanas. Urgent: 5 kanas'], at: ['各市议会登记处；在国外的，向阿特利尔使领馆申请', 'Al Registralofra de al soma konsil de urba; si ena esta en lo taras, prevalo en al ofras de Ataliar en lo taras'] }],
+          ['a', ['网上申请或换发护照', 'Prevalo un pasatorma su ta mela'], 'apply.html?f=passport']]],
         [['照片要求', 'Al lumpikras'], [
           ['l', [['近 6 个月内拍摄，白色背景。', 'Ena devu fara olu ante 6 kamas, ko al fondra devu esta blava.'], ['正面，双耳完整露出，不戴帽子。', 'Ena miri ante, al dov audenas esta klara, ko ena ni prena un materla su al kapro.'], ['宗教原因需要佩戴头饰的，可以戴，但面部须完整可见。', 'Si ena devu prena un materla su al kapro por tev anoda, ena povu; mi al soma kapro devu esta klara.']]]]],
         [['有效期', 'Kveka al pasatorma valga'], [
@@ -69,7 +71,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['SIV/G-04', 'SIV/G-04']], [['主管', 'Ofra responsiv'], ['内政与司法部；猎区所在市议会', 'Sivilanordofra; al konsil de urba de al kantra de voltra']]],
       ch: [
         [['怎么申请', 'Kve ena prevalo'], [
-          ['k', { who: ['通过狩猎考核的成年公民', 'Al sivilons alkiv ke kavo pasa al provanta de voltra'], doc: ['身份证件、考核证书、猎区所在市议会的同意书', 'Tev siviltorma, al verdatorma de al provanta, ko al torma de konvole de al konsil de urba de al kantra de voltra'], fee: ['每季 30 镑', '30 pagals por un karima'], time: ['13 日', '13 kanas'], at: ['猎区所在市议会', 'Al konsil de urba de al kantra de voltra'] }]]],
+          ['k', { who: ['通过狩猎考核的成年公民', 'Al sivilons alkiv ke kavo pasa al provanta de voltra'], doc: ['身份证件、考核证书、猎区所在市议会的同意书', 'Tev siviltorma, al verdatorma de al provanta, ko al torma de konvole de al konsil de urba de al kantra de voltra'], fee: ['每季 30 镑', '30 pagals por un karima'], time: ['13 日', '13 kanas'], at: ['猎区所在市议会', 'Al konsil de urba de al kantra de voltra'] }],
+          ['a', ['网上申请狩猎许可', 'Prevalo un permital de voltra su ta mela'], 'apply.html?f=hunting-permit']]],
         [['狩猎考核', 'Al provanta de voltra'], [
           ['p', ['考核分为笔试和实地两部分。笔试考荒野保护法规、猎区规定和急救；实地考核由市议会指定的猎区管理员带领，考察安全操作和对猎物的辨认。考核费 20 镑，通过后终身有效。', 'Al provanta avra dov partas: un provanta skridit, ko un provanta en al kantra de voltra. Al provanta skridit esta de al nordova de vildra, de al kantra de voltra ko de al medikal primik. En al kantra, al kordor de al kantra de voltra miri kve ena fara sekurik, ko si ena sable al volkas. Al provanta kosta 20 pagals; posta ena pasa olu, olu valga por al soma vivra.']]]],
         [['规定', 'Al nordova'], [
@@ -100,7 +103,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['SIV/G-06', 'SIV/G-06']], [['主管', 'Ofra responsiv'], ['国家监察委员会', 'Inspektkonsil']]],
       ch: [
         [['怎么投诉', 'Kve ena parlo'], [
-          ['k', { who: ['认为警察违法或失职的人', 'Al kinas ke pense ke un kordor kavo brisa al leksmo o ni kavo fara sev obra'], doc: ['时间、地点、经过；有警号的写明警号', 'Kveka, kvepa ko kve kavo esta; si ena sable al numra de al kordor, skrida olu'], fee: FREE, time: ['5 日内受理，52 日内书面答复', 'Vira aksepa ante 5 kanas, ko respo en torma ante 52 kanas'], at: ['国家监察委员会。不由警察机关自行调查', 'Inspektkonsil. Al ofras de kordors ni reviza sola olu'] }]]],
+          ['k', { who: ['认为警察违法或失职的人', 'Al kinas ke pense ke un kordor kavo brisa al leksmo o ni kavo fara sev obra'], doc: ['时间、地点、经过；有警号的写明警号', 'Kveka, kvepa ko kve kavo esta; si ena sable al numra de al kordor, skrida olu'], fee: FREE, time: ['5 日内受理，52 日内书面答复', 'Vira aksepa ante 5 kanas, ko respo en torma ante 52 kanas'], at: ['国家监察委员会。不由警察机关自行调查', 'Inspektkonsil. Al ofras de kordors ni reviza sola olu'] }],
+          ['a', ['网上投诉', 'Parlo su ta mela'], 'apply.html?f=police-complaint']]],
         [['之后会发生什么', 'Kve venra posta'], [
           ['o', [['国家监察委员会在 5 日内受理，告诉你案件编号和负责人。', 'Ante 5 kanas, Inspektkonsil aksepa tev parlal, ko dovo vi ena al numra ko al namro de al kina ke miri olu.'], ['调查人员可能约你面谈，并调取现场记录、证人陈述和警察的执勤记录。', 'Al kinas ke miri porva volenu parlo ko ena, ko lerda al registrals, kve al kinas proksim kavo miri, ko al registral de al kordor.'], ['52 日内书面告诉你调查结果和处理决定。案情复杂的，可以延长一次，并说明理由。', 'Ante 52 kanas, vira skrida vi ena kve vira kavo viski ko kve vira kiru fara. Si olu esta forte grava, vira povu prena mora kara, ko parlo kvelo.']]],
           ['p', ['对结果不服的，可以向法院起诉。', 'Si ena ni aksepa al dekral, ena povu parlo vi al tribunal.']]]],

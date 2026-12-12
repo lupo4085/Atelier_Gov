@@ -10,7 +10,7 @@ export default {
     [['校舍修复', 'Skolras brisit'], ['修复叙拉古等地在内战中受损的校舍。', 'Vira re-forga al formos de skolra en Syrakuse ko en altrik urbas ke kavo ver brisa en al belgal en Ataliar.']],
     [['科研伦理', 'Nordal de reskal'], ['重新审查旧政权批准的全部涉人研究。', 'Vira re-reviza al soma reskal su kinas ke al nalgov kavo aproba.']] ] },
   box: { n: ['恶劣天气停课', 'Skolras en torva'], x: ['红色预警一律停课，家长不必等待学校通知。', 'En un preklamal ruda, al soma skolras merka. Al manas ko al paras ni devu perma por al klamal de al skolra.'], s: 'close' },
-  groups: [[['学校', 'Skolras'], ['close', 'path', 'care']], [['大学与研究', 'Universals ko reskal'], ['uni', 'eth', 'free']]],
+  groups: [[['学校', 'Skolras'], ['close', 'path', 'care']], [['大学与研究', 'Universals ko reskal'], ['uni', 'eth', 'space', 'free']]],
   services: {
     close: { n: ['停课公告', 'Skolras silve'], x: ['按省，每日更新', 'Al kantras takana'],
       sum: ['国家气象厅发布红色预警的省份，中小学和托儿所自动停课；发布橙色预警的省份推迟两小时到校。本页每天更新。', 'En al kantras kepa al Meteorofra dovo un preklamal ruda, al skolras ko al skolras de nolkas merka sina un dekral. En al kantras kepa olu dovo un preklamal orva, al avikas venra dov kaoras posta. Ta mela ver re-skrida en al soma kana.'],
@@ -84,7 +84,8 @@ export default {
       meta: [[['文件编号', 'Numra'], ['ENS/G-05', 'ENS/G-05']], [['主管', 'Ofra responsiv'], ['教育与科学部', 'Enstrareskofra']], [['依据', 'Remal'], ['《科研伦理法》', 'Leksmo de Reskal'], 'laws.html?l=eth']],
       ch: [
         [['怎么申请', 'Kve ena prevalo'], [
-          ['k', { who: ['涉及人体、人体组织或个人数据的研究', 'Al reskrors ke reskal su al korpo de kinas, su partas de korpo o su al numras de un kina'], doc: ['研究方案、受试者知情同意书', 'Al plana de reskal, ko al torma de konvole de al kinas ke ver reskal'], fee: ['免费', 'Sina kosta'], time: ['52 日', '52 kanas'], at: ['所在大学伦理委员会初审，本部复核', 'Al Konsil de nordal de al universal reviza primik; posta, ta ofra re-reviza'] }]]],
+          ['k', { who: ['涉及人体、人体组织或个人数据的研究', 'Al reskrors ke reskal su al korpo de kinas, su partas de korpo o su al numras de un kina'], doc: ['研究方案、受试者知情同意书', 'Al plana de reskal, ko al torma de konvole de al kinas ke ver reskal'], fee: ['免费', 'Sina kosta'], time: ['52 日', '52 kanas'], at: ['所在大学伦理委员会初审，本部复核', 'Al Konsil de nordal de al universal reviza primik; posta, ta ofra re-reviza'] }],
+          ['a', ['申请本部复核', 'Prevalo al re-reviza de nordal de reskal'], 'apply.html?f=ethics-review']]],
         [['受试者的权利', 'Al kinas ke ver reskal'], [
           ['l', [['在任何时候退出研究，不需要说明理由，也不会因此受到不利对待。', 'Ena povu sorta de al reskal en kve kara, sina parlo kvelo; ta ni kamba kve vira fara ko ena.'], ['知道研究的目的、风险和自己的数据会怎样使用。', 'Ena povu sable kvelo al reskal esta, kve trumbals avra, ko kve vira fara ko tev numras.'], ['要求删除自己的数据。', 'Ena povu prevalo ke vira trumba tev numras.']]]]],
         [['旧政权的研究许可', 'Al permitals de al nalgov'], [
@@ -94,12 +95,29 @@ export default {
           ['p', ['强制性神经改造和生物武器研究永久禁止，不接受申请。', 'Al remolda de nerva ko forsa, ko al reskal de bioarmikas, esta proibit por al soma kara. Vira ni aksepa prevalals.']]]],
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
+    space: { n: ['大气层外科研许可', 'Permital de reskal en al astromela'], x: ['高度 100 公里以上的研究', 'Supra 100 km'],
+      sum: ['研究活动的最高高度超过 100 公里的，开始以前须取得本部的科研许可。许可有效期 12 个月；涉及军事敏感轨道区域的，还要国防部会签。', 'Si un reskal ira supra 100 km, en al astromela, ena devu prena un permital de ta ofra ante olu naksa. Al permital esta valgiv por 12 kamas. Si al reskal ira en al rutras de al esirameks de al armada, al Defralofra devu aksepa olu anke.'],
+      meta: [[['文件编号', 'Numra'], ['ENS/G-07', 'ENS/G-07']], [['主管', 'Ofra responsiv'], ['教育与科学部', 'Enstrareskofra']], [['依据', 'Remal'], ['《大气层外科研管理条例》（起草中）', 'Leksmo de Reskal en al Astromela (ver skrida)']]],
+      ch: [
+        [['怎么申请', 'Kve ena prevalo'], [
+          ['k', { who: ['在联邦登记的科研机构、大学，或者持有科研资质的个人', 'Al ofras de reskal ko al universals de Ataliar, ko al reskrors ke avra un verdatorma de reskal'], doc: ['研究方案、主要设备的功率、安全评估', 'Al plana de reskal, al forsa de al mekanas, ko kve ena fara por al korda'], fee: ['免费', 'Sina kosta'], time: ['约 30 个办公日', 'Preste 30 kanas de obra'], at: ['本部资质审核，专家委员会评估', 'Ta ofra miri al verdatorma; posta, un konsil de reskrors miri al plana'] }],
+          ['a', ['申请大气层外科研许可', 'Prevalo un permital de reskal en al astromela'], 'apply.html?f=space-research']]],
+        [['不需要许可的研究', 'Si ena ni devu avra un permital'], [
+          ['p', ['最高高度不超过 100 公里的高层大气研究，不需要本许可。放飞气球或火箭的，仍须遵守联邦交通局的空域规定；涉及人体或个人数据的，仍须伦理审查。', 'Si al reskal ni ira supra 100 km, ena ni devu avra ta permital. Korda al nordova de al Travofra por al aira; ko si olu esta su al korpo o al numras de kinas, olu devu prena al reviza de nordal.']]]],
+        [['国防部会签', 'Al Defralofra'], [
+          ['p', ['研究活动可能进入军事敏感轨道区域的，申请会转国防部会签，审批时间可能多 13 日。不清楚的，申请时照实说明，由国防部判断。', 'Si al reskal porva ira en al rutras de al esirameks de al armada, vira dovo al prevalal vi al Defralofra; olu porva devu 13 kanas mora. Si ena ni sable, parlo olu en tev prevalal; al Defralofra kiru dekra.']]]],
+        [['许可的条件', 'Al nordova de al permital'], [
+          ['l', [['许可有效期 12 个月，期满可以申请续期。', 'Al permital esta valgiv por 12 kamas; posta, ena povu prevalo re.'], ['许可不得转让。', 'Ena ni povu dovo ta permital vi un altrik kina.'], ['研究结束后 26 日内提交结题报告。', 'Ante 26 kanas posta al reskal fina, dovo un torma de al resulti.']]],
+          ['w', ['旧政权颁发的研究许可全部作废。', 'Al permitals de al nalgov ni esta valgiv.']]]],
+      ],
+      hist: [[['AG 2093 年 12 月 12 日', '12 de Dedovkama, 2093'], ['新增。大气层外科研许可改由教育与科学部受理。', 'Ta torma esta rezik. Al Enstrareskofra aksepa al prevalals.']]] },
     free: { n: ['报告对学术的干预', 'Parlo de un kina ke nordaro al reskal'], x: ['独立受理', 'Si un kina nordaro al reskal'],
       sum: ['如果有人要求你修改数据、压制发表，或者你因为研究受到报复，可以向国家监察委员会报告。涉及本部官员的，同样由国家监察委员会受理。', 'Si un kina nordaro ke ena kamba al numras o merka un publikal, o si ena ver ataka por tev reskal, ena povu parlo vi Inspektkonsil. Si al servons de ta ofra esta en al parlal, Inspektkonsil aksepa olu anke.'],
       meta: [[['文件编号', 'Numra'], ['ENS/G-06', 'ENS/G-06']], [['主管', 'Ofra responsiv'], ['国家监察委员会', 'Inspektkonsil']]],
       ch: [
         [['怎么报告', 'Kve ena parlo'], [
-          ['k', { who: ['被要求修改数据、压制发表或因研究受到报复的人', 'Al kinas ke un kina kavo nordaro por kamba al numras o por merka un publikal, o ke ver ataka por sev reskal'], doc: ['经过说明；有书面证据的附上', 'Skrida kve kavo esta; si ena avra pruvas en torma, dovo olu ko'], fee: ['免费', 'Sina kosta'], time: ['5 日内受理', '5 kanas'], at: ['国家监察委员会。涉及本部官员的，同样由其受理', 'Inspektkonsil. Si al servons de ta ofra esta en al parlal, Inspektkonsil aksepa olu anke'] }]]],
+          ['k', { who: ['被要求修改数据、压制发表或因研究受到报复的人', 'Al kinas ke un kina kavo nordaro por kamba al numras o por merka un publikal, o ke ver ataka por sev reskal'], doc: ['经过说明；有书面证据的附上', 'Skrida kve kavo esta; si ena avra pruvas en torma, dovo olu ko'], fee: ['免费', 'Sina kosta'], time: ['5 日内受理', '5 kanas'], at: ['国家监察委员会。涉及本部官员的，同样由其受理', 'Inspektkonsil. Si al servons de ta ofra esta en al parlal, Inspektkonsil aksepa olu anke'] }],
+          ['a', ['网上报告', 'Parlo su ta mela'], 'apply.html?f=academic-interference']]],
         [['之后会发生什么', 'Kve venra posta'], [
           ['p', ['国家监察委员会受理后，会通知你案件编号和负责人。调查期间，你的身份对被举报的一方保密。', 'Posta Inspektkonsil aksepa tev parlal, olu dovo vi ena al numra de al prevalal ko al namro de al kina ke miri olu. Ven olu miri, al kinas de ke ena parlo ni sable tev namro.']],
           ['p', ['因为举报而受到降职、解聘或者其他报复的，同样可以报告，委员会会一并调查。', 'Si ena perda tev obra o ver ataka por ke ena kavo parlo, parlo anke ta; Inspektkonsil kiru miri olu kon.']]]],
