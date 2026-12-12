@@ -14,7 +14,7 @@ export const AGENCY = [
   { n: ['国家气象厅', 'Meteorofra'], x: ['天气、预警、地震与潮汐。', 'Seiral, preklamals, tremtara ko tidra.'], h: 'weather/index.html' },
   { n: ['联邦交通局', 'Travofra'], x: ['公路、路况、封路与冬季出行。', 'Al veras, al veras takara, al veras klosa ko al travla en froma.'], h: 'transport/index.html' },
   { n: ['国家天文台', 'Astrolofra'], x: ['观测与标准时。', 'Al miral de al esiras, ko al kara egal de Ataliar.'], h: C + 'NOA.html' },
-  { n: ['国家统计办公室', 'Numerofra'], x: ['人口、经济与社会数据。', 'Numras de kinas ko de merkatal.'], h: C + 'national-statistics.html' },
+  { n: ['国家统计办公室', 'Numerofra'], x: ['人口、经济与社会数据，依法独立发布。', 'Numras de kinas ko de merkatal; olu publiko librik de al Goverkorpa.'], h: 'stats/index.html' },
 ];
 // 不归行政院管
 export const FREE = [

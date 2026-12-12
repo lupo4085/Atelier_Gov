@@ -15,6 +15,7 @@
 ├── weather/ transport/ rail/  # 国家气象厅、联邦交通局、国家铁路（独立子站）
 ├── atelier-gov-introduction/  # 国家介绍页（全屏滚动）
 ├── bank/                     # 阿特利尔国家银行子站（Bank_of_Atelier/ 只剩跳转）
+├── stats/                    # 国家统计办公室子站（全站统计数字的唯一来源：stats/series.js）
 ├── Centeral_Gov_service/     # 联邦部委（21 个页面，文件名用连字符）
 ├── Outside_Gov_service/      # 外部机构（电力公司、大学招生、铁路）
 ├── gov_Notice/               # 公告与旅行警告
@@ -63,6 +64,13 @@
 - 受理号编码全部答案 + 校验位，进度由受理号确定性地按阿特利尔历推进（节假日不办公，64 天循环）
 - 值班台「个案」栏写 `gov/data/cases.json`：人工记录优先于自动进度（加写、截停、只显示加写、指定提交日）；这份文件公开
 - `visa-application.html`、`research-permit.html` 跳转到对应表单；`contact-form.html` 跳转到政府机构页（联系各部用邮件）
+
+### 国家统计办公室（全站数据源头）
+
+- 统计办公室是独立机构，子站 `stats/`，不用 GOV.AT 外观；旧页 `Centeral_Gov_service/national-statistics.html` 只剩跳转
+- **所有统计数字只从 `stats/series.js` 取**（物价、增长、就业、月薪、人口、发布日规则）；别的网站（如国家银行的消费物价）要引用，就 import 它，不另写一份
+- `stats/tools/build.mjs` 每小时随天气发布运行：把气象厅存档、预警记录、全国事件表整理成 `stats/data/live.json`（气候、停电、寒潮、地震、磁暴、预警）；`stats/data/census.json` 是 AG 2093 年普查（各省、各城镇）
+- 兰德政府时期（AG 2083–2092）的数据：未经核实的不发布、不估算；核实过的放在 `series.js` 的 `LANDE`
 
 ### 关键配置常量（github-api.js）
 

@@ -3,7 +3,7 @@
 // 时间按阿特利尔历走：下次议息日、日程、旧币截止日都随日期自动变化。
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
-import { RATE, TARGET, MPC0, DECISIONS, CPI, CPI_RELEASE_DAY, C, KIND, NEWS, EVENTS, NOTES, NOTE100, DUTIES, SCAM } from './data.js?v=bk1';
+import { RATE, TARGET, MPC0, DECISIONS, CPI, CPI_RELEASE_DAY, cpiRel, cpiMonth, C, KIND, NEWS, EVENTS, NOTES, NOTE100, DUTIES, SCAM } from './data.js?v=bk2';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -21,7 +21,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const mpcDays = (k) => { const out = []; let d = day(MPC0); while (out.length < k) { if (d > now.day || (d === now.day && now.hour < 12)) out.push(d); d += 52; } return out; };
 const NEXT = mpcDays(3);
 // 最近公布的消费物价：某月的数在次月 6 日发布
-const cpiShown = () => { let n = CPI.length; while (n > 0) { const m = n + 1, rel = m > 12 ? day([2094, m - 12, CPI_RELEASE_DAY]) : day([2093, m, CPI_RELEASE_DAY]); if (rel <= now.day) break; n--; } return n; };
+const cpiShown = () => { let n = 0; while (n < CPI.length && day(cpiRel(n)) + 9.5 / 28 <= now.day + now.hour / 28) n++; return n; };
 const CPN = cpiShown();
 const OLD_END = [2093, 12, 26], oldOver = now.day > day(OLD_END);
 const upcoming = () => [...EVENTS.map((e) => ({ ...e, x: day(e.d) })), ...NEXT.slice(0, 2).map((x) => ({ x, d: toA(x), k: 'pol', t: ['货币政策决议与会议纪要', 'Al dekral ko al arkiva de al Pagalkonsil'] }))].filter((e) => e.x >= now.day).sort((a, b) => a.x - b.x);
@@ -55,7 +55,7 @@ function home() {
 <div class="hl"><h1>${t('阿特利尔国家银行', 'Trezora de Ataliar')}</h1><p>${t('我们是阿特利尔联邦共和国的中央银行，依法独立于联邦政府。我们的职责是保持币值稳定和金融稳定，让阿特利尔的家庭和企业放心持有、使用阿特利尔镑。', 'Vira esta al trezora supra de Ataliar Federik Republal; komo al leksmo, vira esta librik de al Goverkorpa. Vira korda al stabilansa de al pagal ko de al trezoras, por ke al dorvas ko al merkorpas de Ataliar povu kruve al pagal.')}</p>
 <a class="lt" href="news.html?n=${NEWS[0].id}"><small>${t('最新', 'Rezik')}</small><b>${T(NEWS[0].t)}</b></a></div>
 <a class="fig" href="policy.html" style="background:${C.pol}"><span>${t('基准利率', 'Pagalanta de gral')}</span><b>${pct(RATE.base)}</b><small>${t('下次决议', 'Al dekral postkara')}：${dA(toA(NEXT[0]))}</small></a>
-<a class="fig" href="stats.html" style="background:${C.stat}"><span>${t('消费物价同比涨幅', 'Kostamonta en un kavora')}</span><b>${cpi.toFixed(1)}%</b><small>${t(`目标 ${TARGET}%，AG 2093 年 ${CPN} 月数据`, `Vira volenu ${TARGET}%. Al numra de ${MON[CPN - 1]} de 2093.`)}</small></a>
+<a class="fig" href="stats.html" style="background:${C.stat}"><span>${t('消费物价同比涨幅', 'Kostamonta en un kavora')}</span><b>${cpi.toFixed(1)}%</b><small>${t(`目标 ${TARGET}%，AG ${cpiMonth(CPN - 1)[0]} 年 ${cpiMonth(CPN - 1)[1]} 月数据，国家统计办公室发布`, `Vira volenu ${TARGET}%. Al numra de ${MON[cpiMonth(CPN - 1)[1] - 1]} de ${cpiMonth(CPN - 1)[0]}, de al Numerofra.`)}</small></a>
 </div></section>
 <section class="w sx"><div class="sh"><h2>${t('最新发布', 'Al publikals rezik')}</h2><a href="news.html">${t('查看全部新闻', 'Al soma publikals')}</a></div>
 <div class="g4">${NEWS.slice(0, 4).map((n) => `<a class="card" href="news.html?n=${n.id}">${chip(n.k)}<b>${T(n.t)}</b><small>${dA(n.d)}</small></a>`).join('')}</div></section>
@@ -83,12 +83,12 @@ const rateTable = () => `<div class="sc"><table class="tb"><thead><tr><th scope=
 /* ---------- 货币政策 ---------- */
 function chart() {
   // 消费物价（折线）与基准利率（阶梯）：AG 2093 年 1–11 月
-  const W = 720, H = 280, L = 44, R = 16, TP = 16, B = 36, n = CPN, max = 16, x = (m) => L + (m - 1) * (W - L - R) / 10, y = (v) => TP + (1 - v / max) * (H - TP - B);
+  const W = 720, H = 280, L = 44, R = 16, TP = 16, B = 36, n = CPN, max = 16, x = (m) => L + (m - 1) * (W - L - R) / Math.max(1, n - 1), y = (v) => TP + (1 - v / max) * (H - TP - B);
   const rateAt = (m) => { let r = null; for (const d of [...DECISIONS].reverse()) if (d.d[1] <= m) r = d.r; return r; };
   let step = ''; for (let m = 2; m <= n; m++) { const r = rateAt(m); step += `${m === 2 ? 'M' : 'L'}${x(m)} ${y(r)}${m < n ? ` L${x(m + 1)} ${y(r)}` : ''}`; }
   const cpi = CPI.slice(0, n).map((v, i) => `${i ? 'L' : 'M'}${x(i + 1)} ${y(v)}`).join('');
   const grid = [0, 4, 8, 12, 16].map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E3E8EE"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join('');
-  const xs = CPI.slice(0, n).map((_, i) => `<text x="${x(i + 1)}" y="${H - 12}" text-anchor="middle">${i + 1}</text>`).join('');
+  const xs = CPI.slice(0, n).map((_, i) => `<text x="${x(i + 1)}" y="${H - 12}" text-anchor="middle">${cpiMonth(i)[1]}</text>`).join('');
   return `<figure class="ch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('2093 年消费物价涨幅与基准利率', 'Al kostamonta ko al pagalanta de gral en 2093')}">${grid}<line x1="${L}" x2="${W - R}" y1="${y(TARGET)}" y2="${y(TARGET)}" stroke="${C.gold}" stroke-dasharray="5 5"/><path d="${cpi}" fill="none" stroke="${C.stat}" stroke-width="3"/><path d="${step}" fill="none" stroke="${C.pol}" stroke-width="3"/>${xs}</svg>
 <figcaption><span><i style="background:${C.stat}"></i>${t('消费物价同比涨幅', 'Kostamonta en un kavora')}</span><span><i style="background:${C.pol}"></i>${t('基准利率', 'Pagalanta de gral')}</span><span><i class="dash" style="border-color:${C.gold}"></i>${t(`目标 ${TARGET}%`, `Vira volenu ${TARGET}%`)}</span><span class="mu">${t('横轴为 AG 2093 年的月份', 'Al kamas de 2093')}</span></figcaption></figure>`;
 }
@@ -122,11 +122,10 @@ function notes() {
 
 /* ---------- 统计 ---------- */
 function stats() {
-  const rel = (m) => m < 12 ? [2093, m + 1, CPI_RELEASE_DAY] : [2094, 1, CPI_RELEASE_DAY];
   return shell(band(t('统计', 'Numras'), t('货币、信贷与利率的统计由本行编制；消费物价由国家统计办公室发布，这里一并列出。', 'Vira skrida al numras de pagal, de pagalprena ko de pagalanta. Al Numerofra publiko al kostas de vivral; vira skrida olus ta tambi.'), 'stat') + `
 <div class="w sx g2r"><div><h2>${t('主要利率', 'Al pagalantas')}</h2>${rateTable()}
 <h2 class="mt">${t('消费物价同比涨幅', 'Kostamonta en un kavora')}</h2>${chart()}
-<div class="sc"><table class="tb"><thead><tr><th scope="col">${t('月份', 'Kama')}</th><th scope="col" class="r">${t('同比涨幅', 'Kostamonta')}</th><th scope="col" class="r">${t('发布日期', 'Kana de publiko')}</th></tr></thead><tbody>${CPI.slice(0, CPN).map((v, i) => [v, i]).reverse().map(([v, i]) => `<tr><th scope="row">${t(`AG 2093 年 ${i + 1} 月`, `${MON[i]} de 2093`)}</th><td class="r b">${v.toFixed(1)}%</td><td class="r mu">${dA(rel(i + 1))}</td></tr>`).join('')}</tbody></table></div><p class="mu">${t('来源：国家统计办公室。', 'De al Numerofra.')}</p></div>
+<div class="sc"><table class="tb"><thead><tr><th scope="col">${t('月份', 'Kama')}</th><th scope="col" class="r">${t('同比涨幅', 'Kostamonta')}</th><th scope="col" class="r">${t('发布日期', 'Kana de publiko')}</th></tr></thead><tbody>${CPI.slice(0, CPN).map((v, i) => [v, i]).reverse().map(([v, i]) => `<tr><th scope="row">${t(`AG ${cpiMonth(i)[0]} 年 ${cpiMonth(i)[1]} 月`, `${MON[cpiMonth(i)[1] - 1]} de ${cpiMonth(i)[0]}`)}</th><td class="r b">${v.toFixed(1)}%</td><td class="r mu">${dA(cpiRel(i))}</td></tr>`).join('')}</tbody></table></div><p class="mu">${t('来源：国家统计办公室。', 'De al Numerofra.')}</p></div>
 <aside><h2 id="dates">${t('发布日程', 'Al kanas de publiko')}</h2><ul class="dl">${upcoming().map((e) => `<li style="--c:${C[e.k]}"><b>${dA(e.d)}</b><span>${T(e.t)}</span></li>`).join('') || `<li>${t('暂无。', 'Ni un.')}</li>`}</ul></aside></div>`);
 }
 

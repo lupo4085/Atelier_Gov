@@ -42,6 +42,7 @@ export default {
           ['p', ['依照《阿特利尔国家基本法》，联邦行政院无权单方面提高税率。税率调整须经国家议会通过，并由宪法法庭确认不侵害公民的财产权。', 'Komo Konstital de Ataliar parlo, al Goverkonsil ni povu monta al gral de fiskal sola. Si al gral de fiskal kamba, Parlamkamra devu vokro por olu, ko Konstittribunal devu dekra ke olu ni brisa al nordal de avral de al sivilons.']]]],
         [['财政收支透明度报告', 'Al Torma de Transpal de Fiskal'], [
           ['p', ['国家统计办公室每年公布《财政收支透明度报告》，列明各项税收的数额与去向。公布该报告是法定义务。', 'En al soma kavora, al Numerofra publiko al Torma de Transpal de Fiskal, kepa olu skrida al numra de al soma Fiskalkolval ko kvepa olu ira. Al leksmo devu ke olu publiko ta torma.']],
+          ['a', ['国家统计办公室', 'Numerofra'], 'stats/about.html#fiscal'],
           ['p', ['首份报告将于 AG 2094 年公布。', 'Al torma primik kiru ver publiko en 2094.']]]],
         [['联邦预算由谁决定', 'Kvera dekra al plana de fiskal'], [
           ['o', [['本部每年 9 月提出下一年度的预算草案。', 'En Nivkama, ta ofra skrida al plana de fiskal de al kavora posta.'], ['行政院七名委员讨论通过后提交国家议会。', 'Al nor goverons de al Goverkonsil parlo de olu ko vokro; posta olu dovo olu vi Parlamkamra.'], ['民议院和参议院分别审议，两院都通过后生效。', 'Al Vokalkamra ko al Keltkamra miri olu; si al dov kamras vokro por olu, olu valga.'], ['预算执行情况由国家审计署每年审计，审计报告公开。', 'Al Auditofra miri en al soma kavora kve vira kavo fara ko al pagal, ko publiko sev torma.']]]]],

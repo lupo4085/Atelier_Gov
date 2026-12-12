@@ -17,9 +17,12 @@ export const DECISIONS = [
   { d: [2093, 2, 4], r: 4.00, c: null, v: '7–0', n: ['首次设定基准利率。', 'Al pagalanta de gral primik.'] },
 ];
 
-// 消费物价同比涨幅（%），AG 2093 年各月；次月 6 日由国家统计办公室发布
-export const CPI = [14.8, 14.1, 13.2, 12.6, 11.9, 11.0, 10.4, 9.8, 9.3, 8.8, 8.4];
+// 消费物价同比涨幅（%）：直接取自国家统计办公室（stats/series.js），从 AG 2093 年 1 月起逐月；次月 6 日发布
+import { cpi, RULE as STAT_RULE, tM } from '../stats/series.js?v=st1';
+export const CPI = Array.from({ length: 120 }, (_, i) => cpi(i));
 export const CPI_RELEASE_DAY = 6;
+export const cpiRel = (i) => STAT_RULE.cpi(i);
+export const cpiMonth = (i) => tM(i);
 
 // 颜色取自纸币：5 镑蓝、10 镑橙、20 镑紫、50 镑绿、100 镑金；货币政策用国旗深蓝
 export const C = { pol: '#0B2D5E', fin: '#2F7A4F', note: '#6B3FA0', pay: '#C2560F', stat: '#1C6FA6', gold: '#8F6A1F' };

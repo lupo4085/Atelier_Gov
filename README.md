@@ -49,6 +49,7 @@ The Federal Republic of Atelier is a fictional nation with a complete government
 |------|------|
 | `Centeral_Gov_service/` | 21 个联邦部委页面 |
 | `bank/` | 阿特利尔国家银行 |
+| `stats/` | 国家统计办公室（全站统计数字的来源） |
 | `Outside_Gov_service/` | 外部机构（电力公司、大学招生、国家铁路） |
 | `local_gov/` | 地方政府门户 |
 | `gov_Notice/` | 政府公告与旅行警告 |
