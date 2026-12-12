@@ -2,6 +2,58 @@
  {
   "y": 2093,
   "m": 12,
+  "d": 12,
+  "day": 609,
+  "h": 3.8,
+  "no": 54,
+  "items": [
+   {
+    "key": "red609",
+    "kind": "urgent",
+    "org": "pres",
+    "fm": {
+     "day": 609,
+     "hz": [
+      "cold"
+     ],
+     "pr": [
+      "温尔斯特省"
+     ]
+    },
+    "t": [
+     "关于认定低温为天灾的临时命令",
+     "Urgentnordaral de torva grava: Froma"
+    ],
+    "b": [
+     [
+      "国家气象厅于 AG 2093 年 12 月 12 日发布红色预警。依据《阿特利尔国家基本法》关于紧急状态下临时处置权的规定，现认定温尔斯特省发生天灾。红色预警扩大到其他地区的，本命令同样适用。",
+      "Al Meteorofra kavo dovo un preklamal ruda en 12 de Dedovkama de 2093. Komo al Konstital de Ataliar parlo de al nordaral en al kara urgent, al Presidon dekra ke un torva grava esta en Wennerster. Si al preklamal ruda trava vi altrik kantras, ta nordaral valga anke en olu."
+     ],
+     [
+      "铁路、航空和渡轮的经营者因天灾取消班次的，应当向旅客全额退款，或免费改签其他合理路线。",
+      "Si al merkorpas de al fernikvera, de al aeravas o de al navas merka un travla por al torva grava, olu sevu re-dovo al soma pagal vi al travlors, o dovo vi olu sina kosta un altrik vera rezik."
+     ],
+     [
+      "联邦交通警察可以封闭受影响的公路。相关市议会应当开放公共建筑，为无法返回住所的人提供临时住处。",
+      "Al Kordors Federik de Transra povu klosa al veras ke al torva brisa. Al konsils de urba sevu klosa ni al formos publikal, ko dovo un mela por un kara vi al kinas ke ni povu retrava vi sev mela."
+     ],
+     [
+      "国防部应当根据市议会的请求派出救援部队。",
+      "Al Defralofra sevu dovo al soldiks de salvakorda, si al konsil de urba prevalo olu."
+     ],
+     [
+      "本命令自公布之时起生效，有效期四十八小时。行政院应当在此期限内表决追认；未获追认的，本命令失效。",
+      "Ta nordaral valga de al kara ke olu ver publiko, por 48 kaoras. Ante ta limta, al Goverkonsil sevu vokro si olu aksepa olu; si al Goverkonsil ni aksepa olu, ta nordaral ni valga mora."
+     ]
+    ],
+    "dn": 118,
+    "doc": "PRE 2093/118"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
   "d": 11,
   "day": 608,
   "h": 2.45,
