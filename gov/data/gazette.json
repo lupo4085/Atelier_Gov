@@ -2,6 +2,61 @@
  {
   "y": 2093,
   "m": 12,
+  "d": 14,
+  "day": 611,
+  "h": 16.85,
+  "no": 56,
+  "items": [
+   {
+    "key": "lamp2093",
+    "kind": "notice",
+    "org": "siv",
+    "t": [
+     "关于圣安卡洛斯日门廊灯用火安全的通告",
+     "Publikal por al sekurte de al lumvas de porta en Ankaloskana"
+    ],
+    "to": [
+     "各市议会，全体居民",
+     "Vi al konsils de urba ko al soma melasidons"
+    ],
+    "pre": [
+     "12 月 19 日至 12 月 21 日教堂闭堂，各家依照习俗在门廊点灯。为防止火灾，现将有关事项通告如下：",
+     "De 19 vi 21 de Dedovkama, al talonas silve, ko komo al kinas fara en tas kanas, olu lumva al porta de sev mela. Por ke ni un fogra trumba, vira publiko tas:"
+    ],
+    "b": [
+     [
+      "门廊灯应当放在不燃材料的底座上，并与门帘、木门等可燃物保持至少一米的距离。",
+      "Al lumva de porta sevu esta su un fondra de materla ke ni povu fogra, ko sevu perma ni meno pra 1 m de al materlas ke povu fogra, komo al teksla de porta o al portas de borka."
+     ],
+     [
+      "家中无人时，应当熄灭明火灯，或者改用电灯。",
+      "Ven ni un kina esta en al mela, al lumva de fogra sevu merka, o al kinas sevu servo ko un lumva de elektro."
+     ],
+     [
+      "公寓楼的楼道、楼梯间和消防通道内，不得点明火灯。",
+      "En al formos de melas, ni un lumva de fogra povu esta en al veras intra al melas, su al skaldas o en al veras de al kordors de fogra."
+     ],
+     [
+      "发生火情的，应当立即离开现场，并报告消防部门。",
+      "Si un fogra trumba, sorta takara ko parlo olu vi al kordors de fogra."
+     ],
+     [
+      "各市议会应当在 12 月 18 日前，向辖区居民发放本通告。",
+      "Ante 18 de Dedovkama, al konsils de urba sevu dovo ta publikal vi al melasidons de sev urba."
+     ]
+    ],
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "dn": 121,
+    "doc": "SIV 2093/121"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
   "d": 13,
   "day": 610,
   "h": 9.15,
