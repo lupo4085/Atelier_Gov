@@ -1,8 +1,12 @@
 // 能源、工业与基础设施部。供热负荷按气温计算：室外比设计气温还低时超过 100%
+import * as E from '../../weather/engine.js?v=tpugyn';
+import { holidayOn, year as HY } from '../holidays.js?v=hol2';
 const CT = ['叙拉古', '博落格', '温德拉斯', '温尔斯特', '维尔斯克', '托尔斯克', '切尔', '安可米', '米斯特'];
 const heat = (c) => c.memo('heat', () => CT.map((z) => { const x = c.B.c.find((y) => y[0] === z), o = c.wx(z), d = Math.min(...x[8]) - 13, geo = x[3] === 1, p = Math.max(6, Math.round((17 - o.T) / (17 - d) * (geo ? 88 : 97))); return { n: [z, x[1]], r: x[3], T: Math.round(o.T), p, s: p > 100 ? 2 : p >= 85 ? 1 : 0 }; }));
 const ST = [['正常', 'Klara'], ['紧张', 'Grava lev'], ['超出设计能力', 'Mora pra al forsa']], RG = [['西部', 'Vespa'], ['高原', 'Altara'], ['东部', 'Orta']], deg = (t) => String(t).replace('-', '−') + '°';
-const mail = (a) => a.m === 12 && a.d >= 18 && a.d <= 21 || a.m === 1 && a.d <= 3 || a.m === 12 && a.d === 16;
+// 停送日：全国公共假期（gov/holidays.js）
+const MONA = ['Unkama', 'Dovkama', 'Trelkama', 'Keskama', 'Pimkama', 'Sekkama', 'Norkama', 'Oldkama', 'Nivkama', 'Dekkama', 'Deunkama', 'Dedovkama'];
+const STOPS = (() => { const y = E.volNow(Date.now()).y; return HY(E, y).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return x.a === x.b ? [`${a.m} 月 ${a.d} 日，${x.h.n[0]}。`, `${a.d} de ${MONA[a.m - 1]}, ${x.h.n[1]}.`] : [`${a.m} 月 ${a.d} 日至 ${b.d} 日，${x.h.n[0]}。`, `De ${a.d} vi ${b.d} de ${MONA[a.m - 1]}, ${x.h.n[1]}.`]; }); })();
 export default {
   id: 'for', href: 'infrastructure.html', color: '#a84300', dark: '#7a3000',
   lead: ['本部主管能源与供暖、工业、公路、邮政和电信，监督为全国提供基本服务的公共企业。', 'Ta ofra servo al forsa ko al termoservo, al fabridas, al veras, al Skrimos ko al Parlotral, ko inspekta al merkorpas publikal ke dovo al servos primik vi al soma de Ataliar.'],
@@ -88,7 +92,7 @@ export default {
           ['p', ['查邮编、邮资和每天的投递情况，请到阿特利尔邮政的网站。', 'Por al postkodas, al pagal de skrimo ko al dovo de takana, miri al mela de al Skrimos de Ataliar.']],
           ['a', ['阿特利尔邮政', 'Skrimos de Ataliar'], 'post/index.html']]],
         [['停送日期', 'Al skrimos silve'], [
-          ['l', [['12 月 16 日，建国纪念日。', '16 de Dedovkama, al kana de al fondra de Ataliar.'], ['12 月 18 日至 21 日，圣安卡洛斯日。', 'De 18 vi 21 de Dedovkama, Ankaloskana.'], ['1 月 1 日至 3 日，新年。', 'De 1 vi 3 de Unkama, Primkana.']]],
+          ['l', STOPS],
           ['p', ['停送期间电报照常收发。', 'En al kanas ke al Skrimos ni dovo, al telegra perma en servo.']]]],
         [['邮资', 'Al pagal de skrimo'], [
           ['p', ['国内信件全国统一邮资，不论距离远近。没有长期住址的地方，邮件留在最近的邮局待领。', 'Por al skrimos en Ataliar, al pagal esta egal, anke kve dista ena dovo olu. Si un mela ni avra un numra de skrimo, al skrimo perma en al Skrimos supra proksim, ko al kina venra por prena olu.']],
@@ -116,7 +120,7 @@ export default {
       ],
       hist: [[['AG 2093 年 12 月 9 日', '9 de Dedovkama, 2093'], ['改为指南格式。', 'Ta torma kavo re-skrida.']]] },
   },
-  live: (c) => { const h = heat(c), m = [...h].sort((a, b) => b.p - a.p)[0], s = h[0]; return [[['叙拉古供热负荷', 'Termoservo, Syrakuse'], [`${s.p}%，${ST[s.s][0]}`, `${s.p}%, ${ST[s.s][1]}`], 'load'], [['负荷最高', 'Al supra'], [`${m.n[0]}，${m.p}%`, `${m.n[1]}, ${m.p}%`], 'load'], [['邮件投递', 'Skrimos'], mail(c.E.dayToDate(c.now.day)) ? ['今日停送', 'Silve'] : ['正常', 'Klara'], 'post']]; },
+  live: (c) => { const h = heat(c), m = [...h].sort((a, b) => b.p - a.p)[0], s = h[0]; return [[['叙拉古供热负荷', 'Termoservo, Syrakuse'], [`${s.p}%，${ST[s.s][0]}`, `${s.p}%, ${ST[s.s][1]}`], 'load'], [['负荷最高', 'Al supra'], [`${m.n[0]}，${m.p}%`, `${m.n[1]}, ${m.p}%`], 'load'], [['邮件投递', 'Skrimos'], holidayOn(c.E, c.now.day) ? ['今日停送', 'Silve'] : ['正常', 'Klara'], 'post']]; },
   people: [[['能源、工业与基础设施部长', 'Goveron de Forsafondral']], [['常任秘书', 'Servon supra']], [['副常任秘书', 'Servon dovima']]],
   bodies: [['联邦交通局', 'Travofra', 'transport/index.html'], ['国家能源监管委员会', 'Konsil de Inspekta de Forsa de Ataliar'], ['阿特利尔邮政', 'Skrimos de Ataliar', 'post/index.html'], ['国家电信公司', 'Parlotral de Ataliar']],
   addr: [['叙拉古，枫叶路', 'Foliastrada, Syrakuse'], ['生命危险 999', 'Klamo 999']],

@@ -1,7 +1,7 @@
 // 公共假期页（holidays.html），仿英国政府网站的 bank holidays 页：
 // 按地区分页签；下一个公共假期；今年、明年的假期表；以往的假期；按省或邮编查鬼灵节；下载日历文件（.ics）和数据（.json）。
 // 日期与依据全部来自 gov/holidays.js。
-import * as H from './holidays.js?v=hol1';
+import * as H from './holidays.js?v=hol2';
 import { MON } from '../weather/i18n.js?v=tpugyn';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -16,12 +16,20 @@ function wdays(E, x) {
   const a = E.dayToDate(x.a).d, b = E.dayToDate(x.b).d, p = H.wd(a), q = H.wd(b);
   return x.a === x.b ? [`第 ${p} 日 · ${H.WEEK[p - 1]}`, H.WEEK[p - 1]] : [`第 ${p} 至 ${q} 日 · ${H.WEEK[p - 1]}–${H.WEEK[q - 1]}`, `${H.WEEK[p - 1]}–${H.WEEK[q - 1]}`];
 }
-const BASIS = { law: ['法律固定', 'Al leksmo dekra'], decree: ['行政院规定', 'Al Goverkonsil dekra'], prov: ['各省规定', 'Al kantras federik dekra'] };
+const BASIS = { fixed: ['每年固定', 'Egal en al soma kavora'], decree: ['行政院规定', 'Al Goverkonsil dekra'], prov: ['各省规定', 'Al kantras federik dekra'] };
 
 // 小旗或门廊灯，挂在「下一个公共假期」上面
 const bunting = (id) => id === 'ank'
   ? `<svg class="hb" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q320 26 640 4" fill="none" stroke="#6b5a3c" stroke-width="1.5"/>${Array.from({ length: 12 }, (_, i) => { const x = 26 + i * 53, y = 4 + 22 * (1 - ((x - 320) / 320) ** 2) * .5; return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 8}" stroke="#6b5a3c"/><circle cx="${x}" cy="${y + 15}" r="6" fill="#ffb648"/><circle cx="${x}" cy="${y + 15}" r="11" fill="#ffb64833"/>`; }).join('')}</svg>`
   : `<svg class="hb" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q320 22 640 2" fill="none" stroke="#505a5f" stroke-width="1.5"/>${Array.from({ length: 20 }, (_, i) => { const x = 8 + i * 32.4, y = 2 + 20 * (1 - ((x + 8 - 320) / 320) ** 2) * .5; return `<path d="M${x} ${y}h16l-8 14z" fill="${['#6cb4e4', '#ffffff', '#123b7a'][i % 3]}" stroke="#123b7a33"/>`; }).join('')}</svg>`;
+
+// 周日次：每月 26 日 = 两个十三日周，日子每年落在同一个周日次上
+function weekend(c) {
+  const { bi, E, now } = c, y = E.dayToDate(now.day).y, L = H.year(E, y, 'ghost', Infinity).filter((x) => { const a = E.dayToDate(x.a).d; for (let d = a; d < a + x.h.len; d++) if (H.offDay(d)) return true; return false; });
+  const md2 = (x) => { const a = E.dayToDate(x.a); return [`${x.h.n[0]}（${a.m} 月 ${a.d} 日）`, `${x.h.n[1]} (${a.d} de ${MON[a.m - 1]})`]; };
+  return `<section><h2>${bi(['公共假期落在周几', 'Al festas publikal ko al kanas de al semana'])}</h2><p>${bi(['阿特利尔历每月 26 日，正好是两个十三日周，所以每个日子每年都落在同一个周日次上，公共假期的周日次也每年不变。', 'Al kama de Ataliar avra 26 kanas: dov semanas de 13 kanas. Por ta, al soma kana esta en al kana egal de al semana en al soma kavora; al festas publikal anke.'])}</p>${L.length ? `<p>${bi([`${L.map((x) => md2(x)[0]).join('和')}每年都落在周末 Jorena 或安息日 Ankira。`, `${L.map((x) => md2(x)[1]).join(' ko ')} esta en Jorena o Ankira en al soma kavora.`])}</p>` : ''}
+<p>${bi(['在公共假期内工作的人，用人单位应当在假期结束后一个月内安排同等天数的补休。', 'Si un kina obra en un festa publikal, sev obrakorpa sevu dovo vi olu al soma numra de kanas de reposa, ante un kama posta al festa.'])}</p></section>`;
+}
 
 export function render(c) {
   const { shell, bi, plain, E, now, G } = c, D0 = now.day, Y0 = E.dayToDate(D0).y;
@@ -33,6 +41,8 @@ export function render(c) {
   const RN = H.REGION[R].n, nx = H.next(E, D0, R, D0), today = nx && nx.a <= D0;
   const up = (y) => H.year(E, y, R, D0).filter((x) => x.b >= D0), past = [];
   for (let y = Y0; y >= H.FOUNDED; y--) { const l = H.year(E, y, R, D0).filter((x) => x.b < D0).reverse(); if (l.length) past.push([y, l]); }
+  const ML = [...H.year(E, Y0, 'national', D0, 'mem').filter((x) => x.b >= D0), ...H.year(E, Y0 + 1, 'national', D0, 'mem')].slice(0, 4);
+  const mem = `<section id="mem"><h2>${bi(['纪念日', 'Al kanas de Ataliar ke ni esta festas publikal'])}</h2><p>${bi(['纪念日不放假，国家机构举行纪念活动，鼓励大家以自己的方式参加。', 'En ta kanas, al kinas ni reposa; al ofras de Ataliar fara un festa, ko al soma kina povu fara komo olu vola.'])}</p><div class="sc"><table class="ht"><thead><tr><th>${plain(['日期', 'Kana'])}</th><th>${plain(['周日次', 'Kana de al semana'])}</th><th colspan="2">${plain(['纪念日', 'Kana'])}</th></tr></thead><tbody>${ML.map((x) => `<tr><td><b>${bi([`AG ${x.y} 年 ${span(E, x)[0]}`, `${span(E, x)[1]}, ${x.y}`])}</b></td><td>${bi(wdays(E, x))}</td><td colspan="2">${bi(x.h.n)}<small class="mu">${bi(x.h.x)}</small></td></tr>`).join('')}</tbody></table></div></section>`;
   const ghostP = H.GHOST.map((k) => H.provinces().find((p) => p.k === k));
 
   // 下一个公共假期
@@ -61,14 +71,14 @@ ${PCERR ? `<p class="er" role="alert">${bi(PCERR)}</p>` : pick ? `<div class="hr
 <div class="tp" role="tabpanel">${R === 'ghost' ? `<p class="hg">${bi([`包括：${ghostP.map((p) => p.zh).join('、')}。`, `Al kantras: ${ghostP.map((p) => p.k === 'SY' ? 'Syrakuse (urba)' : p.at).join(', ')}.`])} <a href="#find">${plain(['查我所在的省', 'Miri miv kantra'])}</a></p>` : ''}
 ${box}
 <p class="dl">${bi(['把这些公共假期加进您的日历：', 'Prena al festas publikal en tev kanatabra:'])} <button data-dl="ics">${plain([`${RN[0]}公共假期（ICS）`, `${RN[1]} (ICS)`])}</button> <button data-dl="json">${plain(['全部数据（JSON）', 'Al soma numras (JSON)'])}</button></p>
-<p class="mu sm">${bi(['日历文件按沃尔时间写好每一天的起止。一个沃尔日有 28 小时，所以在地球参考时间（UTC）里，假期不会从午夜开始。', 'Al kanatabra skrida al kara de sorta ko de fina de al soma kana, komo al kara de Vol. Un kana de Vol avra 28 kaoras; en UTC, al festa ni sorta en al nokra media.'])} <a href="time-service.html">${plain(['国家标准时', 'Kara de Ataliar'])}</a></p>
+<p class="mu sm">${bi(['日历文件按沃尔时间写好每一天的起止。一个沃尔日有 28 小时，所以在地球参考时间（UTC）里，假期不会从午夜开始。', 'Al kanatabra skrida al kara de sorta ko de fina de al soma kana, komo al kara de Vol. Un kana de Vol avra 28 kaoras; en UTC, al festa ni sorta en 0:00.'])} <a href="time-service.html">${plain(['国家标准时', 'Kara de Ataliar'])}</a></p>
 ${table(up(Y0), [`AG ${Y0} 年即将到来的公共假期`, `Al festas publikal posta, ${Y0}`])}
 ${table(up(Y0 + 1), [`AG ${Y0 + 1} 年的公共假期`, `Al festas publikal de ${Y0 + 1}`])}
 ${past.length ? `<details class="hp"><summary>${bi(['以往的公共假期', 'Al festas publikal ante'])}</summary>${past.map(([y, l]) => table(l, [`AG ${y} 年`, `${y}`], 1)).join('')}<p class="mu sm">${bi(['联邦共和国成立以前的假期不在这里列出。', 'Al festas ante al fondra de Ataliar Federik Republal ni esta en ta tabra.'])}</p></details>` : ''}
 </div>
 ${finder}
-<section><h2>${bi(['公共假期遇到周末怎么办', 'Si un festa publikal esta en Jorena o Ankira'])}</h2><p>${bi(['不会遇到。阿特利尔历每月 26 日，正好是两个十三日周，所以每个日子每年都落在同一个周日次上。建国纪念日永远是 Nordana，圣安卡洛斯日永远是 Kordana 到 Relvona，新年永远是 Fervela 到 Kordana，都不在周末 Jorena 和安息日 Ankira。因此阿特利尔不设补假。', 'Ta ni esta. Al kama de Ataliar avra 26 kanas: dov semanas de 13 kanas. Por ta, al soma kana esta en al kana egal de al semana en al soma kavora. Al kana de al fondra de Ataliar esta sempre Nordana; Ankaloskana esta sempre de Kordana vi Relvona; Primkana esta sempre de Fervela vi Kordana. Ni un esta en Jorena o Ankira. Por ta, Ataliar ni avra kanas de reposa por al festas.'])}</p>
-<p>${bi(['在公共假期内工作的人，用人单位应当在假期结束后一个月内安排同等天数的补休。', 'Si un kina obra en un festa publikal, sev obrakorpa sevu dovo vi olu al soma numra de kanas de reposa, ante un kama posta al festa.'])}</p></section>
+${mem}
+${weekend(c)}
 <section><h2>${bi(['假期里的公共服务', 'Al servos en al festas'])}</h2><dl class="kv hs">${svc.map(([n, x, h]) => `<dt>${h ? `<a href="${h}">${bi(n)}</a>` : bi(n)}</dt><dd>${bi(x)}</dd>`).join('')}</dl></section>
 </div>
 <aside class="rel"><h2>${bi(['相关内容', 'Kve anke'])}</h2><ul class="ls">${[dec(Y0) && [[`AG ${Y0} 年公共假期的规定`, `Leksal por al festas publikal, ${Y0}`], `gazette.html?n=${dec(Y0)[0].y}-${dec(Y0)[0].no}`], [['劳动法', 'Leksmo de Obra'], 'laws.html?l=work'], [['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['圣安卡洛斯日出行', 'Travla en al kana Ankalos'], 'transport/index.html'], [['议会的会期', 'Al parlamkara'], 'parliament/index.html']].filter(Boolean).map(([n, h]) => `<li><a href="${h}">${bi(n)}</a></li>`).join('')}</ul></aside></div></div>`;

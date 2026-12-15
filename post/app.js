@@ -4,6 +4,7 @@
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
 import { AREA, AREA_AT, build, parse, sample, norm } from '../gov/postcode.js?v=hol1';
+import { holidayOn, year as holYear } from '../gov/holidays.js?v=hol2';
 import { KINDS, WCLASS, KEEP, fmt as fmtN, hash, hourOf, encode, decode, letterFor, districts } from './mail.js?v=ps5';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
@@ -28,8 +29,8 @@ const cn = (i) => at ? B.c[i][1] : B.c[i][0], prov = (i) => B.c[i][2], cap = (i)
 const area = (a) => `${a}, ${pv(AREA[a])}`;
 
 /* ---------- 投递状态：由节日、预警和全国事件表推算，所有人看到同样的结果 ---------- */
-// 停送日：建国纪念日、圣安卡洛斯日、新年
-const STOPd = (n) => { const a = E.dayToDate(n); return a.m === 12 && a.d === 16 ? ['建国纪念日', 'Al kana de al fondra de Ataliar'] : a.m === 12 && a.d >= 18 && a.d <= 21 ? ['圣安卡洛斯日', 'Ankaloskana'] : a.m === 1 && a.d <= 3 ? ['新年', 'Primkana'] : null; };
+// 停送日：全国公共假期（gov/holidays.js）
+const STOPd = (n) => holidayOn(E, n)?.h.n || null;
 const STOP = (d) => STOPd(now.day + d);
 const warn = (d) => FC.day === undefined ? [] : (FC.w || []).filter((w) => w.d === now.day + d - FC.day);
 const lvl = (p, d) => Math.max(0, ...warn(d).filter((w) => w.pr.includes(p)).map((w) => w.l));
@@ -252,7 +253,7 @@ function status() {
   return shell(`<section class="w sx stx"><div class="rw"><h1>${t('投递动态', 'Al dovo takara')}</h1><div class="tabs">${[0, 1, 2, 3].map((d) => `<button data-a="sd" data-v="${d}" aria-pressed="${sd === d}">${dn(d)}</button>`).join('')}</div></div>
 <p class="mu">${t('根据国家气象厅的预警、全国停电事件和节日停送日每天更新。荒野投递区一律留局待领，不列在这里。', 'Vira re-skrida ta torma en al soma kana, komo al preklamals de al Meteorofra, al elektromerkals en Ataliar ko al festas kepa vira ni dovo. Al skrimos vi al vildra perma en al servomela; vira ni skrida olu ta.')}</p>
 ${stop ? `<div class="res x"><h2>${t('全国停送', 'Al dovo merka en al soma Ataliar')}</h2><p>${t(`${stop[0]}，全国停止投递。电报照常收发。`, `${stop[1]}: en al soma Ataliar, vira ni dovo skrimos. Vira aksepa ko dovo al telegras komo en al kanas altrik.`)}</p></div>` : `<h2>${t('暂停投递', 'Al dovo merka')}</h2>${list(2)}<h2>${t('可能延误', 'Porva tardal')}</h2>${list(1)}`}
-<h2>${t('停送日', 'Al kanas kepa vira ni dovo')}</h2><ul class="bl"><li>${t('12 月 16 日，建国纪念日', '16 de Dedovkama, al kana de al fondra de Ataliar')}</li><li>${t('12 月 18 日至 21 日，圣安卡洛斯日', 'De 18 vi 21 de Dedovkama, Ankaloskana')}</li><li>${t('1 月 1 日至 3 日，新年', 'De 1 vi 3 de Unkama, Primkana')}</li></ul></section>`);
+<h2>${t('停送日', 'Al kanas kepa vira ni dovo')}</h2><ul class="bl">${holYear(E, E.dayToDate(now.day).y).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return `<li>${x.a === x.b ? t(`${a.m} 月 ${a.d} 日，${x.h.n[0]}`, `${a.d} de ${MON[a.m - 1]}, ${x.h.n[1]}`) : t(`${a.m} 月 ${a.d} 日至 ${b.d} 日，${x.h.n[0]}`, `De ${a.d} vi ${b.d} de ${MON[a.m - 1]}, ${x.h.n[1]}`)}</li>`; }).join('')}</ul></section>`);
 }
 
 /* ---------- 运行 ---------- */

@@ -9,18 +9,30 @@ export const FOUNDED = 2093; // 联邦共和国 AG 2092-12-16 成立；公共假
 export const WEEK = ['Fervela', 'Klarvena', 'Nordana', 'Verdola', 'Kordana', 'Regalta', 'Grondira', 'Relvona', 'Gelvana', 'Dormeva', 'Frostala', 'Jorena', 'Ankira'];
 export const wd = (d) => ((d - 1) % 13) + 1;
 
-// 鬼灵节是地区性公共假期，由各省自己规定。下面是规定了鬼灵节的省（邮区字母）。【待审】哪几个省、哪一天
+// 鬼灵节是西部几个省的地区性公共假期，由各省自己规定（邮区字母）
 export const GHOST = ['SY', 'SK', 'TM', 'GL', 'VM', 'KS'];
 
-// by：law 法律固定；decree 行政院当年 11 月的规定（新年由上一年的规定定下）；prov 各省规定
+// 法定节庆分两类（《世界设定集》「法定节庆」）：hol 法定假日，带薪放假；mem 纪念日，不放假，国家机构举行纪念活动
+// by：fixed 每年固定的日期；decree 行政院当年 11 月的规定（新年由上一年的规定定下）；prov 各省规定
+// 【待定】春季假期（三月，连休三日）、灰烬日、阵亡将士纪念日、战争罪行反思日还没有日期，暂不列出
 export const HOL = [
-  { id: 'ny', n: ['新年', 'Primkana'], m: 1, d: 1, len: 5, by: 'decree', prev: 1,
-    x: ['新年公共假期由上一年 11 月行政院会议规定，惯例为 1 月 1 日至 5 日。', 'Al Goverkonsil dekra al festa publikal de Primkana en Deunkama de al kavora ante; komo al kavoras ante, olu esta de 1 vi 5 de Unkama.'] },
-  { id: 'ghost', n: ['鬼灵节', 'Al Festa de Sulmas'], m: 9, d: 9, len: 1, by: 'prov', areas: GHOST,
+  { id: 'ny', kind: 'hol', n: ['新年', 'Primkana'], m: 1, d: 1, len: 5, by: 'decree', prev: 1,
+    x: ['全年最长的法定假日。由上一年 11 月行政院会议规定，惯例为 1 月 1 日至 5 日；联邦主席和行政委员会在叙拉古发表年度全国讲话。', 'Al festas publikal altrik avra kanas meno pra ta. Al Goverkonsil dekra olu en Deunkama de al kavora ante; komo al kavoras ante, olu esta de 1 vi 5 de Unkama. Al Presidon ko al Goverkonsil parlo vi al soma Ataliar en Syrakuse.'] },
+  { id: 'moon', kind: 'mem', n: ['新月节', 'Al Festa de Jorena'], m: 4, d: 3, len: 1, by: 'fixed',
+    x: ['全国非必要灯光熄灭一小时，时刻由阿特利尔大学天体物理学系每年公布。', 'Al lumvas ke ni esta primik merka un kaora en al soma Ataliar. Ataliar Universal dovo al kara en al soma kavora.'] },
+  { id: 'labour', kind: 'hol', n: ['全国劳动节', 'Al Festa de Obra'], m: 5, d: 1, len: 4, by: 'fixed',
+    x: ['表彰战后重建工作者。联邦行政院依例公布过去一年的劳动保护执法数据。', 'Por al kinas ke kavo obra ko re-forga Ataliar posta al belgal. Al Goverkonsil publiko al numras de al leksmo de obra de al kavora ante.'] },
+  { id: 'summer', kind: 'hol', n: ['夏季假期', 'Al Festa de al parta de kavora'], m: 5, d: 26, len: 1, by: 'fixed',
+    x: ['上半财政年度结束日，单日法定假日。', 'Ta kana fina al parta primik de al kavora de fiskal; olu esta un kana de festa.'] },
+  { id: 'tomb', kind: 'mem', n: ['扫墓日', 'Al kana de al morkits'], m: 6, d: 14, len: 1, by: 'fixed',
+    x: ['各家前往先人安息之地祭扫。', 'Al soma dorva trava vi al mela kepa sev morkits reposa.'] },
+  { id: 'aug', kind: 'mem', n: ['八月革命纪念日', 'Al kana de al Revoltal de Oldkama'], m: 8, d: 17, len: 1, by: 'fixed',
+    x: ['纪念 AG 2092 年 8 月 17 日八月革命终结兰德政府的统治。', 'Por al Revoltal de Oldkama, ke fina al goverkorpa de Lande en 17 de Oldkama, 2092.'] },
+  { id: 'ghost', kind: 'hol', n: ['鬼灵节', 'Al Festa de Sulmas'], m: 9, d: 13, len: 1, by: 'prov', areas: GHOST,
     x: ['西部几个省的地区性公共假期，纪念死在港口的亡魂。其他地方许多用人单位这天也放假，但在法律上不是公共假期。', 'Ta esta un festa publikal de uns kantras federik de vespa, por al sulmas ke kavo morka en al marportas. En al kantras altrik, uns obrakorpas anke reposa en ta kana; mi al leksmo ni dekra olu un festa publikal.'] },
-  { id: 'nf', n: ['建国纪念日', 'Al kana de al fondra de Ataliar'], m: 12, d: 16, len: 1, by: 'law',
-    x: ['纪念 AG 2092 年 12 月 16 日联邦共和国成立。日期由法律固定，每年相同。', 'Por al fondra de Ataliar Federik Republal en 16 de Dedovkama, 2092. Al leksmo dekra al kana; olu esta egal en al soma kavora.'] },
-  { id: 'ank', n: ['圣安卡洛斯日', 'Ankaloskana'], m: 12, d: 18, len: 4, by: 'decree',
+  { id: 'nf', kind: 'hol', n: ['建国纪念日', 'Al kana de al fondra de Ataliar'], m: 12, d: 16, len: 1, by: 'fixed',
+    x: ['纪念 AG 2092 年 12 月 16 日联邦共和国成立。', 'Por al fondra de Ataliar Federik Republal en 16 de Dedovkama, 2092.'] },
+  { id: 'ank', kind: 'hol', n: ['圣安卡洛斯日', 'Ankaloskana'], m: 12, d: 18, len: 4, by: 'decree',
     x: ['由行政院每年 11 月规定，惯例为 12 月 18 日至 21 日。19 日至 21 日教堂闭堂，各家在门廊点灯。', 'Al Goverkonsil dekra olu en Deunkama de al soma kavora; komo al kavoras ante, olu esta de 18 vi 21 de Dedovkama. De 19 vi 21, al talonas silve, ko al soma dorva krasa un lumva de porta.'] },
 ];
 
@@ -31,14 +43,15 @@ export const REGION = {
 };
 export const regionOf = (area) => GHOST.includes(area) ? 'ghost' : 'national';
 export const provinces = () => Object.entries(AREA).map(([k, zh]) => ({ k, zh, at: AREA_AT[zh] || zh, r: regionOf(k) }));
+export const offDay = (d) => wd(d) >= 12; // 周末 Jorena、安息日 Ankira
 
 // 行政院规定是 11 月 20 日刊登的：今年的圣安卡洛斯日、明年的新年都看今年 11 月 20 日以后有没有这份规定
 export const decreeDay = (E, y) => E.dateToDay(y, 11, 20);
 
 // 某一年里某地区的公共假期（按日期排序）。返回 { h, y, a（首日日序）, b（末日日序）, ok（规定是否已刊登）, dy（规定所属年份） }
-export function year(E, y, region = 'national', today = Infinity) {
+export function year(E, y, region = 'national', today = Infinity, kind = 'hol') {
   if (y < FOUNDED) return [];
-  return HOL.filter(REGION[region].has).map((h) => {
+  return HOL.filter((h) => REGION[region].has(h) && (!kind || h.kind === kind)).map((h) => {
     const a = E.dateToDay(y, h.m, h.d), dy = h.prev ? y - 1 : y;
     return { h, y, a, b: a + h.len - 1, dy, ok: h.by !== 'decree' || today >= decreeDay(E, dy) };
   }).sort((p, q) => p.a - q.a);
@@ -51,9 +64,9 @@ export function holidayOn(E, n, area) {
 }
 
 // 从 from 起（含）的下一个公共假期
-export function next(E, from, region = 'national', today = from) {
+export function next(E, from, region = 'national', today = from, kind = 'hol') {
   const y = E.dayToDate(from).y;
-  for (let k = y; k <= y + 2; k++) { const x = year(E, k, region, today).find((z) => z.b >= from); if (x) return x; }
+  for (let k = y; k <= y + 2; k++) { const x = year(E, k, region, today, kind).find((z) => z.b >= from); if (x) return x; }
   return null;
 }
 
@@ -86,7 +99,7 @@ export function ics(E, items, name, lang) {
 // 机器可读的数据，格式仿英国政府的 bank-holidays.json
 export function json(E, years, today) {
   const o = {};
-  for (const r of Object.keys(REGION)) o[r] = { division: r, name: REGION[r].n, events: years.flatMap((y) => year(E, y, r, today)).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return { id: x.h.id, title: x.h.n, start: iso(a), end: iso(b), days: x.h.len, weekday: [WEEK[wd(a.d) - 1], WEEK[wd(b.d) - 1]], basis: x.h.by, announced: x.ok, notes: x.h.x }; }) };
+  for (const r of Object.keys(REGION)) o[r] = { division: r, name: REGION[r].n, events: years.flatMap((y) => year(E, y, r, today, null)).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return { id: x.h.id, title: x.h.n, start: iso(a), end: iso(b), days: x.h.len, type: x.h.kind === 'hol' ? 'holiday' : 'commemoration', weekday: [WEEK[wd(a.d) - 1], WEEK[wd(b.d) - 1]], basis: x.h.by, announced: x.ok, notes: x.h.x }; }) };
   o.ghost.provinces = GHOST.map((k) => ({ code: k, name: [AREA[k], AREA_AT[AREA[k]]] }));
   return o;
 }
