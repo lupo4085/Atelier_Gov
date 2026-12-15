@@ -1,7 +1,7 @@
 // 公共假期页（holidays.html），仿英国政府网站的 bank holidays 页：
 // 按地区分页签；下一个公共假期；今年、明年的假期表；以往的假期；按省或邮编查鬼灵节；下载日历文件（.ics）和数据（.json）。
 // 日期与依据全部来自 gov/holidays.js。
-import * as H from './holidays.js?v=hol2';
+import * as H from './holidays.js?v=hol3';
 import { MON } from '../weather/i18n.js?v=tpugyn';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -23,11 +23,12 @@ const bunting = (id) => id === 'ank'
   ? `<svg class="hb" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q320 26 640 4" fill="none" stroke="#6b5a3c" stroke-width="1.5"/>${Array.from({ length: 12 }, (_, i) => { const x = 26 + i * 53, y = 4 + 22 * (1 - ((x - 320) / 320) ** 2) * .5; return `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 8}" stroke="#6b5a3c"/><circle cx="${x}" cy="${y + 15}" r="6" fill="#ffb648"/><circle cx="${x}" cy="${y + 15}" r="11" fill="#ffb64833"/>`; }).join('')}</svg>`
   : `<svg class="hb" viewBox="0 0 640 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2Q320 22 640 2" fill="none" stroke="#505a5f" stroke-width="1.5"/>${Array.from({ length: 20 }, (_, i) => { const x = 8 + i * 32.4, y = 2 + 20 * (1 - ((x + 8 - 320) / 320) ** 2) * .5; return `<path d="M${x} ${y}h16l-8 14z" fill="${['#6cb4e4', '#ffffff', '#123b7a'][i % 3]}" stroke="#123b7a33"/>`; }).join('')}</svg>`;
 
-// 周日次：每月 26 日 = 两个十三日周，日子每年落在同一个周日次上
+// 周日次与补休：每月 26 日 = 两个十三日周，日子每年落在同一个周日次上；落在周末或与另一个假日重叠的，补休一个工作日
 function weekend(c) {
-  const { bi, E, now } = c, y = E.dayToDate(now.day).y, L = H.year(E, y, 'ghost', Infinity).filter((x) => { const a = E.dayToDate(x.a).d; for (let d = a; d < a + x.h.len; d++) if (H.offDay(d)) return true; return false; });
-  const md2 = (x) => { const a = E.dayToDate(x.a); return [`${x.h.n[0]}（${a.m} 月 ${a.d} 日）`, `${x.h.n[1]} (${a.d} de ${MON[a.m - 1]})`]; };
-  return `<section><h2>${bi(['公共假期落在周几', 'Al festas publikal ko al kanas de al semana'])}</h2><p>${bi(['阿特利尔历每月 26 日，正好是两个十三日周，所以每个日子每年都落在同一个周日次上，公共假期的周日次也每年不变。', 'Al kama de Ataliar avra 26 kanas: dov semanas de 13 kanas. Por ta, al soma kana esta en al kana egal de al semana en al soma kavora; al festas publikal anke.'])}</p>${L.length ? `<p>${bi([`${L.map((x) => md2(x)[0]).join('和')}每年都落在周末 Jorena 或安息日 Ankira。`, `${L.map((x) => md2(x)[1]).join(' ko ')} esta en Jorena o Ankira en al soma kavora.`])}</p>` : ''}
+  const { bi, E, now } = c, y = E.dayToDate(now.day).y, S = H.year(E, y, 'ghost', Infinity).filter((x) => x.sub);
+  const d = (n) => { const a = E.dayToDate(n); return [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`]; };
+  return `<section><h2>${bi(['公共假期遇到周末', 'Si un festa publikal esta en Jorena o Ankira'])}</h2><p>${bi(['阿特利尔历每月 26 日，正好是两个十三日周，所以每个日子每年都落在同一个周日次上，公共假期的周日次也每年不变。', 'Al kama de Ataliar avra 26 kanas: dov semanas de 13 kanas. Por ta, al soma kana esta en al kana egal de al semana en al soma kavora; al festas publikal anke.'])}</p>
+<p>${bi(['公共假期落在周末 Jorena、安息日 Ankira，或者和另一个公共假期重叠的，在假期之后的第一个工作日补休一天。', 'Si un festa publikal esta en Jorena, en Ankira o en un festa altrik, al kinas reposa en al kana de obra primik posta al festa.'])}</p>${S.length ? `<ul class="dot">${S.map((x) => `<li>${bi([`${x.h.n[0]}（${d(x.sub.a)[0]}，${H.WEEK[H.wd(E.dayToDate(x.sub.a).d) - 1]}）：${d(x.a)[0]}补休${x.h.areas ? '，只在规定了鬼灵节的省' : ''}。`, `${x.h.n[1]} (${d(x.sub.a)[1]}, ${H.WEEK[H.wd(E.dayToDate(x.sub.a).d) - 1]}): al kana de reposa esta ${d(x.a)[1]}${x.h.areas ? ', sola en al kantras ke avra al Festa de Sulmas' : ''}.`])}</li>`).join('')}</ul>` : ''}
 <p>${bi(['在公共假期内工作的人，用人单位应当在假期结束后一个月内安排同等天数的补休。', 'Si un kina obra en un festa publikal, sev obrakorpa sevu dovo vi olu al soma numra de kanas de reposa, ante un kama posta al festa.'])}</p></section>`;
 }
 
@@ -35,8 +36,8 @@ export function render(c) {
   const { shell, bi, plain, E, now, G } = c, D0 = now.day, Y0 = E.dayToDate(D0).y;
   R ??= ['national', 'ghost'].includes(c.Q.get('r')) ? c.Q.get('r') : ['national', 'ghost'].includes(store.get('hol-r')) ? store.get('hol-r') : 'national';
   const dec = (y) => G.flatMap((g) => g.items.map((i) => [g, i])).find(([, i]) => i.key === 'hol' + y);
-  const basis = (x) => { const d = x.h.by === 'decree' && dec(x.dy); return d ? `<a href="gazette.html?n=${d[0].y}-${d[0].no}">${plain(BASIS.decree)}</a>` : plain(BASIS[x.h.by]); };
-  const row = (x, past) => `<tr${x.a <= D0 && x.b >= D0 ? ' class="hn"' : ''}><td><b>${bi(span(E, x))}</b></td><td>${bi(wdays(E, x))}</td><td>${bi(x.h.n)}${x.ok || past ? '' : ` <strong class="tg">${plain(['按惯例，待公布', 'Komo al kavoras ante'])}</strong>`}</td><td>${basis(x)}</td></tr>`;
+  const basis = (x) => { if (x.sub) return plain(['补休', 'Kana de reposa']); const d = x.h.by === 'decree' && dec(x.dy); return d ? `<a href="gazette.html?n=${d[0].y}-${d[0].no}">${plain(BASIS.decree)}</a>` : plain(BASIS[x.h.by]); };
+  const row = (x, past) => `<tr${x.a <= D0 && x.b >= D0 ? ' class="hn"' : ''}><td><b>${bi(span(E, x))}</b></td><td>${bi(wdays(E, x))}</td><td>${bi(H.nameOf(x))}${x.ok || past ? '' : ` <strong class="tg">${plain(['按惯例，待公布', 'Komo al kavoras ante'])}</strong>`}</td><td>${basis(x)}</td></tr>`;
   const table = (l, cap, past) => l.length ? `<div class="sc"><table class="ht"><caption>${bi(cap)}</caption><thead><tr><th>${plain(['日期', 'Kana'])}</th><th>${plain(['周日次', 'Kana de al semana'])}</th><th>${plain(['公共假期', 'Festa publikal'])}</th><th>${plain(['依据', 'Dekral'])}</th></tr></thead><tbody>${l.map((x) => row(x, past)).join('')}</tbody></table></div>` : '';
   const RN = H.REGION[R].n, nx = H.next(E, D0, R, D0), today = nx && nx.a <= D0;
   const up = (y) => H.year(E, y, R, D0).filter((x) => x.b >= D0), past = [];
@@ -47,7 +48,7 @@ export function render(c) {
 
   // 下一个公共假期
   const left = nx ? nx.a - D0 : 0;
-  const box = !nx ? '' : `<div class="hnx${nx.h.id === 'ank' ? ' ank' : ''}">${left <= 13 ? bunting(nx.h.id) : ''}<p>${today ? bi([`今天是${RN[0] === '全国' ? '' : RN[0] + '的'}公共假期`, `Takana esta un festa publikal en ${RN[1].replace(/^Al /, 'al ')}`]) : bi([`${RN[0]}的下一个公共假期是`, `Al festa publikal posta en ${RN[1].replace(/^Al /, 'al ')}:`])}</p><strong>${bi(nx.h.n)}</strong><span>${bi([`AG ${nx.y} 年 ${span(E, nx)[0]}，${wdays(E, nx)[0]}`, `${span(E, nx)[1]}, ${nx.y} · ${wdays(E, nx)[1]}`])}</span>${today ? (nx.b > D0 ? `<em>${bi([`放到 ${E.dayToDate(nx.b).d} 日，还有 ${nx.b - D0} 天`, `Al festa trava vi ${E.dayToDate(nx.b).d}; posta ${nx.b - D0} kanas olu kiru fina.`])}</em>` : `<em>${bi(['今天是最后一天', 'Takana al festa fina.'])}</em>`) : `<em>${bi([left === 1 ? '明天' : `还有 ${left} 天`, left === 1 ? 'Postkana' : `Posta ${left} kanas`])}</em>`}</div>`;
+  const box = !nx ? '' : `<div class="hnx${nx.h.id === 'ank' ? ' ank' : ''}">${left <= 13 ? bunting(nx.h.id) : ''}<p>${today ? bi([`今天是${RN[0] === '全国' ? '' : RN[0] + '的'}公共假期`, `Takana esta un festa publikal en ${RN[1].replace(/^Al /, 'al ')}`]) : bi([`${RN[0]}的下一个公共假期是`, `Al festa publikal posta en ${RN[1].replace(/^Al /, 'al ')}:`])}</p><strong>${bi(H.nameOf(nx))}</strong><span>${bi([`AG ${nx.y} 年 ${span(E, nx)[0]}，${wdays(E, nx)[0]}`, `${span(E, nx)[1]}, ${nx.y} · ${wdays(E, nx)[1]}`])}</span>${today ? (nx.b > D0 ? `<em>${bi([`放到 ${E.dayToDate(nx.b).d} 日，还有 ${nx.b - D0} 天`, `Al festa trava vi ${E.dayToDate(nx.b).d}; posta ${nx.b - D0} kanas olu kiru fina.`])}</em>` : `<em>${bi(['今天是最后一天', 'Takana al festa fina.'])}</em>`) : `<em>${bi([left === 1 ? '明天' : `还有 ${left} 天`, left === 1 ? 'Postkana' : `Posta ${left} kanas`])}</em>`}</div>`;
 
   // 查省
   const pick = PICK ? H.provinces().find((p) => p.k === PICK) : null;

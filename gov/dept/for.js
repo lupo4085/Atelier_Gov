@@ -1,12 +1,12 @@
 // 能源、工业与基础设施部。供热负荷按气温计算：室外比设计气温还低时超过 100%
 import * as E from '../../weather/engine.js?v=tpugyn';
-import { holidayOn, year as HY } from '../holidays.js?v=hol2';
+import { holidayOn, nameOf, year as HY } from '../holidays.js?v=hol3';
 const CT = ['叙拉古', '博落格', '温德拉斯', '温尔斯特', '维尔斯克', '托尔斯克', '切尔', '安可米', '米斯特'];
 const heat = (c) => c.memo('heat', () => CT.map((z) => { const x = c.B.c.find((y) => y[0] === z), o = c.wx(z), d = Math.min(...x[8]) - 13, geo = x[3] === 1, p = Math.max(6, Math.round((17 - o.T) / (17 - d) * (geo ? 88 : 97))); return { n: [z, x[1]], r: x[3], T: Math.round(o.T), p, s: p > 100 ? 2 : p >= 85 ? 1 : 0 }; }));
 const ST = [['正常', 'Klara'], ['紧张', 'Grava lev'], ['超出设计能力', 'Mora pra al forsa']], RG = [['西部', 'Vespa'], ['高原', 'Altara'], ['东部', 'Orta']], deg = (t) => String(t).replace('-', '−') + '°';
 // 停送日：全国公共假期（gov/holidays.js）
 const MONA = ['Unkama', 'Dovkama', 'Trelkama', 'Keskama', 'Pimkama', 'Sekkama', 'Norkama', 'Oldkama', 'Nivkama', 'Dekkama', 'Deunkama', 'Dedovkama'];
-const STOPS = (() => { const y = E.volNow(Date.now()).y; return HY(E, y).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return x.a === x.b ? [`${a.m} 月 ${a.d} 日，${x.h.n[0]}。`, `${a.d} de ${MONA[a.m - 1]}, ${x.h.n[1]}.`] : [`${a.m} 月 ${a.d} 日至 ${b.d} 日，${x.h.n[0]}。`, `De ${a.d} vi ${b.d} de ${MONA[a.m - 1]}, ${x.h.n[1]}.`]; }); })();
+const STOPS = (() => { const y = E.volNow(Date.now()).y; return HY(E, y).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return x.a === x.b ? [`${a.m} 月 ${a.d} 日，${nameOf(x)[0]}。`, `${a.d} de ${MONA[a.m - 1]}, ${nameOf(x)[1]}.`] : [`${a.m} 月 ${a.d} 日至 ${b.d} 日，${x.h.n[0]}。`, `De ${a.d} vi ${b.d} de ${MONA[a.m - 1]}, ${x.h.n[1]}.`]; }); })();
 export default {
   id: 'for', href: 'infrastructure.html', color: '#a84300', dark: '#7a3000',
   lead: ['本部主管能源与供暖、工业、公路、邮政和电信，监督为全国提供基本服务的公共企业。', 'Ta ofra servo al forsa ko al termoservo, al fabridas, al veras, al Skrimos ko al Parlotral, ko inspekta al merkorpas publikal ke dovo al servos primik vi al soma de Ataliar.'],

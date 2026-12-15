@@ -9,14 +9,14 @@ import BACK from './dept/siv-back.js?v=tpugyn';
 import SIV from './dept/siv.js?v=fm3';
 import EKS from './dept/eks.js?v=fm3';
 import FIS from './dept/fis.js?v=pl1';
-import FOR from './dept/for.js?v=hol2';
+import FOR from './dept/for.js?v=hol3';
 import ENS from './dept/ens.js?v=fm3';
 import SAL from './dept/sal.js?v=fm3';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
 import * as FORM from './form.js?v=fm2';
-import * as HOLP from './holpage.js?v=hol2';
-import * as HD from './holidays.js?v=hol2';
+import * as HOLP from './holpage.js?v=hol3';
+import * as HD from './holidays.js?v=hol3';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -57,7 +57,7 @@ function takara() {
   const c = B.c.find((x) => x[0] === '叙拉古'), o = E.now(mom(now.t), E.site(B, c[4], c[5], c[8], c[9])), N = roadnet(E, FL, B, RDJ, now.day, mom), sh = N.levels(0).filter((z) => z.l === 3).length, hol = noTrain(E.dayToDate(now.day));
   const bad = LINES.filter((l) => l.st.some((s) => { const x = B.c.find((y) => y[0] === s); return wx(E.daySummary(B, E.site(B, x[4], x[5], x[8], x[9]), now.day, O, 4))[0] >= 2; })).length, a = E.dayToDate(now.day);
   const md = (x) => { const p = E.dayToDate(x.a), q = E.dayToDate(x.b); return x.a === x.b ? [`${p.m} 月 ${p.d} 日`, `${p.d} de ${MON[p.m - 1]}`] : [`${p.m} 月 ${p.d} 日至 ${q.d} 日`, `${p.d} vi ${q.d} de ${MON[p.m - 1]}`]; };
-  const nh = HD.next(E, now.day), nl = nh ? nh.a - now.day : 99, fest = nh && nl <= 26 ? [nl > 0 ? [`${nh.h.n[0]}，${md(nh)[0]}`, `${nh.h.n[1]}, ${md(nh)[1]}`] : nh.h.n, nl] : null;
+  const nh = HD.next(E, now.day), nl = nh ? nh.a - now.day : 99, fest = nh && nl <= 26 ? [nl > 0 ? [`${HD.nameOf(nh)[0]}，${md(nh)[0]}`, `${HD.nameOf(nh)[1]}, ${md(nh)[1]}`] : HD.nameOf(nh), nl] : null;
   return live = [[['叙拉古的天气', 'Seiral en Syrakuse'], [`${WX[o.ic]?.[0] || ''} ${String(Math.round(o.T)).replace('-', '−')}°`, `${WX[o.ic]?.[1] || ''}, ${String(Math.round(o.T)).replace('-', '−')}°`], 'weather/index.html'], [['预警', 'Preklamals'], top ? [`最高${COL[top.l][0]}，${HZ[top.h][0]}`, `Supra ${COL[top.l][1]}, ${HZ[top.h][1]}`] : ['没有预警', 'Ni un preklamal'], 'weather/warnings.html'], [['公路', 'Al veras'], sh ? [`${sh} 段封闭`, `${sh} klosa`] : ['全部开放', 'Klara'], 'transport/index.html'], [['火车', 'Fernikvera'], hol ? ['今天没有火车', 'Takana ni un fernikvera'] : bad ? [`${bad} 条线路受天气影响`, `Al seiral kamba ${bad} veras de fernikvera`] : ['正常', 'Klara'], 'rail/status.html'], ...(fest ? [[['假期', 'Festa'], fest[1] ? [`${fest[0][0]}，还有 ${fest[1]} 天`, `${fest[0][1]}, posta ${fest[1]} kanas`] : fest[0], 'holidays.html']] : [])];
 }
 const gz = (g, i) => `<li><a href="gazette.html?n=${g.y}-${g.no}">${bi(i.t)}</a><small>${plain(date(g))}，${plain(ORG.get(i.org)?.n || COUNCIL.n)}</small></li>`;
