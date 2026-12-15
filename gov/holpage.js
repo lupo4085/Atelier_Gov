@@ -1,7 +1,7 @@
 // 公共假期页（holidays.html），仿英国政府网站的 bank holidays 页：
 // 按地区分页签；下一个公共假期；今年、明年的假期表；以往的假期；按省或邮编查鬼灵节；下载日历文件（.ics）和数据（.json）。
 // 日期与依据全部来自 gov/holidays.js。
-import * as H from './holidays.js?v=hol6';
+import * as H from './holidays.js?v=hol7';
 import { MON } from '../weather/i18n.js?v=tpugyn';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };

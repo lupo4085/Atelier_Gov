@@ -3,7 +3,7 @@
 // 进入荒野须写明路线和通讯设备；拉尔斯公民暂停受理；安比米特公民的申请转内政与司法部做安全审查。
 // 参考编号：EV + 十位数字 + 一位校验数字。十位数字装着：
 //   ((((((交寄日 mod 64) × 4 + 种类) × 12 + 国籍) × 312 + 停留天数 − 1) × 3 + 荒野) × 2 + 儿童) × 256 + 入境日距提交日的天数
-import { chk, hash } from '../formlib.js?v=hol6';
+import { chk, hash } from '../formlib.js?v=hol7';
 
 const NAT = [['拉尔斯', 'Lars'], ['安比米特', 'Abemit'], ['阿苏帕迪亚', 'Assurpadia'], ['阿维斯', 'Aves'], ['基呼利亚', 'Kihulia'], ['加洛', 'Galo'], ['莱尼亚', 'Lenia'], ['利亚瑟', 'Liaser'], ['罗斯拉夫利亚', 'Roslavlia'], ['米洛斯通', 'Milestone'], ['塞勒比亚', 'Cellebia'], ['瓦里多斯', 'Varidos']];
 const LARS = 0, ABEMIT = 1;

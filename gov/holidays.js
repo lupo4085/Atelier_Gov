@@ -40,8 +40,8 @@ export const HOL = [
     x: ['军队驻地向公众开放，各地举行阵亡将士公祭。', 'Al soma kina povu entra al melas de al armada; en al urbas, vira rembe al soldiks ke kavo morka en al belgal.'] },
   { id: 'nf', kind: 'hol', n: ['建国纪念日', 'Al kana de al fondra de Ataliar'], m: 12, d: 16, len: 1, by: 'fixed',
     x: ['纪念 AG 2092 年 12 月 16 日联邦共和国成立。', 'Por al fondra de Ataliar Federik Republal en 16 de Dedovkama, 2092.'] },
-  { id: 'ank', kind: 'hol', n: ['圣安卡洛斯日', 'Ankaloskana'], m: 12, d: 18, len: 4, by: 'decree',
-    x: ['由行政院每年 11 月规定，惯例为 12 月 18 日至 21 日。19 日至 21 日教堂闭堂，各家在门廊点灯。', 'Al Goverkonsil dekra olu en Deunkama de al soma kavora; komo al kavoras ante, olu esta de 18 vi 21 de Dedovkama. De 19 vi 21, al talonas silve, ko al soma dorva krasa un lumva de porta.'] },
+  { id: 'ank', kind: 'hol', n: ['圣安卡洛斯日', 'Ankaloskana'], m: 12, d: 18, len: 4, by: 'fixed',
+    x: ['每年 12 月 18 日至 21 日，连休四日。19 日至 21 日教堂闭堂，各家在门廊点灯。', 'De 18 vi 21 de Dedovkama en al soma kavora; al kinas reposa kesta kanas. De 19 vi 21, al talonas silve, ko al soma dorva krasa un lumva de porta.'] },
 ];
 
 // 地区：national 全国；ghost 规定了鬼灵节的省。area 是邮区字母（可选），决定一个省属于哪一组

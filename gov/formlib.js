@@ -1,6 +1,6 @@
 // 表单引擎与各表单共用的小工具：节日、办公日、校验数字、散列。
 // 节日停办：全国公共假期（gov/holidays.js；纪念日照常办公，鬼灵节是地区性假期，联邦机关不停办）
-import { holidayOn } from './holidays.js?v=hol6';
+import { holidayOn } from './holidays.js?v=hol7';
 export const holiday = (E, d) => !!holidayOn(E, d);
 // 往后数 n 个办公日（跳过节日）
 export const workdays = (E, d, n) => { let x = d; while (n > 0) { x++; if (!holiday(E, x)) n--; } return x; };

@@ -6,7 +6,7 @@
 // 其他法案由值班台「议会」栏写入 data/bills.json，每个阶段的日期一到才显示。
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
-import { holiday } from '../gov/formlib.js?v=hol6';
+import { holiday } from '../gov/formlib.js?v=hol7';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };

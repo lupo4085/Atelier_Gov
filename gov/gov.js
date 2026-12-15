@@ -9,14 +9,14 @@ import BACK from './dept/siv-back.js?v=tpugyn';
 import SIV from './dept/siv.js?v=fm3';
 import EKS from './dept/eks.js?v=fm3';
 import FIS from './dept/fis.js?v=pl1';
-import FOR from './dept/for.js?v=hol6';
+import FOR from './dept/for.js?v=hol7';
 import ENS from './dept/ens.js?v=fm3';
 import SAL from './dept/sal.js?v=fm3';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
 import * as FORM from './form.js?v=fm2';
-import * as HOLP from './holpage.js?v=hol6';
-import * as HD from './holidays.js?v=hol6';
+import * as HOLP from './holpage.js?v=hol7';
+import * as HD from './holidays.js?v=hol7';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
