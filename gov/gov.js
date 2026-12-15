@@ -15,7 +15,7 @@ import SAL from './dept/sal.js?v=fm3';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
 import * as FORM from './form.js?v=fm2';
-import * as HOLP from './holpage.js?v=hol7';
+import * as HOLP from './holpage.js?v=hol8';
 import * as HD from './holidays.js?v=hol7';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);

@@ -84,7 +84,7 @@ ${mem}
 ${weekend(c)}
 <section><h2>${bi(['假期里的公共服务', 'Al servos en al festas'])}</h2><dl class="kv hs">${svc.map(([n, x, h]) => `<dt>${h ? `<a href="${h}">${bi(n)}</a>` : bi(n)}</dt><dd>${bi(x)}</dd>`).join('')}</dl></section>
 </div>
-<aside class="rel"><h2>${bi(['相关内容', 'Kve anke'])}</h2><ul class="ls">${[dec(Y0) && [[`AG ${Y0} 年公共假期的规定`, `Leksal por al festas publikal, ${Y0}`], `gazette.html?n=${dec(Y0)[0].y}-${dec(Y0)[0].no}`], [['劳动法', 'Leksmo de Obra'], 'laws.html?l=work'], [['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['圣安卡洛斯日出行', 'Travla en al kana Ankalos'], 'transport/index.html'], [['议会的会期', 'Al parlamkara'], 'parliament/index.html']].filter(Boolean).map(([n, h]) => `<li><a href="${h}">${bi(n)}</a></li>`).join('')}</ul></aside></div></div>`;
+<aside class="rel"><h2>${bi(['相关内容', 'Kve anke'])}</h2><ul class="ls">${[dec(Y0) && [dec(Y0)[1].t, `gazette.html?n=${dec(Y0)[0].y}-${dec(Y0)[0].no}`], [['劳动法', 'Leksmo de Obra'], 'laws.html?l=work'], [['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['圣安卡洛斯日出行', 'Travla en al kana Ankalos'], 'transport/index.html'], [['议会的会期', 'Al parlamkara'], 'parliament/index.html']].filter(Boolean).map(([n, h]) => `<li><a href="${h}">${bi(n)}</a></li>`).join('')}</ul></aside></div></div>`;
   return shell(body, plain(['公共假期', 'Al festas publikal']));
 }
 

@@ -8,11 +8,11 @@ const END = ['特此通告。', 'Vira publiko ta.'];
 export default function yearly(y, m, d) {
   const k = `${m}-${d}`, o = [];
   if (k === '11-20') o.push({ key: 'hol' + y, kind: 'decree', org: 'gover',
-    t: [`关于 AG ${y} 年圣安卡洛斯日及新年公共假期的规定`, `Leksal por al festas publikal de Ankaloskana ko de Primkana, ${y}`],
-    pre: [`依照《阿特利尔行政法》，经 AG ${y} 年 11 月 19 日行政院会议表决通过，现就本年度圣安卡洛斯日及新年公共假期规定如下：`, `Komo al Goveral de Ataliar parlo, ko posta al Goverkonsil kavo vokro en 19 de Deunkama, ${y}, vira dekra al festas publikal de Ankaloskana ko de Primkana de ta kavora:`],
+    t: [`关于 AG ${y} 年新年公共假期及圣安卡洛斯日期间安排的规定`, `Leksal por al festa publikal de Primkana ko por al kara de Ankaloskana, ${y}`],
+    pre: [`依照《阿特利尔行政法》，经 AG ${y} 年 11 月 19 日行政院会议表决通过，现就新年公共假期及本年度圣安卡洛斯日期间的安排规定如下：`, `Komo al Goveral de Ataliar parlo, ko posta al Goverkonsil kavo vokro en 19 de Deunkama, ${y}, vira dekra al festa publikal de Primkana ko al kara de Ankaloskana de ta kavora:`],
     b: [
-      ['圣安卡洛斯日公共假期为 12 月 18 日至 12 月 21 日，共四日。', 'Al festa publikal de Ankaloskana esta de 18 vi 21 de Dedovkama: kesta kanas.'],
       ['新年公共假期为次年 1 月 1 日至 1 月 5 日，共五日。', 'Al festa publikal de Primkana esta de 1 vi 5 de Unkama de al kavora posta: pim kanas.'],
+      ['圣安卡洛斯日公共假期为每年固定的 12 月 18 日至 12 月 21 日，共四日，本规定不作变更。下列各条是假期前后及期间的安排。', 'Al festa publikal de Ankaloskana esta de 18 vi 21 de Dedovkama en al soma kavora: kesta kanas; ta leksal ni kamba olu. Al artilas posta parlo de al kara ante, en ko posta al festa.'],
       ['12 月 22 日至 12 月 26 日为工作日。在此期间，各机关和用人单位可以安排职工轮流休假，轮休天数由用人单位与职工商定。', 'De 22 vi 26 de Dedovkama esta kanas de obra. En ta kara, al ofras ko al obrakorpas povu dekra ke sev servons reposa, un posta un altrik; al obrakorpa ko al servons dekra kon al numra de kanas de reposa.'],
       ['12 月 19 日至 12 月 21 日教堂闭堂期间，联邦各机关保留值班。各部应当于 12 月 12 日前将值班表报内阁办公厅备案。', 'De 19 vi 21 de Dedovkama, ven al talonas silve, al ofras federik perma viglors. Ante 12 de Dedovkama, al nor ofras sevu dovo sev tabra de viglors vi al Kabinetofra por al registral.'],
       ['消防、医疗、供电、供暖、铁路和联邦交通警察等紧急与基本服务照常运行，不受本规定影响。', 'Al servos urgent ko primik, komo al kordors de fogra, al medikal, al elektro, al termoservo, al fernikvera ko al Kordors Federik de Transra, servo komo en al kanas altrik; ta leksal ni kamba olu.'],
