@@ -6,7 +6,7 @@
 // 其他法案由值班台「议会」栏写入 data/bills.json，每个阶段的日期一到才显示。
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
-import { holiday } from '../gov/formlib.js?v=fm2';
+import { holiday } from '../gov/formlib.js?v=hol5';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -22,7 +22,7 @@ const wd = (n) => ((E.dayToDate(n).d - 1) % 13) + 1; // 每月 26 天 = 两个�
 
 /* ---------- 两院的会期 ---------- */
 const V_DAYS = [2, 3, 4, 8, 9, 10], V_OPEN = 10, V_CLOSE = 19;
-const vRecess = (n) => { const a = E.dayToDate(n); return (a.m === 7 && a.d >= 14) || a.m === 8 || (a.m === 12 && a.d >= 16) || (a.m === 1 && a.d <= 3); };
+const vRecess = (n) => { const a = E.dayToDate(n); return (a.m === 7 && a.d >= 14) || a.m === 8 || (a.m === 12 && a.d >= 16) || (a.m === 1 && a.d <= 5); };
 const vSits = (n) => !holiday(E, n) && !vRecess(n) && V_DAYS.includes(wd(n));
 const K_SES = [[2, 1, 5, 26], [6, 1, 8, 26], [9, 1, 11, 26], [12, 1, 12, 15]];
 const K_PLEN = { 5: [22, 24], 8: [22, 24], 11: [22, 24], 12: [9, 11] }, K_CM = [6, 19];
@@ -157,7 +157,7 @@ function vokal() {
 <div class="cols"><div class="prose"><section><h2>${t('组成', 'Al parlamons')}</h2><div class="seats"><div><span class="big">600</span><span>${t('席', 'sidals')}</span></div><div><span class="big">4</span><span>${t('年一届', 'kavoras')}</span></div><div><span class="big">${tv.i}</span><span>${t(`届（AG ${tv.from}–${tv.to}）`, `(${tv.from}–${tv.to})`)}</span></div></div>
 <p>${t('民议员按混合比例制选出：选民一票投给本选区的候选人，一票按比例分配席位。任期四年，固定不变。民议院不能被解散；任何解散议会的行为，都使政府立即失去合法性。', 'Al vokrala esta proportal: al soma sivilon vokro por un kina de sev kantra, ko por al sidals proportal. Al kara de obra esta 4 kavoras. Ni un kina povu klosa al Vokalkamra; si un kina klosa olu, al Goverkorpa ni valga mora.')}</p></section>
 <section><h2>${t('职权', 'Al obra')}</h2><p>${t('选举行政院七名委员；以建设性不信任动议更换行政院，须同时提出完整的七人名单。审议并通过全部立法；预算、税收和国债只由民议院决定。质询和监督政府。', 'Al Vokalkamra vokro por al nor goverons de al Goverkonsil. Si olu volu kamba al Goverkonsil, olu sevu dovo al namras de nor goverons altrik. Olu miri ko vokro por al soma leksmo; sola al Vokalkamra dekra al plana de fiskal ko al soma leksmo fiskal. Olu kverido ko miri al Goverkorpa.')}</p></section>
-<section><h2>${t('开会', 'Al parlamkara')}</h2><p>${t(`全院会议在每周第 2 至 4 日、第 8 至 10 日举行，${V_OPEN}:00 至 ${V_CLOSE}:00；其余工作日为委员会日。夏季（7 月 14 日至 8 月 26 日）和圣安卡洛斯日至新年（12 月 16 日至 1 月 3 日）休会。全院会议允许旁听。`, `Al parlamkara esta en al kanas 2–4 ko 8–10 de al soma semana, de ${V_OPEN}:00 vi ${V_CLOSE}:00; en al kanas de obra altrik, al parlamkonsils obra. Reposa: de 14 de Norkama vi 26 de Oldkama, ko de 16 de Dedovkama vi 3 de Unkama. Al soma kina povu audi al parlamkara.`)}</p></section></div>
+<section><h2>${t('开会', 'Al parlamkara')}</h2><p>${t(`全院会议在每周第 2 至 4 日、第 8 至 10 日举行，${V_OPEN}:00 至 ${V_CLOSE}:00；其余工作日为委员会日。夏季（7 月 14 日至 8 月 26 日）和圣安卡洛斯日至新年（12 月 16 日至 1 月 5 日）休会。全院会议允许旁听。`, `Al parlamkara esta en al kanas 2–4 ko 8–10 de al soma semana, de ${V_OPEN}:00 vi ${V_CLOSE}:00; en al kanas de obra altrik, al parlamkonsils obra. Reposa: de 14 de Norkama vi 26 de Oldkama, ko de 16 de Dedovkama vi 5 de Unkama. Al soma kina povu audi al parlamkara.`)}</p></section></div>
 <aside class="side"><section><h2>${t('今天', 'Takana')}</h2><p><b>${T(s)}</b></p><p>${T(p)}</p></section><section><h2>${t('接下来的全院会议', 'Al parlamkaras posta')}</h2>${sit.map((n) => `<p>${dN(n)}</p>`).join('')}</section><section><h2>${t('地址', 'Al mela')}</h2><p>${t('叙拉古瓦勒留路 38–39 号', '38–39, Vera de Valeriu, Syrakuse')}</p></section></aside></div>`), t('民议院', 'Vokalkamra'), 'vokal');
 }
 

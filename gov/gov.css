@@ -267,3 +267,31 @@ ol.dot{list-style:decimal}.go{display:inline-block;background:var(--d);color:#ff
 @media print{header,.phase,.crumb,footer:not(.evisa footer),.np{display:none!important}.fw{padding:0}}
 @media(max-width:640px){.fh{font-size:32px}.fsum div,.fchk div{grid-template-columns:minmax(0,1fr);gap:2px}.fchk .ch{text-align:left}.ftl li{grid-template-columns:minmax(0,1fr);gap:2px}.fdate{gap:12px}.fstp li{font-size:13px}}
 .fdep{font-size:22px;margin:34px 0 4px;padding-top:14px;border-top:1px solid #b1b4b6}
+
+/* 公共假期 holidays.html */
+.hol .tabs{display:flex;flex-wrap:wrap;margin-top:30px;border-bottom:1px solid var(--ln)}
+.hol .tabs button{font:inherit;font-size:17px;font-weight:700;background:var(--bg);border:1px solid var(--ln);border-bottom:0;margin:0 6px -1px 0;padding:10px 18px;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hol .tabs [aria-selected=true]{background:#fff;color:var(--tx);text-decoration:none;padding-bottom:11px}
+.hol .tp{border:1px solid var(--ln);border-top:0;padding:24px 22px 8px;margin-bottom:40px}
+.hol .hg{color:var(--tx)}
+.hnx{position:relative;background:#00703c;color:#fff;padding:28px 26px 26px;margin:6px 0 24px;text-align:center}
+.hnx.ank{background:#2b2418}
+.hnx .hb{position:absolute;left:0;top:0;width:100%;height:34px}
+.hnx>p{color:#fff;font-size:19px;margin:10px 0 8px}
+.hnx>strong{display:block;font-size:44px;line-height:1.15}
+.hnx>span{display:block;font-size:20px;margin-top:8px}.hnx>em{display:block;font-style:normal;font-size:17px;margin-top:10px;opacity:.9}
+.only-at .hnx strong .at,.both .hnx strong .at{display:block}.both .hnx strong .at{font-size:.55em;font-weight:400}
+.hol .dl{color:var(--tx)}.hol .dl button,.hf button,.hr button{font:inherit;font-weight:700;background:var(--bg);border:0;border-bottom:2px solid #929191;padding:7px 12px;margin:4px 6px 0 0;cursor:pointer;color:var(--tx)}
+.hol .dl button:hover,.hf button:hover{background:#dbdad9}
+.hol .sm{font-size:14px}
+.ht{margin-top:8px}.ht caption{text-align:left;font-size:22px;font-weight:700;padding-bottom:10px;color:var(--tx)}
+.ht{table-layout:fixed}.ht th:nth-child(1){width:27%}.ht th:nth-child(2){width:27%}.ht th:nth-child(3){width:26%}.ht td{color:var(--tx)}.ht td b{white-space:normal}.ht .hn td{background:#e8f1f8}.ht td small{display:block}
+.tg{display:inline-block;background:#fcd6c3;color:#6e3619;font-size:13px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.hp{margin:10px 0 24px}.hp summary{cursor:pointer;color:var(--blue);text-decoration:underline;font-size:19px;margin-bottom:12px}
+.hf{border-top:4px solid var(--blue);padding-top:6px;margin-bottom:40px}.hf h2{border:0;padding-bottom:0;margin-bottom:10px}
+.hf label{display:block;font-weight:700;margin:14px 0 6px}.hf input,.hf select{font:inherit;font-size:19px;border:2px solid var(--tx);padding:6px 10px;min-height:44px;background:#fff}
+.hq div{display:flex;gap:6px}.hq input{width:12em;text-transform:uppercase}.hq button{margin:0}
+.hr{border-left:10px solid var(--blue);padding:10px 0 10px 18px;margin-top:20px}.hr b{font-size:19px}.hr p{color:var(--tx);margin:6px 0 4px}
+.hf .er{color:#d4351c;font-weight:700;margin-top:14px}
+.hs{grid-template-columns:200px 1fr;border-top:0}
+@media(max-width:768px){.hnx>strong{font-size:30px}.ht{table-layout:auto}.hol .tp{padding:16px 12px 4px}.hs{grid-template-columns:1fr}.hs dt{border:0;padding-bottom:0}}

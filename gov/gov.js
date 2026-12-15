@@ -9,12 +9,14 @@ import BACK from './dept/siv-back.js?v=tpugyn';
 import SIV from './dept/siv.js?v=fm3';
 import EKS from './dept/eks.js?v=fm3';
 import FIS from './dept/fis.js?v=pl1';
-import FOR from './dept/for.js?v=fm3';
+import FOR from './dept/for.js?v=hol5';
 import ENS from './dept/ens.js?v=fm3';
 import SAL from './dept/sal.js?v=fm3';
 import { LAWS } from './laws.js?v=tpugyn';
 import { COUNCIL, SEVEN, AGENCY, FREE, FIRM } from './orgs.js?v=tpugyn';
 import * as FORM from './form.js?v=fm2';
+import * as HOLP from './holpage.js?v=hol5';
+import * as HD from './holidays.js?v=hol5';
 
 const $ = (q) => document.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -44,7 +46,7 @@ const SERV = [
   [['公民身份与生活', 'Sivilte ko vivra'], [[['出生、死亡、婚姻与民事', 'Naksal, morkal, mevra ko al leksmo sivil'], 'home-affairs.html?s=civil'], [['护照与通行证', 'Pasatormas ko tormas de pasa'], 'home-affairs.html?s=pass'], [['签证', 'Entratorma'], 'foreign-affairs.html?s=visa'], [['医疗', 'Medikal'], 'health.html']]],
   [['天气与出行', 'Seiral ko travla'], [[['天气预报与预警', 'Seiral ko preklamals'], 'weather/index.html', ['国家气象厅', 'Meteorofra']], [['实时路况', 'Al veras takara'], 'transport/index.html', ['联邦交通局', 'Travofra']], [['火车', 'Fernikvera'], 'rail/index.html', ['阿特利尔国家铁路，独立公司', 'Fernikvera de Ataliar, un merkorpa librik']], [['出国旅行建议', 'Travla en lo taras'], 'foreign-affairs.html?s=travel']]],
   [['工作与税务', 'Obra ko fiskal'], [[['缴税', 'Fiskalkolval'], 'economy.html?s=tax'], [['企业登记', 'Merkorpa'], 'economy.html?s=firm'], [['基本生活保障', 'Vivral'], 'economy.html?s=base'], [['政府招聘', 'Obra en goverkorpa'], 'jobs.html']]],
-  [['时间与研究', 'Kara ko reskal'], [[['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['研究与统计', 'Reskal ko numras'], 'data-research.html']]],
+  [['时间与研究', 'Kara ko reskal'], [[['国家标准时', 'Kara de Ataliar'], 'time-service.html'], [['公共假期', 'Al festas publikal'], 'holidays.html'], [['研究与统计', 'Reskal ko numras'], 'data-research.html']]],
 ];
 const index = () => [...Object.values(DEPT).flatMap((d) => Object.entries(d.services).map(([k, x]) => [x.n, `${d.href}?s=${k}`])), ...SERV.flatMap(([, l]) => l.map(([n, h]) => [n, h])), ...[COUNCIL, ...SEVEN].flatMap((o) => [[o.n, 'departments.html#' + o.id], ...o.l]), ...[...AGENCY, ...FREE, ...FIRM].filter((o) => o.h).map((o) => [o.n, o.h]), ...G0.flatMap((g) => g.items.map((i) => [i.t, `gazette.html?n=${g.y}-${g.no}`]))];
 let live = null;
@@ -54,8 +56,9 @@ function takara() {
   const moms = new Map(), mom = (t) => { const k = t.toFixed(3); if (!moms.has(k)) moms.set(k, E.moment(B, t, { issue: now.day, script })); return moms.get(k); }, O = { M: (d, h) => mom(d + h / 28) };
   const c = B.c.find((x) => x[0] === '叙拉古'), o = E.now(mom(now.t), E.site(B, c[4], c[5], c[8], c[9])), N = roadnet(E, FL, B, RDJ, now.day, mom), sh = N.levels(0).filter((z) => z.l === 3).length, hol = noTrain(E.dayToDate(now.day));
   const bad = LINES.filter((l) => l.st.some((s) => { const x = B.c.find((y) => y[0] === s); return wx(E.daySummary(B, E.site(B, x[4], x[5], x[8], x[9]), now.day, O, 4))[0] >= 2; })).length, a = E.dayToDate(now.day);
-  const fest = a.m === 12 && a.d < 18 ? [['圣安卡洛斯日，12 月 18 日至 21 日', 'Ankaloskana, 18 vi 21 de Dedovkama'], 18 - a.d] : a.m === 12 && a.d <= 21 ? [['圣安卡洛斯日', 'Ankaloskana'], 0] : a.m === 12 ? [['新年，1 月 1 日至 5 日', 'Primkana, 1 vi 5 de Unkama'], 27 - a.d] : a.m === 1 && a.d <= 5 ? [['新年', 'Primkana'], 0] : null;
-  return live = [[['叙拉古的天气', 'Seiral en Syrakuse'], [`${WX[o.ic]?.[0] || ''} ${String(Math.round(o.T)).replace('-', '−')}°`, `${WX[o.ic]?.[1] || ''}, ${String(Math.round(o.T)).replace('-', '−')}°`], 'weather/index.html'], [['预警', 'Preklamals'], top ? [`最高${COL[top.l][0]}，${HZ[top.h][0]}`, `Supra ${COL[top.l][1]}, ${HZ[top.h][1]}`] : ['没有预警', 'Ni un preklamal'], 'weather/warnings.html'], [['公路', 'Al veras'], sh ? [`${sh} 段封闭`, `${sh} klosa`] : ['全部开放', 'Klara'], 'transport/index.html'], [['火车', 'Fernikvera'], hol ? ['今天没有火车', 'Takana ni un fernikvera'] : bad ? [`${bad} 条线路受天气影响`, `Al seiral kamba ${bad} veras de fernikvera`] : ['正常', 'Klara'], 'rail/status.html'], ...(fest ? [[['假期', 'Festa'], fest[1] ? [`${fest[0][0]}，还有 ${fest[1]} 天`, `${fest[0][1]}, posta ${fest[1]} kanas`] : fest[0], 'gazette.html']] : [])];
+  const md = (x) => { const p = E.dayToDate(x.a), q = E.dayToDate(x.b); return x.a === x.b ? [`${p.m} 月 ${p.d} 日`, `${p.d} de ${MON[p.m - 1]}`] : [`${p.m} 月 ${p.d} 日至 ${q.d} 日`, `${p.d} vi ${q.d} de ${MON[p.m - 1]}`]; };
+  const nh = HD.next(E, now.day), nl = nh ? nh.a - now.day : 99, fest = nh && nl <= 26 ? [nl > 0 ? [`${HD.nameOf(nh)[0]}，${md(nh)[0]}`, `${HD.nameOf(nh)[1]}, ${md(nh)[1]}`] : HD.nameOf(nh), nl] : null;
+  return live = [[['叙拉古的天气', 'Seiral en Syrakuse'], [`${WX[o.ic]?.[0] || ''} ${String(Math.round(o.T)).replace('-', '−')}°`, `${WX[o.ic]?.[1] || ''}, ${String(Math.round(o.T)).replace('-', '−')}°`], 'weather/index.html'], [['预警', 'Preklamals'], top ? [`最高${COL[top.l][0]}，${HZ[top.h][0]}`, `Supra ${COL[top.l][1]}, ${HZ[top.h][1]}`] : ['没有预警', 'Ni un preklamal'], 'weather/warnings.html'], [['公路', 'Al veras'], sh ? [`${sh} 段封闭`, `${sh} klosa`] : ['全部开放', 'Klara'], 'transport/index.html'], [['火车', 'Fernikvera'], hol ? ['今天没有火车', 'Takana ni un fernikvera'] : bad ? [`${bad} 条线路受天气影响`, `Al seiral kamba ${bad} veras de fernikvera`] : ['正常', 'Klara'], 'rail/status.html'], ...(fest ? [[['假期', 'Festa'], fest[1] ? [`${fest[0][0]}，还有 ${fest[1]} 天`, `${fest[0][1]}, posta ${fest[1]} kanas`] : fest[0], 'holidays.html']] : [])];
 }
 const gz = (g, i) => `<li><a href="gazette.html?n=${g.y}-${g.no}">${bi(i.t)}</a><small>${plain(date(g))}，${plain(ORG.get(i.org)?.n || COUNCIL.n)}</small></li>`;
 function home() {
@@ -78,7 +81,7 @@ const orgs = () => shell(`<div class="w mn"><h1>${bi(['政府机构', 'Al ofras 
 function dept() {
   const D = DEPT[document.body.dataset.org], o = ORG.get(D.id), k = Q.get('s'), S = D.services[k], url = (x) => `${D.href}?s=${x}`;
   let M; const mm = {}, wx = (z) => { if (!M) { E.prepare(B); M = E.moment(B, now.t, { issue: now.day, script }); } const x = B.c.find((y) => y[0] === z); return E.now(M, E.site(B, x[4], x[5], x[8], x[9])); };
-  const hd = E.dayToDate(now.day), fest = (hd.m === 12 && (hd.d === 16 || (hd.d >= 18 && hd.d <= 21))) || (hd.m === 1 && hd.d <= 5), open = [['办公', 'Obra'], fest ? ['假期，临时值班', 'Festa. Al viglors servo'] : now.hour >= 9 && now.hour < 18 ? ['正在办公，18:00 结束', 'Al ofras kasta obra; olu klosa en 18:00'] : ['已下班，09:00 开始', 'Klosa vi 09:00']];
+  const hd = E.dayToDate(now.day), fest = !!HD.holidayOn(E, now.day), open = [['办公', 'Obra'], fest ? ['假期，临时值班', 'Festa. Al viglors servo'] : now.hour >= 9 && now.hour < 18 ? ['正在办公，18:00 结束', 'Al ofras kasta obra; olu klosa en 18:00'] : ['已下班，09:00 开始', 'Klosa vi 09:00']];
   const c = { E, B, now, bi, plain, date, wx, memo: (k, f) => mm[k] ??= f(), warn: (day, l) => (FC.w || []).filter((w) => w.d === day - FC.day && w.l >= l), prov: (z) => B.c.find((x) => z.startsWith(x[0]))?.[1] || z };
   const bold = (x) => x.map((z) => z.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')), body = (b) => b.map(([t, x, u]) => t === 'h' ? `<h3>${bi(x)}</h3>` : t === 'k' ? `<dl class="kv">${Object.entries({ who: ['适用对象', 'Por kvera'], doc: ['所需材料', 'Al tormas'], fee: ['费用', 'Pagal'], time: ['期限', 'Kara'], at: ['受理机关', 'Ofra'] }).filter(([z]) => x[z]).map(([z, l]) => `<dt>${bi(l)}</dt><dd>${bi(x[z])}</dd>`).join('')}</dl>` : t === 'o' ? `<ol class="dot">${x.map((y) => `<li>${bi(bold(y))}</li>`).join('')}</ol>` : t === 'a' ? `<p><a class="go" href="${u}">${bi(x)}</a></p>` : t === 'q' ? `<blockquote>${bi(x)}</blockquote>` : t === 'w' ? `<div class="warn"><i aria-hidden="true">!</i><strong>${bi(bold(x))}</strong></div>` : t === 'i' ? `<div class="inset">${bi(bold(x))}</div>` : t === 'c' ? `<div class="contact">${x.map((y) => `<p>${bi(bold(y))}</p>`).join('')}</div>` : t === 'd' ? `<details class="more"><summary>${bi(x)}</summary>${body(u)}</details>` : t === 'l' ? `<ul class="dot">${x.map((y) => `<li>${bi(bold(y))}</li>`).join('')}</ul>` : `<p>${bi(x)}</p>`).join('');
   const band = (h, x, cp) => `<div class="band"><div class="w"><div class="bc"><a href="index.html">${plain(['首页', 'Mela'])}</a> › <a href="departments.html">${plain(['政府机构', 'Al ofras'])}</a> › ${S ? `<a href="${D.href}">${plain(o.n)}</a> › ${plain(S.n)}` : plain(o.n)}</div>${cp ? `<p class="bcap">${bi(cp)}</p>` : ''}<h1>${bi(h)}</h1>${x ? `<p>${bi(x)}</p>` : ''}</div></div>`;
@@ -146,14 +149,15 @@ function laws() {
 }
 
 /* ---------- 运行 ---------- */
-const fctx = () => ({ shell, bi, plain, Q, E, now, full, rerender: render });
-const TT = { form: ['网上办事 - GOV.AT', 'Servos su ta mela - GOV.AT'], home: ['阿特利尔联邦政府 - GOV.AT', 'Goverkorpa de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'], laws: ['法规 - GOV.AT', 'Al leksmos - GOV.AT'] };
+const fctx = () => ({ shell, bi, plain, Q, E, now, full, mode, G: G0, rerender: render });
+const TT = { form: ['网上办事 - GOV.AT', 'Servos su ta mela - GOV.AT'], home: ['阿特利尔联邦政府 - GOV.AT', 'Goverkorpa de Ataliar - GOV.AT'], orgs: ['政府机构 - GOV.AT', 'Al ofras - GOV.AT'], gazette: ['联邦公报 - GOV.AT', 'Folia Leksik - GOV.AT'], laws: ['法规 - GOV.AT', 'Al leksmos - GOV.AT'], holidays: ['公共假期 - GOV.AT', 'Al festas publikal - GOV.AT'] };
 if (page === 'dept') { const D = DEPT[document.body.dataset.org], n = (D.services[Q.get('s')] || ORG.get(D.id)).n; TT.dept = [`${n[0]} - GOV.AT`, `${n[1]} - GOV.AT`]; }
-function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette, dept, laws, form: () => FORM.render(fctx()) }[page](); clock(); if (page === 'form') app.querySelector('.fes')?.focus(); if (page === 'gazette') lay(); scrollTo({ top: y, behavior: 'instant' }); }
+function render() { document.body.className = mode === 'both' ? 'both' : 'only-' + mode; document.documentElement.lang = mode === 'at' ? 'art-x-ataliar' : 'zh-CN'; document.title = plain(TT[page]); const y = scrollY; app.innerHTML = { home, orgs, gazette, dept, laws, form: () => FORM.render(fctx()), holidays: () => HOLP.render(fctx()) }[page](); clock(); if (page === 'form') app.querySelector('.fes')?.focus(); if (page === 'gazette') lay(); scrollTo({ top: y, behavior: 'instant' }); }
 function find() { const v = $('#q').value.trim().toLowerCase(), box = $('#res'); if (!v) { box.hidden = true; return; } const seen = new Set(), l = index().filter(([n, h]) => (n[0].toLowerCase().includes(v) || n[1].toLowerCase().includes(v)) && !seen.has(n[0]) && seen.add(n[0])).slice(0, 8); box.hidden = false; box.innerHTML = l.map(([n, h]) => `<a href="${h}">${bi(n)}</a>`).join('') || `<p>${plain(['没有找到', 'Ni kavo viski'])}</p>`; }
-app.addEventListener('click', (e) => { if (e.target.closest('[data-print]')) { print(); return; } const b = e.target.closest('[data-lang]'); if (b) { mode = b.dataset.lang; store.set('met-lang', mode); render(); } else if ($('#res') && !e.target.closest('.search')) $('#res').hidden = true; });
+app.addEventListener('click', (e) => { if (page === 'holidays') HOLP.click(e, fctx()); if (e.target.closest('[data-print]')) { print(); return; } const b = e.target.closest('[data-lang]'); if (b) { mode = b.dataset.lang; store.set('met-lang', mode); render(); } else if ($('#res') && !e.target.closest('.search')) $('#res').hidden = true; });
 app.addEventListener('input', (e) => { if (e.target.id === 'q') find(); });
-app.addEventListener('submit', (e) => { if (page === 'form') { FORM.onSubmit(e, fctx()); return; } e.preventDefault(); find(); const a = $('#res a'); if (a) a.focus(); });
+app.addEventListener('change', (e) => { if (page === 'holidays') HOLP.change(e, fctx()); });
+app.addEventListener('submit', (e) => { if (page === 'form') { FORM.onSubmit(e, fctx()); return; } if (page === 'holidays') { HOLP.submit(e, fctx()); return; } e.preventDefault(); find(); const a = $('#res a'); if (a) a.focus(); });
 render();
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 setInterval(clock, 5000);

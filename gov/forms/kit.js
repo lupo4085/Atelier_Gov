@@ -5,7 +5,7 @@
 // 只写在 local 里的回答（姓名、地址、说明）不进编号，只在提交它的设备上显示。
 // flow(q, H) 写进度：H.accept()、H.step()、H.ask()（补件）、H.done()（办结或批准）、H.no()（不予批准）；
 // H.W(d, n) 往后数 n 个办公日；H.r(k, n) 由编号散列得到 0 到 n−1 的数，同一编号永远相同。
-import { chk, hash } from '../formlib.js?v=fm2';
+import { chk, hash } from '../formlib.js?v=hol5';
 
 const G = {
   accept: ['已受理您的申请。', 'Vira kavo aksepa tev prevalal.'],

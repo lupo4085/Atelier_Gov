@@ -8,6 +8,8 @@ export const AREA = {
   WN: '温尔斯特省', VK: '维尔斯克省', HN: '赫尔弗恩省', TD: '斯隆达克省', GH: '格里姆霍尔德省', KD: '卡尔德伦省', IM: '伊斯克莫省', SV: '斯坦瓦尔德省', DF: '杜恩菲尔省', TS: '托尔斯克省', AV: '阿尔弗雷克省', BH: '布伦霍尔特省', FV: '弗罗斯特韦尔省',
   HK: '赫恩凯斯省', AK: '安可米省', CH: '切尔省', DK: '德拉斯科夫省', MC: '米尔凯恩斯省', SN: '萨尔森省', VH: '沃克哈尔德省', RD: '雷德斯克省', AT: '安特洛姆省', KV: '克雷沃斯特省', TK: '图尔梅克省', OV: '奥斯特瓦恩省', MK: '穆恩斯科格省',
 };
+// 各邮区所在省的阿特利尔语名（邮政、公共假期等共用）
+export const AREA_AT = { 叙拉古特别行政区: 'Syrakuse', 叙拉古省: 'Syrakuse', 特米尔省: 'Temir', 博落格省: 'Bolokg', 埃尔登省: 'Elton', 格洛博省: 'Globo', 特雷尔汗省: 'Trelhan', 维尔米斯省: 'Velmirs', 科尔斯泰省: 'Korstead', 安瑟尔姆省: 'Anselm', 哈尔沃恩省: 'Halvorn', 诺尔克雷斯特省: 'Nolkrest', 法尔德里斯省: 'Faldris', 奥尔姆斯泰省: 'Olmstead', 温德拉斯省: 'Windrath', 吕斯科恩省: 'Lyskern', 温尔斯特省: 'Wennerster', 维尔斯克省: 'Vilsk', 赫尔弗恩省: 'Helvurn', 斯隆达克省: 'Throndak', 格里姆霍尔德省: 'Grimhold', 卡尔德伦省: 'Kaldren', 伊斯克莫省: 'Iskmor', 斯坦瓦尔德省: 'Stenvald', 杜恩菲尔省: 'Durnfel', 托尔斯克省: 'Torsk', 阿尔弗雷克省: 'Alvrek', 布伦霍尔特省: 'Brenholt', 弗罗斯特韦尔省: 'Frostvell', 赫恩凯斯省: 'Hernskeis', 安可米省: 'Ankomi', 切尔省: 'Chelm', 德拉斯科夫省: 'Draskov', 米尔凯恩斯省: 'Milcairns', 萨尔森省: 'Salthen', 沃克哈尔德省: 'Vorkhald', 雷德斯克省: 'Redsk', 安特洛姆省: 'Antrolm', 克雷沃斯特省: 'Krevost', 图尔梅克省: 'Tulmek', 奥斯特瓦恩省: 'Ostvarn', 穆恩斯科格省: 'Murnskog' };
 const UNIT = 'ABDEFGHJKLNPQRSTUWXYZ';
 const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 export const units = (out, sector) => { const o = []; for (const a of UNIT) for (const b of UNIT) if (hash('v3' + out + sector + a + b) % 7 < 2) o.push(a + b); return o; };

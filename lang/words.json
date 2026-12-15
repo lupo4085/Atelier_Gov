@@ -3437,6 +3437,30 @@
    "form": "maro（海）+ dista（远、距离）；复数 marodistas",
    "status": "待审",
    "source": "气象厅文字版海区预报（2026-12-10 会话）"
+  },
+  {
+   "w": "kanatabra",
+   "zh": "日历",
+   "layer": "新层",
+   "form": "kana + tabra（日子的表）",
+   "status": "待审",
+   "source": "GOV.AT 公共假期页（2026-12-15）"
+  },
+  {
+   "w": "marporta",
+   "zh": "港口",
+   "layer": "新层",
+   "form": "maro + porta（海的门）",
+   "status": "待审",
+   "source": "GOV.AT 公共假期页（2026-12-15）"
+  },
+  {
+   "w": "flagora",
+   "zh": "旗帜",
+   "layer": "新层",
+   "form": "新根（三音节）",
+   "status": "待审",
+   "source": "GOV.AT 公共假期页·战争罪行反思日（2026-12-15）"
   }
  ],
  "names": [
@@ -3804,7 +3828,9 @@
   "wind",
   "windt",
   "zh",
-  "zm"
+  "zm",
+  "uid",
+  "prodid"
  ],
  "manual_todo": [
   "2.5.3 机构名称表补入七部新名与两院名（改手册）",

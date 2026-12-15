@@ -5,7 +5,7 @@
 //   ../gov/data/gazette.json —— 联邦主席的每一道临时命令公布时自动在宪法法庭备案，行政院追认后备案终结，四十八小时内未追认的记为失效。
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
-import { holiday } from '../gov/formlib.js?v=fm2';
+import { holiday } from '../gov/formlib.js?v=hol5';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);
 const C = document.body.dataset.court; // 'sup' | 'con'
