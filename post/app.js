@@ -4,7 +4,7 @@
 import * as E from '../weather/engine.js?v=tps0ln';
 import { MON } from '../weather/i18n.js?v=tps0ln';
 import { AREA, AREA_AT, build, parse, sample, norm } from '../gov/postcode.js?v=hol1';
-import { holidayOn, nameOf, year as holYear } from '../gov/holidays.js?v=hol4';
+import { holidayOn, nameOf, year as holYear } from '../gov/holidays.js?v=hol5';
 import { KINDS, WCLASS, KEEP, fmt as fmtN, hash, hourOf, encode, decode, letterFor, districts } from './mail.js?v=ps5';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app'), page = document.body.dataset.page, Q = new URLSearchParams(location.search);

@@ -36,7 +36,7 @@ const ss = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k) || 
 const ls = { get: (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 无痕 */ } } };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-import { holiday, workdays, chk, hash } from './formlib.js?v=hol4';
+import { holiday, workdays, chk, hash } from './formlib.js?v=hol5';
 
 export function render(c) {
   const { shell, bi, plain, Q, E, now, full } = c;
