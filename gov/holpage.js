@@ -1,7 +1,7 @@
 // 公共假期页（holidays.html），仿英国政府网站的 bank holidays 页：
 // 按地区分页签；下一个公共假期；今年、明年的假期表；以往的假期；按省或邮编查鬼灵节；下载日历文件（.ics）和数据（.json）。
 // 日期与依据全部来自 gov/holidays.js。
-import * as H from './holidays.js?v=hol5';
+import * as H from './holidays.js?v=hol6';
 import { MON } from '../weather/i18n.js?v=tpugyn';
 
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* 无痕模式 */ } } };
@@ -12,9 +12,11 @@ function span(E, x) {
   const a = E.dayToDate(x.a), b = E.dayToDate(x.b);
   return x.a === x.b ? md(a) : [`${a.m} 月 ${a.d} 日至 ${b.d} 日`, `De ${a.d} vi ${b.d} de ${MON[a.m - 1]}`];
 }
+// 中文只写周日次，不夹阿特利尔语的日名；第 12 日是周末，第 13 日是安息日
+const ZW = (p) => p === 12 ? '周第 12 日（周末）' : p === 13 ? '周第 13 日（安息日）' : `周第 ${p} 日`;
 function wdays(E, x) {
   const a = E.dayToDate(x.a).d, b = E.dayToDate(x.b).d, p = H.wd(a), q = H.wd(b);
-  return x.a === x.b ? [`第 ${p} 日 · ${H.WEEK[p - 1]}`, H.WEEK[p - 1]] : [`第 ${p} 至 ${q} 日 · ${H.WEEK[p - 1]}–${H.WEEK[q - 1]}`, `${H.WEEK[p - 1]}–${H.WEEK[q - 1]}`];
+  return x.a === x.b ? [ZW(p), H.WEEK[p - 1]] : [`周第 ${p} 至 ${q} 日`, `${H.WEEK[p - 1]}–${H.WEEK[q - 1]}`];
 }
 const BASIS = { fixed: ['每年固定', 'Egal en al soma kavora'], decree: ['行政院规定', 'Al Goverkonsil dekra'], prov: ['各省规定', 'Al kantras federik dekra'] };
 
@@ -28,7 +30,7 @@ function weekend(c) {
   const { bi, E, now } = c, y = E.dayToDate(now.day).y, S = H.year(E, y, 'ghost', Infinity).filter((x) => x.sub);
   const d = (n) => { const a = E.dayToDate(n); return [`${a.m} 月 ${a.d} 日`, `${a.d} de ${MON[a.m - 1]}`]; };
   return `<section><h2>${bi(['公共假期遇到周末', 'Si un festa publikal esta en Jorena o Ankira'])}</h2><p>${bi(['阿特利尔历每月 26 日，正好是两个十三日周，所以每个日子每年都落在同一个周日次上，公共假期的周日次也每年不变。', 'Al kama de Ataliar avra 26 kanas: dov semanas de 13 kanas. Por ta, al soma kana esta en al kana egal de al semana en al soma kavora; al festas publikal anke.'])}</p>
-<p>${bi(['公共假期落在周末 Jorena、安息日 Ankira，或者和另一个公共假期重叠的，在假期之后的第一个工作日补休一天。', 'Si un festa publikal esta en Jorena, en Ankira o en un festa altrik, al kinas reposa en al kana de obra primik posta al festa.'])}</p>${S.length ? `<ul class="dot">${S.map((x) => `<li>${bi([`${x.h.n[0]}（${d(x.sub.a)[0]}，${H.WEEK[H.wd(E.dayToDate(x.sub.a).d) - 1]}）：${d(x.a)[0]}补休${x.h.areas ? '，只在规定了鬼灵节的省' : ''}。`, `${x.h.n[1]} (${d(x.sub.a)[1]}, ${H.WEEK[H.wd(E.dayToDate(x.sub.a).d) - 1]}): al kana de reposa esta ${d(x.a)[1]}${x.h.areas ? ', sola en al kantras ke avra al Festa de Sulmas' : ''}.`])}</li>`).join('')}</ul>` : ''}
+<p>${bi(['公共假期落在周末（周第 12 日）、安息日（周第 13 日），或者和另一个公共假期重叠的，在假期之后的第一个工作日补休一天。', 'Si un festa publikal esta en Jorena, en Ankira o en un festa altrik, al kinas reposa en al kana de obra primik posta al festa.'])}</p>${S.length ? `<ul class="dot">${S.map((x) => `<li>${bi([`${x.h.n[0]}（${d(x.sub.a)[0]}，${ZW(H.wd(E.dayToDate(x.sub.a).d)).replace('周第 ', '第 ')}）：${d(x.a)[0]}补休${x.h.areas ? '，只在规定了鬼灵节的省' : ''}。`, `${x.h.n[1]} (${d(x.sub.a)[1]}, ${H.WEEK[H.wd(E.dayToDate(x.sub.a).d) - 1]}): al kana de reposa esta ${d(x.a)[1]}${x.h.areas ? ', sola en al kantras ke avra al Festa de Sulmas' : ''}.`])}</li>`).join('')}</ul>` : ''}
 <p>${bi(['在公共假期内工作的人，用人单位应当在假期结束后一个月内安排同等天数的补休。', 'Si un kina obra en un festa publikal, sev obrakorpa sevu dovo vi olu al soma numra de kanas de reposa, ante un kama posta al festa.'])}</p></section>`;
 }
 
