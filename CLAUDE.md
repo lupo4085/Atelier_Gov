@@ -85,6 +85,11 @@
 - 子站 `parliament/`，民议院与参议院一个站；开会日、会期、选举日历、年度预算法都由 `parliament/app.js` 按阿特利尔历推算
 - 财政立法只经民议院；其他法案由值班台「议会法案」栏写 `parliament/data/bills.json`，每个阶段日期一到才显示
 
+### 公共假期
+
+- 页面 `holidays.html`，数据与计算在 `gov/holidays.js`（日期、地区、依据、.ics/.json 导出），页面在 `gov/holpage.js`
+- 新写的「节日」判断应当从 `gov/holidays.js` 取（`holidayOn`、`year`、`next`），不另写一份
+
 ### 关键配置常量（github-api.js）
 
 ```javascript

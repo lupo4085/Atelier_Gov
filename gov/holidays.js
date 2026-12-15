@@ -1,0 +1,95 @@
+// 公共假期：日期、适用地区、依据。holidays.html 用它；以后表单、邮政、议会等各处的「节日」都应当从这里取。
+// 浏览器和 Node 都能用，不碰页面。E 是 weather/engine.js（历法）。
+// 阿特利尔历每月 26 日 = 两个十三日周，周与月对齐：同一个日子每年都落在同一个周日次上，所以公共假期从不落在周末，不设补假。
+import { AREA, AREA_AT } from './postcode.js?v=hol1';
+
+export const FOUNDED = 2093; // 联邦共和国 AG 2092-12-16 成立；公共假期从 AG 2093 年算起
+
+// 十三日周的名字（手册 v8.2「星期」）：第 12 日 Jorena 是周末，第 13 日 Ankira 是安息日
+export const WEEK = ['Fervela', 'Klarvena', 'Nordana', 'Verdola', 'Kordana', 'Regalta', 'Grondira', 'Relvona', 'Gelvana', 'Dormeva', 'Frostala', 'Jorena', 'Ankira'];
+export const wd = (d) => ((d - 1) % 13) + 1;
+
+// 鬼灵节是地区性公共假期，由各省自己规定。下面是规定了鬼灵节的省（邮区字母）。【待审】哪几个省、哪一天
+export const GHOST = ['SY', 'SK', 'TM', 'GL', 'VM', 'KS'];
+
+// by：law 法律固定；decree 行政院当年 11 月的规定（新年由上一年的规定定下）；prov 各省规定
+export const HOL = [
+  { id: 'ny', n: ['新年', 'Primkana'], m: 1, d: 1, len: 5, by: 'decree', prev: 1,
+    x: ['新年公共假期由上一年 11 月行政院会议规定，惯例为 1 月 1 日至 5 日。', 'Al Goverkonsil dekra al festa publikal de Primkana en Deunkama de al kavora ante; komo al kavoras ante, olu esta de 1 vi 5 de Unkama.'] },
+  { id: 'ghost', n: ['鬼灵节', 'Al Festa de Sulmas'], m: 9, d: 9, len: 1, by: 'prov', areas: GHOST,
+    x: ['西部几个省的地区性公共假期，纪念死在港口的亡魂。其他地方许多用人单位这天也放假，但在法律上不是公共假期。', 'Ta esta un festa publikal de uns kantras federik de vespa, por al sulmas ke kavo morka en al marportas. En al kantras altrik, uns obrakorpas anke reposa en ta kana; mi al leksmo ni dekra olu un festa publikal.'] },
+  { id: 'nf', n: ['建国纪念日', 'Al kana de al fondra de Ataliar'], m: 12, d: 16, len: 1, by: 'law',
+    x: ['纪念 AG 2092 年 12 月 16 日联邦共和国成立。日期由法律固定，每年相同。', 'Por al fondra de Ataliar Federik Republal en 16 de Dedovkama, 2092. Al leksmo dekra al kana; olu esta egal en al soma kavora.'] },
+  { id: 'ank', n: ['圣安卡洛斯日', 'Ankaloskana'], m: 12, d: 18, len: 4, by: 'decree',
+    x: ['由行政院每年 11 月规定，惯例为 12 月 18 日至 21 日。19 日至 21 日教堂闭堂，各家在门廊点灯。', 'Al Goverkonsil dekra olu en Deunkama de al soma kavora; komo al kavoras ante, olu esta de 18 vi 21 de Dedovkama. De 19 vi 21, al talonas silve, ko al soma dorva krasa un lumva de porta.'] },
+];
+
+// 地区：national 全国；ghost 规定了鬼灵节的省。area 是邮区字母（可选），决定一个省属于哪一组
+export const REGION = {
+  national: { n: ['全国', 'Al soma Ataliar'], has: (h) => !h.areas },
+  ghost: { n: ['西部规定了鬼灵节的省', 'Al kantras de vespa ke avra al Festa de Sulmas'], has: () => true },
+};
+export const regionOf = (area) => GHOST.includes(area) ? 'ghost' : 'national';
+export const provinces = () => Object.entries(AREA).map(([k, zh]) => ({ k, zh, at: AREA_AT[zh] || zh, r: regionOf(k) }));
+
+// 行政院规定是 11 月 20 日刊登的：今年的圣安卡洛斯日、明年的新年都看今年 11 月 20 日以后有没有这份规定
+export const decreeDay = (E, y) => E.dateToDay(y, 11, 20);
+
+// 某一年里某地区的公共假期（按日期排序）。返回 { h, y, a（首日日序）, b（末日日序）, ok（规定是否已刊登）, dy（规定所属年份） }
+export function year(E, y, region = 'national', today = Infinity) {
+  if (y < FOUNDED) return [];
+  return HOL.filter(REGION[region].has).map((h) => {
+    const a = E.dateToDay(y, h.m, h.d), dy = h.prev ? y - 1 : y;
+    return { h, y, a, b: a + h.len - 1, dy, ok: h.by !== 'decree' || today >= decreeDay(E, dy) };
+  }).sort((p, q) => p.a - q.a);
+}
+
+// 某一天是不是公共假期（area 给邮区字母时把鬼灵节算进去）
+export function holidayOn(E, n, area) {
+  const a = E.dayToDate(n), r = area ? regionOf(area) : 'national';
+  return year(E, a.y, r).find((x) => n >= x.a && n <= x.b) || null;
+}
+
+// 从 from 起（含）的下一个公共假期
+export function next(E, from, region = 'national', today = from) {
+  const y = E.dayToDate(from).y;
+  for (let k = y; k <= y + 2; k++) { const x = year(E, k, region, today).find((z) => z.b >= from); if (x) return x; }
+  return null;
+}
+
+/* ---------- 沃尔日与地球时间 ----------
+   一个沃尔日 = 100800 秒（28 小时）。3 至 8 月叙拉古时间拨快一小时（与 weather/engine.js 的 volNow 相同）。
+   给日历文件用：某个沃尔日 0:00 在地球上是哪一刻。 */
+export function startMs(E, n) {
+  const a = E.dayToDate(n), dst = a.m >= 3 && a.m <= 8 ? 3600 : 0;
+  return E.EPOCH + (n * E.DAY - dst) * 1000;
+}
+
+// iCalendar（RFC 5545）。名字用页面当前的语言
+export function ics(E, items, name, lang) {
+  const T = (p) => lang === 'at' ? p[1] : p[0], st = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
+  const fold = (l) => { const o = []; let s = l; while (new TextEncoder().encode(s).length > 73) { let k = 73; while (new TextEncoder().encode(s.slice(0, k)).length > 73) k--; o.push(s.slice(0, k)); s = ' ' + s.slice(k); } o.push(s); return o.join('\r\n'); };
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GOV.AT//Festas publikal//AT', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${esc(name)}`];
+  for (const x of items) {
+    const a = E.dayToDate(x.a), b = E.dayToDate(x.b);
+    const span = x.a === x.b ? T([`AG ${a.y} 年 ${a.m} 月 ${a.d} 日`, `${a.d} de ${MONTH[a.m - 1]}, ${a.y}`]) : T([`AG ${a.y} 年 ${a.m} 月 ${a.d} 日至 ${b.d} 日`, `De ${a.d} vi ${b.d} de ${MONTH[a.m - 1]}, ${a.y}`]);
+    L.push('BEGIN:VEVENT', `UID:${x.h.id}-${x.y}@gov.at`, `DTSTAMP:${st(Date.now())}`, `DTSTART:${st(startMs(E, x.a))}`, `DTEND:${st(startMs(E, x.b + 1))}`,
+      `SUMMARY:${esc(`${T(x.h.n)} · AG ${x.y}`)}`,
+      `DESCRIPTION:${esc(`${T(['沃尔时间：', 'Al kara de Vol: '])}${span}${T(['。', '.'])}\n${T(x.h.x)}\n${T(['一个沃尔日有 28 小时。', 'Un kana de Vol avra 28 kaoras.'])}`)}`,
+      'TRANSP:TRANSPARENT', 'END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  return L.map(fold).join('\r\n') + '\r\n';
+}
+
+// 机器可读的数据，格式仿英国政府的 bank-holidays.json
+export function json(E, years, today) {
+  const o = {};
+  for (const r of Object.keys(REGION)) o[r] = { division: r, name: REGION[r].n, events: years.flatMap((y) => year(E, y, r, today)).map((x) => { const a = E.dayToDate(x.a), b = E.dayToDate(x.b); return { id: x.h.id, title: x.h.n, start: iso(a), end: iso(b), days: x.h.len, weekday: [WEEK[wd(a.d) - 1], WEEK[wd(b.d) - 1]], basis: x.h.by, announced: x.ok, notes: x.h.x }; }) };
+  o.ghost.provinces = GHOST.map((k) => ({ code: k, name: [AREA[k], AREA_AT[AREA[k]]] }));
+  return o;
+}
+
+const iso = (a) => `${a.y}-${String(a.m).padStart(2, "0")}-${String(a.d).padStart(2, "0")}`;
+const MONTH = ['Unkama', 'Dovkama', 'Trelkama', 'Keskama', 'Pimkama', 'Sekkama', 'Norkama', 'Oldkama', 'Nivkama', 'Dekkama', 'Deunkama', 'Dedovkama'];
