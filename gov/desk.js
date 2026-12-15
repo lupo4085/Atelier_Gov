@@ -6,7 +6,7 @@ import { KINDS, WCLASS, encode, fmt, districts } from '../post/mail.js?v=tpugyn'
 import { dateToDay } from '../weather/engine.js?v=tpugyn';
 import * as WE from '../weather/engine.js?v=tpugyn';
 import { FORMS, applyCase } from './form.js?v=fm2';
-import { holiday, workdays, hash, chk } from './formlib.js?v=hol3';
+import { holiday, workdays, hash, chk } from './formlib.js?v=hol4';
 
 const $ = (q, r = document) => r.querySelector(q), app = $('#app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);

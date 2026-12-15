@@ -15,10 +15,11 @@ export const GHOST = ['SY', 'SK', 'TM', 'GL', 'VM', 'KS'];
 // 法定节庆分两类（《世界设定集》「法定节庆」）：hol 法定假日，带薪放假；mem 纪念日，不放假，国家机构举行纪念活动
 // by：fixed 每年固定的日期；decree 行政院当年 11 月的规定（新年由上一年的规定定下）；prov 各省规定
 // 法定假日落在周末或与另一个假日重叠时，在假日之后补休一个工作日（见 year）
-// 【待定】春季假期（三月，连休三日）还没有日期，暂不列出
 export const HOL = [
   { id: 'ny', kind: 'hol', n: ['新年', 'Primkana'], m: 1, d: 1, len: 5, by: 'decree', prev: 1,
     x: ['全年最长的法定假日。由上一年 11 月行政院会议规定，惯例为 1 月 1 日至 5 日；联邦主席和行政委员会在叙拉古发表年度全国讲话。', 'Al festas publikal altrik avra kanas meno pra ta. Al Goverkonsil dekra olu en Deunkama de al kavora ante; komo al kavoras ante, olu esta de 1 vi 5 de Unkama. Al Presidon ko al Goverkonsil parlo vi al soma Ataliar en Syrakuse.'] },
+  { id: 'spring', kind: 'hol', n: ['春季假期', 'Al Festa de al karima primik'], m: 3, d: 13, len: 4, by: 'fixed',
+    x: ['以传统农事与春分庆祝为主题，与契礼季重合。', 'Por al obra de al tara ko al festa de al kana egal de nokra ko darva, en al kara de al avanaras.'] },
   { id: 'moon', kind: 'mem', n: ['新月节', 'Al Festa de Jorena'], m: 4, d: 3, len: 1, by: 'fixed',
     x: ['全国非必要灯光熄灭一小时，时刻由阿特利尔大学天体物理学系每年公布。', 'Al lumvas ke ni esta primik merka un kaora en al soma Ataliar. Ataliar Universal dovo al kara en al soma kavora.'] },
   { id: 'labour', kind: 'hol', n: ['全国劳动节', 'Al Festa de Obra'], m: 5, d: 1, len: 4, by: 'fixed',

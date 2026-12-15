@@ -1,6 +1,6 @@
 // 能源、工业与基础设施部。供热负荷按气温计算：室外比设计气温还低时超过 100%
 import * as E from '../../weather/engine.js?v=tpugyn';
-import { holidayOn, nameOf, year as HY } from '../holidays.js?v=hol3';
+import { holidayOn, nameOf, year as HY } from '../holidays.js?v=hol4';
 const CT = ['叙拉古', '博落格', '温德拉斯', '温尔斯特', '维尔斯克', '托尔斯克', '切尔', '安可米', '米斯特'];
 const heat = (c) => c.memo('heat', () => CT.map((z) => { const x = c.B.c.find((y) => y[0] === z), o = c.wx(z), d = Math.min(...x[8]) - 13, geo = x[3] === 1, p = Math.max(6, Math.round((17 - o.T) / (17 - d) * (geo ? 88 : 97))); return { n: [z, x[1]], r: x[3], T: Math.round(o.T), p, s: p > 100 ? 2 : p >= 85 ? 1 : 0 }; }));
 const ST = [['正常', 'Klara'], ['紧张', 'Grava lev'], ['超出设计能力', 'Mora pra al forsa']], RG = [['西部', 'Vespa'], ['高原', 'Altara'], ['东部', 'Orta']], deg = (t) => String(t).replace('-', '−') + '°';
