@@ -2,6 +2,57 @@
  {
   "y": 2093,
   "m": 12,
+  "d": 16,
+  "day": 613,
+  "h": 2.3333333333333335,
+  "no": 57,
+  "items": [
+   {
+    "key": "nat2093",
+    "kind": "notice",
+    "org": "gover",
+    "t": [
+     "关于联邦共和国成立 1 周年纪念活动的通告",
+     "Publikal por al festa de Ataliar Federik Republal, 1"
+    ],
+    "to": [
+     "联邦各机关，各联邦省政府，叙拉古特别行政区政府，各市议会，各学校",
+     "Vi al ofras federik, al goverkorpas de kantra, al goverkorpa de Syrakuse, al konsils de urba ko al skolras"
+    ],
+    "pre": [
+     "AG 2092 年 12 月 16 日，阿特利尔联邦共和国成立。今天是联邦共和国成立 1 周年。现将纪念活动安排通告如下：",
+     "En 16 de Dedovkama, 2092, al Ataliar Federik Republal kavo naksa. Takana, al Republal avra 1 kavoras. Vira publiko kve vira kiru fara:"
+    ],
+    "b": [
+     [
+      "当日上午 10 时，行政院在叙拉古举行纪念仪式，由联邦主席致辞，广播现场播出。",
+      "Al 10:00, al Goverkonsil avra un festa en Syrakuse; al Presidon kiru parlo, ko al radio kiru dovo olu takara."
+     ],
+     [
+      "联邦各机关、各级政府和各学校在仪式开始时默哀一分钟，悼念为建立联邦共和国而牺牲的人。",
+      "Ven al festa naksa, al ofras federik, al soma goverkorpa ko al soma skolra silve por un kaminra, por rembe al kinas ke kavo morka por ke al Republal naksa."
+     ],
+     [
+      "12 月 16 日为工作日，不放假。",
+      "En 16 de Dedovkama esta un kana de obra, ni un festa."
+     ],
+     [
+      "国训：我们所知有限，我们所守无疆。",
+      "Whir nol kron. Whir hald na kron."
+     ]
+    ],
+    "end": [
+     "特此通告。",
+     "Vira publiko ta."
+    ],
+    "dn": 122,
+    "doc": "GOV 2093/122"
+   }
+  ]
+ },
+ {
+  "y": 2093,
+  "m": 12,
   "d": 14,
   "day": 611,
   "h": 16.85,
