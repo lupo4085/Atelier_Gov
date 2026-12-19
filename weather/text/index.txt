@@ -1,30 +1,37 @@
 Al premiral en skrimo sola
 ====================
 Ta folia avra sola skrimo, por ven al Komputtral esta lev. Olu ver kamba en al soma 7 kaoras.
-Publikit: 17 de Dedovkama, 2093, 21:00 (kara de Vol). Numer 1212. Postkara: 00:00.
+Publikit: 18 de Dedovkama, 2093, 00:00 (kara de Vol). Numer 1213. Postkara: 07:00.
 
 Al preklamals ke valga
 ------------
 
 [Takana]
-- Froma ruda: Kantra de Grimhold, Kantra de Frostvell, Kantra de Wennerster, ko altrik kantras.
-- Froma orva: Kantra de Wennerster, Kantra de Vilsk, Kantra de Stenvald, ko altrik kantras.
-- Froma golda: Kantra de Hernskeis, Kantra de Iskmor, Kantra de Murnskog, ko altrik kantras.
-- Vernatorva selva: Syrakuse, Kantra de Trelhan, Kantra de Syrakuse, ko altrik kantras.
-- Froma selva: Kantra de Hernskeis, Kantra de Elton, Kantra de Bolokg, ko altrik kantras.
-
-[Postkana]
 - Nevoratorva ruda: Kantra de Elton, Kantra de Bolokg, Kantra de Trelhan, Kantra de Grimhold, Kantra de Frostvell, Kantra de Vilsk, ko altrik kantras.
 - Vernatorva ruda: Kantra de Trelhan.
 - Nevoratorva orva: Kantra de Syrakuse, Kantra de Murnskog, Kantra de Grimhold, ko altrik kantras.
 - Vernatorva orva: Syrakuse, Kantra de Syrakuse, Kantra de Trelhan, Kantra de Draskov, ko altrik kantras.
-- Froma orva: Kantra de Grimhold, Kantra de Wennerster, ko altrik kantras.
+- Froma orva: Kantra de Wennerster, Kantra de Grimhold, ko altrik kantras.
 - Nevoratorva golda: Kantra de Chelm, Kantra de Hernskeis, Kantra de Vilsk, ko altrik kantras.
 - Vernatorva golda: Kantra de Trelhan, Kantra de Nolkrest, Kantra de Murnskog, Kantra de Draskov, Kantra de Ostvarn, ko altrik kantras.
-- Froma golda: Kantra de Wennerster, Kantra de Frostvell, Kantra de Throndak, ko altrik kantras.
-- Nevoratorva selva: Kantra de Hernskeis, Kantra de Chelm, Kantra de Wennerster, ko altrik kantras.
-- Vernatorva selva: Kantra de Murnskog, Syrakuse, Kantra de Trelhan, Kantra de Syrakuse, ko altrik kantras.
-- Froma selva: Kantra de Vilsk, Kantra de Chelm, Kantra de Murnskog, Kantra de Bolokg, Kantra de Elton, Kantra de Windrath, ko altrik kantras.
+- Froma golda: Kantra de Wennerster, Kantra de Frostvell, Kantra de Grimhold, ko altrik kantras.
+- Nevoratorva selva: Kantra de Syrakuse, Kantra de Hernskeis, Kantra de Chelm, ko altrik kantras.
+- Vernatorva selva: Kantra de Murnskog, Kantra de Bolokg, Kantra de Temir, Kantra de Anselm, ko altrik kantras.
+- Froma selva: Kantra de Vilsk, Kantra de Elton, Kantra de Murnskog, Kantra de Bolokg, Kantra de Windrath, Kantra de Hernskeis, Kantra de Chelm, Kantra de Redsk, ko altrik kantras.
+
+[Postkana]
+- Nevoratorva ruda: Kantra de Chelm, Kantra de Hernskeis, Kantra de Vilsk, ko altrik kantras.
+- Vernatorva ruda: Kantra de Trelhan.
+- Froma ruda: Kantra de Throndak, Kantra de Grimhold, Kantra de Frostvell, Kantra de Wennerster, ko altrik kantras.
+- Nevoratorva orva: Kantra de Trelhan, Kantra de Nolkrest, Kantra de Bolokg, ko altrik kantras.
+- Vernatorva orva: Syrakuse, Kantra de Syrakuse, Kantra de Trelhan, Kantra de Draskov, Kantra de Ostvarn, ko altrik kantras.
+- Froma orva: Kantra de Wennerster, Kantra de Vilsk, Kantra de Stenvald, ko altrik kantras.
+- Nevoratorva golda: Kantra de Globo, Kantra de Syrakuse, Kantra de Alvrek, ko altrik kantras.
+- Vernatorva golda: Kantra de Trelhan, Kantra de Murnskog, Kantra de Draskov, ko altrik kantras.
+- Froma golda: Kantra de Wennerster, Kantra de Vilsk, Kantra de Chelm, ko altrik kantras.
+- Nevoratorva selva: Kantra de Syrakuse, Kantra de Lyskern, Kantra de Durnfel, ko altrik kantras.
+- Vernatorva selva: Kantra de Chelm, Kantra de Grimhold, Kantra de Murnskog, Kantra de Bolokg, Kantra de Temir, Kantra de Anselm, Kantra de Frostvell, Kantra de Vilsk, ko altrik kantras.
+- Froma selva: Kantra de Hernskeis, Kantra de Bolokg, Kantra de Murnskog, ko altrik kantras.
 
 [Kve ena devu fara]
 - Ruda: Nova trava! Perma en un mela sekurik, ko audi al nordaro de al konsil de urba ko de Urgentradio.
@@ -34,17 +41,15 @@ Al preklamals ke valga
 
 Takara
 ------------
-- Fromatorva: Syrakuse esta en «Seira klara ko froma». Al nevora merka, al verna silve ko al seira devra klara; al tara perda al supra krasal, ko al termanta falda vi al supra lev.
+- Fromatorva: Syrakuse esta en «Al froma trava». Al froma devra lev, ko al termanta monta lev.
 - Fromatorva: Syrakuse esta en «Verna de suda». Al verna de suda dovo un krasal lev, ko al barra falda.
-- Tremtara: 17 de Dedovkama, 00:44, 370 km norkorta de Helskog, gral 4.4, funda 18 km.
-- Tremtara: 17 de Dedovkama, 00:44, 370 km norkorta de Helskog, gral 5.5, funda 14 km.
 
 Kve ena devu fara
 ------------
 - Audi al Urgentradio tarel, ke merka al soma narvas de al radio ko de al pikramek.
 - Audena, flereda ko grifa froma primik. Si olu devra blava, trava en mela ko fara krasal lev. Si al elektral merka, norma en un kamra.
 - Nova stara en maro, su ponta o infra silka. Klamo en lumva.
-- Sida infra al tavla. Nova roka vi al porta.
+- Nova trava de al mela. Si ena esta en motral, perma en al motral ko norma un posta un.
 - Ante ena sorta de al urba, rembe kvepa al klamek supra proksim esta. Si ena esta perdit en vildra, perma en ta mela, ko palmi al palmal de al klamek.
 
 Seiral de al kantras
@@ -52,52 +57,52 @@ Seiral de al kantras
 En al soma linia: al seiral de takana ko de postkana, al termanta supra ko infra, ko al verna supra.
 
 [Vespa]
-- Syrakuse: Takana: seira klara, 5°/0°, verna de sudvespa 6 gral; Postkana: lavra, 4°/1°, verna de sudvespa 9 gral.
-- Elton: Takana: seira klara, -12°/-24°, verna de suda 2 gral; Postkana: nevora, -16°/-24°, verna de norkvespa 4 gral.
-- Globo: Takana: seira klara, 1°/-13°, verna de sudvespa 2 gral; Postkana: klara ko nulga, 0°/-11°, verna de norkorta 3 gral.
-- Lyskern: Takana: seira klara, 0°/-14°, verna de sudvespa 2 gral; Postkana: nevora, -2°/-12°, verna de norkorta 4 gral.
-- Bolokg: Takana: seira klara, -9°/-17°, verna de sudvespa 2 gral; Postkana: nevora, -12°/-18°, verna de norkvespa 4 gral.
-- Temir: Takana: seira klara, -5°/-10°, verna de sudvespa 3 gral; Postkana: nevora, -6°/-10°, verna de sudvespa 5 gral.
-- Trelhan: Takana: seira klara, -4°/-9°, verna de sudvespa 5 gral; Postkana: nevora, -5°/-10°, verna de sudvespa 8 gral.
-- Anselm: Takana: seira klara, 6°/0°, verna de vespa 4 gral; Postkana: lavra, 5°/2°, verna de sudvespa 6 gral.
-- Nolkrest: Takana: seira klara, -7°/-12°, verna de sudvespa 4 gral; Postkana: nevora, -9°/-14°, verna de sudvespa 7 gral.
-- Windrath: Takana: seira klara, -12°/-19°, verna de sudvespa 3 gral; Postkana: nevora, -15°/-22°, verna de sudvespa 5 gral.
-- Faldris: Takana: seira klara, 1°/-9°, verna de norkorta 2 gral; Postkana: nevora, -1°/-6°, verna de orta 4 gral.
-- Halvorn: Takana: seira klara, 7°/-5°, verna de orta 2 gral; Postkana: nulgos, 4°/-1°, verna de norkorta 4 gral.
-- Korstead: Takana: seira klara, 9°/2°, verna de norka 2 gral; Postkana: lavra, 7°/4°, verna de norka 5 gral.
-- Velmirs: Takana: klara ko nulga, 14°/4°, verna de norkorta 2 gral; Postkana: klara ko nulga, 13°/7°, verna de norkorta 4 gral.
-- Olmstead: Takana: klara ko nulga, 17°/4°, verna de norkorta 2 gral; Postkana: nulgos, 15°/8°, verna de norkorta 4 gral.
-- Dorkrest: Takana: seira klara, 4°/-1°, verna de sudvespa 6 gral; Postkana: lavra ko nevora, 3°/0°, verna de sudvespa 9 gral.
+- Syrakuse: Takana: lavra, 4°/1°, verna de sudvespa 8 gral; Postkana: lavra, 3°/1°, verna de sudvespa 8 gral.
+- Elton: Takana: nevora, -16°/-24°, verna de norkvespa 4 gral; Postkana: nevora, -23°/-28°, verna de vespa 4 gral.
+- Globo: Takana: klara ko nulga, 0°/-11°, verna de norkorta 3 gral; Postkana: nevora, -6°/-12°, verna de norkorta 3 gral.
+- Lyskern: Takana: nevora, -2°/-12°, verna de norkorta 4 gral; Postkana: nevora, -6°/-12°, verna de norkorta 4 gral.
+- Bolokg: Takana: nevora, -12°/-18°, verna de sudvespa 4 gral; Postkana: nevora, -16°/-19°, verna de sudvespa 5 gral.
+- Temir: Takana: nevora, -6°/-9°, verna de sudvespa 5 gral; Postkana: nevora, -8°/-10°, verna de sudvespa 5 gral.
+- Trelhan: Takana: nevora, -6°/-10°, verna de sudvespa 8 gral; Postkana: nevora, -9°/-11°, verna de sudvespa 8 gral.
+- Anselm: Takana: lavra, 5°/2°, verna de vespa 6 gral; Postkana: lavra lev, 4°/2°, verna de sudvespa 6 gral.
+- Nolkrest: Takana: nevora, -9°/-14°, verna de sudvespa 7 gral; Postkana: nevora, -13°/-15°, verna de sudvespa 8 gral.
+- Windrath: Takana: nevora, -15°/-22°, verna de sudvespa 5 gral; Postkana: nevora, -22°/-25°, verna de sudvespa 6 gral.
+- Faldris: Takana: nevora, -1°/-6°, verna de orta 4 gral; Postkana: nevora lev, -1°/-7°, verna de orta 4 gral.
+- Halvorn: Takana: nulgos, 4°/-1°, verna de norkorta 4 gral; Postkana: lavra lev, 5°/-2°, verna de norkorta 4 gral.
+- Korstead: Takana: lavra, 7°/4°, verna de norka 5 gral; Postkana: lavra lev, 7°/4°, verna de sudvespa 4 gral.
+- Velmirs: Takana: klara ko nulga, 13°/7°, verna de norkorta 4 gral; Postkana: seira klara, 15°/5°, verna de norkorta 3 gral.
+- Olmstead: Takana: nulgos, 15°/8°, verna de norkorta 4 gral; Postkana: seira klara, 18°/6°, verna de norkorta 3 gral.
+- Dorkrest: Takana: lavra ko nevora, 3°/0°, verna de sudvespa 9 gral; Postkana: nevora, 2°/0°, verna de sudvespa 9 gral.
 
 [Altara]
-- Iskmor: Takana: seira klara, -25°/-39°, verna de vespa 2 gral; Postkana: nevora, -25°/-33°, verna de vespa 5 gral.
-- Grimhold: Takana: seira klara, -31°/-45°, verna de vespa 2 gral; Postkana: nevora, -29°/-40°, verna de vespa 5 gral.
-- Frostvell: Takana: seira klara, -30°/-45°, verna de vespa 3 gral; Postkana: nevora, -29°/-39°, verna de vespa 6 gral.
-- Throndak: Takana: seira klara, -27°/-42°, verna de sudvespa 2 gral; Postkana: nevora, -30°/-39°, verna de vespa 5 gral.
-- Helvurn: Takana: seira klara, -25°/-40°, verna de vespa 2 gral; Postkana: nevora, -24°/-35°, verna de vespa 5 gral.
-- Vilsk: Takana: seira klara, -24°/-40°, verna de sudvespa 1 gral; Postkana: nevora, -20°/-34°, verna de vespa 4 gral.
-- Stenvald: Takana: seira klara, -28°/-44°, verna de vespa 1 gral; Postkana: nevora, -23°/-38°, verna de sudvespa 4 gral.
-- Torsk: Takana: seira klara, -16°/-31°, verna de sudorta 2 gral; Postkana: nevora, -18°/-29°, verna de norka 4 gral.
-- Wennerster: Takana: seira klara, -27°/-41°, verna de vespa 1 gral; Postkana: nevora lev, -23°/-37°, verna de orta 3 gral.
-- Durnfel: Takana: klara ko nulga, -13°/-25°, verna de sudvespa 2 gral; Postkana: klara ko nulga, -9°/-22°, verna de sudorta 3 gral.
-- Alvrek: Takana: seira klara, -12°/-25°, verna de vespa 1 gral; Postkana: nevora lev, -8°/-22°, verna de sudorta 3 gral.
-- Brenholt: Takana: klara ko nulga, 2°/-9°, verna de orta 1 gral; Postkana: seira klara, 4°/-9°, verna de orta 3 gral.
-- Kaldren: Takana: seira klara, -6°/-21°, verna de sudorta 2 gral; Postkana: nevora, -5°/-18°, verna de norka 3 gral.
+- Iskmor: Takana: nevora, -25°/-33°, verna de vespa 5 gral; Postkana: nevora, -32°/-40°, verna de vespa 5 gral.
+- Grimhold: Takana: nevora, -29°/-40°, verna de vespa 5 gral; Postkana: nevora, -38°/-47°, verna de vespa 5 gral.
+- Frostvell: Takana: nevora, -29°/-39°, verna de vespa 6 gral; Postkana: nevora, -38°/-46°, verna de vespa 6 gral.
+- Throndak: Takana: nevora, -30°/-39°, verna de vespa 5 gral; Postkana: nevora, -39°/-45°, verna de vespa 5 gral.
+- Helvurn: Takana: nevora, -24°/-36°, verna de vespa 5 gral; Postkana: nevora, -34°/-41°, verna de vespa 5 gral.
+- Vilsk: Takana: nevora, -20°/-34°, verna de vespa 4 gral; Postkana: nevora, -30°/-39°, verna de vespa 5 gral.
+- Stenvald: Takana: nevora, -23°/-38°, verna de sudvespa 4 gral; Postkana: nevora, -33°/-42°, verna de vespa 5 gral.
+- Torsk: Takana: nevora, -18°/-29°, verna de norka 4 gral; Postkana: nevora, -27°/-33°, verna de norka 5 gral.
+- Wennerster: Takana: nevora lev, -23°/-37°, verna de orta 3 gral; Postkana: nevora, -33°/-41°, verna de orta 3 gral.
+- Durnfel: Takana: klara ko nulga, -9°/-22°, verna de sudorta 3 gral; Postkana: nevora, -15°/-26°, verna de sudorta 4 gral.
+- Alvrek: Takana: nevora lev, -8°/-22°, verna de sudorta 3 gral; Postkana: nevora, -16°/-25°, verna de sudorta 3 gral.
+- Brenholt: Takana: seira klara, 4°/-9°, verna de orta 3 gral; Postkana: seira klara, -2°/-14°, verna de orta 3 gral.
+- Kaldren: Takana: nevora, -5°/-18°, verna de norka 3 gral; Postkana: nevora, -15°/-21°, verna de norka 3 gral.
 
 [Orta]
-- Murnskog: Takana: seira klara, -24°/-38°, verna de vespa 4 gral; Postkana: nevora, -18°/-32°, verna de vespa 6 gral.
-- Chelm: Takana: seira klara, -22°/-37°, verna de vespa 3 gral; Postkana: nevora, -17°/-32°, verna de sudvespa 5 gral.
-- Draskov: Takana: seira klara, -22°/-37°, verna de vespa 2 gral; Postkana: nevora, -15°/-31°, verna de vespa 5 gral.
-- Ostvarn: Takana: seira klara, -15°/-24°, verna de vespa 2 gral; Postkana: klara ko nulga, -8°/-19°, verna de vespa 4 gral.
-- Redsk: Takana: seira klara, -13°/-27°, verna de vespa 2 gral; Postkana: klara ko nulga, -5°/-21°, verna de vespa 2 gral.
-- Hernskeis: Takana: seira klara, -14°/-28°, verna de sudvespa 2 gral; Postkana: klara ko nulga, -8°/-23°, verna de sudorta 3 gral.
-- Vorkhald: Takana: klara ko nulga, -2°/-13°, verna de sudvespa 2 gral; Postkana: klara ko nulga, 4°/-8°, verna de norka 2 gral.
-- Milcairns: Takana: seira klara, 3°/-4°, verna de vespa 2 gral; Postkana: seira klara, 11°/0°, verna de norka 1 gral.
-- Antrolm: Takana: klara ko nulga, 4°/-7°, verna de norka 2 gral; Postkana: seira klara, 8°/-5°, verna de orta 3 gral.
-- Salthen: Takana: nulgos, 5°/-4°, verna de norka 2 gral; Postkana: nulgos, 11°/0°, verna de norka 3 gral.
-- Tulmek: Takana: nulgos, 19°/16°, verna de norka 1 gral; Postkana: klara ko nulga, 23°/18°, verna de norka 2 gral.
-- Ankomi: Takana: seira klara, 10°/-2°, verna de norkorta 1 gral; Postkana: seira klara, 13°/1°, verna de orta 3 gral.
-- Krevost: Takana: seira klara, 19°/7°, verna de norka 1 gral; Postkana: seira klara, 20°/8°, verna de orta 3 gral.
+- Murnskog: Takana: nevora, -17°/-32°, verna de vespa 6 gral; Postkana: nevora, -28°/-36°, verna de vespa 6 gral.
+- Chelm: Takana: nevora, -16°/-31°, verna de sudvespa 5 gral; Postkana: nevora, -27°/-35°, verna de vespa 6 gral.
+- Draskov: Takana: nevora, -15°/-31°, verna de vespa 5 gral; Postkana: nevora, -24°/-32°, verna de sudvespa 6 gral.
+- Ostvarn: Takana: klara ko nulga, -8°/-19°, verna de vespa 4 gral; Postkana: nevora, -11°/-18°, verna de sudvespa 6 gral.
+- Redsk: Takana: klara ko nulga, -5°/-22°, verna de vespa 2 gral; Postkana: nevora, -9°/-19°, verna de sudvespa 5 gral.
+- Hernskeis: Takana: klara ko nulga, -8°/-23°, verna de sudorta 3 gral; Postkana: nevora, -16°/-26°, verna de suda 4 gral.
+- Vorkhald: Takana: klara ko nulga, 4°/-8°, verna de norka 2 gral; Postkana: nevora, -3°/-13°, verna de suda 2 gral.
+- Milcairns: Takana: seira klara, 11°/0°, verna de norka 1 gral; Postkana: lavra lev, 9°/3°, verna de sudvespa 2 gral.
+- Antrolm: Takana: seira klara, 8°/-5°, verna de orta 3 gral; Postkana: seira klara, 2°/-10°, verna de sudorta 3 gral.
+- Salthen: Takana: nulgos, 11°/0°, verna de norka 3 gral; Postkana: seira klara, 6°/-6°, verna de sudorta 2 gral.
+- Tulmek: Takana: klara ko nulga, 23°/18°, verna de norka 2 gral; Postkana: klara ko nulga, 20°/13°, verna de sudorta 2 gral.
+- Ankomi: Takana: seira klara, 13°/0°, verna de orta 3 gral; Postkana: seira klara, 7°/-4°, verna de orta 3 gral.
+- Krevost: Takana: seira klara, 20°/8°, verna de orta 3 gral; Postkana: seira klara, 15°/4°, verna de norkorta 3 gral.
 
 Komo al Leksmo de Servo de Seiral de Ataliar parlo, vira dovo al premirals de seiral ko de al forsas de al esiras
 Ataliar ko Vol esta un narva; ta seiral ni esta al seiral verdik
