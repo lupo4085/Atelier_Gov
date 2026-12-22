@@ -1,89 +1,88 @@
 Premiral de al maros ko al preklamals de vernatorva
 ====================
 Meteorofra de Ataliar publiko ta premiral por al navas, kes karas en al soma kana: en al soma 7 kaoras.
-Publikit: 20 de Dedovkama, 2093, 14:00 (kara de Vol). Numer 1223. Postkara: 21:00. Valga vi 21 de Dedovkama, 2093, 14:00.
+Publikit: 20 de Dedovkama, 2093, 21:00 (kara de Vol). Numer 1224. Postkara: 00:00. Valga vi 21 de Dedovkama, 2093, 21:00.
 Al verna esta en gral, ko al numra en () esta en navrokas; al miri esta en marodistas.
 Ni un preklamal de vernatorva en al kantras de maro.
 
-Al forma de al seiral en 14:00
+Al forma de al seiral en 21:00
 ------------
-Un barra infra de 972 hPa esta en Maro Nol, ko trava vi orta lev (14 navrokas). En 21 de Dedovkama, 14:00, olu kiru esta anke en Maro Nol, ko al barra kiru monta vi 985 hPa.
-Un barra infra de 989 hPa esta en Maro Nol, ko trava vi orta lev (15 navrokas). En 21 de Dedovkama, 14:00, olu kiru esta en Maro de Norka, ko al barra kiru monta vi 1001 hPa.
-Un barra supra de 1025 hPa esta en Maro de Norka, ko trava vi sudorta lev (7 navrokas). En 21 de Dedovkama, 14:00, olu kiru esta anke en Maro de Norka, ko al barra kiru perma en 1024 hPa.
+Un barra infra de 976 hPa esta en Maro Nol, ko trava vi orta lev (14 navrokas). En 21 de Dedovkama, 21:00, olu kiru esta anke en Maro Nol, ko al barra kiru monta vi 987 hPa.
+Un barra infra de 993 hPa esta en Maro Nol, ko trava vi orta lev (15 navrokas). En 21 de Dedovkama, 21:00, olu kiru esta en Maro de Norka, ko al barra kiru monta vi 1003 hPa.
+Un barra supra de 1026 hPa esta en Maro de Norka, ko trava vi sudorta lev (7 navrokas). En 21 de Dedovkama, 21:00, olu kiru esta anke en Maro de Norka, ko al barra kiru perma en 1023 hPa.
 
 Al premiral de al soma maro en al 28 kaoras posta
 ------------
 
 [Maro de Norka]
-Verna: de suda 1 (1–3 navrokas); posta, kamba vi verna de sudorta 2 (4–6 navrokas).
+Verna: de sudorta 1–2 (1–6 navrokas).
 Maro: kalmik; posta, maro lev.
 Seiral: Seira klara.
 Miri: klara.
 Grima su al maro: Avra grima su al maro; miri al grima ke flota.
 
 [Maro Nol]
-Verna: de norkorta 2 (4–6 navrokas); posta, kamba vi verna de orta 2 (4–6 navrokas).
-Maro: lev; posta, maro kalmik.
+Verna: de orta 2 (4–6 navrokas).
+Maro: kalmik; posta, maro lev.
 Seiral: Seira klara.
 Miri: klara.
 Grima su al maro: Avra grima su al maro; miri al grima ke flota.
 
 [Gulfa Trel]
 Verna: de vespa 7 (28–33 navrokas).
-Maro: forte; posta, maro egal.
+Maro: egal.
 Seiral: Seira klara.
 Miri: klara.
 Grima su al kaska: lev.
 
 [Gulfa Syrakuse]
-Verna: de vespa 5 (17–21 navrokas), porva 6.
-Maro: egal.
+Verna: de vespa 4–5 (11–21 navrokas).
+Maro: egal; posta, maro lev.
 Seiral: Seira klara.
 Miri: klara.
 
 [Maro de Vespa]
-Verna: de sudvespa 3 (7–10 navrokas); posta, kamba vi verna de vespa 3 (7–10 navrokas).
+Verna: de vespa 3 (7–10 navrokas).
 Maro: lev.
 Seiral: Seira klara.
 Miri: klara.
 
 [Marofunda]
-Verna: de orta 1–2 (1–6 navrokas), porva 3; posta, kamba vi verna de norka 1–2 (1–6 navrokas).
-Maro: lev.
+Verna: de norkorta 1–2 (1–6 navrokas); posta, kamba vi verna de norkvespa 2 (4–6 navrokas).
+Maro: kalmik; posta, maro lev.
 Seiral: Seira klara.
 Miri: klara.
 
 [Maro Murn]
-Verna: de norkorta 4 (11–16 navrokas).
+Verna: de norkorta 3–4 (7–16 navrokas); posta, kamba vi verna de orta 3 (7–10 navrokas).
 Maro: lev.
 Seiral: Seira klara.
 Miri: klara.
 Grima su al maro: Avra grima su al maro; miri al grima ke flota.
 
 [Maro Varn]
-Verna: de sudvespa 3–5 (7–21 navrokas); posta, devra verna de vespa 2 (4–6 navrokas), porva 3.
-Maro: egal; posta, maro lev.
+Verna: de vespa 2–3 (4–10 navrokas).
+Maro: lev.
 Seiral: Seira klara.
 Miri: klara.
-Grima su al kaska: lev.
 
 [Maro Cairns]
-Verna: de suda 3–5 (7–21 navrokas); posta, devra verna de sudvespa 2 (4–6 navrokas), porva 3.
-Maro: egal; posta, maro lev.
-Seiral: Nulgos; posta, klara ko nulga.
+Verna: de sudvespa 2–4 (4–16 navrokas); posta, devra verna de vespa 2 (4–6 navrokas).
+Maro: lev.
+Seiral: Nulgos; posta, seira klara.
 Miri: klara.
 
 [Maro de Islas]
-Verna: de sudorta 2 (4–6 navrokas); posta, kamba vi verna de orta 1 (1–3 navrokas).
+Verna: de orta 1–2 (1–6 navrokas); posta, kamba vi verna de norkorta 1 (1–3 navrokas).
 Maro: kalmik.
 Seiral: Lavra lev.
 Miri: egal.
 
 [Maro Tul]
-Verna: de sudorta 1 (1–3 navrokas).
+Verna: de sudorta 1–2 (1–6 navrokas).
 Maro: kalmik; posta, maro lev.
 Seiral: Lavra lev.
-Miri: egal.
+Miri: klara; porva egal.
 
 Al preklamals de vernatorva
 ------------
@@ -92,22 +91,22 @@ Ni un preklamal de vernatorva valga takara.
 Al tidra en al portras
 ------------
 Al tidra supra ko infra en al 28 kaoras posta al publiko. Al tidra ver miri de al akva supra lev de ta kantra.
-- Syrakuse: al tidra supra Postkana 01:00 3.8 m; al tidra infra 20:40 2.3 m, Postkana 09:10 2.0 m.
-- Dorkrest: al tidra supra Postkana 01:10 3.7 m; al tidra infra 20:50 2.2 m, Postkana 09:30 2.0 m.
-- Trelhan: al tidra supra 14:10 3.2 m, Postkana 01:30 4.0 m; al tidra infra 21:10 2.4 m, Postkana 09:50 2.1 m.
-- Anselm: al tidra supra Postkana 00:10 3.5 m; al tidra infra 19:50 2.1 m, Postkana 08:30 1.9 m.
-- Korstead: al tidra supra 27:30 3.2 m; al tidra infra 19:00 1.9 m, Postkana 07:40 1.7 m.
-- Velmirs: al tidra supra 26:20 3.4 m, Postkana 13:40 3.0 m; al tidra infra 17:50 2.0 m, Postkana 06:30 1.8 m.
-- Sirhald: al tidra supra 24:00 1.7 m, Postkana 11:30 1.4 m; al tidra infra 15:30 1.0 m, Postkana 04:20 0.9 m.
-- Zorvarn: al tidra supra 24:40 1.5 m, Postkana 12:10 1.3 m; al tidra infra 16:10 0.9 m, Postkana 05:00 0.8 m.
-- Ostvarn: al tidra supra 26:10 1.5 m, Postkana 13:30 1.4 m; al tidra infra 17:40 0.9 m, Postkana 06:30 0.8 m.
-- Keshdar: al tidra supra 27:50 1.6 m; al tidra infra 19:20 0.9 m, Postkana 08:00 0.8 m.
-- Krevken: al tidra supra 14:30 1.3 m, Postkana 02:00 1.7 m; al tidra infra 21:40 1.0 m, Postkana 10:10 0.9 m.
-- Zorlok: al tidra supra 14:50 1.1 m, Postkana 02:10 1.3 m; al tidra infra 21:50 0.8 m, Postkana 10:20 0.7 m.
-- Narkeis: al tidra supra 15:30 1.3 m, Postkana 02:50 1.6 m; al tidra infra 22:30 0.9 m, Postkana 11:00 0.8 m.
-- Vorkdar: al tidra supra 17:20 1.2 m, Postkana 04:40 1.5 m; al tidra infra 24:20 0.9 m, Postkana 12:40 0.8 m.
-- Draslok: al tidra supra 15:50 1.3 m, Postkana 03:10 1.6 m; al tidra infra 23:00 1.0 m, Postkana 11:20 0.8 m.
-- Ostken: al tidra supra 14:40 1.2 m, Postkana 02:00 1.4 m; al tidra infra 21:40 0.8 m, Postkana 10:10 0.7 m.
+- Syrakuse: al tidra supra Postkana 01:00 3.8 m, Postkana 16:20 3.4 m; al tidra infra Postkana 09:10 2.0 m.
+- Dorkrest: al tidra supra Postkana 01:10 3.7 m, Postkana 16:30 3.3 m; al tidra infra Postkana 09:30 2.0 m.
+- Trelhan: al tidra supra Postkana 01:30 4.0 m, Postkana 16:50 3.5 m; al tidra infra 21:10 2.4 m, Postkana 09:50 2.1 m.
+- Anselm: al tidra supra Postkana 00:10 3.5 m, Postkana 15:30 3.1 m; al tidra infra Postkana 08:30 1.9 m.
+- Korstead: al tidra supra 27:30 3.2 m, Postkana 14:50 2.8 m; al tidra infra Postkana 07:40 1.7 m.
+- Velmirs: al tidra supra 26:20 3.4 m, Postkana 13:40 3.0 m; al tidra infra Postkana 06:30 1.8 m, Postkana 20:30 1.8 m.
+- Sirhald: al tidra supra 24:00 1.7 m, Postkana 11:30 1.4 m; al tidra infra Postkana 04:20 0.9 m, Postkana 18:20 0.9 m.
+- Zorvarn: al tidra supra 24:40 1.5 m, Postkana 12:10 1.3 m; al tidra infra Postkana 05:00 0.8 m, Postkana 19:00 0.8 m.
+- Ostvarn: al tidra supra 26:10 1.5 m, Postkana 13:30 1.4 m; al tidra infra Postkana 06:30 0.8 m, Postkana 20:20 0.8 m.
+- Keshdar: al tidra supra 27:50 1.6 m, Postkana 15:10 1.4 m; al tidra infra Postkana 08:00 0.8 m.
+- Krevken: al tidra supra Postkana 02:00 1.7 m, Postkana 17:20 1.5 m; al tidra infra 21:40 1.0 m, Postkana 10:10 0.9 m.
+- Zorlok: al tidra supra Postkana 02:10 1.3 m, Postkana 17:30 1.2 m; al tidra infra 21:50 0.8 m, Postkana 10:20 0.7 m.
+- Narkeis: al tidra supra Postkana 02:50 1.6 m, Postkana 18:00 1.4 m; al tidra infra 22:30 0.9 m, Postkana 11:00 0.8 m.
+- Vorkdar: al tidra supra Postkana 04:40 1.5 m, Postkana 19:50 1.4 m; al tidra infra 24:20 0.9 m, Postkana 12:40 0.8 m.
+- Draslok: al tidra supra Postkana 03:10 1.6 m, Postkana 18:30 1.5 m; al tidra infra 23:00 1.0 m, Postkana 11:20 0.8 m.
+- Ostken: al tidra supra Postkana 02:00 1.4 m, Postkana 17:20 1.3 m; al tidra infra 21:40 0.8 m, Postkana 10:10 0.7 m.
 
 Kvemo lerda al premiral
 ------------
