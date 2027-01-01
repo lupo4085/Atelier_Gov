@@ -1,21 +1,21 @@
 Premiral de al maros ko al preklamals de vernatorva
 ====================
 Meteorofra de Ataliar publiko ta premiral por al navas, kes karas en al soma kana: en al soma 7 kaoras.
-Publikit: 3 de Unkama, 2094, 00:00 (kara de Vol). Numer 9. Postkara: 07:00. Valga vi 4 de Unkama, 2094, 00:00.
+Publikit: 3 de Unkama, 2094, 07:00 (kara de Vol). Numer 10. Postkara: 14:00. Valga vi 4 de Unkama, 2094, 07:00.
 Al verna esta en gral, ko al numra en () esta en navrokas; al miri esta en marodistas.
-Al preklamals: Torva supra: Gulfa Syrakuse; Torva grava: Gulfa Trel; Vernatorva: Maro de Norka, Maro Nol, Maro de Vespa, Maro Murn, Maro Varn.
+Al preklamals: Torva grava: Gulfa Trel, Gulfa Syrakuse; Vernatorva: Maro de Norka, Maro de Vespa, Maro Murn, Maro Varn.
 
-Al forma de al seiral en 00:00
+Al forma de al seiral en 07:00
 ------------
-Un barra infra de 969 hPa esta en Gulfa Trel, ko trava vi orta egal (17 navrokas). En 4 de Unkama, 00:00, olu kiru esta en Maro Nol, ko al barra kiru monta vi 988 hPa.
-Un barra infra de 972 hPa esta en Maro Nol, ko trava vi orta lev (11 navrokas). En 4 de Unkama, 00:00, olu kiru esta anke en Maro Nol, ko al barra kiru monta vi 990 hPa.
+Un barra infra de 972 hPa esta en Maro Nol, ko trava vi orta egal (17 navrokas). En 4 de Unkama, 07:00, olu kiru esta anke en Maro Nol, ko al barra kiru monta vi 993 hPa.
+Un barra infra de 977 hPa esta en Maro Nol, ko trava vi orta lev (11 navrokas). En 4 de Unkama, 07:00, olu kiru esta anke en Maro Nol, ko al barra kiru monta vi 995 hPa.
 Un linia de froma trava de norkvespa vi sudorta. Posta olu, al verna kamba vi norka, al termanta falda forte, ko nevora falda su al maro.
 
 Al premiral de al soma maro en al 28 kaoras posta
 ------------
 
 [Maro de Norka]
-Verna: de sudvespa 8 (34–40 navrokas).
+Verna: de sudvespa 7–8 (28–40 navrokas).
 Maro: torva; posta, maro grava.
 Seiral: Nevora.
 Miri: meno forte.
@@ -23,42 +23,42 @@ Grima su al kaska: grava.
 Grima su al maro: Avra grima su al maro; miri al grima ke flota.
 
 [Maro Nol]
-Verna: de norka 7–8 (28–40 navrokas); posta, kamba vi verna de norkvespa 6–7 (22–33 navrokas).
+Verna: de norka 7 (28–33 navrokas); posta, kamba vi verna de vespa 5–6 (17–27 navrokas).
 Maro: grava; posta, maro forte.
-Seiral: Nevora.
-Miri: meno forte.
-Grima su al kaska: grava.
+Seiral: Nevora; posta, nevora lev.
+Miri: egal; porva meno forte.
+Grima su al kaska: egal.
 Grima su al maro: Avra grima su al maro; miri al grima ke flota.
 
 [Gulfa Trel]
-Verna: de norkvespa 10–11 (48–63 navrokas).
+Verna: de norkvespa 11 (56–63 navrokas).
 Maro: torva.
 Seiral: Nevora.
 Miri: meno forte.
 Grima su al kaska: grava.
 
 [Gulfa Syrakuse]
-Verna: de norkvespa 10–12 (48+ navrokas); posta, devra verna de vespa 8–9 (34–47 navrokas), porva 10.
-Maro: torva supra; posta, maro torva grava.
+Verna: de norkvespa 9–11 (41–63 navrokas); posta, devra verna de sudvespa 8 (34–40 navrokas), porva 9.
+Maro: torva supra; posta, maro torva.
 Seiral: Nevora.
 Miri: meno forte.
 Grima su al kaska: grava.
 
 [Maro de Vespa]
-Verna: de suda 8–9 (34–47 navrokas).
+Verna: de suda 9 (41–47 navrokas).
 Maro: torva.
 Seiral: Nevora.
 Miri: meno forte.
 Grima su al kaska: grava.
 
 [Marofunda]
-Verna: de orta 2–3 (4–10 navrokas); posta, kamba vi verna de sudorta 3 (7–10 navrokas).
+Verna: de sudorta 3 (7–10 navrokas).
 Maro: lev.
 Seiral: Seira klara.
 Miri: klara.
 
 [Maro Murn]
-Verna: de sudorta 8–9 (34–47 navrokas).
+Verna: de sudorta 9 (41–47 navrokas); posta, kamba vi verna de orta 9 (41–47 navrokas).
 Maro: torva.
 Seiral: Nevora.
 Miri: meno forte.
@@ -73,52 +73,51 @@ Miri: meno forte.
 Grima su al kaska: grava.
 
 [Maro Cairns]
-Verna: de vespa 4–5 (11–21 navrokas); posta, kamba vi verna de sudvespa 5–6 (17–27 navrokas).
+Verna: de vespa 5–6 (17–27 navrokas); posta, kamba vi verna de sudvespa 6 (22–27 navrokas).
 Maro: egal.
 Seiral: Lavra lev; posta, lavra.
 Miri: egal.
 
 [Maro de Islas]
 Verna: de norkorta 2 (4–6 navrokas).
-Maro: lev; posta, maro kalmik.
+Maro: kalmik.
 Seiral: Lavra lev.
-Miri: klara; porva egal.
+Miri: klara; porva meno.
 
 [Maro Tul]
-Verna: de norkorta 2 (4–6 navrokas); posta, kamba vi verna de norka 3 (7–10 navrokas).
+Verna: de norkorta 2–3 (4–10 navrokas); posta, kamba vi verna de norka 3 (7–10 navrokas).
 Maro: lev.
-Seiral: Lavra.
-Miri: egal; porva meno.
+Seiral: Lavra; posta, lavra lev.
+Miri: egal.
 
 Al preklamals de vernatorva
 ------------
-- Gulfa Syrakuse: Torva supra, publikit en 00:00. Verna de norkvespa 12 (64+ navrokas). En 6 kaoras.
-- Gulfa Trel: Torva grava, publikit en 00:00. Verna de norkvespa 9, al supra 11 (56–63 navrokas). En 6 kaoras.
-- Maro de Norka: Vernatorva, publikit en 00:00. Verna de sudvespa 8 (34–40 navrokas). En 6 kaoras.
-- Maro Nol: Vernatorva, publikit en 00:00. Verna de norka 8 (34–40 navrokas). En 6 kaoras.
-- Maro de Vespa: Vernatorva, publikit en 00:00. Verna de suda 8, al supra 9 (41–47 navrokas). En 6 kaoras.
-- Maro Murn: Vernatorva, publikit en 00:00. Verna de sudorta 8, al supra 9 (41–47 navrokas). En 6 kaoras.
-- Maro Varn: Vernatorva, publikit en 00:00. Verna de sudvespa 8, al supra 9 (41–47 navrokas). En 6 kaoras.
+- Gulfa Trel: Torva grava, publikit en 07:00. Verna de norkvespa 11 (56–63 navrokas). En 6 kaoras.
+- Gulfa Syrakuse: Torva grava, publikit en 07:00. Verna de norkvespa 11 (56–63 navrokas). En 6 kaoras.
+- Maro de Norka: Vernatorva, publikit en 07:00. Verna de sudvespa 8 (34–40 navrokas). En 6 kaoras.
+- Maro de Vespa: Vernatorva, publikit en 07:00. Verna de suda 9 (41–47 navrokas). En 6 kaoras.
+- Maro Murn: Vernatorva, publikit en 07:00. Verna de sudorta 9 (41–47 navrokas). En 6 kaoras.
+- Maro Varn: Vernatorva, publikit en 07:00. Verna de sudvespa 8, al supra 9 (41–47 navrokas). En 6 kaoras.
 
 Al tidra en al portras
 ------------
 Al tidra supra ko infra en al 28 kaoras posta al publiko. Al tidra ver miri de al akva supra lev de ta kantra.
-- Syrakuse: al tidra supra 08:10 4.8 m, 22:30 5.0 m; al tidra infra 01:00 0.7 m, 15:10 0.8 m.
-- Dorkrest: al tidra supra 08:20 4.6 m, 22:50 4.9 m; al tidra infra 01:20 0.7 m, 15:30 0.8 m.
-- Trelhan: al tidra supra 08:40 4.9 m, 23:00 5.2 m; al tidra infra 01:30 0.8 m, 15:40 0.8 m.
-- Anselm: al tidra supra 07:20 4.4 m, 21:50 4.6 m; al tidra infra 00:20 0.7 m, 14:30 0.7 m.
-- Korstead: al tidra supra 06:40 4.1 m, 21:00 4.3 m; al tidra infra 13:50 0.7 m.
-- Velmirs: al tidra supra 05:30 4.3 m, 20:00 4.5 m; al tidra infra 12:40 0.7 m, 27:20 0.9 m.
-- Sirhald: al tidra supra 03:20 2.1 m, 17:50 2.2 m; al tidra infra 10:30 0.3 m, 25:10 0.4 m.
-- Zorvarn: al tidra supra 04:00 1.9 m, 18:30 2.0 m; al tidra infra 11:10 0.3 m, 25:40 0.4 m.
-- Ostvarn: al tidra supra 05:30 1.9 m, 19:50 2.0 m; al tidra infra 12:30 0.3 m, 27:10 0.4 m.
-- Keshdar: al tidra supra 07:00 1.9 m, 21:20 2.0 m; al tidra infra 14:00 0.3 m.
-- Krevken: al tidra supra 09:00 2.1 m, 23:30 2.2 m; al tidra infra 02:00 0.3 m, 16:10 0.3 m.
-- Zorlok: al tidra supra 09:20 1.6 m, 23:40 1.7 m; al tidra infra 02:10 0.3 m, 16:20 0.3 m.
-- Narkeis: al tidra supra 09:50 1.9 m, 24:10 2.0 m; al tidra infra 02:40 0.3 m, 16:50 0.3 m.
-- Vorkdar: al tidra supra 11:30 1.9 m, 26:00 2.0 m; al tidra infra 04:30 0.3 m, 18:40 0.3 m.
-- Draslok: al tidra supra 10:10 2.0 m, 24:40 2.1 m; al tidra infra 03:10 0.3 m, 17:20 0.3 m.
-- Ostken: al tidra supra 09:00 1.8 m, 23:30 1.9 m; al tidra infra 02:00 0.3 m, 16:10 0.3 m.
+- Syrakuse: al tidra supra 08:10 4.8 m, 22:30 5.0 m; al tidra infra 15:10 0.8 m, Postkana 01:50 1.1 m.
+- Dorkrest: al tidra supra 08:20 4.6 m, 22:50 4.9 m; al tidra infra 15:30 0.8 m, Postkana 02:00 1.1 m.
+- Trelhan: al tidra supra 08:40 4.9 m, 23:00 5.2 m; al tidra infra 15:40 0.8 m, Postkana 02:20 1.1 m.
+- Anselm: al tidra supra 07:20 4.4 m, 21:50 4.6 m; al tidra infra 14:30 0.7 m, Postkana 01:00 1.0 m.
+- Korstead: al tidra supra 21:00 4.3 m; al tidra infra 13:50 0.7 m, Postkana 00:20 0.9 m.
+- Velmirs: al tidra supra 20:00 4.5 m, Postkana 06:20 3.9 m; al tidra infra 12:40 0.7 m, 27:20 0.9 m.
+- Sirhald: al tidra supra 17:50 2.2 m, Postkana 04:10 1.9 m; al tidra infra 10:30 0.3 m, 25:10 0.4 m.
+- Zorvarn: al tidra supra 18:30 2.0 m, Postkana 04:40 1.8 m; al tidra infra 11:10 0.3 m, 25:40 0.4 m.
+- Ostvarn: al tidra supra 19:50 2.0 m, Postkana 06:10 1.8 m; al tidra infra 12:30 0.3 m, 27:10 0.4 m.
+- Keshdar: al tidra supra 07:00 1.9 m, 21:20 2.0 m; al tidra infra 14:00 0.3 m, Postkana 00:40 0.4 m.
+- Krevken: al tidra supra 09:00 2.1 m, 23:30 2.2 m; al tidra infra 16:10 0.3 m, Postkana 02:40 0.5 m.
+- Zorlok: al tidra supra 09:20 1.6 m, 23:40 1.7 m; al tidra infra 16:20 0.3 m, Postkana 03:00 0.4 m.
+- Narkeis: al tidra supra 09:50 1.9 m, 24:10 2.0 m; al tidra infra 16:50 0.3 m, Postkana 03:30 0.5 m.
+- Vorkdar: al tidra supra 11:30 1.9 m, 26:00 2.0 m; al tidra infra 18:40 0.3 m, Postkana 05:20 0.4 m.
+- Draslok: al tidra supra 10:10 2.0 m, 24:40 2.1 m; al tidra infra 17:20 0.3 m, Postkana 04:00 0.5 m.
+- Ostken: al tidra supra 09:00 1.8 m, 23:30 1.9 m; al tidra infra 16:10 0.3 m, Postkana 02:50 0.4 m.
 
 Kvemo lerda al premiral
 ------------
